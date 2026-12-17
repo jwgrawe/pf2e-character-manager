@@ -33,6 +33,8 @@ let id = '';
 const CAMPAIGN = { ...newProfile('campaign', 'Our campaign', DEFAULT_BOOKS), homebrew: ['our-campaign'] };
 const PLAIN = newProfile('plain', 'Books only', DEFAULT_BOOKS);
 const PROFILES = { profiles: [CAMPAIGN, PLAIN], defaultProfile: 'campaign' };
+/** A scholar wizard's skills; Deception stays untrained, for the HB-3 slime to train. */
+const SKILLS = ['Arcana', 'Crafting', 'Society', 'Occultism', 'Medicine', 'Nature', 'Religion', 'Diplomacy', 'Athletics', 'Stealth'];
 
 function slot(build: BuildView, predicate: (slot: BuildView['slots'][number]) => boolean): BuildView['slots'][number] {
   const found = build.slots.find(predicate);
@@ -147,7 +149,21 @@ describe('creating a gnome wizard and levelling it to 5 with the campaign homebr
       await fillOpen(await engine.build(id), 'background', ['arcana']);
 
       await fillOpen(await engine.build(id), 'attributes', ['Dexterity', 'Intelligence', 'Constitution', 'Wisdom']);
-      await fillOpen(await engine.build(id), 'skills');
+
+      // A skill slot lists the sixteen skills before the hundred-odd Lores, so the first options are skills, not
+      // Absalom, Academia and Accounting Lore.
+      const training = slot(await engine.build(id), (each) => each.group === 'skills' && each.status === 'open');
+      const offered = await engine.options(id, training.key);
+      const firstLore = offered.findIndex((option) => option.label.endsWith(' Lore'));
+      expect(offered[0]?.label).toBe('Acrobatics');
+      expect(firstLore).toBeGreaterThan(10);
+      expect(offered.slice(firstLore).every((option) => /(?:^| )Lore$/u.test(option.label))).toBe(true);
+      expect(offered[firstLore]?.label).toBe('Absalom Lore');
+
+      await fillOpen(await engine.build(id), 'skills', SKILLS);
+      const lores = (await engine.sheet(id)).view.skills.filter((skill) => skill.key.startsWith('skill:lore:') && skill.rank !== 'untrained');
+      // The scholar's Academia Lore only: the open skill slots trained skills.
+      expect(lores.map((skill) => skill.key)).toEqual(['skill:lore:academia']);
 
       build = await engine.build(id);
       const ancestryFeat = slot(build, (each) => each.label === 'Gnome feat' && each.level === 1);
@@ -208,7 +224,7 @@ describe('creating a gnome wizard and levelling it to 5 with the campaign homebr
       await pick(rank1.key, 'Breathe Frost');
 
       for (const group of ['attributes', 'skills', 'feats', 'class', 'spells']) {
-        await fillOpen(await engine.build(id), group);
+        await fillOpen(await engine.build(id), group, SKILLS);
       }
 
       build = await engine.build(id);

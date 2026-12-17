@@ -54,7 +54,8 @@ async function fillOpen(group: string, preferred: ReadonlyArray<string> = []): P
 
   for (const each of build.slots.filter((candidate) => candidate.group === group && candidate.status === 'open' && candidate.level <= build.level)) {
     const options = (await engine.options(id, each.key)).filter((option) => option.available && (group !== 'spells' || !taken.has(option.value)));
-    const choice = options.find((option) => preferred.includes(option.label)) ?? options[0];
+    // The first preferred label on offer, in the order preferred; else the first option (skills come before Lores).
+    const choice = preferred.map((label) => options.find((option) => option.label === label)).find((option) => option !== undefined) ?? options[0];
 
     if (choice !== undefined) {
       taken.add(choice.value);
@@ -63,7 +64,9 @@ async function fillOpen(group: string, preferred: ReadonlyArray<string> = []): P
   }
 }
 
-const PREFERRED = ['Intelligence', 'Dexterity', 'Constitution', 'Wisdom', 'Arcana', 'Crafting', 'Society', 'Occultism', 'Force Barrage', 'Mystic Armor', 'Grease', 'Light', 'Detect Magic', 'Shield'];
+// A scholar wizard's skills: the regular skills a wizard leans on, never the alphabetically first Lores.
+const SKILLS = ['Arcana', 'Crafting', 'Society', 'Occultism', 'Diplomacy', 'Medicine', 'Nature', 'Religion', 'Athletics', 'Stealth'];
+const PREFERRED = ['Intelligence', 'Dexterity', 'Constitution', 'Wisdom', ...SKILLS, 'Force Barrage', 'Mystic Armor', 'Grease', 'Light', 'Detect Magic', 'Shield'];
 
 await must('ancestry', 'Gnome');
 await must('heritage', 'Chameleon Gnome');
@@ -77,7 +80,7 @@ for (const group of ['class', 'background', 'attributes', 'skills', 'feats']) {
 
 await engine.edit(id, { field: 'level', value: 5 } as never);
 
-for (const group of ['attributes', 'skills', 'class']) {
+for (const group of ['attributes', 'class']) {
   await fillOpen(group, PREFERRED);
 }
 
@@ -95,7 +98,8 @@ for (const name of ['Witch Dedication', 'Cleric Dedication', 'Druid Dedication',
 const feat5 = (await engine.build(id)).slots.find((each) => each.label === 'Gnome feat' && each.level === 5);
 await must(feat5?.key ?? '', 'Frostbreath Lineage');
 
-for (const group of ['feats', 'class', 'spells']) {
+// Skills after the dedication: its patron trains the patron's skill, which a skill picked first would duplicate.
+for (const group of ['feats', 'class', 'skills', 'spells']) {
   await fillOpen(group, PREFERRED);
 }
 

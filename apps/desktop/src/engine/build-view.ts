@@ -459,6 +459,13 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
 
   const spells = spellContent(context.registry);
   const skills = skillContent(context.registry);
+  // A skill slot offers well over a hundred Lores beside the sixteen skills: alphabetical order alone would put
+  // Absalom, Academia and Accounting Lore first. The skills come first, then the Lores, each alphabetical.
+  const isLore = (value: string): number => {
+    const selector = slot.subject.kind === SlotSubjectKind.Skill ? skills.skill(value as never)?.selector : undefined;
+
+    return Number(selector !== undefined && (String(selector) === 'skill:lore' || String(selector).startsWith('skill:lore:')));
+  };
 
   return [...available].map((value): OptionView => {
     const refused = profileRefusal(context, value);
@@ -482,5 +489,5 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
       ...sourceOf(context, value),
       ...isCurrent(value),
     };
-  }).toSorted((left, right) => left.label.localeCompare(right.label));
+  }).toSorted((left, right) => isLore(left.value) - isLore(right.value) || left.label.localeCompare(right.label));
 }
