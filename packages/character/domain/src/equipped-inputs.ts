@@ -38,6 +38,9 @@ const NO_POTENCY = 0;
 /** The trait of an item used up when thrown: its stack shrinks with each use. */
 const CONSUMABLE = Trait.parse('consumable');
 
+/** Armour whose check penalty stays on Stealth for a wearer strong enough (Player Core, "Noisy"). */
+const NOISY = Trait.parse('noisy');
+
 /**
  * The worn armour's bonus to AC and Dexterity cap, and while its runes work (it is invested, `activeState`) its
  * potency rune's bonus to AC and resilient rune's to saves.
@@ -74,6 +77,7 @@ function armorInputs(
     checkPenalty: checkPenalty === undefined || checkPenalty === 0 ? undefined : CheckPenalty.parse(checkPenalty),
     strength: strength === undefined ? undefined : AttributeModifier.parse(strength),
     speedPenalty: speedPenalty === undefined || speedPenalty === 0 ? undefined : Feet.parse(Math.abs(speedPenalty)),
+    noisy: altered.traits.includes(NOISY) ? true : undefined,
     origin: originOf(active),
   };
 

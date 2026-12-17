@@ -17,6 +17,8 @@ export interface ArmorInputs {
   readonly strength?: AttributeModifier | undefined;
   /** Its penalty to every Speed, in feet (10 is -10 feet). None when it has none. */
   readonly speedPenalty?: Feet | undefined;
+  /** Whether it has the noisy trait, whose check penalty applies to Stealth even when the wearer's Strength meets it. */
+  readonly noisy?: boolean | undefined;
   /** Why the character wears it: its entry and the inventory hop that put it there. The lines' origin and name. */
   readonly origin: Origin;
 }
@@ -34,6 +36,9 @@ const ARMOR_BONUS = RuleSlug.parse('armor-bonus');
 const PHYSICAL_SKILLS = ['acrobatics', 'athletics', 'stealth', 'thievery'].map((skill) =>
   ModifierTarget.parse(`skill:${skill}`),
 );
+
+/** The skill a noisy armour's check penalty still applies to when the wearer is strong enough (Player Core, "Noisy"). */
+const STEALTH = ModifierTarget.parse('skill:stealth');
 
 /** Lets an `AdjustModifier` find the armour's check penalty line. */
 export const CHECK_PENALTY = RuleSlug.parse('check-penalty');
@@ -74,17 +79,22 @@ function armorLine(origin: Origin, { slug, target, value }: ArmorLine): Modifier
   };
 }
 
-/** The check penalty lines of armour: one per physical skill, none when it has no penalty or the wearer is strong enough. */
+/**
+ * The check penalty lines of armour: one per physical skill, none when it has no penalty. A wearer strong enough loses
+ * them, but for Stealth's when the armour is noisy (Player Core, "Noisy").
+ */
 function checkPenaltyLines(armor: ArmorInputs, attributes: AttributeModifiers): ReadonlyArray<ModifierSource> {
-  const { checkPenalty, strength, origin } = armor;
+  const { checkPenalty, strength, origin, noisy } = armor;
 
-  if (checkPenalty === undefined || (strength !== undefined && attributes.get(Attribute.Strength) >= strength)) {
+  if (checkPenalty === undefined) {
     return [];
   }
 
+  const strong = strength !== undefined && attributes.get(Attribute.Strength) >= strength;
   const value = Modifier.parse(0 - Number(checkPenalty));
+  const targets = strong ? (noisy === true ? [STEALTH] : []) : PHYSICAL_SKILLS;
 
-  return PHYSICAL_SKILLS.map((target) => armorLine(origin, { slug: CHECK_PENALTY, target, value }));
+  return targets.map((target) => armorLine(origin, { slug: CHECK_PENALTY, target, value }));
 }
 
 /**
@@ -109,7 +119,8 @@ function speedPenaltyLines(armor: ArmorInputs, attributes: AttributeModifiers): 
 /**
  * Synthetic `item` modifiers for worn armour, named by the armour, so they stack with other item bonuses the way PF2e
  * says (only the highest applies): its bonus to AC, its resilient rune's to every save, and its check penalty to
- * Acrobatics, Athletics, Stealth and Thievery unless the wearer's Strength meets the armour's, and its Speed penalty to
+ * Acrobatics, Athletics, Stealth and Thievery unless the wearer's Strength meets the armour's (Stealth's stays for noisy
+ * armour), and its Speed penalty to
  * every Speed (`speedPenaltyLines`). No armour adds none,
  * nor does armour with no bonus (clothing) to AC, no resilient rune to saves, or no check penalty to skills.
  */

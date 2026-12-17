@@ -77,6 +77,7 @@ const ArmorInputsJson = z.strictObject({
   checkPenalty: CheckPenalty.optional(),
   strength: AttributeModifier.optional(),
   speedPenalty: Feet.optional(),
+  noisy: z.boolean().optional(),
   origin: Origin,
 });
 

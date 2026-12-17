@@ -155,6 +155,15 @@ const ATHLETICS = StatisticDefinition.parse({
   kind: StatisticKind.Check,
 });
 
+const STEALTH = StatisticDefinition.parse({
+  slug: 'statistic:stealth',
+  name: 'stealth',
+  selector: 'skill:stealth',
+  domains: ['check', 'skill', 'dex-based'],
+  base: '@attr.dex + @prof.skill.stealth',
+  kind: StatisticKind.Check,
+});
+
 const DIPLOMACY = StatisticDefinition.parse({
   slug: 'statistic:diplomacy',
   name: 'diplomacy',
@@ -176,7 +185,7 @@ function skill(selector: string, str: number, armor: JsonObject): StatisticResul
     armor: { bonus: 1, origin: ORIGIN, ...armor },
   });
 
-  const content = { definitions: [ATHLETICS, DIPLOMACY], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS };
+  const content = { definitions: [ATHLETICS, STEALTH, DIPLOMACY], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS };
 
   return deriveStatistics(content, inputs, { rules: [], facts: new PredicateFacts([], CORE_NAMESPACES) }).get(
     Selector.parse(selector),
@@ -213,6 +222,14 @@ describe('armour check penalty', () => {
 
   test('armour with no check penalty adds none', () => {
     expect(skill('skill:athletics', 0, {})).toMatchObject({ ok: true, total: 0, lines: [] });
+  });
+
+  test('stays on Stealth for noisy armour once Strength meets it, and only on Stealth (Player Core, "Noisy")', () => {
+    const noisy = { ...PENALISED, noisy: true };
+
+    expect(skill('skill:stealth', 2, noisy)).toMatchObject({ ok: true, total: -2 });
+    expect(skill('skill:athletics', 2, noisy)).toMatchObject({ ok: true, total: 2, lines: [] });
+    expect(skill('skill:stealth', 2, PENALISED)).toMatchObject({ ok: true, total: 0, lines: [] });
   });
 });
 
