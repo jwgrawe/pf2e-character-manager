@@ -75,6 +75,7 @@ type Params = Readonly<Record<string, unknown>>;
 /** Wording that reads the message's parameters: damage adjustments. */
 const PHRASED: Readonly<Record<string, (params: Params) => string>> = {
   'dice.damage.immune': ({ type }) => `immune to ${String(type)}`,
+  'rules.element.itemAlterationDieSize': ({ value }) => `A damage die of ${String(value)} faces is no die size: use 4, 6, 8, 10 or 12 (d4 to d12)`,
   'dice.damage.weakness': ({ value, target }) => `weakness ${String(target)} +${String(value)}`,
   'dice.damage.weaknessMaterial': ({ value, material }) => `weakness ${String(material)} +${String(value)}`,
   'dice.damage.resistance': ({ value, target, prevented }) => `resistance ${String(target)} ${String(value)}${prevented === undefined ? '' : ` (−${String(prevented)})`}`,

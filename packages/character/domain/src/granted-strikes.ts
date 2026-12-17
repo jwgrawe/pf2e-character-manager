@@ -82,6 +82,7 @@ function altered(strike: WeaponInputs, rules: ModifierInputs): WeaponInputs {
     potency: gradeOf(item, NumericItemProperty.Potency),
     striking: gradeOf(item, NumericItemProperty.Striking),
     ...(strike.damage === undefined ? {} : { damage: { ...strike.damage, die: dieOf(item, strike.damage.die) } }),
+    ...(item.problems === undefined || item.problems.length === 0 ? {} : { alterationProblems: item.problems }),
   };
 }
 

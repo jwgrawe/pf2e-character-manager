@@ -24,6 +24,7 @@ import type { AttributeModifiers, MagicTradition, SourceReference } from '@pione
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import type { AlterationProblem } from './item-alterations';
 import { EngineMessage } from './messages';
 import { SPELLCASTING } from './ranks-in-play';
 
@@ -75,6 +76,11 @@ export interface WeaponInputs {
   readonly proficiencies?: ReadonlyArray<Selector> | undefined;
   /** Why the character has it: its entry and how it got there (an inventory hop). Its potency line's origin. */
   readonly origin: Origin;
+  /**
+   * The `ItemAlteration`s it could not take (a damage die of no size), each with the element's origin and the value it
+   * named; the weapon keeps what it had. Absent when there were none. Reported as validation issues, never dropped.
+   */
+  readonly alterationProblems?: ReadonlyArray<AlterationProblem> | undefined;
 }
 
 /** A spellcasting entry, as its spell attack and DC read it. */

@@ -86,10 +86,28 @@ const toggle = element(
 
 const numericAlteration = element('ItemAlteration', {
   items: predicateJson,
-  property: anyOf(NumericItemProperty),
+  property: constantFrom(
+    ...Object.values(NumericItemProperty).filter((property) => property !== NumericItemProperty.DamageDiceFaces),
+  ),
   mode: anyOf(NumericAlterationMode),
   value: ruleValue,
 });
+
+/** A damage die's faces: a die size in the modes whose value names the result, any number or formula in the others. */
+const dieFacesAlteration = oneof(
+  element('ItemAlteration', {
+    items: predicateJson,
+    property: constant(NumericItemProperty.DamageDiceFaces),
+    mode: constantFrom(NumericAlterationMode.Upgrade, NumericAlterationMode.Downgrade, NumericAlterationMode.Override),
+    value: oneof(constantFrom(4, 6, 8, 10, 12), validFormulaText),
+  }),
+  element('ItemAlteration', {
+    items: predicateJson,
+    property: constant(NumericItemProperty.DamageDiceFaces),
+    mode: constantFrom(NumericAlterationMode.Add, NumericAlterationMode.Subtract, NumericAlterationMode.Multiply),
+    value: ruleValue,
+  }),
+);
 
 const traitAlteration = element('ItemAlteration', {
   items: predicateJson,
@@ -305,6 +323,7 @@ export const ruleElementJson: Arbitrary<JsonObject> = oneof(
   rollOption,
   toggle,
   numericAlteration,
+  dieFacesAlteration,
   traitAlteration,
   damageTypeAlteration,
   typedModifier,

@@ -13,6 +13,8 @@ const ENGLISH: Readonly<Record<string, (params: Readonly<Record<string, string |
   [RulesMessage.SuboptionsNeedToggle]: () => 'a RollOption with suboptions must be "toggleable: true"',
   [RulesMessage.RollOptionUnknownSuboption]: ({ option, toggle, suboptions }) =>
     `reads "${option}", but the toggle "${toggle}" offers only ${suboptions}: this would never apply`,
+  [RulesMessage.ItemAlterationDieSize]: ({ value }) =>
+    `a damage die of ${value} faces is no die size: use 4, 6, 8, 10 or 12 (d4 to d12)`,
   [RulesMessage.RollOptionNeverSet]: ({ option, namespace }) =>
     `reads "${option}", but nothing sets an option in "${namespace}", which this pack declares known: this would never apply`,
 };

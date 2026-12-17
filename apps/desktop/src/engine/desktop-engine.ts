@@ -99,6 +99,7 @@ import { CampaignProfile, DEFAULT_PROFILE_ID, newProfile, OPTIONAL_RULES, profil
 import { richTextView } from './rich-text-view';
 import type { BlockView } from './rich-text-view';
 import {
+  alterationIssues,
   attributeViews,
   failedStatistics,
   humanise,
@@ -1880,7 +1881,7 @@ export function deriveSheet(
     };
   });
 
-  const issues = failedStatistics(statistics);
+  const issues = [...failedStatistics(statistics), ...alterationIssues(inputs.weapons ?? [], names)];
 
   if (statistics.size === 0) {
     issues.push('Nothing could be derived: the core rules pack (proficiency table) is not loaded');

@@ -324,3 +324,54 @@ describe('alterItem: an action’s damage dice and description', () => {
     expect(numberOf(result, 'damage-dice')).toBe(10);
   });
 });
+
+describe('alterItem: a damage die of no size', () => {
+  const FIST: AlterableItem = {
+    rollOptions: ['type:weapon', 'category:unarmed', 'equipped'].map((option) => RollOptionTail.parse(option)),
+    numbers: itemNumbers([[NumericItemProperty.DamageDiceFaces, 4]]),
+    traits: [],
+    damageType: DamageType.Bludgeoning,
+    materials: [],
+    propertyRunes: [],
+  };
+  const faces = (mode: string, value: number | string): RuleJson => ({
+    key: 'ItemAlteration',
+    items: reachWeapons,
+    property: 'damage-dice-faces',
+    mode,
+    value,
+  });
+
+  test('an upgrade to a die size changes the die, with no problem', () => {
+    const result = altered(FIST, [[faces('upgrade', 6), 'powerful-fist']]);
+
+    expect(numberOf(result, NumericItemProperty.DamageDiceFaces)).toBe(6);
+    expect(result.problems).toBeUndefined();
+  });
+
+  test('a result that is no die size keeps the die and is a problem naming the value and the element', () => {
+    const element = faces('add', 3);
+    const result = altered(FIST, [[element, 'odd-fist']]);
+
+    expect(numberOf(result, NumericItemProperty.DamageDiceFaces)).toBe(4);
+    expect(result.problems).toEqual([
+      { property: NumericItemProperty.DamageDiceFaces, value: FormulaValue.parse(7), origin: inPlay(element, 'odd-fist').origin },
+    ]);
+  });
+
+  test('a later alteration still applies, and each problem keeps its own origin', () => {
+    const odd = faces('add', 3);
+    const big = faces('multiply', 5);
+    const result = altered(FIST, [
+      [odd, 'odd-fist'],
+      [big, 'huge-fist'],
+      [faces('upgrade', 8), 'big-fist'],
+    ]);
+
+    expect(numberOf(result, NumericItemProperty.DamageDiceFaces)).toBe(8);
+    expect(result.problems?.map(({ value, origin }) => [Number(value), origin?.entry])).toEqual([
+      [7, inPlay(odd, 'odd-fist').origin.entry],
+      [20, inPlay(big, 'huge-fist', { rule: 1 }).origin.entry],
+    ]);
+  });
+});

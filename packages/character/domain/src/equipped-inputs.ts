@@ -172,6 +172,7 @@ function weaponInputs(
         proficiencies: martialSelectorsOf(rules, rollOptions),
         picked: flags,
         origin: originOf(each),
+        ...(altered.problems === undefined || altered.problems.length === 0 ? {} : { alterationProblems: altered.problems }),
       },
     ];
   });

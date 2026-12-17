@@ -154,8 +154,10 @@ export { adjustStrike } from './adjust-strike';
 
 export {
   type AlterableItem,
+  type AlterationProblem,
   type AlteredItem,
   alterItem,
+  DIE_FACES,
   type ItemNumbers,
   type PotencyChange,
   potencyAfter,

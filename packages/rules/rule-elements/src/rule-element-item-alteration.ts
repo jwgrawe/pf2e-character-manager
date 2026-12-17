@@ -1,4 +1,5 @@
-import { DamageTypeSchema, Predicate, RichText, Slug, Trait } from '@pioneer/rules/core';
+import { DamageTypeSchema, Predicate, RichText, RulesMessage, Slug, Trait } from '@pioneer/rules/core';
+import { issueParams, message } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
@@ -83,6 +84,16 @@ export type ItemProperty = ValueOf<typeof ItemProperty>;
 
 const OverrideMode = z.literal(NumericAlterationMode.Override);
 
+/** The faces of the die sizes (d4 to d12): what a `damage-dice-faces` value names. */
+const DIE_SIZE_FACES: ReadonlySet<number> = new Set([4, 6, 8, 10, 12]);
+
+/** The modes whose value names the result, so a `damage-dice-faces` value in them must be a die size. */
+const NAMED_DIE_MODES: ReadonlySet<NumericAlterationMode> = new Set([
+  NumericAlterationMode.Upgrade,
+  NumericAlterationMode.Downgrade,
+  NumericAlterationMode.Override,
+]);
+
 /** Fields of every alteration: which items it reaches (their roll options, `item:trait:shield`). */
 const alterationBase = {
   key: z.literal(RuleElementKey.ItemAlteration),
@@ -96,13 +107,32 @@ const alterationBase = {
  * weapon's traits, damage type, range increment, materials, property runes or tags (`other-tags`). The `property` decides which modes and values fit.
  */
 export const ItemAlterationElement = z.discriminatedUnion('property', [
-  z.strictObject({
-    ...alterationBase,
-    property: z.enum(NumericItemProperty),
-    mode: z.enum(NumericAlterationMode),
-    value: RuleValue,
-    ...ruleElementBase,
-  }),
+  z
+    .strictObject({
+      ...alterationBase,
+      property: z.enum(NumericItemProperty),
+      mode: z.enum(NumericAlterationMode),
+      value: RuleValue,
+      ...ruleElementBase,
+    })
+    .check((context) => {
+      const { property, mode, value } = context.value;
+
+      // A die the value names must be a die size; one worked out (`add`, a formula) is checked where it is applied.
+      if (
+        property === NumericItemProperty.DamageDiceFaces &&
+        NAMED_DIE_MODES.has(mode) &&
+        typeof value === 'number' &&
+        !DIE_SIZE_FACES.has(value)
+      ) {
+        context.issues.push({
+          code: 'custom',
+          input: value,
+          path: ['value'],
+          ...issueParams(message(RulesMessage.ItemAlterationDieSize, { value })),
+        });
+      }
+    }),
   z.strictObject({
     ...alterationBase,
     property: z.literal(ItemProperty.Traits),

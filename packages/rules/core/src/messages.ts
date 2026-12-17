@@ -28,6 +28,7 @@ export const RulesMessage = {
   ActorTraitsAddOrRemove: 'rules.element.actorTraitsAddOrRemove',
   StrikeSource: 'rules.element.strikeShape',
   DamageDiceNeedsDice: 'rules.element.damageDiceNeedsDice',
+  ItemAlterationDieSize: 'rules.element.itemAlterationDieSize',
   UnknownReference: 'rules.formula.unknownReference',
   FoundryReference: 'rules.formula.foundryReference',
   ReferenceOutOfScope: 'rules.formula.referenceOutOfScope',

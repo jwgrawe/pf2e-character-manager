@@ -35,10 +35,39 @@ export interface AlterableItem {
   readonly description?: RichText | undefined;
 }
 
+/**
+ * An alteration the item could not take: a number its property can't have, such as a damage die of 7 faces. The item
+ * keeps the value it had; `value` is the one the element named or worked out, and `origin` the element's.
+ */
+export interface AlterationProblem {
+  readonly property: NumericItemProperty;
+  readonly value: FormulaValue;
+  readonly origin?: Origin | undefined;
+}
+
 /** An item after the `ItemAlteration` elements in play changed it. */
 export interface AlteredItem extends AlterableItem {
   /** Every element that changed something, in the order found; empty for an item no element reached. */
   readonly origins: ReadonlyArray<Origin>;
+  /** The alterations it could not take, in the order found; absent or empty when there were none. */
+  readonly problems?: ReadonlyArray<AlterationProblem> | undefined;
+}
+
+/** The faces of the die sizes a weapon's damage die can have: d4, d6, d8, d10 and d12. */
+export const DIE_FACES: ReadonlySet<number> = new Set([4, 6, 8, 10, 12]);
+
+/** Whether `value` is one `property` can have: a damage die's faces must name a die size; other numbers any value. */
+function possible(property: NumericItemProperty, value: FormulaValue): boolean {
+  return property !== NumericItemProperty.DamageDiceFaces || DIE_FACES.has(value);
+}
+
+/** `item`'s problems with `origin` set on those that have none yet: the element just applied made them. */
+export function problemsFrom(item: AlteredItem, origin: Origin): AlteredItem {
+  const { problems } = item;
+
+  return problems === undefined || problems.every((problem) => problem.origin !== undefined)
+    ? item
+    : { ...item, problems: problems.map((problem) => (problem.origin === undefined ? { ...problem, origin } : problem)) };
 }
 
 /** A rule in play whose element is an `ItemAlteration`. */
@@ -133,6 +162,10 @@ export function numberAltered(
 
   const current = item.numbers.get(element.property);
   const result = altered(current, { mode: element.mode, amount: outcome.value });
+
+  if (result !== undefined && result !== current && !possible(element.property, result)) {
+    return { ...item, problems: [...(item.problems ?? []), { property: element.property, value: result }] };
+  }
 
   return result === undefined || result === current
     ? item
@@ -254,7 +287,7 @@ export function alterItem(inputs: ModifierInputs, item: AlterableItem): AlteredI
       const next = alteredBy(current, rule);
 
       if (next !== current) {
-        current = { ...next, origins: [...current.origins, rule.origin] };
+        current = { ...problemsFrom(next, rule.origin), origins: [...current.origins, rule.origin] };
       }
     }
   }

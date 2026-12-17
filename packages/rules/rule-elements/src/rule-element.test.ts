@@ -110,6 +110,28 @@ describe('RuleElement', () => {
     expect(issues(element)).toStrictEqual([{ path: ['mode'], message: message(ValidationMessage.InvalidValue) }]);
   });
 
+  test('a damage die an item alteration names must be a die size: the value is reported', () => {
+    const faces = (mode: string, value: JsonValue): JsonValue => ({
+      key: 'ItemAlteration',
+      items: predicateTable([]),
+      property: 'damage-dice-faces',
+      mode,
+      value,
+    });
+
+    for (const mode of ['upgrade', 'downgrade', 'override']) {
+      expect(issues(faces(mode, 7))).toStrictEqual([
+        { path: ['value'], message: message(RulesMessage.ItemAlterationDieSize, { value: 7 }) },
+      ]);
+      expect(issues(faces(mode, 12))).toStrictEqual([]);
+    }
+
+    // A step (add 2) or a formula is worked out where it is applied, and reported there when it names no die.
+    expect(issues(faces('add', 2))).toStrictEqual([]);
+    expect(issues(faces('upgrade', '@item.level'))).toStrictEqual([]);
+    expect(issues({ ...(faces('upgrade', 7) as object), property: 'hardness' } as JsonValue)).toStrictEqual([]);
+  });
+
   test('a Change targets one statistic, never a list', () => {
     expect(issues({ key: 'Change', selector: ['ac'], mode: 'add', value: 1 })).toStrictEqual([
       { path: ['selector'], message: message(ValidationMessage.InvalidType, { expected: 'string' }) },

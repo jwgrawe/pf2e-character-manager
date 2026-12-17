@@ -155,7 +155,8 @@ export function facesOf(die: DieSize | undefined): number | undefined {
 
 /**
  * The damage die an altered weapon rolls: the die its `damage-dice-faces` names (Powerful Fist's d6 fist), or `die` when
- * no alteration changed it or the faces name no die size.
+ * no alteration changed it. An alteration to faces that name no die size never reaches the numbers: `alterItem` keeps
+ * the die and lists it among the item's problems, which the weapon's inputs carry as `alterationProblems`.
  */
 export function dieOf(item: AlteredItem, die: DieSize | undefined): DieSize | undefined {
   const faces = item.numbers.get(NumericItemProperty.DamageDiceFaces);

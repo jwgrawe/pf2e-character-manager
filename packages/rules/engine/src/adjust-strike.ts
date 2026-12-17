@@ -3,7 +3,7 @@ import { NumericItemProperty, RuleElementKey, StrikeProperty, TraitAlterationMod
 import type { AdjustStrikeElement } from '@pioneer/rules/rule-elements';
 import { RollOptionNamespace } from '@pioneer/rules/sdk';
 
-import { numberAltered, withValue } from './item-alterations';
+import { numberAltered, problemsFrom, withValue } from './item-alterations';
 import type { AlterableItem, AlteredItem } from './item-alterations';
 import { inventoryItemOf } from './rule-in-play';
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';
@@ -84,7 +84,7 @@ export function adjustStrike(inputs: ModifierInputs, weapon: AlteredItem): Alter
       const next = adjustedBy(current, rule);
 
       if (next !== current) {
-        current = { ...next, origins: [...current.origins, rule.origin] };
+        current = { ...problemsFrom(next, rule.origin), origins: [...current.origins, rule.origin] };
       }
     }
   }

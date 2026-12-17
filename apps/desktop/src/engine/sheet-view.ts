@@ -11,6 +11,7 @@ import type {
   StatisticInputs,
   StatisticResult,
   Strike,
+  WeaponInputs,
 } from '@pioneer/rules/engine';
 import type { PredicateSummary } from '@pioneer/rules/predicate';
 import type { ContentRegistry } from '@pioneer/rules/rule-elements';
@@ -508,6 +509,24 @@ export function strikeView(strike: Strike, context: ViewContext): StrikeView {
       return typeof text === 'string' ? text : 'Note';
     }),
   };
+}
+
+/**
+ * Every item alteration a weapon could not take, as an issue line naming the element's source, the weapon and the value:
+ * "Powerful Fist: an item alteration gives Fist a damage die of 7 faces, which is no die size; it keeps its d4".
+ */
+export function alterationIssues(weapons: ReadonlyArray<WeaponInputs>, names: ReadonlyMap<string, string>): Array<string> {
+  return weapons.flatMap((weapon) => {
+    // The slug names the weapon or attack itself (`fist`, `longsword`); its origin may be the feature that grants it.
+    const name = weapon.label === undefined ? humanise(String(weapon.slug)) : String(weapon.label);
+    const die = weapon.damage?.die === undefined ? 'die' : String(weapon.damage.die);
+
+    return (weapon.alterationProblems ?? []).map((problem) => {
+      const source = problem.origin === undefined ? 'An item alteration' : (names.get(String(problem.origin.entry)) ?? 'Unknown source');
+
+      return `${source}: an item alteration gives ${name} a damage die of ${Number(problem.value)} faces, which is no die size; it keeps its ${die}`;
+    });
+  });
 }
 
 /** Every statistic that failed to derive, as an issue line. */
