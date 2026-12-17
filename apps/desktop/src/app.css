@@ -2,7 +2,7 @@
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   cursor: help;
-  border-bottom: 1px dotted var(--mantine-color-gray-5);
+  border-bottom: 1px dotted var(--mantine-color-dimmed);
   background: none;
   border-top: 0;
   border-left: 0;
@@ -17,7 +17,7 @@
 }
 
 .stat-number .situational {
-  color: var(--mantine-color-orange-7);
+  color: var(--mantine-color-orange-text);
   font-size: 0.7em;
   vertical-align: super;
   margin-left: 1px;
@@ -43,9 +43,9 @@
 .markdown h2 { font-size: 1.2rem; margin-top: 1.2rem; }
 .markdown h3 { font-size: 1.05rem; }
 .markdown table { border-collapse: collapse; margin: 0.5rem 0; }
-.markdown td, .markdown th { border: 1px solid var(--mantine-color-gray-3); padding: 4px 8px; vertical-align: top; }
-.markdown code { font-size: 0.85em; background: var(--mantine-color-gray-1); padding: 0 3px; border-radius: 3px; }
-.markdown a { color: var(--mantine-color-teal-8); }
+.markdown td, .markdown th { border: 1px solid var(--mantine-color-default-border); padding: 4px 8px; vertical-align: top; }
+.markdown code { font-size: 0.85em; background: var(--mantine-color-default-hover); padding: 0 3px; border-radius: 3px; }
+.markdown a { color: var(--mantine-color-anchor); }
 
 /* The builder: slot and option lists. */
 .slot-row,
@@ -59,12 +59,12 @@
 
 .slot-row:hover,
 .option-row:hover {
-  background: var(--mantine-color-gray-0);
+  background: var(--mantine-color-default-hover);
 }
 
 .slot-row.active,
 .option-row.active {
-  background: var(--mantine-color-teal-0);
+  background: var(--mantine-color-teal-light);
   border-left-color: var(--mantine-color-teal-6);
 }
 
@@ -83,8 +83,8 @@
 
 /* Rich text from content. */
 .rich-ref {
-  color: var(--mantine-color-teal-8);
-  border-bottom: 1px dotted var(--mantine-color-teal-4);
+  color: var(--mantine-color-teal-text);
+  border-bottom: 1px dotted var(--mantine-color-teal-filled);
 }
 
 .rich-list {
@@ -101,7 +101,80 @@
 
 .rich-table td,
 .rich-table th {
-  border: 1px solid var(--mantine-color-gray-3);
+  border: 1px solid var(--mantine-color-default-border);
   padding: 2px 6px;
   vertical-align: top;
+}
+
+/* Play mode: a held point or slot is a filled pip. */
+.pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--mantine-color-blue-filled);
+  background: transparent;
+}
+
+.pip.held {
+  background: var(--mantine-color-blue-filled);
+}
+
+.pip:disabled {
+  cursor: default;
+}
+
+/* The sheet's header numbers: Hit Points and AC first and largest, then saves and Perception, then the rest. */
+.vital {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 6px 12px;
+  background: var(--mantine-color-body);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vital-group,
+.vital-secondary,
+.vital-attributes {
+  flex-direction: row;
+  align-items: center;
+}
+
+.vital-hp {
+  min-width: 132px;
+  border-left: 4px solid var(--mantine-color-teal-filled);
+}
+
+.vital-hp[data-low='true'] {
+  border-left-color: var(--mantine-color-red-filled);
+}
+
+.vital-ac {
+  min-width: 96px;
+  border-left: 4px solid var(--mantine-color-blue-filled);
+}
+
+.vital-group {
+  border-left: 4px solid var(--mantine-color-grape-filled);
+}
+
+.vital-secondary,
+.vital-attributes {
+  background: transparent;
+}
+
+.vital-divider {
+  align-self: stretch;
+  width: 1px;
+  background: var(--mantine-color-default-border);
+}
+
+/* A dense card title: small caps over the card's content. */
+.card-title {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
 }

@@ -30,7 +30,8 @@ export function FirstRun() {
           )}
           {inMemory && (
             <Alert color="blue" title="Browser preview">
-              Running outside the desktop shell: the library is kept in memory and lost on reload.
+              Running outside the desktop shell: the library is kept in memory and lost on reload (add <code>?persist</code>{' '}
+              to the address to keep it in this browser's storage).
             </Alert>
           )}
           <Button size="md" onClick={() => void chooseLibrary()}>

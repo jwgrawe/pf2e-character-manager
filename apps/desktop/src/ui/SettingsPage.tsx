@@ -1,4 +1,5 @@
-import { Alert, Badge, Button, Card, Checkbox, Group, SimpleGrid, Stack, Table, Text, Title } from '@mantine/core';
+import { Alert, Badge, Button, Card, Checkbox, Group, SegmentedControl, SimpleGrid, Stack, Table, Text, Title, useMantineColorScheme } from '@mantine/core';
+import type { MantineColorScheme } from '@mantine/core';
 import { useEffect, useState } from 'react';
 
 import { CORE_RULES_PACK } from '../engine/content-index';
@@ -94,6 +95,35 @@ function Diagnostics() {
   );
 }
 
+/** Dark, light or the system's; an app setting kept in this app's storage (not in the library or a character). */
+function Appearance() {
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
+
+  return (
+    <Card withBorder>
+      <Group justify="space-between">
+        <div>
+          <Text fw={600}>Appearance</Text>
+          <Text size="sm" c="dimmed">
+            Colour scheme for this app on this computer.
+          </Text>
+        </div>
+        <SegmentedControl
+          aria-label="Colour scheme"
+          data-testid="color-scheme"
+          value={colorScheme}
+          onChange={(value) => setColorScheme(value as MantineColorScheme)}
+          data={[
+            { value: 'dark', label: 'Dark' },
+            { value: 'light', label: 'Light' },
+            { value: 'auto', label: 'Follow system' },
+          ]}
+        />
+      </Group>
+    </Card>
+  );
+}
+
 export function SettingsPage() {
   const index = useApp((state) => state.index);
   const settings = useApp((state) => state.settings);
@@ -141,6 +171,7 @@ export function SettingsPage() {
   return (
     <Stack>
       <Title order={2}>Settings</Title>
+      <Appearance />
       <Card withBorder>
         <Group justify="space-between">
           <div>

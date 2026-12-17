@@ -1,107 +1,14 @@
-import { Alert, Badge, Button, Card, Center, Grid, Group, List, Loader, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import { useEffect } from 'react';
+import { Alert, Badge, Button, Card, Center, Grid, Group, List, Loader, SegmentedControl, Stack, Text, Title } from '@mantine/core';
+import { useEffect, useState } from 'react';
 
 import type { SheetResult } from '../engine/desktop-engine';
-import { rankLetter, signed } from '../engine/sheet-view';
-import type { SheetView, StatView } from '../engine/sheet-view';
+import type { SheetView } from '../engine/sheet-view';
 import { useApp } from '../state/app-store';
 import { InventoryCard } from './sheet/InventoryCard';
 import { ModesCard, SpellsCard } from './sheet/PlayCards';
-import { StatNumber } from './StatNumber';
-
-function Row({ stat, rank = true }: { readonly stat: StatView; readonly rank?: boolean }) {
-  return (
-    <Group justify="space-between" wrap="nowrap" gap="xs">
-      <Text size="sm">{stat.label}</Text>
-      <Group gap={6} wrap="nowrap">
-        {rank && stat.rank !== undefined && (
-          <Badge size="xs" variant="outline" color={stat.rank === 'untrained' ? 'gray' : 'teal'} title={stat.rank}>
-            {rankLetter(stat.rank)}
-          </Badge>
-        )}
-        <StatNumber stat={stat} />
-      </Group>
-    </Group>
-  );
-}
-
-function BigStat({ stat, caption }: { readonly stat: StatView; readonly caption: string }) {
-  return (
-    <Stack gap={0} align="center">
-      <StatNumber stat={stat} size="1.6rem" />
-      <Text size="xs" c="dimmed">
-        {caption}
-      </Text>
-    </Stack>
-  );
-}
-
-/** Hit Points: current of maximum (the maximum's breakdown on hover), and temporary Hit Points when there are any. */
-function HitPoints({ stat, hitPoints }: { readonly stat: StatView; readonly hitPoints: SheetResult['hitPoints'] | undefined }) {
-  if (hitPoints?.current === undefined) {
-    return <BigStat stat={stat} caption="Hit Points" />;
-  }
-
-  return (
-    <Stack gap={0} align="center" data-testid="hit-points">
-      <Group gap={4} align="baseline" wrap="nowrap">
-        <Text fz="1.6rem" fw={700} lh={1}>
-          {hitPoints.current}
-        </Text>
-        <Text c="dimmed">/</Text>
-        <StatNumber stat={stat} size="1.15rem" />
-      </Group>
-      <Text size="xs" c="dimmed">
-        Hit Points{hitPoints.temp > 0 ? ` (+${hitPoints.temp} temp)` : ''}
-      </Text>
-    </Stack>
-  );
-}
-
-function Strikes({ view }: { readonly view: SheetView }) {
-  return (
-    <Card withBorder>
-      <Title order={5} mb="xs">
-        Strikes
-      </Title>
-      {view.strikes.length === 0 ? (
-        <Text size="sm" c="dimmed">
-          No Strikes.
-        </Text>
-      ) : (
-        <Stack gap="sm">
-          {view.strikes.map((strike) => (
-            <Stack key={strike.key} gap={2}>
-              <Group justify="space-between" wrap="nowrap">
-                <Text size="sm" fw={600}>
-                  {strike.name}
-                </Text>
-                <Group gap={6} wrap="nowrap">
-                  <StatNumber stat={strike.attack} />
-                  <Text size="xs" c="dimmed" title="Multiple attack penalty">
-                    {strike.attack.total === undefined
-                      ? ''
-                      : `${signed(strike.attack.total + strike.map[0])} / ${signed(strike.attack.total + strike.map[1])}`}
-                  </Text>
-                </Group>
-              </Group>
-              <Group justify="space-between" wrap="nowrap">
-                <Text size="xs" c="dimmed">
-                  {strike.traits.join(', ')}
-                </Text>
-                <Group gap={4} wrap="nowrap" title={strike.damageText}>
-                  <Text size="sm">{strike.damageDice ?? 'no damage'}</Text>
-                  {strike.damageBonus !== undefined && <StatNumber stat={strike.damageBonus} />}
-                  <Text size="sm">{strike.damageType}</Text>
-                </Group>
-              </Group>
-            </Stack>
-          ))}
-        </Stack>
-      )}
-    </Card>
-  );
-}
+import { PlayMode } from './sheet/PlayMode';
+import { Row, Skills, Strikes } from './sheet/StatBlocks';
+import { Vitals } from './sheet/Vitals';
 
 /**
  * The character sheet. With `play`, the inventory, modes and spells cards are shown and edit the character (saved at
@@ -121,7 +28,7 @@ export function Sheet({
     .join(' · ');
 
   return (
-    <Stack>
+    <Stack gap="sm">
       <Group justify="space-between" align="flex-end">
         <div>
           <Title order={2}>{view.name}</Title>
@@ -130,10 +37,11 @@ export function Sheet({
           </Text>
         </div>
         <Text size="xs" c="dimmed">
-          Hover or click any number for its breakdown. <span style={{ color: 'var(--mantine-color-orange-7)' }}>◆</span>{' '}
+          Hover or click any number for its breakdown. <span style={{ color: 'var(--mantine-color-orange-text)' }}>◆</span>{' '}
           marks situational modifiers.
         </Text>
       </Group>
+      <Vitals view={view} hitPoints={result?.hitPoints} />
       {view.issues.length > 0 && (
         <Alert color="orange" title="The engine reported problems">
           <List size="sm">
@@ -144,74 +52,38 @@ export function Sheet({
         </Alert>
       )}
       <Grid>
-        <Grid.Col span={{ base: 12, md: 6, lg: 4 }}>
-          <Stack>
-            <Card withBorder>
-              <Title order={5} mb="xs">
-                Attributes
-              </Title>
-              <SimpleGrid cols={3} spacing="xs">
-                {view.attributes.map((attribute) => (
-                  <Stack key={attribute.key} gap={0} align="center">
-                    <StatNumber stat={attribute} size="1.15rem" />
-                    <Text size="xs" c="dimmed" tt="uppercase" title={attribute.label}>
-                      {attribute.key.replace('attribute:', '')}
+        <Grid.Col span={{ base: 12, sm: 6, lg: 4 }}>
+          <Card withBorder p="sm" data-testid="skills">
+            <Text className="card-title" mb={6}>
+              Skills
+            </Text>
+            <Skills view={view} />
+          </Card>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, sm: 6, lg: 4 }}>
+          <Stack gap="sm">
+            <Strikes view={view} />
+            {view.spellcasting.length > 0 && (
+              <Card withBorder p="sm">
+                <Text className="card-title" mb={6}>
+                  Spellcasting
+                </Text>
+                {view.spellcasting.map((entry) => (
+                  <Stack key={entry.key} gap={0} mb={4}>
+                    <Text size="xs" c="dimmed" tt="capitalize">
+                      {entry.label} ({entry.tradition})
                     </Text>
+                    <Row stat={entry.attack} />
+                    <Row stat={entry.dc} />
                   </Stack>
                 ))}
-              </SimpleGrid>
-            </Card>
-            <Card withBorder>
-              <Title order={5} mb="xs">
-                Defences
-              </Title>
-              <Group justify="space-around" mb="xs">
-                <HitPoints stat={view.hp} hitPoints={result?.hitPoints} />
-                <BigStat stat={view.ac} caption="Armor Class" />
-              </Group>
-              {view.saves.map((save) => (
-                <Row key={save.key} stat={save} />
-              ))}
-            </Card>
-          </Stack>
-        </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 6, lg: 4 }}>
-          <Stack>
-            <Card withBorder>
-              <Title order={5} mb="xs">
-                Perception &amp; DCs
-              </Title>
-              <Row stat={view.perception} />
-              {view.classDc !== undefined && <Row stat={view.classDc} />}
-              {view.speed !== undefined && <Row stat={view.speed} rank={false} />}
-              {view.spellcasting.map((entry) => (
-                <Stack key={entry.key} gap={0} mt={6}>
-                  <Text size="xs" c="dimmed" tt="capitalize">
-                    {entry.label} ({entry.tradition})
-                  </Text>
-                  <Row stat={entry.attack} />
-                  <Row stat={entry.dc} />
-                </Stack>
-              ))}
-            </Card>
-            <Strikes view={view} />
-            {result !== undefined && <SpellsCard spells={result.spells} {...(play?.onPrepare === undefined ? {} : { onPrepare: play.onPrepare })} />}
-          </Stack>
-        </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 6, lg: 4 }}>
-          <Stack>
-            <Card withBorder data-testid="skills">
-              <Title order={5} mb="xs">
-                Skills
-              </Title>
-              <Stack gap={2}>
-                {view.skills.map((skill) => (
-                  <Row key={skill.key} stat={skill} />
-                ))}
-              </Stack>
-            </Card>
+              </Card>
+            )}
             {play !== undefined && result !== undefined && <ModesCard id={play.id} toggles={result.toggles} />}
           </Stack>
+        </Grid.Col>
+        <Grid.Col span={{ base: 12, sm: 12, lg: 4 }}>
+          {result !== undefined && <SpellsCard spells={result.spells} {...(play?.onPrepare === undefined ? {} : { onPrepare: play.onPrepare })} />}
         </Grid.Col>
         {play !== undefined && result !== undefined && (
           <Grid.Col span={12}>
@@ -223,7 +95,30 @@ export function Sheet({
   );
 }
 
+const SHEET_MODE_KEY = 'pf2e-cm.sheet-mode';
+
+type SheetMode = 'sheet' | 'play';
+
+function storedMode(): SheetMode {
+  try {
+    return globalThis.localStorage?.getItem(SHEET_MODE_KEY) === 'play' ? 'play' : 'sheet';
+  } catch {
+    return 'sheet';
+  }
+}
+
 export function SheetPage({ id }: { readonly id: string }) {
+  const [mode, setModeState] = useState<SheetMode>(storedMode);
+  const setMode = (next: SheetMode): void => {
+    setModeState(next);
+
+    try {
+      globalThis.localStorage?.setItem(SHEET_MODE_KEY, next);
+    } catch {
+      // Remembering the mode is a convenience; without storage it starts on the sheet.
+    }
+  };
+
   const sheet = useApp((state) => state.sheets[id]);
   const navigate = useApp((state) => state.navigate);
   const openSheet = useApp((state) => state.openSheet);
@@ -247,6 +142,17 @@ export function SheetPage({ id }: { readonly id: string }) {
   return (
     <Stack>
       <Group>
+        <SegmentedControl
+          size="xs"
+          value={mode}
+          onChange={(value) => setMode(value === 'play' ? 'play' : 'sheet')}
+          data={[
+            { value: 'sheet', label: 'Sheet' },
+            { value: 'play', label: 'Play' },
+          ]}
+          aria-label="Sheet or play mode"
+          data-testid="sheet-mode"
+        />
         <Button variant="subtle" size="xs" onClick={() => navigate({ name: 'characters' })}>
           ← Characters
         </Button>
@@ -269,7 +175,8 @@ export function SheetPage({ id }: { readonly id: string }) {
           {sheet.error}
         </Alert>
       )}
-      {sheet?.result !== undefined && (
+      {sheet?.result !== undefined && mode === 'play' && <PlayMode id={id} result={sheet.result} />}
+      {sheet?.result !== undefined && mode === 'sheet' && (
         <Sheet view={sheet.result.view} result={sheet.result} play={{ id, revision: sheet.result, onPrepare: () => openBuild(id) }} />
       )}
     </Stack>

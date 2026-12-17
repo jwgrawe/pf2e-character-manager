@@ -31,10 +31,10 @@ export function ModesCard({ id, toggles }: { readonly id: string; readonly toggl
   };
 
   return (
-    <Card withBorder data-testid="modes">
-      <Title order={5} mb="xs">
+    <Card withBorder p="sm" data-testid="modes">
+      <Text className="card-title" mb={6}>
         Modes &amp; options
-      </Title>
+      </Text>
       {error !== undefined && (
         <Alert color="red" p="xs" mb="xs" withCloseButton onClose={() => setError(undefined)}>
           {error}
