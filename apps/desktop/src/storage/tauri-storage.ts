@@ -19,14 +19,16 @@ import {
   historyFolder,
   historyName,
   HOMEBREW_DIR,
+  isHistoryName,
   isLibraryDirectoryName,
   isLibraryJsonName,
   isSourceFileName,
+  keepsVersion,
   SETTINGS_FILE,
   StorageError,
   TEMP_SUFFIX,
 } from './storage-adapter';
-import type { Library, StorageAdapter, StoredFile } from './storage-adapter';
+import type { Library, SaveOptions, StorageAdapter, StoredFile } from './storage-adapter';
 
 const REMEMBERED_KEY = 'pf2e-cm.library-path';
 
@@ -105,7 +107,7 @@ class TauriLibrary implements Library {
     }
   }
 
-  public async saveCharacter(fileName: string, text: string): Promise<void> {
+  public async saveCharacter(fileName: string, text: string, options?: SaveOptions): Promise<void> {
     const path = await this.#characterPath(fileName);
     const temporary = `${path}${TEMP_SUFFIX}`;
 
@@ -117,7 +119,9 @@ class TauriLibrary implements Library {
           return;
         }
 
-        await this.#keep(fileName, previous);
+        if (keepsVersion(await this.historyOf(fileName), new Date(), options)) {
+          await this.#keep(fileName, previous);
+        }
       }
 
       // Atomic: a crash leaves either the old file or the new one, never half of one.
@@ -171,6 +175,20 @@ class TauriLibrary implements Library {
       .filter((entry) => entry.isFile && entry.name.endsWith('.json'))
       .map((entry) => entry.name)
       .toSorted();
+  }
+
+  public async readHistory(fileName: string, version: string): Promise<string> {
+    if (!isLibraryJsonName(fileName) || !isHistoryName(version)) {
+      throw new StorageError('Not a history version', `${fileName}/${version}`);
+    }
+
+    const path = await join(this.location, CHARACTERS_DIR, HISTORY_DIR, historyFolder(fileName), version);
+
+    try {
+      return await readTextFile(path);
+    } catch (error) {
+      throw new StorageError(`Could not read (${describe(error)})`, path, { cause: error });
+    }
   }
 
   public async listHomebrew(): Promise<ReadonlyArray<HomebrewItem>> {

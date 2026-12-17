@@ -9,10 +9,14 @@
  *   saved file back;
  * - the **creation wizard** works on a draft that is only written when the wizard finishes.
  *
- * Play state that the next phase tracks live (Hit Points, conditions, slots) is already part of the character file and
- * the engine's play service; the store keeps no copy of it.
+ * - **play edits** (Hit Points, conditions, slots, points, rests, item modes) are saved shortly after the last one
+ *   (debounced, `PLAY_SAVE_DELAY_MS`), and at once before anything else touches the file. Their history versions are
+ *   throttled so a session doesn't push the build's versions out.
+ *
+ * Play state lives in the character file and the engine's play service; the store keeps no copy of it, only the
+ * save status of each character's play edits.
  */
-import type { CharacterPatch, PlayCommand } from '@pioneer/character/domain';
+import type { CharacterPatch, PlayCommand, Tracker } from '@pioneer/character/domain';
 import { create } from 'zustand';
 
 import type { BundleIndex } from '../engine/content-index';
@@ -20,15 +24,19 @@ import type { ContentIssue } from '../engine/content-loader';
 import type {
   BuildView,
   CharacterSummary,
+  DailyPreparationsRequest,
+  DamageRequest,
+  DamageResult,
   EditResult,
   EmbeddedPackOffer,
   GenerateRequest,
+  PreparationView,
   SheetResult,
 } from '../engine/desktop-engine';
 import type { EngineClient } from '../engine/engine-client';
 import type { HomebrewPackStatus, HomebrewSourceText } from '../engine/homebrew-sources';
 import { characterFileName } from '../storage/storage-adapter';
-import type { Library, StorageAdapter } from '../storage/storage-adapter';
+import type { Library, SaveOptions, StorageAdapter } from '../storage/storage-adapter';
 import { DEFAULT_SETTINGS, readSettings, writeSettings } from './library-settings';
 import type { LibrarySettings } from './library-settings';
 
@@ -108,6 +116,8 @@ interface AppState {
   readonly draft: CharacterSummary | undefined;
   /** Characters with build edits not yet saved. */
   readonly unsaved: Readonly<Record<string, boolean>>;
+  /** The save status of each character's play edits; a failed save keeps its message until the next one works. */
+  readonly playSaves: Readonly<Record<string, PlaySaveState>>;
   readonly metrics: Metrics;
   readonly busy: string | undefined;
   readonly fatal: string | undefined;
@@ -133,8 +143,24 @@ interface AppState {
 
   /** One edit through the engine. `save`: write the file at once (sheet edits); otherwise it is unsaved (build edits). */
   edit(id: string, patch: CharacterPatch, options?: { readonly save?: boolean }): Promise<EditResult>;
-  /** One play edit (an item's mode), saved at once. */
+  /** One play edit (Hit Points, a condition, a slot, an item's mode), logged for undo and saved shortly after. */
   playEdit(id: string, command: PlayCommand): Promise<EditResult>;
+  /** Damage of one type, with the character's weaknesses and resistances applied by the engine. */
+  damage(id: string, request: DamageRequest): Promise<DamageResult>;
+  undoPlay(id: string): Promise<EditResult>;
+  redoPlay(id: string): Promise<EditResult>;
+  setTrackers(id: string, trackers: ReadonlyArray<Tracker>): Promise<EditResult>;
+  setTrackerHeld(id: string, tracker: string, held: number): Promise<EditResult>;
+  /** Daily preparations with the day's item modes and prepared spells, as one edit. */
+  dailyPreparations(id: string, request: DailyPreparationsRequest): Promise<EditResult>;
+  /** What daily preparations asks about: item modes and prepared slots, with their options. */
+  preparation(id: string): Promise<PreparationView>;
+  /** Writes pending play saves now (before the app closes, or anything else writes the file). */
+  flushSaves(): Promise<void>;
+  /** The saved versions of a character's file, oldest first. */
+  historyOf(id: string): Promise<ReadonlyArray<string>>;
+  /** Puts an earlier version back; the current text goes into the history first, so this can be undone. */
+  restoreVersion(id: string, version: string): Promise<void>;
   /** The homebrew packs a character uses. */
   setCharacterHomebrew(id: string, packs: ReadonlyArray<string>): Promise<EditResult>;
   /** Writes a character's unsaved build edits. */
@@ -155,6 +181,13 @@ interface AppState {
   loadSheet(id: string): Promise<void>;
   loadBuild(id: string): Promise<void>;
 }
+
+export type PlaySaveState =
+  | { readonly status: 'pending' | 'saving' | 'saved' }
+  | { readonly status: 'failed'; readonly error: string };
+
+/** How long after the last play edit its file is written. */
+export const PLAY_SAVE_DELAY_MS = 600;
 
 const LAST_CHARACTER_KEY = 'pf2e-cm.last-character';
 export const SAMPLE_HOMEBREW_FILE = 'samples/our-campaign.json';
@@ -210,6 +243,66 @@ export const useApp = create<AppState>()((set, get) => {
   const savedText = new Map<string, string>();
   /** Edits run one at a time: each reads the version the one before wrote. */
   let queue: Promise<unknown> = Promise.resolve();
+  /** Play saves waiting for their delay, by character. */
+  const pendingSaves = new Map<string, ReturnType<typeof setTimeout>>();
+
+  function setPlaySave(id: string, state: PlaySaveState): void {
+    set((current) => ({ playSaves: { ...current.playSaves, [id]: state } }));
+  }
+
+  /** Writes a character's play edits now: the file text the engine has, with throttled history. */
+  async function savePlay(id: string): Promise<void> {
+    const timer = pendingSaves.get(id);
+
+    if (timer === undefined) {
+      return;
+    }
+
+    clearTimeout(timer);
+    pendingSaves.delete(id);
+    setPlaySave(id, { status: 'saving' });
+
+    try {
+      const text = await deps().engine.call('fileText', id);
+      await write(id, text, { history: 'throttled' });
+      setPlaySave(id, { status: 'saved' });
+    } catch (error) {
+      setPlaySave(id, { status: 'failed', error: describe(error) });
+      throw error;
+    }
+  }
+
+  /** Saves a character's play edits after `PLAY_SAVE_DELAY_MS` without another. */
+  function scheduleSave(id: string): void {
+    if (fileOf(id) === undefined) {
+      return;
+    }
+
+    clearTimeout(pendingSaves.get(id));
+    pendingSaves.set(
+      id,
+      setTimeout(() => {
+        void serial(async () => savePlay(id)).catch(() => undefined);
+      }, PLAY_SAVE_DELAY_MS),
+    );
+    setPlaySave(id, { status: 'pending' });
+  }
+
+  /** Writes every pending play save; failures are kept in `playSaves` and thrown. */
+  async function flushPending(): Promise<void> {
+    for (const id of [...pendingSaves.keys()]) {
+      await savePlay(id);
+    }
+  }
+
+  /** A play edit's result: summary and views now, the file shortly. */
+  async function playApplied(id: string, result: EditResult): Promise<EditResult> {
+    updateSummary(result.summary);
+    scheduleSave(id);
+    await refresh(id);
+
+    return result;
+  }
 
   function serial<T>(task: () => Promise<T>): Promise<T> {
     const next = queue.then(task, task);
@@ -313,14 +406,14 @@ export const useApp = create<AppState>()((set, get) => {
   }
 
   /** Writes a library character's file. */
-  async function write(id: string, text: string): Promise<void> {
+  async function write(id: string, text: string, options?: SaveOptions): Promise<void> {
     const fileName = fileOf(id);
 
     if (fileName === undefined) {
       return;
     }
 
-    await requireLibrary().saveCharacter(fileName, text);
+    await requireLibrary().saveCharacter(fileName, text, options);
     savedText.set(id, text);
     set((state) => ({ unsaved: { ...state.unsaved, [id]: false } }));
   }
@@ -373,6 +466,7 @@ export const useApp = create<AppState>()((set, get) => {
     builds: {},
     draft: undefined,
     unsaved: {},
+    playSaves: {},
     metrics: {},
     busy: undefined,
     fatal: undefined,
@@ -579,7 +673,69 @@ export const useApp = create<AppState>()((set, get) => {
     },
 
     async playEdit(id, command) {
-      return serial(async () => applied(id, await deps().engine.call('playEdit', id, command), true));
+      return serial(async () => playApplied(id, await deps().engine.call('playEdit', id, command)));
+    },
+
+    async damage(id, request) {
+      return serial(async () => {
+        const result = await deps().engine.call('damage', id, request);
+        await playApplied(id, result);
+
+        return result;
+      });
+    },
+
+    async undoPlay(id) {
+      return serial(async () => playApplied(id, await deps().engine.call('undoPlay', id)));
+    },
+
+    async redoPlay(id) {
+      return serial(async () => playApplied(id, await deps().engine.call('redoPlay', id)));
+    },
+
+    async setTrackers(id, trackers) {
+      return serial(async () => playApplied(id, await deps().engine.call('setTrackers', id, trackers)));
+    },
+
+    async setTrackerHeld(id, tracker, held) {
+      return serial(async () => playApplied(id, await deps().engine.call('setTrackerHeld', id, tracker, held)));
+    },
+
+    async dailyPreparations(id, request) {
+      return serial(async () => playApplied(id, await deps().engine.call('dailyPreparations', id, request)));
+    },
+
+    async preparation(id) {
+      return serial(async () => deps().engine.call('preparation', id));
+    },
+
+    async flushSaves() {
+      await serial(flushPending);
+    },
+
+    async historyOf(id) {
+      const fileName = fileOf(id);
+
+      return fileName === undefined ? [] : requireLibrary().historyOf(fileName);
+    },
+
+    async restoreVersion(id, version) {
+      const fileName = fileOf(id);
+
+      if (fileName === undefined) {
+        return;
+      }
+
+      await serial(async () => {
+        await flushPending();
+        const library = requireLibrary();
+        const text = await library.readHistory(fileName, version);
+        // The engine reads it first: a version that can no longer be read is refused before anything is written.
+        const summary = await deps().engine.call('reload', id, text);
+        await write(id, text);
+        updateSummary(summary);
+        await refresh(id);
+      });
     },
 
     async setCharacterHomebrew(id, packs) {
@@ -588,6 +744,7 @@ export const useApp = create<AppState>()((set, get) => {
 
     async saveCharacter(id) {
       await serial(async () => {
+        await flushPending();
         const text = await deps().engine.call('fileText', id);
         await write(id, text);
       });
@@ -601,6 +758,10 @@ export const useApp = create<AppState>()((set, get) => {
       }
 
       await serial(async () => {
+        // The saved file is put back whole: play edits not yet written go with the discarded build edits.
+        clearTimeout(pendingSaves.get(id));
+        pendingSaves.delete(id);
+        set((state) => ({ playSaves: { ...state.playSaves, [id]: { status: 'saved' } } }));
         const summary = await deps().engine.call('reload', id, text);
         updateSummary(summary);
         set((state) => ({ unsaved: { ...state.unsaved, [id]: false } }));
@@ -617,6 +778,7 @@ export const useApp = create<AppState>()((set, get) => {
       }
 
       await serial(async () => {
+        await flushPending();
         const library = requireLibrary();
         const result = await deps().engine.call('edit', id, { field: 'name', value: trimmed } as CharacterPatch);
         const taken = takenNames();
@@ -640,6 +802,7 @@ export const useApp = create<AppState>()((set, get) => {
       const name = get().characters.find((character) => character.summary.id === id)?.summary.name ?? 'Character';
 
       return serial(async () => {
+        await flushPending();
         const copy = await deps().engine.call('duplicate', id, `${name} (copy)`);
         const added = await saveNew(copy.summary, copy.text);
 
@@ -655,6 +818,8 @@ export const useApp = create<AppState>()((set, get) => {
       }
 
       await serial(async () => {
+        clearTimeout(pendingSaves.get(id));
+        pendingSaves.delete(id);
         await requireLibrary().deleteCharacter(fileName);
         await deps().engine.call('discard', id);
         savedText.delete(id);

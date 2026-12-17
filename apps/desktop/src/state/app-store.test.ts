@@ -16,7 +16,7 @@ import type { EngineMethod } from '../engine/engine-protocol';
 import { compileSourceDirectory } from '../engine/homebrew-sources';
 import { catalogFetcher } from '../engine/testing/catalog-fetcher';
 import { MemoryLibrary, MemoryStorage } from '../storage/memory-storage';
-import { engineClient, initApp, useApp } from './app-store';
+import { engineClient, initApp, PLAY_SAVE_DELAY_MS, useApp } from './app-store';
 import type { SampleHomebrew } from './app-store';
 
 const TIMEOUT = 120_000;
@@ -168,6 +168,56 @@ describe('app store', () => {
       await expect(useApp.getState().edit(ezren, { field: 'buyItem', item: rope?.id ?? '', quantity: 50 } as never, { save: true })).rejects.toThrow();
       expect(await fileText(library, ezren)).toBe(before);
       expect(library.log).toEqual(['save characters/ezren.json']);
+    },
+    TIMEOUT,
+  );
+
+  test(
+    'play edits are saved shortly after the last one, without a history version each; flush writes at once',
+    async () => {
+      library.log.length = 0;
+      const versions = (await library.historyOf('ezren.json')).length;
+
+      await useApp.getState().playEdit(ezren, { field: 'spendResource', resource: 'hero-points', amount: 1 } as never);
+      await useApp.getState().damage(ezren, { amount: 2 });
+      await useApp.getState().playEdit(ezren, { field: 'heal', amount: 1 } as never);
+      expect(useApp.getState().playSaves[ezren]?.status).toBe('pending');
+      expect(library.log).toEqual([]);
+
+      await Bun.sleep(PLAY_SAVE_DELAY_MS + 300);
+      await useApp.getState().flushSaves();
+      expect(library.log).toEqual(['save characters/ezren.json']);
+      expect(useApp.getState().playSaves[ezren]?.status).toBe('saved');
+      const file = JSON.parse((await fileText(library, ezren)) ?? '{}');
+      expect(file.character.play.hp.damage).toBe(1);
+      // The first play save after the build save keeps no version: it is within the interval of the last one.
+      expect((await library.historyOf('ezren.json')).length).toBeLessThanOrEqual(versions + 1);
+
+      await useApp.getState().undoPlay(ezren);
+      await useApp.getState().flushSaves();
+      expect(JSON.parse((await fileText(library, ezren)) ?? '{}').character.play.hp.damage).toBe(2);
+      expect(useApp.getState().sheets[ezren]?.result?.log.canRedo).toBe(true);
+    },
+    TIMEOUT,
+  );
+
+  test(
+    'an earlier version can be put back; the current text is kept in the history first',
+    async () => {
+      const history = await useApp.getState().historyOf(ezren);
+      const oldest = history[0] ?? '';
+      const before = await fileText(library, ezren);
+      const oldText = await library.readHistory('ezren.json', oldest);
+
+      await useApp.getState().restoreVersion(ezren, oldest);
+      expect(await fileText(library, ezren)).toBe(oldText);
+      expect(useApp.getState().characters.find((character) => character.summary.id === ezren)?.summary.level).toBe(JSON.parse(oldText).character.level);
+      const after = await useApp.getState().historyOf(ezren);
+      expect(library.historyText('ezren.json', after.length - 1)).toBe(before);
+
+      // Put the newest back for the tests that follow.
+      await useApp.getState().restoreVersion(ezren, after.at(-1) ?? '');
+      expect(await fileText(library, ezren)).toBe(before);
     },
     TIMEOUT,
   );

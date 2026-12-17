@@ -7,8 +7,9 @@ import {
   isLibraryDirectoryName,
   isLibraryJsonName,
   isSourceFileName,
+  keepsVersion,
 } from './storage-adapter';
-import type { Library, StorageAdapter, StoredFile } from './storage-adapter';
+import type { Library, SaveOptions, StorageAdapter, StoredFile } from './storage-adapter';
 
 function assertJsonName(fileName: string): void {
   if (!isLibraryJsonName(fileName)) {
@@ -67,7 +68,7 @@ export class MemoryLibrary implements Library {
     return this.#list(CHARACTERS_DIR);
   }
 
-  public async saveCharacter(fileName: string, text: string): Promise<void> {
+  public async saveCharacter(fileName: string, text: string, options?: SaveOptions): Promise<void> {
     assertJsonName(fileName);
     const folder = this.#characters();
     const previous = folder.get(fileName);
@@ -76,12 +77,53 @@ export class MemoryLibrary implements Library {
       return;
     }
 
-    if (previous !== undefined) {
+    if (previous !== undefined && keepsVersion(await this.historyOf(fileName), this.now(), options)) {
       this.#keep(fileName, previous);
     }
 
     folder.set(fileName, text);
     this.log.push(`save characters/${fileName}`);
+    this.changed();
+  }
+
+  /** Called after every write; a persisted library saves itself here. */
+  public changed: () => void = () => undefined;
+
+  /** Everything the library holds, as JSON, for a library kept in the browser's storage. */
+  public toJSON(): unknown {
+    return {
+      folders: [...this.#folders].map(([folder, files]) => [folder, [...files]]),
+      sources: [...this.#sources],
+      history: [...this.#history],
+      settings: this.#settings,
+    };
+  }
+
+  /** A library read back from `toJSON`'s output. */
+  public static fromJSON(json: unknown, location?: string): MemoryLibrary {
+    const data = json as {
+      readonly folders?: ReadonlyArray<[string, ReadonlyArray<[string, string]>]>;
+      readonly sources?: ReadonlyArray<[string, ReadonlyArray<HomebrewSourceText>]>;
+      readonly history?: ReadonlyArray<[string, Array<{ name: string; text: string }>]>;
+      readonly settings?: string;
+    };
+    const library = new MemoryLibrary(location);
+
+    for (const [folder, files] of data.folders ?? []) {
+      library.#folders.set(folder, new Map(files));
+    }
+
+    for (const [directory, files] of data.sources ?? []) {
+      library.#sources.set(directory, files);
+    }
+
+    for (const [fileName, versions] of data.history ?? []) {
+      library.#history.set(fileName, versions);
+    }
+
+    library.#settings = data.settings;
+
+    return library;
   }
 
   public async renameCharacter(from: string, to: string): Promise<void> {
@@ -108,6 +150,7 @@ export class MemoryLibrary implements Library {
     }
 
     this.log.push(`rename characters/${from} → ${to}`);
+    this.changed();
   }
 
   public async deleteCharacter(fileName: string): Promise<void> {
@@ -122,10 +165,21 @@ export class MemoryLibrary implements Library {
     this.#keep(fileName, text);
     folder.delete(fileName);
     this.log.push(`delete characters/${fileName}`);
+    this.changed();
   }
 
   public async historyOf(fileName: string): Promise<ReadonlyArray<string>> {
     return (this.#history.get(fileName) ?? []).map((version) => version.name);
+  }
+
+  public async readHistory(fileName: string, version: string): Promise<string> {
+    const found = this.#history.get(fileName)?.find((each) => each.name === version);
+
+    if (found === undefined) {
+      throw new Error(`No version ${version} of ${fileName} in the history`);
+    }
+
+    return found.text;
   }
 
   /** A version's text from the history, for tests. */
@@ -156,6 +210,7 @@ export class MemoryLibrary implements Library {
 
     this.addHomebrew(fileName, text);
     this.log.push(`save homebrew/${fileName}`);
+    this.changed();
   }
 
   public async saveHomebrewSource(directory: string, files: ReadonlyArray<HomebrewSourceText>): Promise<void> {
@@ -169,6 +224,7 @@ export class MemoryLibrary implements Library {
 
     this.#sources.set(directory, [...files]);
     this.log.push(`save homebrew/${directory}/`);
+    this.changed();
   }
 
   /** Changes one file of a source directory, as a user editing it would. */
@@ -183,18 +239,55 @@ export class MemoryLibrary implements Library {
 
   public async writeSettings(text: string): Promise<void> {
     this.#settings = text;
+    this.changed();
   }
 }
 
-/** Storage for browser development and tests: one in-memory library, "chosen" without a dialog; lost on reload. */
+/** Where a browser library is kept between reloads: the browser's local storage, under one key. */
+export interface LibraryPersistence {
+  load(): string | undefined;
+  save(text: string): void;
+  clear(): void;
+}
+
+/** The browser's localStorage under `key`; a failed write (quota) is thrown, never ignored. */
+export function localStoragePersistence(key = 'pf2e-cm.browser-library'): LibraryPersistence {
+  return {
+    load: () => localStorage.getItem(key) ?? undefined,
+    save: (text) => localStorage.setItem(key, text),
+    clear: () => localStorage.removeItem(key),
+  };
+}
+
+/**
+ * Storage for browser development and tests: one in-memory library, "chosen" without a dialog. It is lost on reload,
+ * unless `persistence` keeps it (the browser preview with `?persist`, which the end-to-end tests use to restart).
+ */
 export class MemoryStorage implements StorageAdapter {
   public readonly kind = 'memory';
+  /** Whether the library survives a reload. */
+  public readonly persistent: boolean;
   #library: MemoryLibrary | undefined;
   readonly #remembered: { chosen: boolean } = { chosen: false };
+  readonly #persistence: LibraryPersistence | undefined;
 
-  public constructor(library?: MemoryLibrary) {
-    this.#library = library;
-    this.#remembered.chosen = library !== undefined;
+  public constructor(library?: MemoryLibrary, persistence?: LibraryPersistence) {
+    this.#persistence = persistence;
+    this.persistent = persistence !== undefined;
+    const saved = persistence?.load();
+
+    this.#library = library ?? (saved === undefined ? undefined : this.#persisted(MemoryLibrary.fromJSON(JSON.parse(saved), PERSISTED_LOCATION)));
+    this.#remembered.chosen = this.#library !== undefined;
+  }
+
+  #persisted(library: MemoryLibrary): MemoryLibrary {
+    const persistence = this.#persistence;
+
+    if (persistence !== undefined) {
+      library.changed = () => persistence.save(JSON.stringify(library.toJSON()));
+    }
+
+    return library;
   }
 
   public async restore(): Promise<MemoryLibrary | undefined> {
@@ -202,13 +295,17 @@ export class MemoryStorage implements StorageAdapter {
   }
 
   public async choose(): Promise<MemoryLibrary> {
-    this.#library ??= new MemoryLibrary();
+    this.#library ??= this.#persisted(new MemoryLibrary(this.persistent ? PERSISTED_LOCATION : undefined));
     this.#remembered.chosen = true;
+    this.#library.changed();
 
     return this.#library;
   }
 
   public async forget(): Promise<void> {
     this.#remembered.chosen = false;
+    this.#persistence?.clear();
   }
 }
+
+const PERSISTED_LOCATION = "Browser library (kept in this browser's storage)";

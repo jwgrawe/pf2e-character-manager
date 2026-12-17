@@ -1,7 +1,20 @@
 import { describe, expect, test } from 'bun:test';
 
 import { MemoryLibrary, MemoryStorage } from './memory-storage';
-import { characterFileName, HISTORY_KEEP, historyFolder, historyName, isLibraryDirectoryName, isLibraryJsonName, isSourceFileName } from './storage-adapter';
+import type { LibraryPersistence } from './memory-storage';
+import {
+  characterFileName,
+  HISTORY_KEEP,
+  historyDate,
+  historyFolder,
+  historyName,
+  isHistoryName,
+  isLibraryDirectoryName,
+  isLibraryJsonName,
+  isSourceFileName,
+  keepsVersion,
+  PLAY_HISTORY_INTERVAL_MS,
+} from './storage-adapter';
 
 describe('MemoryStorage', () => {
   test('nothing is restored before a library is chosen; the chosen one is restored after', async () => {
@@ -137,5 +150,94 @@ describe('characterFileName', () => {
     expect(isLibraryJsonName('.hidden.json')).toBe(false);
     expect(isLibraryJsonName('sub/a.json')).toBe(false);
     expect(isLibraryJsonName('a.txt')).toBe(false);
+  });
+});
+
+describe('play saves: throttled history, reading a version, a persisted browser library', () => {
+  test('a throttled save keeps a version only when the newest is older than the interval', async () => {
+    const library = new MemoryLibrary();
+    let minute = 0;
+    library.now = () => new Date(Date.UTC(2026, 0, 1, 12, minute));
+
+    await library.saveCharacter('kyra.json', 'v0');
+    minute = 1;
+    await library.saveCharacter('kyra.json', 'v1', { history: 'throttled' });
+    expect(await library.historyOf('kyra.json')).toHaveLength(1);
+
+    // Play edits a few minutes later: the file is written, no new version is kept.
+    for (minute = 2; minute <= 10; minute += 1) {
+      await library.saveCharacter('kyra.json', `play ${minute}`, { history: 'throttled' });
+    }
+
+    expect(await library.historyOf('kyra.json')).toHaveLength(1);
+    expect((await library.listCharacters())[0]?.text).toBe('play 10');
+
+    // Past the interval, the next play save keeps one; a build save always does.
+    minute = 1 + PLAY_HISTORY_INTERVAL_MS / 60_000;
+    await library.saveCharacter('kyra.json', 'play later', { history: 'throttled' });
+    expect(await library.historyOf('kyra.json')).toHaveLength(2);
+    minute += 1;
+    await library.saveCharacter('kyra.json', 'build edit');
+    expect(await library.historyOf('kyra.json')).toHaveLength(3);
+  });
+
+  test('keepsVersion and historyDate read version names; other names are refused', () => {
+    const at = new Date(Date.UTC(2026, 11, 17, 9, 30, 15, 250));
+    const name = historyName(at);
+
+    expect(historyDate(name)?.toISOString()).toBe(at.toISOString());
+    expect(historyDate('notes.json')).toBeUndefined();
+    expect(isHistoryName(name)).toBe(true);
+    expect(isHistoryName('2026-12-17T09-30-15-250Z~2.json')).toBe(true);
+    expect(isHistoryName('../kyra.json')).toBe(false);
+    expect(keepsVersion([name], new Date(at.getTime() + 60_000), { history: 'throttled' })).toBe(false);
+    expect(keepsVersion([name], new Date(at.getTime() + PLAY_HISTORY_INTERVAL_MS), { history: 'throttled' })).toBe(true);
+    expect(keepsVersion([name], new Date(at.getTime() + 60_000), undefined)).toBe(true);
+    expect(keepsVersion([], at, { history: 'throttled' })).toBe(true);
+  });
+
+  test('readHistory returns a kept version and refuses names it did not make', async () => {
+    const library = new MemoryLibrary();
+    library.now = () => new Date(Date.UTC(2026, 0, 1, 12, 0));
+    await library.saveCharacter('kyra.json', 'first');
+    await library.saveCharacter('kyra.json', 'second');
+    const [version] = await library.historyOf('kyra.json');
+
+    expect(await library.readHistory('kyra.json', version ?? '')).toBe('first');
+    await expect(library.readHistory('kyra.json', '../../secrets.json')).rejects.toThrow();
+    await expect(library.readHistory('kyra.json', '2020-01-01T00-00-00-000Z.json')).rejects.toThrow();
+  });
+
+  test('a persisted browser library comes back after a restart, history included; forgetting it clears it', async () => {
+    let stored: string | undefined;
+    const persistence: LibraryPersistence = {
+      load: () => stored,
+      save: (text) => {
+        stored = text;
+      },
+      clear: () => {
+        stored = undefined;
+      },
+    };
+
+    const first = await new MemoryStorage(undefined, persistence).choose();
+    await first.saveCharacter('kyra.json', 'v1');
+    await first.saveCharacter('kyra.json', 'v2');
+    first.addHomebrew('pack.json', '{}');
+    await first.writeSettings('{"books":["player-core"]}');
+
+    const restarted = new MemoryStorage(undefined, persistence);
+    const library = await restarted.restore();
+    expect(await library?.listCharacters()).toEqual([{ fileName: 'kyra.json', text: 'v2' }]);
+    expect(await library?.historyOf('kyra.json')).toHaveLength(1);
+    expect(await library?.readSettings()).toBe('{"books":["player-core"]}');
+
+    await library?.saveCharacter('kyra.json', 'v3');
+    expect(JSON.parse(stored ?? '{}')).toBeTruthy();
+    expect(await (await new MemoryStorage(undefined, persistence).restore())?.listCharacters()).toEqual([{ fileName: 'kyra.json', text: 'v3' }]);
+
+    await restarted.forget();
+    expect(stored).toBeUndefined();
+    expect(await new MemoryStorage(undefined, persistence).restore()).toBeUndefined();
   });
 });

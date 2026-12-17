@@ -26,6 +26,16 @@ export const HISTORY_DIR = '.history';
 export const HISTORY_KEEP = 10;
 /** The suffix of the temporary file an atomic write goes through. */
 export const TEMP_SUFFIX = '.tmp';
+/**
+ * Play saves (Hit Points, slots, conditions) come often; they keep a version in the history only when the newest one is
+ * at least this old, so a session's damage and healing don't push the build's versions out of the last ten.
+ */
+export const PLAY_HISTORY_INTERVAL_MS = 15 * 60 * 1000;
+
+/** How a save treats the history: keep the replaced text always (build edits), or at most every 15 minutes (play). */
+export interface SaveOptions {
+  readonly history?: 'always' | 'throttled';
+}
 
 /** A JSON file the library holds, by its name within its folder. */
 export interface StoredFile {
@@ -42,13 +52,15 @@ export interface Library {
    * Writes `characters/<fileName>` atomically (temporary file, then rename), replacing it if it exists; the text it
    * replaces is kept in the history first. Writing the same text again changes nothing.
    */
-  saveCharacter(fileName: string, text: string): Promise<void>;
+  saveCharacter(fileName: string, text: string, options?: SaveOptions): Promise<void>;
   /** Renames `characters/<from>` to `<to>`, with its history; refuses when `<to>` exists. */
   renameCharacter(from: string, to: string): Promise<void>;
   /** Deletes `characters/<fileName>`; its last text stays in the history. */
   deleteCharacter(fileName: string): Promise<void>;
   /** The saved versions of a character file in the history, oldest first (file names: their timestamps). */
   historyOf(fileName: string): Promise<ReadonlyArray<string>>;
+  /** One saved version's text from the history (`version`: a name `historyOf` gave). */
+  readHistory(fileName: string, version: string): Promise<string>;
   /** What `homebrew/` holds: compiled `.json` packs and source directories with their YAML/JSON files. */
   listHomebrew(): Promise<ReadonlyArray<HomebrewItem>>;
   /** Writes a compiled pack as `homebrew/<fileName>`; refuses to replace one. */
@@ -125,4 +137,35 @@ export function historyName(date: Date): string {
 /** The history folder name of a character file: its name without `.json`. */
 export function historyFolder(fileName: string): string {
   return fileName.replace(/\.json$/u, '');
+}
+
+/** When a history version was saved, read back from its name; undefined for a name not made by `historyName`. */
+export function historyDate(version: string): Date | undefined {
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-(\d{3})Z/u.exec(version);
+
+  if (match === null) {
+    return undefined;
+  }
+
+  const [, day, hours, minutes, seconds, millis] = match;
+  const date = new Date(`${day}T${hours}:${minutes}:${seconds}.${millis}Z`);
+
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+/** Whether a throttled save keeps a version: when the newest is older than `PLAY_HISTORY_INTERVAL_MS`, or there is none. */
+export function keepsVersion(versions: ReadonlyArray<string>, now: Date, options: SaveOptions | undefined): boolean {
+  if (options?.history !== 'throttled') {
+    return true;
+  }
+
+  const newest = versions.toSorted().at(-1);
+  const at = newest === undefined ? undefined : historyDate(newest);
+
+  return at === undefined || now.getTime() - at.getTime() >= PLAY_HISTORY_INTERVAL_MS;
+}
+
+/** Only history version names `historyName` makes are read: no paths. */
+export function isHistoryName(version: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}T[\d-]+Z(?:~\d+)?\.json$/u.test(version);
 }
