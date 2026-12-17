@@ -129,7 +129,15 @@ try {
   await page.getByTestId('level-timeline').waitFor({ timeout: 30000 });
   check((await page.locator('[data-level="2"]', { hasText: 'Free archetype feat' }).count()) === 1, 'the timeline shows a free archetype feat at level 2');
   await page.locator('[data-level="4"]').click();
-  await page.locator('.slot-row[data-slot]', { hasText: 'Free archetype feat' }).first().waitFor();
+  const freeArchetype = page.locator('.slot-row[data-slot]', { hasText: 'Free archetype feat' }).first();
+  await freeArchetype.waitFor();
+  // The slot's options load in the worker; the shot waits for them (an earlier shot caught the spinner and "0 available").
+  const faKey = await freeArchetype.getAttribute('data-slot');
+  const faStarted = Date.now();
+  await freeArchetype.click();
+  await page.locator(`[data-options-for="${faKey}"][data-loading="false"] .option-row`).first().waitFor({ timeout: 60000 });
+  const faAvailable = Number(/(\d+) available/u.exec((await page.locator(`[data-options-for="${faKey}"]`).textContent()) ?? '')?.[1] ?? 0);
+  check(faAvailable > 0, `the level-4 free archetype slot offers ${faAvailable} feats (${Date.now() - faStarted} ms click → options)`);
   await page.mouse.move(0, 0);
   await shot('18-timeline.png');
 
