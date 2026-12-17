@@ -22,6 +22,7 @@ import {
   RuleBreakingCount,
 } from '@pioneer/interop/pathbuilder';
 import type {
+  BoostChoices,
   ContentLookup,
   PathbuilderFileJson,
   PathbuilderImport,
@@ -65,7 +66,8 @@ interface Start {
   readonly ancestry: AncestryId;
   readonly inventory: Inventory;
   readonly boons: ReadonlyArray<ContentId>;
-  readonly customEffects: ReadonlyArray<CustomEffect>;
+  /** The custom effects the character starts with, given its choices. */
+  readonly customEffects: (choices: BoostChoices) => ReadonlyArray<CustomEffect>;
 }
 
 /** The items and property runes of `registry`, to match an export's gear against. */
@@ -164,15 +166,15 @@ export class PathbuilderImportService {
     const content = await this.#content.registry();
     const lookup = registryLookup(content);
 
+    const variants = importVariants(value, content, lookup);
+    const slots = slotContent(content, variants.wanted, true);
+
     const create = this.#newCharacter(actor, value, {
       ancestry: matchedAncestry(value, lookup),
       inventory: importedInventory(value, inventoryContent(content, lookup)),
       boons: importedBoons(value, content),
-      customEffects: bonusHitPointsEffects(value, content, { actor, now: this.#clock.now() }),
+      customEffects: bonusHitPointsEffects(value, content, { actor, now: this.#clock.now(), lookup: slots.lookup }),
     });
-
-    const variants = importVariants(value, content, lookup);
-    const slots = slotContent(content, variants.wanted, true);
 
     const { character, unplaced, skillGaps, spellGaps, notOffered, dualClass } = importedCharacter(
       value,
@@ -220,7 +222,7 @@ export class PathbuilderImportService {
         level: value.level,
         choices,
         inventory,
-        customEffects,
+        customEffects: customEffects(choices),
         unplaced,
         boons,
         now,
