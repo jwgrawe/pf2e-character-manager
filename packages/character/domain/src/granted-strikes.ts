@@ -1,4 +1,5 @@
 import { alterItem, FIST_DAMAGE, FIST_TRAITS, NO_MODIFIERS } from '@pioneer/rules/engine';
+import { FormulaValue } from '@pioneer/rules/formula';
 import type { ModifierInputs, WeaponInputs } from '@pioneer/rules/engine';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
@@ -7,7 +8,7 @@ import type { StrikeElement } from '@pioneer/rules/rule-elements';
 import { BaseWeapon, OriginHopKind, RollOptionTail, Slug, WeaponGroup } from '@pioneer/rules/sdk';
 import type { Origin } from '@pioneer/rules/sdk';
 
-import { gradeOf } from './item-alteration-inputs';
+import { dieOf, facesOf, gradeOf } from './item-alteration-inputs';
 
 /** A fist's base, which a deity may favour (Irori's). */
 const FIST = BaseWeapon.parse('fist');
@@ -60,11 +61,15 @@ function strikeRollOptions(strike: WeaponInputs): ReadonlyArray<RollOptionTail> 
   ].map((option) => RollOptionTail.parse(option));
 }
 
-/** `strike` with the potency and striking grades the `ItemAlteration` elements in play give it (Automatic Bonus Progression). */
+/**
+ * `strike` with the potency and striking grades the `ItemAlteration` elements in play give it (Automatic Bonus
+ * Progression), and the damage die they make it roll (Powerful Fist's d6 fist).
+ */
 function altered(strike: WeaponInputs, rules: ModifierInputs): WeaponInputs {
+  const faces = facesOf(strike.damage?.die);
   const item = alterItem(rules, {
     rollOptions: strikeRollOptions(strike),
-    numbers: new Map(),
+    numbers: new Map(faces === undefined ? [] : [[NumericItemProperty.DamageDiceFaces, FormulaValue.parse(faces)]]),
     traits: strike.traits,
     damageType: undefined,
     materials: [],
@@ -76,6 +81,7 @@ function altered(strike: WeaponInputs, rules: ModifierInputs): WeaponInputs {
     rollOptions: item.rollOptions,
     potency: gradeOf(item, NumericItemProperty.Potency),
     striking: gradeOf(item, NumericItemProperty.Striking),
+    ...(strike.damage === undefined ? {} : { damage: { ...strike.damage, die: dieOf(item, strike.damage.die) } }),
   };
 }
 

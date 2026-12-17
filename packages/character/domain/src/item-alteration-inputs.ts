@@ -3,7 +3,7 @@ import type { AlteredItem, ItemNumbers, ModifierInputs } from '@pioneer/rules/en
 import { FormulaValue } from '@pioneer/rules/formula';
 import { NumericItemProperty, WeaponCategory } from '@pioneer/rules/rule-elements';
 import type { RuleSlug } from '@pioneer/rules/rule-elements';
-import { ContentKind, Feet, RollOptionTail, RUNE_GRADE_MAX, RuneGrade, slugName, Trait } from '@pioneer/rules/sdk';
+import { ContentKind, DieSize, Feet, RollOptionTail, RUNE_GRADE_MAX, RuneGrade, slugName, Trait } from '@pioneer/rules/sdk';
 import type { DamageType, InventoryItemId, ItemBonus, Slug } from '@pioneer/rules/sdk';
 
 import type { ItemEntry } from './inventory-content';
@@ -65,6 +65,7 @@ function numbersOf(entry: ItemEntry): ItemNumbers {
         [Hardness, data.hardness],
         [HitPointsMax, data.hitPoints],
         [RangeIncrement, data.range],
+        [NumericItemProperty.DamageDiceFaces, facesOf(data.damage.die)],
       ]);
     }
 
@@ -140,6 +141,26 @@ export interface AlteredContext {
   readonly striking?: RuneGrade | undefined;
   /** The grade of resilient rune on armour; absent for none. */
   readonly resilient?: RuneGrade | undefined;
+}
+
+/** The die sizes by their faces: 6 is a d6. */
+const DIE_BY_FACES: ReadonlyMap<number, DieSize> = new Map(
+  Object.values(DieSize).map((die) => [Number(die.slice(1)), die] as const),
+);
+
+/** The faces of a damage die (6 for a d6), which `damage-dice-faces` alters; undefined for a weapon with no die. */
+export function facesOf(die: DieSize | undefined): number | undefined {
+  return die === undefined ? undefined : Number(die.slice(1));
+}
+
+/**
+ * The damage die an altered weapon rolls: the die its `damage-dice-faces` names (Powerful Fist's d6 fist), or `die` when
+ * no alteration changed it or the faces name no die size.
+ */
+export function dieOf(item: AlteredItem, die: DieSize | undefined): DieSize | undefined {
+  const faces = item.numbers.get(NumericItemProperty.DamageDiceFaces);
+
+  return die === undefined || faces === undefined ? die : (DIE_BY_FACES.get(faces) ?? die);
 }
 
 /** The length in feet an altered weapon has for `property` (its range increment, its reach); none when it has none. */

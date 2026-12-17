@@ -37,9 +37,11 @@ describe("a gunslinger's firearms (E7)", () => {
     const { strikes } = goldenSheet(registry, buildGolden(registry, GUNSLINGER));
 
     // Expert +5 at level 1 and Dex +4; Strength adds nothing to a ranged weapon's damage. The fist stays trained.
+    // Slinger's Precision, a class feature, adds 1d4 precision to a firearm that isn't repeating (E18: the build's
+    // rules reach its Strikes).
     expect(strikes).toEqual({
-      'flintlock-pistol': { attack: 5 + 4, damage: '1d4 piercing' },
-      arquebus: { attack: 5 + 4, damage: '1d8 piercing' },
+      'flintlock-pistol': { attack: 5 + 4, damage: '1d4 piercing, 1d4 piercing precision' },
+      arquebus: { attack: 5 + 4, damage: '1d8 piercing, 1d4 piercing precision' },
       fist: { attack: 3 + 4, damage: '1d4+2 bludgeoning' },
     });
   });

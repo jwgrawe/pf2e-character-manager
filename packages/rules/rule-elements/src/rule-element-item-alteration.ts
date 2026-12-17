@@ -28,6 +28,12 @@ export const NumericItemProperty = {
   SpeedPenalty: 'speed-penalty',
   Strength: 'strength',
   DamageDice: 'damage-dice',
+  /**
+   * The faces of a weapon's damage die (6 for a d6): Powerful Fist's `upgrade` to 6 makes a 1d4 fist 1d6. A result that
+   * is no die size (4, 6, 8, 10 or 12) leaves the die as it was. Foundry's `upgrade` with no value steps the die one
+   * size; here the value names the size.
+   */
+  DamageDiceFaces: 'damage-dice-faces',
   /** The item's potency grade: a weapon's item bonus to attack, or what an armour adds to its AC bonus. */
   Potency: 'potency',
   /** The grade of striking rune a weapon has: the damage dice it adds to the weapon's own. */

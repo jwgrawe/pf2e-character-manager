@@ -29,7 +29,7 @@ import type { RulesSources } from './character-rules-in-play';
 import { ANCESTRY_SLOT } from './character-slots';
 import { buildRanks, characterGrants, classContent, classInputs } from './class-build';
 import { characterStatisticContent } from './custom-lore';
-import { equippedRules, shiftedDocument } from './equipped';
+import { buildRules, equippedRules, shiftedDocument } from './equipped';
 import type { EquippedRules } from './equipped';
 import { equippedInputs } from './equipped-inputs';
 import { favoredWeapons } from './favored-weapons';
@@ -160,10 +160,13 @@ export function characterStatisticInputs(
 
   const memo: Array<EquippedRules> = [];
   const rules = (): EquippedRules => (memo[0] ??= equippedRulesWithVariants(document, items, { slots, variants }));
+  // The gear reads the build's alterations too: Sneak Attack tags an agile or finesse weapon, Powerful Fist the fist.
+  const withBuild = (): EquippedRules =>
+    (memo[1] ??= { ...rules(), rules: [...buildRules(document, items, slots), ...rules().rules] });
 
-  const equipped = equippedInputs(shiftedDocument(document, items, slots).inventory, items, { favored, rules });
+  const equipped = equippedInputs(shiftedDocument(document, items, slots).inventory, items, { favored, rules: withBuild });
   const held = new Set(equipped.weapons.map(({ slug }) => slug));
-  const granted = grantedStrikes(grants, favored, rules).filter(({ slug }) => !held.has(slug));
+  const granted = grantedStrikes(grants, favored, withBuild).filter(({ slug }) => !held.has(slug));
   const covered = withBuildMartialProficiencies([...equipped.weapons, ...granted], grants, rules);
 
   const inputs: StatisticInputs = {
@@ -355,19 +358,17 @@ export function characterVitals(
 }
 
 /**
- * The rule elements in play and what they are read against, for the dice and notes a Strike takes from them
+ * The rule elements in play (the build's, the gear's, the variants', effects and overrides, as the statistics read them)
+ * and what they are read against, for the dice and notes a Strike takes from them
  * (`deriveStrikes`); undefined without a proficiency bonus table, as nothing can be read.
  */
-export function characterStrikeRules(
-  { registry, slots, inputs }: StatisticSources,
-  document: CharacterDocument,
-): StrikeRulesInput | undefined {
-  const content = characterStatisticContent(registry, document);
+export function characterStrikeRules(sources: StatisticSources, document: CharacterDocument): StrikeRulesInput | undefined {
+  const content = characterStatisticContent(sources.registry, document);
 
   return content === undefined
     ? undefined
     : {
-        inputs: equippedRules(document, itemContent(registry), slots),
-        scope: { statistics: content, character: inputs },
+        inputs: rulesInPlay(document, sources),
+        scope: { statistics: content, character: sources.inputs },
       };
 }

@@ -19,7 +19,7 @@ import type { ActiveItem } from './active-items';
 import type { Inventory, InventoryItemId } from './inventory';
 import { activeState, equippedState } from './inventory-content';
 import type { ItemContent } from './inventory-content';
-import { alteredItem, feetOf, gradeOf, potencyOf } from './item-alteration-inputs';
+import { alteredItem, dieOf, feetOf, gradeOf, potencyOf } from './item-alteration-inputs';
 import { itemRunes } from './item-runes';
 import { itemSlugs, NO_PICKED_ITEMS } from './owned-items';
 import type { PickedItems } from './owned-items';
@@ -161,10 +161,11 @@ function weaponInputs(
         reach: feetOf(altered, NumericItemProperty.Reach),
         potency: potencyOf(altered),
         striking: gradeOf(altered, NumericItemProperty.Striking),
-        damage:
-          altered.damageType === undefined
-            ? entry.data.damage
-            : { ...entry.data.damage, damageType: altered.damageType },
+        damage: {
+          ...entry.data.damage,
+          die: dieOf(altered, entry.data.damage.die),
+          ...(altered.damageType === undefined ? {} : { damageType: altered.damageType }),
+        },
         splash: entry.data.splash,
         quantity: entry.traits.includes(CONSUMABLE) ? ItemCount.parse(each.item.quantity) : undefined,
         favored: favoredBy(favored, entry.data.baseItem),

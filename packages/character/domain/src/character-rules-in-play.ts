@@ -1,7 +1,7 @@
 import { deriveStatistics, variantRulesInPlay } from '@pioneer/rules/engine';
 import type { StatisticInputs, StatisticResult } from '@pioneer/rules/engine';
 import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/rule-elements';
-import { HitPoints, Selector } from '@pioneer/rules/sdk';
+import { HitPoints, Proficiency, Selector } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { overrideRules } from './character-override';
@@ -12,6 +12,7 @@ import { buildRules, equippedRules } from './equipped';
 import type { EquippedRules } from './equipped';
 import type { RollAs } from './initiative-roll';
 import { itemContent } from './inventory-content';
+import { rankOptions } from './language-levels';
 import type { SlotContent } from './slot-offer';
 import { supportRulesInPlay } from './support-rules';
 import { rolledWithSpecial } from './with-special-statistics';
@@ -54,10 +55,22 @@ export function rulesInPlay(document: CharacterDocument, sources: RulesSources):
   });
 }
 
-/** The rules in play before the Hit Point percent is known, which needs the maximum they derive. */
+/** `ranks` with every skill the content holds that they leave out, as untrained (`skill:occultism:rank:0`). */
+function withUntrainedSkills(
+  ranks: ReadonlyMap<Selector, Proficiency>,
+  { skills }: SlotContent,
+): ReadonlyMap<Selector, Proficiency> {
+  return new Map([...skills.skills.map(({ selector }) => [selector, Proficiency.Untrained] as const), ...ranks]);
+}
+
+/**
+ * The rules in play before the Hit Point percent is known, which needs the maximum they derive. Their predicates read
+ * the character's ranks as Foundry's actor roll options do (`skill:athletics:rank:4`, `perception:rank:2`), which Quick
+ * Climb and Untrained Improvisation need.
+ */
 function rulesBeforeHealth(
   document: CharacterDocument,
-  { registry, slots: read, variants, as }: Omit<RulesSources, 'inputs'>,
+  { registry, slots: read, variants, as, inputs }: RulesSources,
 ): EquippedRules {
   const slots = { ...read, situation: as?.options };
   const items = itemContent(registry);
@@ -71,6 +84,7 @@ function rulesBeforeHealth(
 
   return {
     ...equipped,
+    facts: equipped.facts.plus(rankOptions(withUntrainedSkills(inputs.ranks, slots))),
     rules: [
       ...buildRules(document, items, slots),
       ...equipped.rules,
