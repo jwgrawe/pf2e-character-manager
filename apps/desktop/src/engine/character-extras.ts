@@ -12,8 +12,11 @@ import { DEFAULT_PROFILE_ID, ProfileId } from './profile';
 /** The file member that holds the app's own part of a character file. */
 export const EXTRAS_KEY = 'manager';
 
-/** The current version of the `manager` member. A file without one is version 0 (written before profiles). */
-export const CURRENT_EXTRAS_VERSION = 1;
+/**
+ * The current version of the `manager` member. A file without one is version 0 (written before profiles); version 2
+ * added companions and familiars as custom entry kinds (ADR 0013), which a version 1 reader would refuse.
+ */
+export const CURRENT_EXTRAS_VERSION = 2;
 
 const TEXT_MAX = 100_000;
 const SECTIONS_MAX = 50;
@@ -28,7 +31,8 @@ export const NoteSection = z.object({
 
 export type NoteSection = z.infer<typeof NoteSection>;
 
-export const CUSTOM_ENTRY_KINDS = ['ability', 'action', 'item', 'feature', 'note'] as const;
+/** `companion` and `familiar` (version 2): a named creature with notes; its stat block is not computed (engine backlog). */
+export const CUSTOM_ENTRY_KINDS = ['ability', 'action', 'item', 'feature', 'note', 'companion', 'familiar'] as const;
 
 export type CustomEntryKind = (typeof CUSTOM_ENTRY_KINDS)[number];
 
@@ -135,7 +139,9 @@ export function readExtras(raw: unknown, context: { readonly defaultProfile: str
     throw new ExtrasError(`The file's notes and profile were written by a newer version of this app (version ${version}); update the app to read them`);
   }
 
-  const parsed = CharacterExtras.safeParse(raw);
+  // Version 1 had the same shape with fewer custom entry kinds: it reads as version 2 unchanged.
+  const upgraded = version === 1 && raw !== null && typeof raw === 'object' ? { ...raw, schemaVersion: CURRENT_EXTRAS_VERSION } : raw;
+  const parsed = CharacterExtras.safeParse(upgraded);
 
   if (!parsed.success) {
     throw new ExtrasError(
@@ -143,7 +149,7 @@ export function readExtras(raw: unknown, context: { readonly defaultProfile: str
     );
   }
 
-  return { extras: parsed.data };
+  return version === 1 ? { extras: parsed.data, upgradedFrom: 1 } : { extras: parsed.data };
 }
 
 /** A character file split into Pioneer's part (what its reader takes) and the app's `manager` member. */

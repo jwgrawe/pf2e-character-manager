@@ -42,6 +42,8 @@ const KIND_LABELS: Readonly<Record<CustomEntryKind, string>> = {
   item: 'Item',
   feature: 'Feature',
   note: 'Note',
+  companion: 'Companion',
+  familiar: 'Familiar',
 };
 
 const ACTION_LABELS: Readonly<Record<(typeof ACTION_COSTS)[number], string>> = {

@@ -39,12 +39,12 @@ describe('the manager member of a character file', () => {
     expect(extras.notes.at(-1)).toEqual({ id: 'imported-notes', title: 'Notes', text: 'Owes the guild 50 gp.' });
   });
 
-  test('version 1 is read as it is, with defaults for missing lists', () => {
+  test('version 1 is upgraded to version 2 unchanged, with defaults for missing lists', () => {
     const read = readExtras({ schemaVersion: 1, profile: 'pfs', notes: [{ id: 'backstory', title: 'Backstory', text: 'Born at sea.' }] }, { defaultProfile: 'default' });
 
-    expect(read.upgradedFrom).toBeUndefined();
+    expect(read.upgradedFrom).toBe(1);
     expect(read.extras).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       profile: 'pfs',
       notes: [{ id: 'backstory', title: 'Backstory', text: 'Born at sea.' }],
       entryNotes: {},
@@ -52,9 +52,29 @@ describe('the manager member of a character file', () => {
     });
   });
 
-  test('a newer version is refused rather than misread', () => {
-    expect(() => readExtras({ schemaVersion: 2, profile: 'x' }, { defaultProfile: 'default' })).toThrow(ExtrasError);
-    expect(() => readExtras({ schemaVersion: 2, profile: 'x' }, { defaultProfile: 'default' })).toThrow('newer version');
+  test('version 2 is read as it is; a newer version is refused rather than misread', () => {
+    expect(readExtras({ schemaVersion: 2, profile: 'pfs' }, { defaultProfile: 'default' }).upgradedFrom).toBeUndefined();
+    expect(() => readExtras({ schemaVersion: 3, profile: 'x' }, { defaultProfile: 'default' })).toThrow(ExtrasError);
+    expect(() => readExtras({ schemaVersion: 3, profile: 'x' }, { defaultProfile: 'default' })).toThrow('newer version');
+  });
+
+  test('companions and familiars are named entries with notes (version 2)', () => {
+    const { extras } = readExtras(
+      {
+        schemaVersion: 2,
+        profile: 'default',
+        customEntries: [
+          { id: 'brisk', kind: 'companion', name: 'Brisk', text: 'Wolf, young animal companion.', traits: ['animal'] },
+          { id: 'pip', kind: 'familiar', name: 'Pip', text: 'Toad. Abilities: darkvision, amphibious.' },
+        ],
+      },
+      { defaultProfile: 'default' },
+    );
+
+    expect(extras.customEntries.map((entry) => [entry.kind, entry.name])).toEqual([
+      ['companion', 'Brisk'],
+      ['familiar', 'Pip'],
+    ]);
   });
 
   test('an invalid member is refused with the path of each problem', () => {

@@ -17,6 +17,7 @@ import { DailyPreparationsModal } from './DailyPreparationsModal';
 import { CountPips, Pips, usePlayEdit } from './Pips';
 import type { Run } from './Pips';
 import { CastingBlock } from './Spellcasting';
+import { AbilitiesCard } from './AbilitiesCard';
 import { ModesCard } from './PlayCards';
 import { Skills, Strikes } from './StatBlocks';
 import { TrackersModal } from './TrackersModal';
@@ -505,6 +506,7 @@ function ListsCard({ id, result, run }: { readonly id: string; readonly result: 
       <Tabs value={current} onChange={setTab} keepMounted={false}>
         <Tabs.List>
           {play.casting.length > 0 && <Tabs.Tab value="spells">Spells</Tabs.Tab>}
+          <Tabs.Tab value="actions">Actions</Tabs.Tab>
           <Tabs.Tab value="skills">Skills</Tabs.Tab>
           <Tabs.Tab value="items">Items</Tabs.Tab>
           <Tabs.Tab value="log">Log{result.log.entries.length > 0 ? ` (${result.log.entries.length})` : ''}</Tabs.Tab>
@@ -516,6 +518,9 @@ function ListsCard({ id, result, run }: { readonly id: string; readonly result: 
                 <CastingBlock key={entry.entry} id={id} entry={entry} play={play} run={run} mode="play" />
               ))}
             </Stack>
+          </Tabs.Panel>
+          <Tabs.Panel value="actions" data-testid="play-actions">
+            <AbilitiesCard id={id} result={result} run={run} bare />
           </Tabs.Panel>
           <Tabs.Panel value="skills">
             <Skills view={result.view} compact />

@@ -190,7 +190,7 @@ describe('profiles and content', () => {
 
       expect(characters[0]?.summary.profile).toBe('default');
       expect((await engine.extras(id)).notes.map((section) => section.title)).toEqual(['Backstory', 'Appearance', 'Personality', 'Allies and contacts', 'Session notes']);
-      expect(JSON.parse(await engine.fileText(id)).manager).toMatchObject({ schemaVersion: 1, profile: 'default' });
+      expect(JSON.parse(await engine.fileText(id)).manager).toMatchObject({ schemaVersion: 2, profile: 'default' });
       await engine.discard(id);
     },
     TIMEOUT,

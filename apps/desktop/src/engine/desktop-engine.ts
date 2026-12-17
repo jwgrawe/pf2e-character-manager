@@ -88,8 +88,10 @@ import { englishMessage } from './messages';
 import { playLabel } from './play-labels';
 import { spellFacts } from './spell-detail';
 import { spellbookView } from './spellbook-view';
+import { abilitiesView } from './abilities-view';
+import type { AbilityView } from './abilities-view';
 import type { SpellbookView } from './spellbook-view';
-import { playView } from './play-view';
+import { countedOf, playView } from './play-view';
 import type { PlayView } from './play-view';
 import { CampaignProfile, DEFAULT_PROFILE_ID, newProfile, OPTIONAL_RULES, profileVariantSlugs, unsupportedRulesOn } from './profile';
 import { richTextView } from './rich-text-view';
@@ -1340,6 +1342,16 @@ export class DesktopEngine {
       facts,
       description: richTextView(entry.description, names),
     };
+  }
+
+  /** The character's actions, reactions and free actions, each with whether it can be used now (content driven). */
+  public async abilities(id: string): Promise<ReadonlyArray<AbilityView>> {
+    const { document } = await this.#character(id);
+    const { registry, slots, variants } = await this.#context(document);
+    const names = this.#names(registry);
+    const { inputs } = deriveSheet(document, registry, names, id, variants);
+
+    return abilitiesView({ document, sources: { registry, slots, inputs, variants }, names, counted: countedOf(document, registry, slots), english: englishMessage });
   }
 
   /** A prepared entry's spellbook, and the spells of its list that could be learned (ADR 0013). */

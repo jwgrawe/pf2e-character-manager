@@ -188,4 +188,28 @@ describe('spellcasting', () => {
     },
     TIMEOUT,
   );
+
+  test(
+    'class abilities come from the content: a granted action with its frequency and uses, basic and skill actions',
+    async () => {
+      const started = performance.now();
+      const abilities = await engine.abilities(id);
+      const abilitiesMs = performance.now() - started;
+      const drain = abilities.find((ability) => ability.name === 'Drain Bonded Item');
+
+      expect(drain).toMatchObject({ origin: 'granted', from: 'Arcane Bond', cost: 'free', frequency: '1 per day', uses: { held: 1, max: 1 }, status: 'conditional' });
+      // Its requirements are text the engine can't test, so it is usable if they hold, and says so.
+      expect(drain?.reasons).toEqual(['It has requirements: check them before using it']);
+      expect(drain?.traits).toContain('arcane');
+      expect(abilities.find((ability) => ability.name === 'Stride')).toMatchObject({ origin: 'basic', cost: 'one' });
+      expect(abilities.find((ability) => ability.name === 'Climb')).toMatchObject({ origin: 'skill', roll: { key: 'skill:athletics' } });
+      // Granted actions first.
+      expect(abilities[0]?.origin).toBe('granted');
+      expect(abilitiesMs).toBeLessThan(3000);
+
+      await engine.playEdit(id, { field: 'spendUse', use: drain?.uses?.key } as never);
+      expect((await engine.abilities(id)).find((ability) => ability.name === 'Drain Bonded Item')?.uses?.held).toBe(0);
+    },
+    TIMEOUT,
+  );
 });

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { SheetResult } from '../engine/desktop-engine';
 import type { SheetView } from '../engine/sheet-view';
 import { useApp } from '../state/app-store';
+import { AbilitiesCard } from './sheet/AbilitiesCard';
 import { InventoryCard } from './sheet/InventoryCard';
 import { ModesCard, SpellsCard } from './sheet/PlayCards';
 import { NotesView } from './notes/NotesView';
@@ -82,6 +83,7 @@ export function Sheet({
               </Card>
             )}
             {play !== undefined && result !== undefined && <ModesCard id={play.id} toggles={result.toggles} />}
+            {play !== undefined && result !== undefined && <AbilitiesCard id={play.id} result={result} />}
           </Stack>
         </Grid.Col>
         <Grid.Col span={{ base: 12, sm: 12, lg: 4 }}>

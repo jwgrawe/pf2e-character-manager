@@ -264,7 +264,7 @@ describe('app store', () => {
       await useApp.getState().saveCharacter(ezren);
       const file = JSON.parse((await fileText(library, ezren)) ?? '{}');
       expect(file.character.packs).toEqual(['our-campaign']);
-      expect(file.manager).toMatchObject({ schemaVersion: 1, profile: 'default' });
+      expect(file.manager).toMatchObject({ schemaVersion: 2, profile: 'default' });
 
       // A broken edit to a source file: the pack no longer loads, and the problem names file › entry › path.
       library.editHomebrewSource('our-campaign', 'feat.yaml', 'feats:\n  - name: Bad Feat\n    level: 1\n    rules:\n      - type: NotARule\n');

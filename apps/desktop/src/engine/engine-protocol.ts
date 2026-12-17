@@ -39,6 +39,7 @@ export type EngineMethod =
   | 'options'
   | 'detail'
   | 'spellbook'
+  | 'abilities'
   | 'shop';
 
 export type EngineCalls = {
