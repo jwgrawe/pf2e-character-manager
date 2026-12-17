@@ -19,7 +19,7 @@ A desktop Pathfinder 2e (Remastered) character builder and manager with homebrew
 - **Every derived number** carries a breakdown of its sources.
 - **No silent failure.** Unknown targets, unresolved references and unsupported effects are reported as validation issues, never ignored.
 - **Tests:**
-  - Vitest.
+  - `bun test` (the `bun:test` API; Vitest-compatible).
   - Golden characters with fully asserted numbers.
   - The homebrew test cases in [docs/homebrew-test-cases.md](docs/homebrew-test-cases.md) must stay green.
 - **Records:** record significant decisions as a new file in `docs/decisions/`.

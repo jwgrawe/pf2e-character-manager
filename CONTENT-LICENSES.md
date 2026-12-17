@@ -24,4 +24,4 @@ Each pack also records its source book and licence. The repository is private. B
 - [x] Upstream attributions (Paizo books; Foundry VTT pf2e system)
 - [ ] OGL 1.0a full text and Section 15 list. content/NOTICE.md links to the text and lists the books; the full text must be included before publishing.
 - [x] Paizo Community Use Policy notice (in content/NOTICE.md)
-- [ ] Notices shown in the app's About/Licences screen
+- [x] Notices shown in the app's About/Licences screen (full Community Use notice on the About and first-run screens; a summary in every footer)

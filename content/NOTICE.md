@@ -1,15 +1,21 @@
 # Notice: third-party content
 
-Pioneer's **code** is MIT-licensed (see [LICENSE](LICENSE)). Pathfinder
-**content** is not ours and is used under the terms below.
+PF2e Character Manager's **code** is MIT-licensed (see [LICENSE](../LICENSE)).
+Pathfinder **content** is not ours and is used under the terms below.
+
+> This notice was inherited from [Pioneer](https://github.com/DavidDudson/pioneer),
+> whose content packs this project vendors and maintains (see
+> [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)). Where the sections below
+> say "Pioneer", they describe how that upstream project produced the packs.
+> The same terms apply to PF2e Character Manager.
 
 ## Paizo Community Use Policy
 
-Pioneer uses trademarks and/or copyrights owned by Paizo Inc., used under
+PF2e Character Manager uses trademarks and/or copyrights owned by Paizo Inc., used under
 Paizo's Community Use Policy
 ([paizo.com/licenses/communityuse](https://paizo.com/licenses/communityuse)).
 We are expressly prohibited from charging you to use or access this content.
-Pioneer is not published, endorsed, or specifically approved by Paizo. For
+PF2e Character Manager is not published, endorsed, or specifically approved by Paizo. For
 more information about Paizo Inc. and Paizo products, visit
 [paizo.com](https://paizo.com).
 
