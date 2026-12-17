@@ -2,6 +2,8 @@
 
 Real homebrew from the owner's current campaign. The engine and the homebrew editor must express each of these, and each becomes an automated test once the engine exists. The exact names and numbers below are placeholders where the owner has not supplied them.
 
+The cases are written as homebrew sources in [`content/homebrew-examples/our-campaign/`](../content/homebrew-examples/our-campaign/) ([format](homebrew-format.md)). They are tested end to end in `packages/interop/homebrew/src/homebrew-test-cases.test.ts`.
+
 ## HB-1: Ancestry feat granting a spell as a cantrip
 
 - An ancestry feat lets the character cast a specific existing spell **as a cantrip**.
