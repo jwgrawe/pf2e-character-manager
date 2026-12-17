@@ -59,7 +59,7 @@ describe('alternate ancestry boosts', () => {
   test('are off unless taken: the ancestry gives its own boosts and flaws', () => {
     expect(usesAlternateBoosts(dwarf())).toBe(false);
     expect(ancestrySlots(dwarf()).map(({ key }) => key)).toEqual(['boost:1:ancestry:2']);
-    expect(attributeModifiers(dwarf(), BOOST_FIXTURES).toWire().cha).toBe(-1);
+    expect(Number(attributeModifiers(dwarf(), BOOST_FIXTURES).toWire().cha)).toBe(-1);
   });
 
   test('give two free boosts in place of the ancestry’s, each offering every attribute', () => {
@@ -74,7 +74,8 @@ describe('alternate ancestry boosts', () => {
 
   test('take away the ancestry’s flaw and fixed boosts; the two picks count instead', () => {
     const before = attributeModifiers(dwarf(), BOOST_FIXTURES).toWire();
-    const after = attributeModifiers(
+    // Plain numbers: the expected values are sums, not branded modifiers.
+    const after: Readonly<Record<string, number>> = attributeModifiers(
       dwarf({ ...ALTERNATE, 'boost:1:ancestry:0': 'str', 'boost:1:ancestry:1': 'cha' }),
       BOOST_FIXTURES,
     ).toWire();
