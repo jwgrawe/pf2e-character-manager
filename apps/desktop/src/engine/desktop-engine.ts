@@ -79,6 +79,8 @@ import {
 import type { ImportedText } from './character-extras';
 import { adjustmentTargets, adjustmentViews, ADJUSTMENT_TYPES } from './adjustments';
 import type { AdjustmentInput, AdjustmentTarget, AdjustmentView } from './adjustments';
+import { buildCompanionViews } from './companions-view';
+import type { BuildCompanionView } from './companions-view';
 import { BundledContent } from './content-loader';
 import type { BundleFetcher, ContentIssue, LoadTiming } from './content-loader';
 import { CORE_RULES_PACK } from './content-index';
@@ -210,6 +212,8 @@ export interface SheetResult {
   readonly hitPoints: { readonly current: number | undefined; readonly max: number | undefined; readonly temp: number };
   readonly inventory: InventoryView;
   readonly toggles: ReadonlyArray<ToggleView>;
+  /** The companions the build gives (a summoner's eidolon), apart from the player's own companion entries. */
+  readonly companions: ReadonlyArray<BuildCompanionView>;
   readonly spells: ReadonlyArray<SpellListView>;
   /** The "at the table" view: Hit Points, conditions, slots, points, uses. */
   readonly play: PlayView;
@@ -1454,6 +1458,7 @@ export class DesktopEngine {
       },
       inventory: inventoryView(document, registry, { strength, homebrewPacks }),
       toggles: toggleViews(document, itemContent(registry), slots),
+      companions: buildCompanionViews(document, slots),
       spells: spellListViews(document, registry, slots),
       play,
       log: this.#logView(id),

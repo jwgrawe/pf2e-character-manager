@@ -159,6 +159,17 @@ describe('prerequisite matcher', () => {
   });
 
   test.each([
+    ['Strength or Dexterity +2', [{ or: [{ gte: ['attribute:str:mod', 2] }, { gte: ['attribute:dex:mod', 2] }] }]],
+    ['Strength, Dexterity, or Constitution +3', [{ or: [{ gte: ['attribute:str:mod', 3] }, { gte: ['attribute:dex:mod', 3] }, { gte: ['attribute:con:mod', 3] }] }]],
+  ])('reads attributes that share one modifier as an or: "%s"', (words, expected) => {
+    expect(read(words)).toStrictEqual(predicate(expected));
+  });
+
+  test('does not read a non-attribute before a shared modifier', () => {
+    expect(read('Strength or Luck +2')).toBeUndefined();
+  });
+
+  test.each([
     ['Spellstrike', [{ or: ['feature:spellstrike', 'feat:spellstriker'] }]],
     ['ruffian racket', ['feature:ruffian']],
     ['Ruffian Racket or Thief Racket', [{ or: ['feature:ruffian', 'feature:thief'] }]],

@@ -96,7 +96,10 @@ export function AbilitiesCard({ id, result, run, bare = false }: { readonly id: 
   }, [id, result]);
 
   const stats = new Map<string, StatView>([result.view.perception, ...result.view.skills].map((stat) => [stat.key, stat]));
-  const companions = result.extras.customEntries.filter((entry) => entry.kind === 'companion' || entry.kind === 'familiar');
+  const companions = [
+    ...result.companions,
+    ...result.extras.customEntries.filter((entry) => entry.kind === 'companion' || entry.kind === 'familiar'),
+  ];
   const listed = (abilities ?? []).filter(
     (ability) => (everyone || ability.origin === 'granted' || ability.origin === 'item') && (filter === 'all' || ability.modes.includes(filter)),
   );

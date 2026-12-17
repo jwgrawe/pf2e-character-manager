@@ -1173,7 +1173,50 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 1,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 2,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 3,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ePKe13FzKWaQqLo6"
     },
@@ -6765,6 +6808,48 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 4,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 5,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 6,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10385,6 +10470,34 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 7,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": 8,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13298,6 +13411,50 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "psychic-attribute",
+        "choices": [
+          {
+            "value": "int",
+            "label": "Intelligence"
+          },
+          {
+            "value": "cha",
+            "label": "Charisma"
+          }
+        ],
+        "prompt": "Select the attribute you qualified with.",
+        "rollOption": "psychic-dedication-attribute"
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "psychic",
+        "tradition": "occult",
+        "attribute": "int",
+        "preparation": "spontaneous",
+        "predicate": {
+          "nodes": ["psychic-dedication-attribute:int"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "psychic",
+        "tradition": "occult",
+        "attribute": "cha",
+        "preparation": "spontaneous",
+        "predicate": {
+          "nodes": ["psychic-dedication-attribute:cha"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "psychic",
+        "rank": "cantrip",
+        "value": 1
       }
     ],
     "externalIds": {

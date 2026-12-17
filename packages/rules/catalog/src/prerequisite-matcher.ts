@@ -57,6 +57,9 @@ const SKILL_SELECTOR = /^skill:[a-z]+$/u;
 const LORE_SELECTOR = 'skill:lore';
 const ATTRIBUTE_CLAUSE = /^(?<attribute>[a-z]+) \+(?<modifier>\d)$/u;
 
+/** Attributes that share one modifier, "Strength or Dexterity +2". */
+const SHARED_ATTRIBUTE_CLAUSE = /^(?<attributes>[a-z][a-z, ]*[a-z]) \+(?<modifier>\d)$/u;
+
 /** A legacy attribute score, "Dexterity 14": the modifier it gives, (14 − 10) / 2 = +2. */
 const SCORE_CLAUSE = /^(?<attribute>[a-z]+) (?<score>1\d|2\d)$/u;
 const SCORE_BASE = 10;
@@ -188,16 +191,33 @@ function attributeModifier(clause: string): { readonly word: string | undefined;
   };
 }
 
-/** "Strength +2": `{ "gte": ["attribute:str:mod", 2] }`, as Foundry writes it; a legacy "Strength 14" the same. */
+/** `{ "gte": ["attribute:str:mod", 2] }` for "Strength" and "2"; none for a word that isn't an attribute. */
+function attributeStatement(word: string, modifier: string): PredicateStatement | undefined {
+  const attribute = ATTRIBUTE_WORDS.get(word);
+
+  return attribute === undefined
+    ? undefined
+    : { gte: [RollOption.parse(`attribute:${attribute}:mod`), PredicateNumber.parse(Number(modifier))] };
+}
+
+/**
+ * "Strength +2": `{ "gte": ["attribute:str:mod", 2] }`, as Foundry writes it; a legacy "Strength 14" the same.
+ * "Strength or Dexterity +2" shares the modifier: an `or` of the two.
+ */
 function attributeClause(clause: string): ReadonlyArray<PredicateStatement> | undefined {
   const { word, modifier } = attributeModifier(clause);
-  const attribute = word === undefined ? undefined : ATTRIBUTE_WORDS.get(word);
+  const single = word === undefined || modifier === undefined ? undefined : attributeStatement(word, modifier);
 
-  if (attribute === undefined || modifier === undefined) {
-    return undefined;
+  if (single !== undefined) {
+    return [single];
   }
 
-  return [{ gte: [RollOption.parse(`attribute:${attribute}:mod`), PredicateNumber.parse(Number(modifier))] }];
+  const shared = SHARED_ATTRIBUTE_CLAUSE.exec(clause)?.groups;
+  const sharedModifier = shared?.['modifier'];
+
+  return shared?.['attributes'] === undefined || sharedModifier === undefined
+    ? undefined
+    : combined(shared['attributes'], (each) => attributeStatement(each, sharedModifier));
 }
 
 /** "8th level": `{ "gte": ["self:level", 8] }`. */
