@@ -1,11 +1,12 @@
 /**
- * Feats and class features whose rules the Foundry import left in its backlog, now written by hand (engine backlog E8,
+ * Feats, class features and a background whose rules the Foundry import left in its backlog, now written by hand (engine backlog E8,
  * E9, E10 and E16), each checked by its numbers on a built character:
  * - E16 Sneak Attack: 1d6 precision on an agile, finesse or ranged Strike against an off-guard target, 2d6 at 5th
  *   level, 3d6 at 11th and 4d6 at 17th; Sneak Attacker gives a non-rogue 1d4, 1d6 from 6th level.
  * - E8 Powerful Fist: the monk's fist deals 1d6.
  * - E9 Untrained Improvisation: untrained skills add the level − 2, the level − 1 from 5th, the full level from 7th.
  * - E10 Ancestral Longevity: one skill the character picks is trained.
+ * - E11 Scout: the background trains a Lore of the terrain picked (Forest Lore, Cavern Lore).
  */
 import { deriveStrikes } from '@pioneer/rules/engine';
 import { Selector } from '@pioneer/rules/sdk';
@@ -161,5 +162,28 @@ describe('E10: Ancestral Longevity', () => {
     expect(build.invalid).toEqual([]);
     // Trained at 1st level: level + 2 over untrained.
     expect((goldenSheet(registry, build).skills['occultism'] ?? 0) - (goldenSheet(registry, elf([])).skills['occultism'] ?? 0)).toBe(3);
+  });
+});
+
+describe('E11: Scout terrain Lore', () => {
+  test.each([['lore:forest'], ['lore:cavern']])('the scout picks %s and is trained in it', (lore) => {
+    const build = human(1, 'class:rogue', [{ slot: /Scout/u, value: lore }]);
+    const scout = buildGolden(registry, {
+      name: 'Test',
+      level: 1,
+      ancestry: 'ancestry:human',
+      picks: [
+        { slot: 'heritage', value: 'heritage:versatile-human' },
+        { slot: 'background', value: 'background:scout' },
+        { slot: 'class', value: 'class:rogue' },
+        { slot: /Scout/u, value: lore },
+      ],
+    });
+
+    expect(build.unused.map(({ value }) => value)).toContain(lore);
+    expect(scout.unused).toEqual([]);
+    // Trained at 1st level (+3) and Int +0.
+    expect(goldenSheet(registry, scout).skills[lore]).toBe(3);
+    expect(goldenSheet(registry, scout).skills['survival']).toBe(3);
   });
 });

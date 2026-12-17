@@ -6,7 +6,7 @@
  */
 import { ChoiceValue } from '@pioneer/rules/rule-elements';
 import type { ContentRegistry } from '@pioneer/rules/rule-elements';
-import { AncestryId, ContentId } from '@pioneer/rules/sdk';
+import { AncestryId, ContentId, LoreChoice } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
@@ -86,7 +86,7 @@ function slotMatches(pick: GoldenPick, slot: CharacterSlot): boolean {
   return typeof pick.slot === 'string' ? pick.slot === slot.key : pick.slot.test(`${slot.key} ${nameOf(slot)}`);
 }
 
-/** The names a candidate answers to: its value, its entry's slug and name, its skill's selector and name. */
+/** The names a candidate answers to: its value, its entry's slug and name, its skill's selector and name, a Lore topic's selector. */
 function candidateNames(candidate: ChoiceValue, content: SlotContent): ReadonlyArray<string> {
   const names = [String(candidate)];
   const id = ContentId.safeParse(candidate);
@@ -103,6 +103,11 @@ function candidateNames(candidate: ChoiceValue, content: SlotContent): ReadonlyA
 
   if (skill !== undefined) {
     names.push(String(skill.selector), String(skill.name));
+  }
+
+  // A Lore a choice names by topic (`lore:forest`, the scout's terrain) answers to its skill's selector too.
+  if (LoreChoice.safeParse(candidate).success) {
+    names.push(`skill:${String(candidate)}`);
   }
 
   const language = content.languages.language(candidate);

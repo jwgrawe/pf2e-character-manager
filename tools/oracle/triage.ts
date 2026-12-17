@@ -31,10 +31,6 @@ export const TRIAGE: Readonly<Record<string, Triage>> = {
     verdict: Verdict.Model,
     why: 'A druid is trained in 2 + Intelligence more skills; with Intelligence -1 that is 1 (Player Core states no floor), OCF floors the Intelligence term at 0 and gives 2.',
   },
-  'ocf-examples/orc-bramble/skill:lore:forest': {
-    verdict: Verdict.Ours,
-    why: "Player Core's Scout trains a Lore for one terrain; our scout background has no such choice (Foundry carries none), so Forest Lore cannot be picked. Backlog.",
-  },
   'ocf-examples/orc-ines/strike:dagger:damage': {
     verdict: Verdict.Ocf,
     why: "OCF adds the swashbuckler's Precise Strike (+2 precision) to every agile or finesse melee Strike; Player Core 2 gives it only while she has panache, which our Strike leaves to the panache toggle.",
