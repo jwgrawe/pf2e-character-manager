@@ -46,6 +46,8 @@ export interface GoldenSpec {
   readonly ancestry: string;
   readonly picks: ReadonlyArray<GoldenPick>;
   readonly items?: ReadonlyArray<GoldenItem>;
+  /** Offer legacy (pre-Remaster) content in the slots, as an import of a legacy build does. Off by default. */
+  readonly legacyContent?: boolean;
 }
 
 export interface GoldenBuild {
@@ -167,7 +169,7 @@ function inventoryOf(registry: ContentRegistry, items: ReadonlyArray<GoldenItem>
 
 /** The character `spec` describes, built over `registry`, and whatever of the spec could not be placed. */
 export function buildGolden(registry: ContentRegistry, spec: GoldenSpec): GoldenBuild {
-  const content = slotContent(registry);
+  const content = slotContent(registry, [], spec.legacyContent === true);
   const ancestry = registry
     .ancestries()
     .find((each) => String(each.definition.slug) === spec.ancestry || String(each.definition.name) === spec.ancestry);
