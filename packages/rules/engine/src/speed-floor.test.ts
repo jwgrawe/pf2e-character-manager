@@ -1,5 +1,7 @@
+import { FormulaValue } from '@pioneer/rules/formula';
 import { describe, expect, test } from 'bun:test';
 
+import { SpeedFloorKind } from './speed-floor';
 import { change, flatModifier, inPlay } from './testing';
 import { totalOf, valued } from './testing/battle-form-fixtures';
 
@@ -13,8 +15,8 @@ describe('E15: Speeds within the Speed rules', () => {
   test('a Speed the character lacks (base 0) stays 0 under a penalty to every Speed, not -5', () => {
     const fly = valued([penalty(5)], FLY);
 
-    expect(fly.total).toBe(0);
-    expect(fly.speedFloor).toEqual({ kind: 'none', was: -5 });
+    expect(Number(fly.total)).toBe(0);
+    expect(fly.speedFloor).toEqual({ kind: SpeedFloorKind.None, was: FormulaValue.parse(-5) });
   });
 
   test('nor does a bonus to every Speed give it one', () => {
@@ -25,8 +27,8 @@ describe('E15: Speeds within the Speed rules', () => {
     expect(totalOf([penalty(10)], LAND)).toBe(15);
 
     const land = valued([penalty(25)], LAND);
-    expect(land.total).toBe(5);
-    expect(land.speedFloor).toEqual({ kind: 'least', was: 0 });
+    expect(Number(land.total)).toBe(5);
+    expect(land.speedFloor).toEqual({ kind: SpeedFloorKind.Least, was: FormulaValue.parse(0) });
   });
 
   test('a fly Speed something gives takes the penalty like any other', () => {

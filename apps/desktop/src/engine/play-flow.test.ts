@@ -129,9 +129,12 @@ beforeAll(async () => {
   const school = (await engine.build(id)).slots.find((each) => each.label === 'Arcane School');
   await pick(school?.key ?? '', 'School of Battle Magic');
 
-  for (const group of ['class', 'background', 'attributes', 'skills']) {
+  for (const group of ['class', 'background', 'attributes']) {
     await fillOpen(group, ['Dexterity', 'Intelligence', 'Constitution', 'Wisdom']);
   }
+
+  // Skills other than Deception, which the slime's Mirror Skin trains while it is in that mode.
+  await fillOpen('skills', ['Crafting', 'Society', 'Occultism', 'Medicine', 'Nature', 'Religion', 'Diplomacy', 'Stealth']);
 
   const ancestryFeat = (await engine.build(id)).slots.find((each) => each.label === 'Gnome feat' && each.level === 1);
   await pick(ancestryFeat?.key ?? '', 'Glimmer of Dread');
