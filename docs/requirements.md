@@ -25,6 +25,10 @@ Requirements and decisions agreed with the project owner, December 2026. Where a
 
 ## Should have
 
+- **Campaign profiles.** Enabled books and homebrew packs, rarity overrides and hidden content, variant packs (extra feat slots or grants), patch packs that modify official content, and a list of active house rules. Driven by the owner's Vendrith setting; see [campaign-vendrith.md](campaign-vendrith.md).
+- **Homebrew that extends existing choices.** For example a new Magus hybrid study or a deity option, and patches to official entries.
+- **Extra tracked resources in play state.** For example Stamina, or per-day item uses.
+
 - Pre-Remaster ("legacy") content as an optional module, enabled per character, if it is not a large effort.
 - Golarion deities, animal companions and familiars, if not a large effort.
 - macOS and Linux builds where cheap.
