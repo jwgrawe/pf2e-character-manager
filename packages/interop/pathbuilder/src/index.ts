@@ -105,6 +105,8 @@ export { DERIVED_TOTAL_STATISTICS } from './derived-totals';
 
 export { documentFocus, type FocusPlacement, placeFocus } from './focus-placement';
 
+export { placeSpecials, type SpecialPlacement } from './special-placement';
+
 export type { ImportedCaster, ImportedSpellRank } from './read-spells';
 
 export {

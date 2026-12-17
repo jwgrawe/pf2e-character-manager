@@ -1,6 +1,8 @@
 import {
   BACKGROUND_SLOT,
   CLASS_SLOT,
+  characterSlots,
+  DEITY_SLOT,
   dedicationWait,
   dedicationWaits,
   featContent,
@@ -18,6 +20,7 @@ import {
   placeFeats,
   placeFlaws,
   placeFocus,
+  placeSpecials,
   placeLanguages,
   placeSkillPotency,
   placeSkills,
@@ -118,8 +121,8 @@ export function freeArchetypeVariant(
 }
 
 /**
- * The background and class an export names, in their slots, when each matches loaded content: its second class too
- * when the character has a slot for one.
+ * The background, class and deity an export names, in their slots, when each matches loaded content: its second class
+ * too when the character has a slot for one. The deity's domains and font are what a cleric's choices read.
  */
 function rootChoices(value: PathbuilderImport, { lookup, slots }: ImportContent): BoostChoices {
   const [first, second] = value.identity.classes;
@@ -128,6 +131,7 @@ function rootChoices(value: PathbuilderImport, { lookup, slots }: ImportContent)
     [BACKGROUND_SLOT, ImportKind.Background, value.identity.background],
     [CLASS_SLOT, ImportKind.Class, first],
     [SECOND_CLASS_SLOT, ImportKind.Class, hasSecondClass(slots.rootSlots) ? second : undefined],
+    [DEITY_SLOT, ImportKind.Deity, namesOf(value, ImportKind.Deity)[0]],
   ];
 
   return Object.fromEntries(
@@ -253,13 +257,18 @@ function slotFills(value: PathbuilderImport, content: ImportContent, { create, c
   const withSkills = { ...withApparitions, ...skills.choices };
   const languages = placeLanguages(create(withSkills).document, content, value.names);
   const withLanguages = { ...withSkills, ...languages.choices };
-  const focus = placeFocus(create(withLanguages).document, content, value);
-  const withFocus = { ...withLanguages, ...focus.choices };
+  const specials = placeSpecials(create(withLanguages).document, content, features);
+  const withSpecials = { ...withLanguages, ...specials.choices };
+  const focus = placeFocus(create(withSpecials).document, content, value);
+  const withFocus = { ...withSpecials, ...focus.choices };
   const spells = placeSpells(create(withFocus).document, content, value.casters);
   const gaps = [...spells.gaps, ...focus.gaps];
+  const { [DEITY_SLOT]: deity, ...withoutDeity } = { ...withFocus, ...spells.choices };
+  // The deity sits in its slot only when the character has one (a cleric's, a champion's); kept beside the build always.
+  const needsDeity = characterSlots(create(built).document, content.slots).some((slot) => slot.key === DEITY_SLOT);
 
   return {
-    choices: { ...withFocus, ...spells.choices },
+    choices: needsDeity && deity !== undefined ? { ...withoutDeity, [DEITY_SLOT]: deity } : withoutDeity,
     unplaced: {
       ...keptPicks(
         {

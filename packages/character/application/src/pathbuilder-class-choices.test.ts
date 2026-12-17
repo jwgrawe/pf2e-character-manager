@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { characterStatisticInputs, characterStatistics, slotContent } from '@pioneer/character/domain';
+import { characterStatisticInputs, characterStatistics, DEITY_SLOT, slotContent } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
 import { documentFocus } from '@pioneer/interop/pathbuilder';
 import type { PathbuilderFileJson } from '@pioneer/interop/pathbuilder';
@@ -206,5 +206,44 @@ describe('a Pathbuilder storm druid', () => {
 
     expect(spells).toEqual([TEMPEST_SURGE]);
     expect(Number(focus.pool)).toBe(1);
+  });
+});
+
+/** Player Core with Divine Mysteries, whose deities (Sarenrae among them) a cleric's choices read. */
+const withDeities = new ContentRegistry();
+
+await Promise.all(
+  contentCatalog
+    .filter((loader) => ['core-rules', 'player-core', 'divine-mysteries'].includes(String(loader.id)))
+    .map(async (loader) => withDeities.load(loader)),
+);
+
+/** The level 1 cloistered cleric of Sarenrae, her domain, font and sanctification among the specials (E13). */
+const SUN_CLERIC = {
+  ...CLOISTERED,
+  build: {
+    ...CLOISTERED.build,
+    level: 1,
+    abilities: {
+      ...CLOISTERED.build.abilities,
+      breakdown: { ...CLOISTERED.build.abilities.breakdown, mapLevelledBoosts: { '1': ['Wis', 'Dex', 'Con', 'Cha'] } },
+    },
+    specials: ['Deity', 'Healing Font', 'Cleric Spellcasting', 'Cloistered Cleric', 'Domain: Sun', 'Anathema', 'Holy'],
+    feats: [['Domain Initiate', null, 'Awarded Feat', 1]],
+  },
+};
+
+describe('a Pathbuilder cleric of Sarenrae (E13)', () => {
+  test('worships her, and the specials answer the domain, the font and the sanctification', async () => {
+    const document = await importedDocument(SUN_CLERIC, withDeities);
+    const slots = slotContent(withDeities);
+    const picks = Object.values(document.build.choices).map(String);
+
+    // Divine Mysteries' Sarenrae.
+    expect(String(document.build.choices[DEITY_SLOT])).toBe('a00eceeb-c27a-5190-acc6-0c78bd7ac66c');
+    expect(picks).toEqual(expect.arrayContaining(['sun', 'heal', 'holy']));
+    // Sarenrae's domains include Healing, which "Healing Font" doesn't answer: that special is the Divine Font's.
+    // The Sun domain's initial spell: one focus spell, one Focus Point.
+    expect(Number(documentFocus(document, slots).pool)).toBe(1);
   });
 });

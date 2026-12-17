@@ -260,6 +260,16 @@ function lacking(
   );
 }
 
+/** Pathbuilder's "Domain: Sun" special names the domain a cleric's choice answers with: Sun. */
+const DOMAIN_SPECIAL = /^domain:\s*(.+)$/iu;
+
+/** The names an exported name answers a choice with, folded: itself, and the domain a "Domain: X" special names. */
+function exportedNames(name: string): Array<string> {
+  const domain = DOMAIN_SPECIAL.exec(name)?.[1];
+
+  return domain === undefined ? [foldName(name)] : [foldName(name), foldName(domain)];
+}
+
 /**
  * Pathbuilder's focus spells and focus cantrips on the character (ADR-0050). They come from the features that grant them,
  * so nothing is placed in a slot; what can be set is a feature's own choice (a mystery, a devotion spell, a domain),
@@ -274,7 +284,7 @@ export function placeFocus(
   value: PathbuilderImport,
 ): FocusPlacement {
   const wanted = listed(value, content);
-  const exported = new Set(value.names.map((each) => foldName(each.name)));
+  const exported = new Set(value.names.flatMap((each) => exportedNames(each.name)));
   const placed = pickChoices({ document, choices: {}, passes: wanted.length, exported }, content, wanted);
 
   return { choices: placed.choices, gaps: lacking(placed.document, content, wanted) };
