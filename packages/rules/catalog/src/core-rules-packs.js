@@ -56,6 +56,7 @@ function laterVocabulary() {
     import('@pioneer/content/packs/core-rules/imported/guns-and-gears/statistic.json'),
     import('@pioneer/content/packs/core-rules/imported/guns-and-gears/trait.json'),
     import('@pioneer/content/packs/core-rules/imported/howl-of-the-wild/language.json'),
+    import('@pioneer/content/packs/core-rules/imported/howl-of-the-wild/statistic.json'),
     import('@pioneer/content/packs/core-rules/imported/howl-of-the-wild/trait.json'),
     import('@pioneer/content/packs/core-rules/imported/gm-core/trait.json'),
     import('@pioneer/content/packs/core-rules/imported/monster-core/language.json'),
