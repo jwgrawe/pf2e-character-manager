@@ -1,13 +1,32 @@
 /**
- * App state (Zustand). Routing lives here too, as a typed `Route`: adding the creation and level-up wizards later is
- * a new route variant plus a page, without touching the rest.
+ * App state (Zustand). Routing lives here too, as a typed `Route`.
+ *
+ * Characters live in the engine worker (an in-memory repository); the library folder holds their files. Every edit
+ * goes to the engine first, which refuses what the rules don't allow; the store then writes the file:
+ *
+ * - **sheet edits** (inventory, item modes) are saved at once;
+ * - **build edits** (the level-up page) mark the character as having unsaved changes until Save, or Discard puts the
+ *   saved file back;
+ * - the **creation wizard** works on a draft that is only written when the wizard finishes.
+ *
+ * Play state that the next phase tracks live (Hit Points, conditions, slots) is already part of the character file and
+ * the engine's play service; the store keeps no copy of it.
  */
+import type { CharacterPatch, PlayCommand } from '@pioneer/character/domain';
 import { create } from 'zustand';
 
 import type { BundleIndex } from '../engine/content-index';
 import type { ContentIssue } from '../engine/content-loader';
-import type { CharacterSummary, GenerateRequest, SheetResult } from '../engine/desktop-engine';
+import type {
+  BuildView,
+  CharacterSummary,
+  EditResult,
+  EmbeddedPackOffer,
+  GenerateRequest,
+  SheetResult,
+} from '../engine/desktop-engine';
 import type { EngineClient } from '../engine/engine-client';
+import type { HomebrewPackStatus, HomebrewSourceText } from '../engine/homebrew-sources';
 import { characterFileName } from '../storage/storage-adapter';
 import type { Library, StorageAdapter } from '../storage/storage-adapter';
 import { DEFAULT_SETTINGS, readSettings, writeSettings } from './library-settings';
@@ -16,9 +35,13 @@ import type { LibrarySettings } from './library-settings';
 export type Route =
   | { readonly name: 'characters' }
   | { readonly name: 'sheet'; readonly id: string }
+  /** The creation wizard, on a draft character not yet in the library. */
+  | { readonly name: 'create'; readonly id: string }
+  /** Level-up and build editing of a library character. */
+  | { readonly name: 'build'; readonly id: string }
+  | { readonly name: 'homebrew' }
   | { readonly name: 'settings' }
   | { readonly name: 'about' };
-// Planned: { name: 'create' } (creation wizard), { name: 'level-up'; id } — see docs/desktop.md.
 
 export type Phase = 'starting' | 'no-library' | 'opening' | 'ready' | 'failed';
 
@@ -53,6 +76,18 @@ export interface SheetState {
   readonly requestedAt: number;
 }
 
+export interface BuildState {
+  readonly status: 'loading' | 'ready' | 'failed';
+  readonly view?: BuildView;
+  readonly error?: string;
+}
+
+/** The sample homebrew the app ships (the owner's campaign examples), as `scripts/bundle-content.ts` writes it. */
+export interface SampleHomebrew {
+  readonly directory: string;
+  readonly files: ReadonlyArray<HomebrewSourceText>;
+}
+
 interface AppState {
   readonly phase: Phase;
   readonly storageKind: string;
@@ -62,10 +97,17 @@ interface AppState {
   readonly settings: LibrarySettings;
   readonly index: BundleIndex | undefined;
   readonly characters: ReadonlyArray<LibraryCharacter>;
+  /** Every homebrew pack in the library's `homebrew/` folder, loaded or not, with its problems. */
+  readonly homebrew: ReadonlyArray<HomebrewPackStatus>;
   /** Problems with library files and content; shown, never swallowed. */
   readonly issues: ReadonlyArray<Issue>;
   readonly route: Route;
   readonly sheets: Readonly<Record<string, SheetState>>;
+  readonly builds: Readonly<Record<string, BuildState>>;
+  /** The creation wizard's draft, before it is saved. */
+  readonly draft: CharacterSummary | undefined;
+  /** Characters with build edits not yet saved. */
+  readonly unsaved: Readonly<Record<string, boolean>>;
   readonly metrics: Metrics;
   readonly busy: string | undefined;
   readonly fatal: string | undefined;
@@ -76,12 +118,46 @@ interface AppState {
   navigate(route: Route): void;
   openSheet(id: string): void;
   createCharacter(request: GenerateRequest): Promise<string>;
-  importCharacter(text: string): Promise<{ id: string; warnings: ReadonlyArray<string> }>;
+  importCharacter(text: string): Promise<{ id: string; warnings: ReadonlyArray<string>; embedded: ReadonlyArray<EmbeddedPackOffer> }>;
   saveBooks(books: ReadonlyArray<string>): Promise<void>;
   markSheetPainted(id: string): void;
+
+  /** Starts the creation wizard on a new draft. */
+  startWizard(): Promise<void>;
+  /** Saves the draft into the library and opens its sheet. */
+  finishWizard(): Promise<void>;
+  /** Drops the draft. */
+  cancelWizard(): Promise<void>;
+  /** Opens the level-up / build page of a library character. */
+  openBuild(id: string): void;
+
+  /** One edit through the engine. `save`: write the file at once (sheet edits); otherwise it is unsaved (build edits). */
+  edit(id: string, patch: CharacterPatch, options?: { readonly save?: boolean }): Promise<EditResult>;
+  /** One play edit (an item's mode), saved at once. */
+  playEdit(id: string, command: PlayCommand): Promise<EditResult>;
+  /** The homebrew packs a character uses. */
+  setCharacterHomebrew(id: string, packs: ReadonlyArray<string>): Promise<EditResult>;
+  /** Writes a character's unsaved build edits. */
+  saveCharacter(id: string): Promise<void>;
+  /** Drops a character's unsaved build edits: the saved file is read back. */
+  revertCharacter(id: string): Promise<void>;
+  renameCharacter(id: string, name: string): Promise<void>;
+  duplicateCharacter(id: string): Promise<string>;
+  deleteCharacter(id: string): Promise<void>;
+
+  /** Reads the library's homebrew folder again and reloads it; open sheets and builds are worked out again. */
+  reloadHomebrew(): Promise<void>;
+  /** Writes the shipped sample homebrew into `homebrew/` and reloads. */
+  importSampleHomebrew(sample?: SampleHomebrew): Promise<void>;
+  /** Writes a homebrew pack carried by an imported character file into `homebrew/` and reloads. */
+  saveEmbeddedHomebrew(offer: EmbeddedPackOffer): Promise<void>;
+
+  loadSheet(id: string): Promise<void>;
+  loadBuild(id: string): Promise<void>;
 }
 
 const LAST_CHARACTER_KEY = 'pf2e-cm.last-character';
+export const SAMPLE_HOMEBREW_FILE = 'samples/our-campaign.json';
 
 let storage: StorageAdapter | undefined;
 let engine: EngineClient | undefined;
@@ -114,13 +190,68 @@ function lastOpened(): string | undefined {
   }
 }
 
+/** Fetches the sample homebrew shipped with the app (under the content bundles). */
+async function fetchSample(): Promise<SampleHomebrew> {
+  const base = typeof import.meta.env === 'undefined' ? '/' : import.meta.env.BASE_URL;
+  const response = await fetch(`${base}content/${SAMPLE_HOMEBREW_FILE}`);
+
+  if (!response.ok) {
+    throw new Error(`The sample homebrew is missing from this build (HTTP ${response.status})`);
+  }
+
+  return (await response.json()) as SampleHomebrew;
+}
+
 export const useApp = create<AppState>()((set, get) => {
   const contentIssues = (issues: ReadonlyArray<ContentIssue>): Array<Issue> =>
     issues.map((issue) => ({ source: issue.source, message: issue.message }));
 
+  /** The last saved text of each library character, for Discard. */
+  const savedText = new Map<string, string>();
+  /** Edits run one at a time: each reads the version the one before wrote. */
+  let queue: Promise<unknown> = Promise.resolve();
+
+  function serial<T>(task: () => Promise<T>): Promise<T> {
+    const next = queue.then(task, task);
+    queue = next.catch(() => undefined);
+
+    return next;
+  }
+
+  function requireLibrary(): Library {
+    const { library } = get();
+
+    if (library === undefined) {
+      throw new Error('No library is open');
+    }
+
+    return library;
+  }
+
+  function fileOf(id: string): string | undefined {
+    return get().characters.find((character) => character.summary.id === id)?.fileName;
+  }
+
+  function updateSummary(summary: CharacterSummary): void {
+    set((state) => ({
+      characters: state.characters.map((character) => (character.summary.id === summary.id ? { ...character, summary } : character)),
+      draft: state.draft?.id === summary.id ? summary : state.draft,
+    }));
+  }
+
+  /** Reads the library's homebrew and hands it to the engine with the enabled books. */
+  async function configure(library: Library, settings: LibrarySettings): Promise<{ issues: Array<Issue>; index: BundleIndex }> {
+    const homebrew = await library.listHomebrew();
+    const configured = await deps().engine.call('configure', { books: settings.books, homebrew });
+    set({ homebrew: configured.homebrew });
+
+    return { issues: contentIssues(configured.issues), index: configured.index };
+  }
+
   /** Reads the library: settings, homebrew and characters, then the engine loads what they need. */
   async function open(library: Library): Promise<void> {
-    set({ phase: 'opening', library, libraryProblem: undefined, characters: [], sheets: {}, issues: [] });
+    set({ phase: 'opening', library, libraryProblem: undefined, characters: [], sheets: {}, builds: {}, issues: [], unsaved: {}, draft: undefined });
+    savedText.clear();
     const issues: Array<Issue> = [];
 
     try {
@@ -132,13 +263,19 @@ export const useApp = create<AppState>()((set, get) => {
         issues.push({ source: 'library.json', message: `${describe(error)} — using the default books` });
       }
 
-      const [homebrew, files] = await Promise.all([library.listHomebrew(), library.listCharacters()]);
-      const { engine: client } = deps();
-      const configured = await client.call('configure', { books: settings.books, homebrew });
-      issues.push(...contentIssues(configured.issues));
-
-      const hydrated = await client.call('hydrate', files);
+      const configured = await configure(library, settings);
+      issues.push(...configured.issues);
+      const files = await library.listCharacters();
+      const hydrated = await deps().engine.call('hydrate', files);
       issues.push(...hydrated.issues.map((issue) => ({ source: `characters/${issue.fileName}`, message: issue.message })));
+
+      for (const { fileName, summary } of hydrated.characters) {
+        const text = files.find((file) => file.fileName === fileName)?.text;
+
+        if (text !== undefined) {
+          savedText.set(summary.id, text);
+        }
+      }
 
       set({
         phase: 'ready',
@@ -160,35 +297,65 @@ export const useApp = create<AppState>()((set, get) => {
     }
   }
 
-  async function loadSheet(id: string): Promise<void> {
-    const requestedAt = performance.now();
-    set((state) => ({ sheets: { ...state.sheets, [id]: { status: 'loading', requestedAt } } }));
-
-    try {
-      const result = await deps().engine.call('sheet', id);
-      set((state) => ({ sheets: { ...state.sheets, [id]: { status: 'ready', result, requestedAt } } }));
-    } catch (error) {
-      set((state) => ({ sheets: { ...state.sheets, [id]: { status: 'failed', error: describe(error), requestedAt } } }));
-    }
-  }
-
   function takenNames(): Set<string> {
     return new Set(get().characters.map((character) => character.fileName));
   }
 
   async function saveNew(summary: CharacterSummary, text: string): Promise<LibraryCharacter> {
-    const { library } = get();
-
-    if (library === undefined) {
-      throw new Error('No library is open');
-    }
-
+    const library = requireLibrary();
     const fileName = characterFileName(summary.name, takenNames());
     await library.saveCharacter(fileName, text);
+    savedText.set(summary.id, text);
     const added = { fileName, summary };
     set((state) => ({ characters: [...state.characters, added] }));
 
     return added;
+  }
+
+  /** Writes a library character's file. */
+  async function write(id: string, text: string): Promise<void> {
+    const fileName = fileOf(id);
+
+    if (fileName === undefined) {
+      return;
+    }
+
+    await requireLibrary().saveCharacter(fileName, text);
+    savedText.set(id, text);
+    set((state) => ({ unsaved: { ...state.unsaved, [id]: false } }));
+  }
+
+  /** Works out the sheet and build again for `id`, where they are shown. */
+  async function refresh(id: string): Promise<void> {
+    const { sheets, builds, route } = get();
+    const wanted: Array<Promise<void>> = [];
+
+    if (sheets[id] !== undefined || (route.name === 'sheet' && route.id === id) || route.name === 'create' || route.name === 'build') {
+      wanted.push(get().loadSheet(id));
+    }
+
+    if (builds[id] !== undefined) {
+      wanted.push(get().loadBuild(id));
+    }
+
+    await Promise.all(wanted);
+  }
+
+  /** Applies an edit's result: summary, file (now or later), views. */
+  async function applied(id: string, result: EditResult, save: boolean): Promise<EditResult> {
+    updateSummary(result.summary);
+
+    if (fileOf(id) !== undefined) {
+      if (save) {
+        await write(id, result.text);
+      } else {
+        set((state) => ({ unsaved: { ...state.unsaved, [id]: result.text !== savedText.get(id) } }));
+      }
+    }
+
+    await refresh(id);
+
+    return result;
   }
 
   return {
@@ -199,9 +366,13 @@ export const useApp = create<AppState>()((set, get) => {
     settings: DEFAULT_SETTINGS,
     index: undefined,
     characters: [],
+    homebrew: [],
     issues: [],
     route: { name: 'characters' },
     sheets: {},
+    builds: {},
+    draft: undefined,
+    unsaved: {},
     metrics: {},
     busy: undefined,
     fatal: undefined,
@@ -239,7 +410,7 @@ export const useApp = create<AppState>()((set, get) => {
 
     async forgetLibrary() {
       await deps().storage.forget();
-      set({ phase: 'no-library', library: undefined, characters: [], sheets: {}, route: { name: 'characters' } });
+      set({ phase: 'no-library', library: undefined, characters: [], sheets: {}, builds: {}, route: { name: 'characters' } });
     },
 
     navigate(route) {
@@ -256,7 +427,30 @@ export const useApp = create<AppState>()((set, get) => {
       set({ route: { name: 'sheet', id } });
 
       if (get().sheets[id]?.status !== 'ready') {
-        void loadSheet(id);
+        void get().loadSheet(id);
+      }
+    },
+
+    async loadSheet(id) {
+      const requestedAt = performance.now();
+      set((state) => ({ sheets: { ...state.sheets, [id]: { ...state.sheets[id], status: state.sheets[id]?.result === undefined ? 'loading' : 'ready', requestedAt } } }));
+
+      try {
+        const result = await deps().engine.call('sheet', id);
+        set((state) => ({ sheets: { ...state.sheets, [id]: { status: 'ready', result, requestedAt } } }));
+      } catch (error) {
+        set((state) => ({ sheets: { ...state.sheets, [id]: { status: 'failed', error: describe(error), requestedAt } } }));
+      }
+    },
+
+    async loadBuild(id) {
+      set((state) => ({ builds: { ...state.builds, [id]: { ...state.builds[id], status: state.builds[id]?.view === undefined ? 'loading' : 'ready' } } }));
+
+      try {
+        const view = await deps().engine.call('build', id);
+        set((state) => ({ builds: { ...state.builds, [id]: { status: 'ready', view } } }));
+      } catch (error) {
+        set((state) => ({ builds: { ...state.builds, [id]: { status: 'failed', error: describe(error) } } }));
       }
     },
 
@@ -281,7 +475,7 @@ export const useApp = create<AppState>()((set, get) => {
         const imported = await deps().engine.call('importFile', text);
         const added = await saveNew(imported.summary, imported.text);
 
-        return { id: added.summary.id, warnings: imported.warnings };
+        return { id: added.summary.id, warnings: imported.warnings, embedded: imported.embedded };
       } finally {
         set({ busy: undefined });
       }
@@ -318,8 +512,202 @@ export const useApp = create<AppState>()((set, get) => {
           `derive ${Math.round(sheet.result.timing.deriveMs)} ms)`,
       );
     },
+
+    async startWizard() {
+      const previous = get().draft;
+
+      if (previous !== undefined) {
+        set({ route: { name: 'create', id: previous.id } });
+
+        return;
+      }
+
+      set({ busy: 'Starting a new character…' });
+
+      try {
+        const draft = await deps().engine.call('createDraft', '');
+        set({ draft: draft.summary, route: { name: 'create', id: draft.summary.id } });
+        await Promise.all([get().loadBuild(draft.summary.id), get().loadSheet(draft.summary.id)]);
+      } finally {
+        set({ busy: undefined });
+      }
+    },
+
+    async finishWizard() {
+      const { draft } = get();
+
+      if (draft === undefined) {
+        return;
+      }
+
+      await serial(async () => {
+        const text = await deps().engine.call('fileText', draft.id);
+        const current = get().draft ?? draft;
+        await saveNew(current, text);
+        set({ draft: undefined });
+      });
+      get().openSheet(draft.id);
+    },
+
+    async cancelWizard() {
+      const { draft } = get();
+
+      if (draft === undefined) {
+        return;
+      }
+
+      await deps().engine.call('discard', draft.id);
+      set((state) => {
+        const { [draft.id]: _sheet, ...sheets } = state.sheets;
+        const { [draft.id]: _build, ...builds } = state.builds;
+
+        return { draft: undefined, sheets, builds, route: { name: 'characters' } };
+      });
+    },
+
+    openBuild(id) {
+      set({ route: { name: 'build', id } });
+      void get().loadBuild(id);
+
+      if (get().sheets[id]?.status !== 'ready') {
+        void get().loadSheet(id);
+      }
+    },
+
+    async edit(id, patch, options = {}) {
+      return serial(async () => applied(id, await deps().engine.call('edit', id, patch), options.save === true));
+    },
+
+    async playEdit(id, command) {
+      return serial(async () => applied(id, await deps().engine.call('playEdit', id, command), true));
+    },
+
+    async setCharacterHomebrew(id, packs) {
+      return serial(async () => applied(id, await deps().engine.call('setHomebrew', id, packs), false));
+    },
+
+    async saveCharacter(id) {
+      await serial(async () => {
+        const text = await deps().engine.call('fileText', id);
+        await write(id, text);
+      });
+    },
+
+    async revertCharacter(id) {
+      const text = savedText.get(id);
+
+      if (text === undefined) {
+        return;
+      }
+
+      await serial(async () => {
+        const summary = await deps().engine.call('reload', id, text);
+        updateSummary(summary);
+        set((state) => ({ unsaved: { ...state.unsaved, [id]: false } }));
+        await refresh(id);
+      });
+    },
+
+    async renameCharacter(id, name) {
+      const trimmed = name.trim();
+      const from = fileOf(id);
+
+      if (trimmed === '' || from === undefined) {
+        return;
+      }
+
+      await serial(async () => {
+        const library = requireLibrary();
+        const result = await deps().engine.call('edit', id, { field: 'name', value: trimmed } as CharacterPatch);
+        const taken = takenNames();
+        taken.delete(from);
+        const to = characterFileName(trimmed, taken);
+
+        if (to !== from) {
+          await library.renameCharacter(from, to);
+          set((state) => ({ characters: state.characters.map((character) => (character.summary.id === id ? { ...character, fileName: to } : character)) }));
+
+          if (lastOpened() === from) {
+            rememberLast(to);
+          }
+        }
+
+        await applied(id, result, true);
+      });
+    },
+
+    async duplicateCharacter(id) {
+      const name = get().characters.find((character) => character.summary.id === id)?.summary.name ?? 'Character';
+
+      return serial(async () => {
+        const copy = await deps().engine.call('duplicate', id, `${name} (copy)`);
+        const added = await saveNew(copy.summary, copy.text);
+
+        return added.summary.id;
+      });
+    },
+
+    async deleteCharacter(id) {
+      const fileName = fileOf(id);
+
+      if (fileName === undefined) {
+        return;
+      }
+
+      await serial(async () => {
+        await requireLibrary().deleteCharacter(fileName);
+        await deps().engine.call('discard', id);
+        savedText.delete(id);
+        set((state) => {
+          const { [id]: _sheet, ...sheets } = state.sheets;
+          const { [id]: _build, ...builds } = state.builds;
+
+          return {
+            characters: state.characters.filter((character) => character.summary.id !== id),
+            sheets,
+            builds,
+            route: state.route.name === 'characters' ? state.route : { name: 'characters' },
+          };
+        });
+      });
+    },
+
+    async reloadHomebrew() {
+      const library = requireLibrary();
+      set({ busy: 'Reloading homebrew…' });
+
+      try {
+        await serial(async () => {
+          const { issues } = await configure(library, get().settings);
+          // Library-file problems stay; content and homebrew problems are replaced by the new ones.
+          const kept = get().issues.filter((issue) => issue.source.startsWith('characters/') || issue.source === 'library.json');
+          set({ issues: [...kept, ...issues] });
+        });
+
+        const ids = new Set([...Object.keys(get().sheets), ...Object.keys(get().builds)]);
+        await Promise.all([...ids].map(async (id) => refresh(id)));
+      } finally {
+        set({ busy: undefined });
+      }
+    },
+
+    async importSampleHomebrew(sample) {
+      const files = sample ?? (await fetchSample());
+      await requireLibrary().saveHomebrewSource(files.directory, files.files);
+      await get().reloadHomebrew();
+    },
+
+    async saveEmbeddedHomebrew(offer) {
+      await requireLibrary().saveHomebrewPack(offer.fileName, offer.text);
+      await get().reloadHomebrew();
+    },
   };
 });
+
+/** The engine, for read-only queries pages make themselves (a slot's options, an entry's details, the item list). */
+export function engineClient(): EngineClient {
+  return deps().engine;
+}
 
 export function initApp(adapter: StorageAdapter, client: EngineClient): void {
   storage = adapter;

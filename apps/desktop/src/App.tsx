@@ -3,9 +3,12 @@ import { Alert, AppShell, Button, Center, Group, Loader, Stack, Text, Title } fr
 import { useApp } from './state/app-store';
 import type { Route } from './state/app-store';
 import { AboutPage } from './ui/AboutPage';
+import { BuildPage } from './ui/builder/BuildPage';
+import { CreatePage } from './ui/builder/CreatePage';
 import { CharactersPage } from './ui/CharactersPage';
 import { CommunityUseNotice } from './ui/CommunityUseNotice';
 import { FirstRun } from './ui/FirstRun';
+import { HomebrewPage } from './ui/HomebrewPage';
 import { SettingsPage } from './ui/SettingsPage';
 import { SheetPage } from './ui/SheetPage';
 
@@ -15,6 +18,12 @@ function Page({ route }: { readonly route: Route }) {
       return <CharactersPage />;
     case 'sheet':
       return <SheetPage id={route.id} />;
+    case 'create':
+      return <CreatePage id={route.id} />;
+    case 'build':
+      return <BuildPage id={route.id} />;
+    case 'homebrew':
+      return <HomebrewPage />;
     case 'settings':
       return <SettingsPage />;
     case 'about':
@@ -25,7 +34,7 @@ function Page({ route }: { readonly route: Route }) {
 function NavButton({ route, label }: { readonly route: Route; readonly label: string }) {
   const current = useApp((state) => state.route);
   const navigate = useApp((state) => state.navigate);
-  const active = current.name === route.name || (route.name === 'characters' && current.name === 'sheet');
+  const active = current.name === route.name || (route.name === 'characters' && (current.name === 'sheet' || current.name === 'create' || current.name === 'build'));
 
   return (
     <Button variant={active ? 'light' : 'subtle'} size="sm" onClick={() => navigate(route)}>
@@ -66,6 +75,7 @@ export function App() {
           </Group>
           <Group gap={4} wrap="nowrap">
             <NavButton route={{ name: 'characters' }} label="Characters" />
+            <NavButton route={{ name: 'homebrew' }} label="Homebrew" />
             <NavButton route={{ name: 'settings' }} label="Settings" />
             <NavButton route={{ name: 'about' }} label="About & licences" />
           </Group>

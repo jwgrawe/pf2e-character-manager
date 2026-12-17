@@ -1,9 +1,12 @@
 import { Alert, Badge, Button, Card, Center, Grid, Group, List, Loader, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { useEffect } from 'react';
 
+import type { SheetResult } from '../engine/desktop-engine';
 import { rankLetter, signed } from '../engine/sheet-view';
 import type { SheetView, StatView } from '../engine/sheet-view';
 import { useApp } from '../state/app-store';
+import { InventoryCard } from './sheet/InventoryCard';
+import { ModesCard, SpellsCard } from './sheet/PlayCards';
 import { StatNumber } from './StatNumber';
 
 function Row({ stat, rank = true }: { readonly stat: StatView; readonly rank?: boolean }) {
@@ -28,6 +31,28 @@ function BigStat({ stat, caption }: { readonly stat: StatView; readonly caption:
       <StatNumber stat={stat} size="1.6rem" />
       <Text size="xs" c="dimmed">
         {caption}
+      </Text>
+    </Stack>
+  );
+}
+
+/** Hit Points: current of maximum (the maximum's breakdown on hover), and temporary Hit Points when there are any. */
+function HitPoints({ stat, hitPoints }: { readonly stat: StatView; readonly hitPoints: SheetResult['hitPoints'] | undefined }) {
+  if (hitPoints?.current === undefined) {
+    return <BigStat stat={stat} caption="Hit Points" />;
+  }
+
+  return (
+    <Stack gap={0} align="center" data-testid="hit-points">
+      <Group gap={4} align="baseline" wrap="nowrap">
+        <Text fz="1.6rem" fw={700} lh={1}>
+          {hitPoints.current}
+        </Text>
+        <Text c="dimmed">/</Text>
+        <StatNumber stat={stat} size="1.15rem" />
+      </Group>
+      <Text size="xs" c="dimmed">
+        Hit Points{hitPoints.temp > 0 ? ` (+${hitPoints.temp} temp)` : ''}
       </Text>
     </Stack>
   );
@@ -78,7 +103,19 @@ function Strikes({ view }: { readonly view: SheetView }) {
   );
 }
 
-function Sheet({ view }: { readonly view: SheetView }) {
+/**
+ * The character sheet. With `play`, the inventory, modes and spells cards are shown and edit the character (saved at
+ * once); without it (the wizard's live preview) the sheet is read-only.
+ */
+export function Sheet({
+  view,
+  result,
+  play,
+}: {
+  readonly view: SheetView;
+  readonly result?: SheetResult;
+  readonly play?: { readonly id: string; readonly revision: unknown; readonly onPrepare?: () => void };
+}) {
   const subtitle = [view.ancestry, view.heritage === undefined ? undefined : `(${view.heritage})`, view.background, view.className]
     .filter((part) => part !== undefined)
     .join(' · ');
@@ -129,7 +166,7 @@ function Sheet({ view }: { readonly view: SheetView }) {
                 Defences
               </Title>
               <Group justify="space-around" mb="xs">
-                <BigStat stat={view.hp} caption="Hit Points" />
+                <HitPoints stat={view.hp} hitPoints={result?.hitPoints} />
                 <BigStat stat={view.ac} caption="Armor Class" />
               </Group>
               {view.saves.map((save) => (
@@ -158,20 +195,29 @@ function Sheet({ view }: { readonly view: SheetView }) {
               ))}
             </Card>
             <Strikes view={view} />
+            {result !== undefined && <SpellsCard spells={result.spells} {...(play?.onPrepare === undefined ? {} : { onPrepare: play.onPrepare })} />}
           </Stack>
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 6, lg: 4 }}>
-          <Card withBorder>
-            <Title order={5} mb="xs">
-              Skills
-            </Title>
-            <Stack gap={2}>
-              {view.skills.map((skill) => (
-                <Row key={skill.key} stat={skill} />
-              ))}
-            </Stack>
-          </Card>
+          <Stack>
+            <Card withBorder data-testid="skills">
+              <Title order={5} mb="xs">
+                Skills
+              </Title>
+              <Stack gap={2}>
+                {view.skills.map((skill) => (
+                  <Row key={skill.key} stat={skill} />
+                ))}
+              </Stack>
+            </Card>
+            {play !== undefined && result !== undefined && <ModesCard id={play.id} toggles={result.toggles} />}
+          </Stack>
         </Grid.Col>
+        {play !== undefined && result !== undefined && (
+          <Grid.Col span={12}>
+            <InventoryCard id={play.id} inventory={result.inventory} level={view.level} revision={play.revision} />
+          </Grid.Col>
+        )}
       </Grid>
     </Stack>
   );
@@ -182,6 +228,8 @@ export function SheetPage({ id }: { readonly id: string }) {
   const navigate = useApp((state) => state.navigate);
   const openSheet = useApp((state) => state.openSheet);
   const markSheetPainted = useApp((state) => state.markSheetPainted);
+  const openBuild = useApp((state) => state.openBuild);
+  const unsaved = useApp((state) => state.unsaved[id] === true);
 
   useEffect(() => {
     if (sheet === undefined) {
@@ -202,6 +250,14 @@ export function SheetPage({ id }: { readonly id: string }) {
         <Button variant="subtle" size="xs" onClick={() => navigate({ name: 'characters' })}>
           ← Characters
         </Button>
+        <Button variant="light" size="xs" onClick={() => openBuild(id)} title="Choices at every level, and levelling up">
+          Level up / edit build
+        </Button>
+        {unsaved && (
+          <Badge color="orange" variant="light" title="The build page has edits not yet saved">
+            unsaved build edits
+          </Badge>
+        )}
       </Group>
       {(sheet === undefined || sheet.status === 'loading') && (
         <Center mih={200}>
@@ -213,7 +269,9 @@ export function SheetPage({ id }: { readonly id: string }) {
           {sheet.error}
         </Alert>
       )}
-      {sheet?.result !== undefined && <Sheet view={sheet.result.view} />}
+      {sheet?.result !== undefined && (
+        <Sheet view={sheet.result.view} result={sheet.result} play={{ id, revision: sheet.result, onPrepare: () => openBuild(id) }} />
+      )}
     </Stack>
   );
 }

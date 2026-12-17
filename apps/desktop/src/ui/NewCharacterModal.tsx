@@ -13,8 +13,8 @@ const ROLES = [
 ];
 
 /**
- * The minimal creation flow: the engine's character generator fills every level-1 choice from the enabled books.
- * The full step-by-step creation wizard replaces this later (route `create`).
+ * A random character: the engine's character generator fills every level-1 choice from the enabled books. The
+ * step-by-step creation wizard (route `create`) is the main way to make one.
  */
 export function NewCharacterModal({ opened, onClose }: { readonly opened: boolean; readonly onClose: () => void }) {
   const createCharacter = useApp((state) => state.createCharacter);
@@ -42,7 +42,7 @@ export function NewCharacterModal({ opened, onClose }: { readonly opened: boolea
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} title="New character" centered>
+    <Modal opened={opened} onClose={onClose} title="Random character" centered>
       <Stack>
         <Text size="sm" c="dimmed">
           Creates a complete level-1 character from the enabled books, with every choice filled in at random. A

@@ -46,3 +46,62 @@
 .markdown td, .markdown th { border: 1px solid var(--mantine-color-gray-3); padding: 4px 8px; vertical-align: top; }
 .markdown code { font-size: 0.85em; background: var(--mantine-color-gray-1); padding: 0 3px; border-radius: 3px; }
 .markdown a { color: var(--mantine-color-teal-8); }
+
+/* The builder: slot and option lists. */
+.slot-row,
+.option-row {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+}
+
+.slot-row:hover,
+.option-row:hover {
+  background: var(--mantine-color-gray-0);
+}
+
+.slot-row.active,
+.option-row.active {
+  background: var(--mantine-color-teal-0);
+  border-left-color: var(--mantine-color-teal-6);
+}
+
+.slot-row[data-status='invalid'] {
+  border-left-color: var(--mantine-color-red-6);
+}
+
+.slot-row:focus-visible,
+.option-row:focus-visible {
+  outline: 2px solid var(--mantine-color-teal-6);
+}
+
+.option-row.unavailable {
+  opacity: 0.55;
+}
+
+/* Rich text from content. */
+.rich-ref {
+  color: var(--mantine-color-teal-8);
+  border-bottom: 1px dotted var(--mantine-color-teal-4);
+}
+
+.rich-list {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.rich-table {
+  border-collapse: collapse;
+  margin: 0.25rem 0;
+  font-size: var(--mantine-font-size-xs);
+}
+
+.rich-table td,
+.rich-table th {
+  border: 1px solid var(--mantine-color-gray-3);
+  padding: 2px 6px;
+  vertical-align: top;
+}
