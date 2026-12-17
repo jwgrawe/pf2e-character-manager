@@ -6,11 +6,12 @@
   "workspaces": [
     "packages/*",
     "content",
-    "tools/*"
+    "tools/*",
+    "apps/*"
   ],
   "scripts": {
-    "test": "bun test packages tools",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test packages tools apps",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/desktop/tsconfig.json",
     "check": "bun run typecheck && bun run test"
   },
   "dependencies": {
