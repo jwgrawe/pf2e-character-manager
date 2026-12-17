@@ -144,6 +144,10 @@ export const CharacterCommand = {
   RemoveStorageLocation: 'removeStorageLocation',
   RelocateItem: 'relocateItem',
   RelocateCoins: 'relocateCoins',
+  StartSpellbook: 'startSpellbook',
+  StopSpellbook: 'stopSpellbook',
+  LearnSpell: 'learnSpell',
+  ForgetSpell: 'forgetSpell',
   CastPrepared: 'castPrepared',
   UncastPrepared: 'uncastPrepared',
 } as const;
@@ -215,6 +219,10 @@ export const PATCH_COMMANDS = {
   [CharacterPatchField.RemoveStorageLocation]: CharacterCommand.RemoveStorageLocation,
   [CharacterPatchField.RelocateItem]: CharacterCommand.RelocateItem,
   [CharacterPatchField.RelocateCoins]: CharacterCommand.RelocateCoins,
+  [CharacterPatchField.StartSpellbook]: CharacterCommand.StartSpellbook,
+  [CharacterPatchField.StopSpellbook]: CharacterCommand.StopSpellbook,
+  [CharacterPatchField.LearnSpell]: CharacterCommand.LearnSpell,
+  [CharacterPatchField.ForgetSpell]: CharacterCommand.ForgetSpell,
 } as const satisfies Record<CharacterPatchField, CharacterCommand>;
 
 /** The command each play-state edit runs as. */

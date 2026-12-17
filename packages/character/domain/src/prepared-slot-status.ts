@@ -21,6 +21,7 @@ const PREPARED_PROBLEMS: Readonly<Record<PreparedPickProblem, string>> = {
   [PreparedPickProblem.NoAccess]: SlotInvalidMessage.SpellNoAccess,
   [PreparedPickProblem.Unfit]: SlotInvalidMessage.SpellUnfit,
   [PreparedPickProblem.NotInPool]: SlotInvalidMessage.SpellNotInPool,
+  [PreparedPickProblem.NotInSpellbook]: SlotInvalidMessage.SpellNotInSpellbook,
 };
 
 /** The document as it reads at `at`: only its level differs, so a cantrip heightens as it would then. */

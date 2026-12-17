@@ -21,6 +21,10 @@ const PREPARED_REFUSALS: Readonly<Record<PreparedRefusal, SlotRefusal>> = {
     field: SlotRefusalField.Selection,
     message: message('character.validation.spellNoAccess'),
   },
+  [PreparedRefusal.NotInSpellbook]: {
+    field: SlotRefusalField.Selection,
+    message: message('character.validation.spellNotInSpellbook'),
+  },
 };
 
 /** The refusal for each reason a signature slot refuses a spell. */

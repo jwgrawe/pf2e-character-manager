@@ -260,6 +260,13 @@ const VERSION_31 = {
   storage: [],
 };
 
+/** Version 32, before spellbooks were tracked (ADR 0013): `build` had no `spellbooks`. */
+const VERSION_32 = {
+  ...VERSION_31,
+  schemaVersion: 32,
+  play: { ...VERSION_31.play, expended: [] },
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -296,4 +303,5 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_29.schemaVersion), VERSION_29],
   [CharacterSchemaVersion.parse(VERSION_30.schemaVersion), VERSION_30],
   [CharacterSchemaVersion.parse(VERSION_31.schemaVersion), VERSION_31],
+  [CharacterSchemaVersion.parse(VERSION_32.schemaVersion), VERSION_32],
 ]);

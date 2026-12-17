@@ -153,6 +153,7 @@ export const SlotInvalidMessage = {
   SpellNoAccess: 'rules.choices.invalid.spellNoAccess',
   SpellUnfit: 'rules.choices.invalid.spellUnfit',
   SpellNotInPool: 'rules.choices.invalid.spellNotInPool',
+  SpellNotInSpellbook: 'rules.choices.invalid.spellNotInSpellbook',
   SpellNotInRepertoire: 'rules.choices.invalid.spellNotInRepertoire',
   PrerequisitesNotMet: 'rules.choices.invalid.prerequisitesNotMet',
   DedicationLocked: 'rules.choices.invalid.dedicationLocked',

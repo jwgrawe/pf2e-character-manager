@@ -32,6 +32,8 @@ import {
   retrainingRefused,
   takeRefused,
 } from './testing';
+import { isSpellbookPatch, spellbookProblem, SpellbookPatchField } from './spellbooks';
+import type { SpellbookPatch } from './spellbooks';
 import { isStoragePatch, storageEdit, StoragePatchField } from './storage-patch';
 import type { StoragePatch } from './storage-patch';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
@@ -133,6 +135,7 @@ type UnaimedField =
   | CustomEffectPatch['field']
   | DowntimePatch['field']
   | StoragePatch['field']
+  | SpellbookPatch['field']
   | typeof CharacterPatchField.SetAppearance
   | typeof CharacterPatchField.SetPersonality
   | typeof CharacterPatchField.SetPortrait;
@@ -168,6 +171,7 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.RemoveCustomEffect,
   ...Object.values(DowntimePatchField),
   ...Object.values(StoragePatchField),
+  ...Object.values(SpellbookPatchField),
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,
@@ -311,6 +315,7 @@ describe('Character (properties)', () => {
         pre(!takeRefused(original, patch));
         // A storage edit names a location or line the character has, which the service checks.
         pre(!isStoragePatch(patch) || storageEdit(original.document, patch).problem === undefined);
+        pre(!isSpellbookPatch(patch) || spellbookProblem(original.document, patch) === undefined);
 
         const next = original.apply(patch, later, {
           newItemId,

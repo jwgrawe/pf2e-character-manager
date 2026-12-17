@@ -40,6 +40,7 @@ describe('decodeCharacterDocument', () => {
       repertoireSwaps: [],
       boons: [],
       formulas: [],
+      spellbooks: {},
     });
     expect(document.inventory).toStrictEqual(EMPTY_INVENTORY);
     expect(document.play).toStrictEqual(FRESH_PLAY);

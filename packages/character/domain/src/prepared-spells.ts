@@ -80,6 +80,8 @@ export interface PreparedSlot {
   readonly granted: boolean;
   /** Whether a `RepertoireDeitySpells` element gave the slot: it offers only the spells of one deity (ADR-0063). */
   readonly deitySpell: boolean;
+  /** Whether the slot offers only the spells of the spellbook the player keeps for its entry (ADR 0013). */
+  readonly spellbook: boolean;
 }
 
 /** What prepared slots read: the spells, the character's grants at its level and the content they name. */
@@ -269,6 +271,17 @@ export function preparedSlots(document: CharacterDocument, reads: PreparedReads)
     !needsAccess(spell.rarity) ||
     access.has(spell.id);
 
+  // An entry's own prepared slots take only the spells of the spellbook the player keeps for it, if any (ADR 0013).
+  // Spells a feature lists for the entry, and a deity's, are in it by themselves; a pool's slots take their own.
+  const books = new Map(Object.entries(document.build.spellbooks).map(([entry, spellsOf]) => [entry, new Set<ContentId>(spellsOf)]));
+  const bookOf = (place: SlotPlace): ReadonlySet<ContentId> | undefined =>
+    place.preparation === SpellPreparation.Prepared && place.takes === undefined ? books.get(place.entry) : undefined;
+  const inBook = (spell: SpellOption, place: SlotPlace): boolean => {
+    const book = bookOf(place);
+
+    return book === undefined || book.has(spell.id) || place.listed.has(spell.id) || fitsAsDeitySpell(spell, place);
+  };
+
   // A slot's options depend only on its place: the key up to its trailing index (entry, pool, rank or choice).
   // Slots sharing a place share one scan of every spell in the content.
   const offered = new Map<string, ReadonlyArray<SpellOption>>();
@@ -277,7 +290,8 @@ export function preparedSlots(document: CharacterDocument, reads: PreparedReads)
     const placeKey = place.key.slice(0, place.key.lastIndexOf(':'));
 
     const known =
-      offered.get(placeKey) ?? spells.spells.filter((spell) => fits(spell, place) && accessible(spell, place));
+      offered.get(placeKey) ??
+      spells.spells.filter((spell) => fits(spell, place) && accessible(spell, place) && inBook(spell, place));
 
     offered.set(placeKey, known);
 
@@ -295,7 +309,13 @@ export function preparedSlots(document: CharacterDocument, reads: PreparedReads)
       const stored = gift === undefined ? document.build.choices[key] : gift.id;
       const named = stored === undefined ? undefined : spells.spell(stored);
       const pick = options.find((spell) => spell.id === named?.id);
-      const problem = named === undefined || pick !== undefined ? undefined : problemOf(named, place);
+      const unbooked = named !== undefined && fits(named, place) && accessible(named, place) && !inBook(named, place);
+      const problem =
+        named === undefined || pick !== undefined
+          ? undefined
+          : unbooked
+            ? PreparedPickProblem.NotInSpellbook
+            : problemOf(named, place);
       const rank = place.floating && pick !== undefined ? pick.rank : place.rank;
       const castRank = rank === SlotRank.Cantrip ? cantripRank(document.level) : rank;
       const granted = gift !== undefined;
@@ -315,6 +335,7 @@ export function preparedSlots(document: CharacterDocument, reads: PreparedReads)
         problem,
         granted,
         deitySpell,
+        spellbook: bookOf(place) !== undefined && gift === undefined,
       };
     });
 }

@@ -129,6 +129,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 31 → 32: which prepared slots were cast (ADR 0013). A version 31 `play` names none, which reads as no prepared spell cast. */
   (document) => document,
+  /** 32 → 33: spellbooks (ADR 0013). A version 32 build keeps none, so every entry prepares from its whole list as before. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

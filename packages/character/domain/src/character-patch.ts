@@ -19,6 +19,7 @@ import { ItemStateSchema } from './item-state';
 import { OverrideId, OverrideInput, OverrideReason } from './override-schema';
 import type { UntargetedPatch } from './patch-kinds';
 import { RuneEtchingSchema, RuneRefSchema } from './rune-etching';
+import { SpellbookPatchField, SpellbookPatchSchemas } from './spellbooks';
 import { StoragePatchField, StoragePatchSchemas } from './storage-patch';
 
 /** Every edit the sheet makes: a field, a choice slot or the inventory. One PATCH per edit. */
@@ -103,6 +104,8 @@ export const CharacterPatchField = {
   ...DowntimePatchField,
   /** Storage locations, and moving items and coins between them and the character (`storage-patch.ts`). */
   ...StoragePatchField,
+  /** The spellbooks the player keeps (`spellbooks.ts`). */
+  ...SpellbookPatchField,
   /** A modifier or pinned value put on a statistic by hand, with the reason for it (#1127). */
   AddOverride: 'addOverride',
   /** An override changed; the state it replaces is kept. */
@@ -209,6 +212,7 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(CharacterPatchField.RemoveCustomEffect), id: CustomEffectId, reason: OverrideReason }),
   ...DowntimePatchSchemas,
   ...StoragePatchSchemas,
+  ...SpellbookPatchSchemas,
   z.object({ field: z.literal(CharacterPatchField.SetAppearance), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPersonality), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPortrait), value: PortraitStamp.optional() }),

@@ -177,6 +177,7 @@ describe('Character', () => {
           repertoireSwaps: [],
           boons: [],
           formulas: [],
+          spellbooks: {},
         },
       },
       version: original.version,

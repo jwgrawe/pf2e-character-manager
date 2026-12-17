@@ -10,9 +10,14 @@ import type { SlotPick } from './slot-offer';
 /**
  * Why a prepared slot refuses a spell: the character hasn't the slot at its level, or it doesn't offer the spell, an
  * uncommon or rare one that fits but has no access saying so. A pool's slot needs no access, so it only ever doesn't
- * offer one.
+ * offer one. A slot of an entry with a spellbook refuses a spell that would fit but isn't in the book (ADR 0013).
  */
-export const PreparedRefusal = { NotOpen: 'notOpen', NotOffered: 'notOffered', NoAccess: 'noAccess' } as const;
+export const PreparedRefusal = {
+  NotOpen: 'notOpen',
+  NotOffered: 'notOffered',
+  NoAccess: 'noAccess',
+  NotInSpellbook: 'notInSpellbook',
+} as const;
 
 export type PreparedRefusal = ValueOf<typeof PreparedRefusal>;
 
@@ -34,6 +39,17 @@ export function preparedRefusal(
 
   const named = reads.spells.spell(selection);
 
+  if (named !== undefined && slot.spellbook && !(document.build.spellbooks[slot.entry] ?? []).includes(named.id)) {
+    const withoutBook = preparedSlots(
+      { ...document, build: { ...document.build, spellbooks: withoutEntry(document.build.spellbooks, slot.entry) } },
+      reads,
+    ).find((each) => each.key === key);
+
+    if (withoutBook?.options.some((spell) => spell.id === named.id) === true) {
+      return PreparedRefusal.NotInSpellbook;
+    }
+  }
+
   if (named === undefined || slot.pool !== undefined || slot.granted || slot.deitySpell) {
     return PreparedRefusal.NotOffered;
   }
@@ -50,4 +66,11 @@ export function preparedRefusal(
     }) === PreparedPickProblem.NoAccess;
 
   return noAccess ? PreparedRefusal.NoAccess : PreparedRefusal.NotOffered;
+}
+
+function withoutEntry(
+  books: CharacterDocument['build']['spellbooks'],
+  entry: string,
+): CharacterDocument['build']['spellbooks'] {
+  return Object.fromEntries(Object.entries(books).filter(([each]) => each !== entry));
 }

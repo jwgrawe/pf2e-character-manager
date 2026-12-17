@@ -15,6 +15,7 @@ import { EMPTY_INVENTORY, InventorySchema } from './inventory';
 import { OVERRIDES_MAX, OverrideSchema } from './override-schema';
 import { FRESH_PLAY, PlayStateSchema } from './play-state';
 import { RetrainingProject } from './retraining-fields';
+import { SpellbooksSchema } from './spellbooks';
 import { StorageSchema } from './storage-locations';
 
 /** The most permanent boons a build lists. */
@@ -76,6 +77,8 @@ export const BuildSchema = z.strictObject({
   formulas: z.array(FormulaEntry).max(FORMULAS_MAX).readonly().default([]),
   /** The permanent boons (`effect` entries) the character carries; their rules are in play for good (#1619). */
   boons: z.array(ContentId).max(BOONS_MAX).readonly().default([]),
+  /** The spellbooks the player keeps, by spellcasting entry; an entry with none prepares from its whole list (ADR 0013). */
+  spellbooks: SpellbooksSchema.default({}),
 });
 
 export type Build = z.infer<typeof BuildSchema>;
@@ -105,6 +108,7 @@ export const CharacterDocumentSchema = z.strictObject({
     repertoireSwaps: [],
     boons: [],
     formulas: [],
+    spellbooks: {},
   }),
   inventory: InventorySchema.default(EMPTY_INVENTORY),
   /** Places the character keeps things without carrying them, each with its own items and coins (ADR 0013). */

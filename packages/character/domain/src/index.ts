@@ -1406,3 +1406,18 @@ export {
   PreparedCastSchema,
   preparedCountKey,
 } from './prepared-casts';
+
+export {
+  isSpellbookPatch,
+  preparedSpellsOf,
+  SPELLBOOK_MAX,
+  type SpellbookPatch,
+  SpellbookPatchField,
+  SpellbookProblem,
+  spellbookProblem,
+  type Spellbooks,
+  SpellbooksSchema,
+  SpellbookSpells,
+  withSpellbookEdit,
+} from './spellbooks';
+export { SpellbookContentProblem, spellbookContentProblem } from './spellbook-content';

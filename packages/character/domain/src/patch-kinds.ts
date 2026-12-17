@@ -5,6 +5,8 @@ import { DowntimePatchField } from './downtime-patch';
 import type { DowntimePatch } from './downtime-patch';
 import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import type { ProsePatch } from './prose-patch';
+import { SpellbookPatchField } from './spellbooks';
+import type { SpellbookPatch } from './spellbooks';
 import { StoragePatchField } from './storage-patch';
 import type { StoragePatch } from './storage-patch';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
@@ -18,7 +20,8 @@ export type DocumentPatch =
   | CustomEffectPatch
   | ProsePatch
   | DowntimePatch
-  | StoragePatch;
+  | StoragePatch
+  | SpellbookPatch;
 
 const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.GrantSpellAccess,
@@ -40,6 +43,7 @@ const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.RemoveCustomEffect,
   ...Object.values(DowntimePatchField),
   ...Object.values(StoragePatchField),
+  ...Object.values(SpellbookPatchField),
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,

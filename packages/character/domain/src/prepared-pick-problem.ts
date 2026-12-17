@@ -8,6 +8,8 @@ export const PreparedPickProblem = {
   Unfit: 'unfit',
   /** In a pool's slot, a spell the pool doesn't take (a divine font's other font). */
   NotInPool: 'notInPool',
+  /** In an entry's own slot, a spell that fits but isn't in the spellbook the player keeps for it (ADR 0013). */
+  NotInSpellbook: 'notInSpellbook',
 } as const;
 
 export type PreparedPickProblem = ValueOf<typeof PreparedPickProblem>;

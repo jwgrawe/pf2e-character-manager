@@ -6,6 +6,7 @@ import {
   CharacterId,
   characterLanguages,
   CharacterPatchField,
+  isSpellbookPatch,
   characterSlots,
   customEffectAuthorIds,
   CustomEffectId,
@@ -59,6 +60,7 @@ import type { OverrideAuthorDirectory } from './override-author-directory';
 import { assertOverrideAllowed } from './override-guard';
 import { SlotContentCache } from './slot-content-cache';
 import { assertSlotEditAllowed, isSlotEdit, needsSlotContent, withoutPicks } from './slot-edit-guard';
+import { assertSpellbookAllowed } from './spellbook-guard';
 import { assertStorageAllowed } from './storage-guard';
 
 /** A character as an edit saved it, and the picks the edit cleared (`unfitPicks`). */
@@ -301,6 +303,10 @@ export class CharacterService {
     if (needsSlotContent(patch)) {
       const slots = await this.#slotContent(current, await this.#contentOf(current).registry());
       assertSlotEditAllowed(current, slots, patch);
+    }
+
+    if (isSpellbookPatch(patch)) {
+      assertSpellbookAllowed(current, await this.#slotContent(current, await this.#contentOf(current).registry()), patch);
     }
 
     if (addsFromContent(patch)) {

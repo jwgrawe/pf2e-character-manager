@@ -67,11 +67,14 @@ function changeRichText(value: Stored, rewrite: RewriteReference): Stored {
 }
 
 function changeBuild(build: Stored, rewrite: RewriteReference): Stored {
-  return changeField(
+  const withAccess = changeField(
     changeField(build, 'choices', (choices) => changeValues(choices, rewrite)),
     'spellAccess',
     (access) => changeEach(access, rewrite),
   );
+
+  // A spellbook lists spells by entry (ADR 0013).
+  return changeField(withAccess, 'spellbooks', (books) => changeValues(books, (spells) => changeEach(spells, rewrite)));
 }
 
 function changeItem(item: Stored, rewrite: RewriteReference): Stored {
@@ -92,7 +95,7 @@ function changeNotes(document: Stored, rewrite: RewriteReference): Stored {
 
 /**
  * A stored character document with `rewrite` applied at every place it names a content entry: choices, spell access,
- * inventory items and their property runes (carried and in storage locations), conditions, and the entry links inside notes, appearance and
+ * spellbooks, inventory items and their property runes (carried and in storage locations), conditions, and the entry links inside notes, appearance and
  * personality. The one list of those places, so export and read cannot disagree on it. Anything of another shape is
  * left for the schema to refuse.
  */
