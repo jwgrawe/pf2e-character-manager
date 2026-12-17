@@ -22,10 +22,14 @@ import type { RuneContent } from './item-runes';
 import { seededPicks } from './pick-source';
 import type { PickSource, Seed } from './pick-source';
 import { shuffle, weightedShuffle } from './picks';
+import { SKILL_PREFIX } from './skill-content';
 import { slotCandidates } from './slot-candidates';
 import { slotRefusal } from './slot-offer';
 import type { SlotContent, SlotPick } from './slot-offer';
 import type { TreasureByLevel } from './treasure-by-level';
+
+/** The generic Lore's selector; each named Lore's starts with it and a colon (`skill:lore:sailing`). */
+const LORE = `${SKILL_PREFIX}lore`;
 
 /** What `generateCharacter` is asked for: the character to start from, how far to take it, and what to read. */
 export interface GenerateInput {
@@ -224,10 +228,24 @@ function tryOrder(
   }
 
   const candidates = offered(character, slot, content);
+  const order = (picks: ReadonlyArray<ChoiceValue>): ReadonlyArray<ChoiceValue> =>
+    theme === undefined
+      ? shuffle(source, picks)
+      : weightedShuffle(source, weighCandidates(slot, picks, { theme, content, fitting }));
 
-  return theme === undefined
-    ? shuffle(source, candidates)
-    : weightedShuffle(source, weighCandidates(slot, candidates, { theme, content, fitting }));
+  if (slot.subject.kind !== SlotSubjectKind.Skill) {
+    return order(candidates);
+  }
+
+  // A skill slot offers every Lore the packs know (well over a hundred) beside the sixteen skills, so a uniform draw
+  // trains Lores almost every time. The skills are tried first, and a Lore only once no skill can be picked.
+  const lore = (pick: ChoiceValue): boolean => {
+    const selector = content.skills.skill(pick)?.selector;
+
+    return selector !== undefined && (selector === LORE || selector.startsWith(`${LORE}:`));
+  };
+
+  return [...order(candidates.filter((pick) => !lore(pick))), ...shuffle(source, candidates.filter(lore))];
 }
 
 function* acceptable(character: Character, slot: OpenSlot, search: Search): Generator<ChoiceValue> {
