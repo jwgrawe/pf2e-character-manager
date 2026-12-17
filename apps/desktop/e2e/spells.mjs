@@ -82,7 +82,11 @@ try {
   const wizard = spells().locator('[data-entry="wizard"]');
   check((await wizard.locator('button[data-stat="spell-attack:wizard"]').count()) === 1, 'the wizard block shows its spell attack');
   check((await wizard.locator('button[data-stat="spell-dc:wizard"]').count()) === 1, 'and its spell DC');
-  await spells().scrollIntoViewIfNeeded();
+  // The card's top (the archetype's block first) just below the app header.
+  await spells().evaluate((element) => {
+    element.scrollIntoView({ block: 'start' });
+    window.scrollBy(0, -64);
+  });
   await page.mouse.move(0, 0);
   await shot('22-spellcasting-sheet.png');
 

@@ -66,7 +66,7 @@ async function fillOpen(group: string, preferred: ReadonlyArray<string> = []): P
 
 // A scholar wizard's skills: the regular skills a wizard leans on, never the alphabetically first Lores.
 const SKILLS = ['Arcana', 'Crafting', 'Society', 'Occultism', 'Diplomacy', 'Medicine', 'Nature', 'Religion', 'Athletics', 'Stealth'];
-const PREFERRED = ['Intelligence', 'Dexterity', 'Constitution', 'Wisdom', ...SKILLS, 'Force Barrage', 'Mystic Armor', 'Grease', 'Light', 'Detect Magic', 'Shield'];
+const PREFERRED = ['Intelligence', 'Dexterity', 'Constitution', 'Wisdom', ...SKILLS, 'Force Barrage', 'Mystic Armor', 'Light', 'Detect Magic', 'Shield'];
 
 await must('ancestry', 'Gnome');
 await must('heritage', 'Chameleon Gnome');
