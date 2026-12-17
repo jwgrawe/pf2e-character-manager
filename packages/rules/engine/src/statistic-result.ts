@@ -50,6 +50,15 @@ export interface MovementCostReduction {
 }
 
 /**
+ * How the Speed rules bear on a Speed's total (E15): `none` for a Speed the character lacks (base 0), whose total stays
+ * 0 whatever reaches every Speed; `least` for one a penalty would take below 5 feet. `was` is the total before.
+ */
+export interface SpeedFloor {
+  readonly kind: 'none' | 'least';
+  readonly was: FormulaValue;
+}
+
+/**
  * A statistic's breakdown: its base formula term by term and the value they add up to, the `Change`s that turned
  * that into its base, every modifier that reaches it as a line, the total those compute, and the total shown,
  * which a set override may pin.
@@ -75,6 +84,8 @@ export interface StatisticValue {
   readonly form?: FormReplacement;
   /** Set when terrain that costs extra movement lowers this Speed; absent otherwise. */
   readonly movementCost?: MovementCostReduction;
+  /** Set when the Speed rules hold this Speed at 0 (one the character lacks) or at 5 feet; absent otherwise. */
+  readonly speedFloor?: SpeedFloor;
   /** Set when fortune, misfortune or a degree adjustment reaches this statistic; absent otherwise. */
   readonly rollEffects?: RollEffects;
 }

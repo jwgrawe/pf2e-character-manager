@@ -8,7 +8,7 @@ import { factsUnderForm } from './battle-form';
 import { EngineMessage } from './messages';
 import type { RuleInPlay } from './rule-in-play';
 import { ruleIdOf } from './rule-in-play';
-import { flatModifier, inPlay } from './testing';
+import { change, flatModifier, inPlay } from './testing';
 import { FORM_FACTS, totalOf, valued } from './testing/battle-form-fixtures';
 
 const LAND = 'speed:land';
@@ -64,14 +64,14 @@ describe('movement cost', () => {
   });
 
   test('a Speed the terrain does not reach is not lowered', () => {
-    const fly = valued([cost(5, { movement: ['land'] }), inPlay(flatModifier('status', 30, [FLY]), 'wings')], FLY);
+    const fly = valued([cost(5, { movement: ['land'] }), inPlay(change(FLY, 'upgrade', 30), 'wings')], FLY);
 
     expect(Number(fly.total)).toBe(30);
     expect(fly.movementCost).toBeUndefined();
   });
 
   test('a Speed the terrain names is lowered', () => {
-    const rules = [cost(5, { movement: ['fly'] }), inPlay(flatModifier('status', 30, [FLY]), 'wings')];
+    const rules = [cost(5, { movement: ['fly'] }), inPlay(change(FLY, 'upgrade', 30), 'wings')];
 
     expect(totalOf(rules, FLY)).toBe(15);
   });

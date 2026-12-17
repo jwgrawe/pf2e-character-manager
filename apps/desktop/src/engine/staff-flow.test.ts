@@ -81,7 +81,7 @@ describe('S4: a spontaneous caster casts from a staff with a charge and a slot',
       expect(preparation.staves.map((each) => [each.name, each.charges, each.current])).toEqual([['Staff of Fire', 2, false]]);
       expect(preparation.expendable).toEqual([]);
 
-      await engine.dailyPreparations(id, { staff: preparation.staves[0]?.item });
+      await engine.dailyPreparations(id, { staff: String(preparation.staves[0]?.item) });
       const block = await staffBlock(id);
       expect(block?.charges).toEqual({ held: 2, max: 2 });
 
@@ -123,7 +123,7 @@ describe('S4: a prepared caster spends charges only', () => {
       const rank2 = preparation.expendable.find((slot) => slot.entry === 'wizard' && slot.rank === 2);
       expect(rank2?.label).toBe('Rank 2 Wizard slot (+2 charges)');
 
-      await engine.dailyPreparations(id, { staff: preparation.staves[0]?.item, staffSlot: { entry: 'wizard', rank: 2 } });
+      await engine.dailyPreparations(id, { staff: String(preparation.staves[0]?.item), staffSlot: { entry: 'wizard', rank: 2 } });
       const sheet = await engine.sheet(id);
       expect(sheet.play.casting.find((entry) => entry.source === 'staff')?.charges).toEqual({ held: 4, max: 4 });
       const wizard2 = sheet.play.casting.find((entry) => entry.entry === 'wizard')?.ranks.find((rank) => rank.rank === '2')?.slots;

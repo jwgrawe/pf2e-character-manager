@@ -110,6 +110,7 @@ export {
 
 export {
   type MovementCostReduction,
+  type SpeedFloor,
   type StatisticFailure,
   type StatisticResult,
   type StatisticValue,
@@ -217,6 +218,7 @@ export { battleFormInPlay, factsUnderForm, type FormInPlay } from './battle-form
 export { type ShieldInPlay, shieldsInPlay } from './granted-shields';
 
 export { applyMovementCost, movementCostsInPlay, type MovementCostInPlay } from './movement-cost';
+export { applySpeedFloor, SpeedFloorKind } from './speed-floor';
 
 export {
   type DegreeAdjustment,

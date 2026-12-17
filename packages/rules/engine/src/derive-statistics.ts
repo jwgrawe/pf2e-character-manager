@@ -9,6 +9,7 @@ import { collectLines } from './collect';
 import { withDexterityCaps } from './dexterity-cap';
 import { modifierRules } from './modifier';
 import { applyMovementCost, movementCostsInPlay } from './movement-cost';
+import { applySpeedFloor } from './speed-floor';
 import { proficiencyBonuses } from './proficiency-bonuses';
 import { withRanksInPlay } from './ranks-in-play';
 import { applyRollEffects, collectRollEffects, rollEffectsInPlay } from './roll-effects';
@@ -68,7 +69,7 @@ export interface StatisticContent {
  * Every statistic's breakdown (rules-engine.md, steps 4 to 6). The base phase evaluates each base formula in
  * dependency order and runs its `Change`s (`StatisticBases`); the modifier phase then collects the modifiers that
  * reach each statistic, gates them by predicate and stacks them (`collectLines`); last, set overrides may pin the
- * total. A battle form in play then replaces what it sets (`applyForm`), and terrain that costs movement lowers the Speeds it reaches (`applyMovementCost`). Each weapon's potency joins the modifiers
+ * total. A battle form in play then replaces what it sets (`applyForm`), and terrain that costs movement lowers the Speeds it reaches (`applyMovementCost`); before both, a Speed the character lacks stays 0 and a penalty can't take one below 5 feet (`applySpeedFloor`). Each weapon's potency joins the modifiers
  * as an `item` line on its Strike (`weaponPotencies`), and worn
  * armour's bonus as an `item` line on AC (`armorBonus`). The lowest `DexterityCap` in play joins the armour's (`withDexterityCaps`). The `Proficiency`
  * elements in play raise the ranks the inputs carry, so an item or effect that trains a skill counts (`withRanksInPlay`). A modifier or adjustment in `situation` whose predicate
@@ -108,7 +109,7 @@ export function deriveStatistics(
       const lines = collectLines(definition, modifiers, { ...context, facts: lineFacts, situation });
       const sets = changes.set.get(definition.selector) ?? [];
       const finishedResult = finished(result, { lines, sets, context });
-      const formed = applyForm(finishedResult, form, context.resolve(NO_ITEM));
+      const formed = applyForm(applySpeedFloor(finishedResult), form, context.resolve(NO_ITEM));
       const moved = applyMovementCost(formed, costs);
       const effects = collectRollEffects(definition, rollEffects, { facts: context.facts, situation });
 

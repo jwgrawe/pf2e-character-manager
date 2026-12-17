@@ -418,9 +418,24 @@ export function statView(
     base: result.base.map((term) => termView(term, rank === undefined ? undefined : String(rank))),
     lines,
     conditional,
-    overrides: result.overrides.map((line) => overrideView(line, context)),
+    overrides: [...result.overrides.map((line) => overrideView(line, context)), ...speedFloorView(result)],
     ...rankView,
   };
+}
+
+/** The Speed rules' line, when they held a Speed at 0 (one the character lacks) or at 5 feet (E15). */
+function speedFloorView(result: StatisticResult & { readonly ok: true }): ReadonlyArray<OverrideView> {
+  const floor = result.speedFloor;
+
+  if (floor === undefined) {
+    return [];
+  }
+
+  return [
+    floor.kind === 'none'
+      ? { label: 'No such Speed', text: `modifiers to every Speed don't give one: ${floor.was} → 0`, status: 'applied' }
+      : { label: 'Least Speed', text: `a penalty can't reduce a Speed below 5 feet: ${floor.was} → 5`, status: 'applied' },
+  ];
 }
 
 export function rankLetter(rank: string | undefined): string {
