@@ -1,13 +1,18 @@
 import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { ContentRegistry } from '@pioneer/rules/rule-elements';
 
-/** The Remaster core books the golden characters are built from, by pack id; Guns & Gears for the gunslinger. */
+/**
+ * The Remaster core books the golden characters are built from, by pack id; Guns & Gears for the gunslinger. Guns &
+ * Gears and Rage of Elements also hold class features the core classes grant, as Foundry keeps one copy of a feature
+ * several books print: Weapon Specialization, and Perception and Will Expertise.
+ */
 export const GOLDEN_PACKS: ReadonlyArray<string> = [
   'core-rules',
   'player-core',
   'player-core-2',
   'gm-core',
   'guns-and-gears',
+  'rage-of-elements',
 ];
 
 /**

@@ -102,3 +102,15 @@ export {
 export { scriptedPicks } from './scripted-picks';
 
 export type { JsonObject, JsonValue } from './json-fixture';
+
+export {
+  buildGolden,
+  type GoldenBuild,
+  type GoldenItem,
+  type GoldenPick,
+  type GoldenSpec,
+} from '../golden/golden-build';
+
+export { GOLDEN_PACKS, officialRegistry } from '../golden/golden-registry';
+
+export { type GoldenSheet, type GoldenStrike, goldenSheet } from '../golden/golden-sheet';
