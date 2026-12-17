@@ -6,6 +6,7 @@ import { useApp } from '../../state/app-store';
 import { LevelTimeline } from './LevelTimeline';
 import { LiveStrip } from './LiveStrip';
 import { SlotPicker } from './SlotPicker';
+import { SpellbookModal } from '../sheet/Spellcasting';
 
 function describe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -29,6 +30,8 @@ export function BuildPage({ id }: { readonly id: string }) {
   const [error, setError] = useState<string>();
   const [leaving, setLeaving] = useState(false);
   const [working, setWorking] = useState(false);
+  const [bookOf, setBookOf] = useState<string>();
+  const books = useApp((state) => state.sheets[id]?.result?.play.casting.filter((entry) => entry.preparation === 'prepared'));
 
   useEffect(() => {
     if (build === undefined) {
@@ -171,7 +174,29 @@ export function BuildPage({ id }: { readonly id: string }) {
             Homebrew: {view.homebrew.enabled.join(', ')}
           </Badge>
         )}
+        {(books ?? []).map((entry) => (
+          <Button
+            key={entry.entry}
+            size="compact-xs"
+            variant="light"
+            disabled={unsaved}
+            title={unsaved ? 'Save or discard the build changes first: the spellbook is saved to the file at once' : 'Spells written in the book: a prepared slot offers only these'}
+            onClick={() => setBookOf(entry.entry)}
+          >
+            {entry.label} spellbook{entry.spellbook === undefined ? '' : ` (${entry.spellbook.spells})`}…
+          </Button>
+        ))}
       </Group>
+      {bookOf !== undefined && (
+        <SpellbookModal
+          characterId={id}
+          entry={(books ?? []).find((entry) => entry.entry === bookOf) ?? { entry: bookOf, label: bookOf, tradition: '', preparation: 'prepared', source: 'class', ranks: [] }}
+          onClose={() => {
+            setBookOf(undefined);
+            void loadBuild(id);
+          }}
+        />
+      )}
       <Group align="flex-start" wrap="nowrap" gap="sm">
         <LevelTimeline timeline={view.timeline} shown={shownLevel} onSelect={setLevel} hidden={view.hidden.length} />
         <div style={{ flex: 1, minWidth: 0 }}>

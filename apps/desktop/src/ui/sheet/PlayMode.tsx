@@ -7,14 +7,16 @@
  * session's log). Rest, daily preparations, undo and redo are in the bar above. Every edit goes through the engine's
  * play service, which refuses what the rules don't allow; refusals are shown, never dropped.
  */
-import { ActionIcon, Alert, Badge, Button, Card, Grid, Group, NumberInput, ScrollArea, Select, Stack, Tabs, Text, Title, Tooltip, UnstyledButton } from '@mantine/core';
-import type { PlayCommand } from '@pioneer/character/domain';
+import { ActionIcon, Alert, Badge, Button, Card, Grid, Group, NumberInput, ScrollArea, Select, Stack, Tabs, Text, Title, Tooltip } from '@mantine/core';
 import { useState } from 'react';
 
 import type { SheetResult } from '../../engine/desktop-engine';
-import type { CastableSpellView, CastingEntryView, CountView, PlayView, UseView } from '../../engine/play-view';
+import type { PlayView, UseView } from '../../engine/play-view';
 import { useApp } from '../../state/app-store';
 import { DailyPreparationsModal } from './DailyPreparationsModal';
+import { CountPips, Pips, usePlayEdit } from './Pips';
+import type { Run } from './Pips';
+import { CastingBlock } from './Spellcasting';
 import { ModesCard } from './PlayCards';
 import { Skills, Strikes } from './StatBlocks';
 import { TrackersModal } from './TrackersModal';
@@ -38,45 +40,6 @@ const DAMAGE_TYPES = [
   'bleed',
   'precision',
 ];
-
-/** Runs one edit, showing a refusal instead of dropping it. */
-type Run = (label: string, action: () => Promise<unknown>) => Promise<void>;
-
-/** One play edit by command (the engine validates it). */
-function usePlayEdit(id: string, run: Run): (label: string, command: Record<string, unknown>) => Promise<void> {
-  const playEdit = useApp((state) => state.playEdit);
-
-  return (label, command) => run(label, () => playEdit(id, command as unknown as PlayCommand));
-}
-
-/**
- * A row of pips, filled for what is held. With `onPip`, a pip is a button: a filled one spends, an empty one gives
- * back (so a spontaneous caster can spend a slot of any rank, and a point can be set by hand).
- */
-function Pips({ held, max, label, onPip }: { readonly held: number; readonly max: number; readonly label: string; readonly onPip?: (filled: boolean) => void }) {
-  if (max > 10) {
-    return (
-      <Text size="sm" fw={700} aria-label={`${label}: ${held} of ${max}`} role="group" data-held={held}>
-        {held}/{max}
-      </Text>
-    );
-  }
-
-  return (
-    <Group gap={3} wrap="nowrap" aria-label={`${label}: ${held} of ${max}`} data-held={held} role="group">
-      {Array.from({ length: max }, (_unused, index) => (
-        <UnstyledButton
-          key={index}
-          className={`pip${index < held ? ' held' : ''}`}
-          disabled={onPip === undefined}
-          aria-label={index < held ? `Spend ${label}` : `Give back ${label}`}
-          title={onPip === undefined ? undefined : index < held ? 'Spend one' : 'Give one back'}
-          onClick={() => onPip?.(index < held)}
-        />
-      ))}
-    </Group>
-  );
-}
 
 function Stepper({ label, value, max, onChange }: { readonly label: string; readonly value: number; readonly max: number; readonly onChange: (value: number) => void }) {
   return (
@@ -340,111 +303,6 @@ function ConditionsCard({ id, play, run }: { readonly id: string; readonly play:
   );
 }
 
-/** A count's pips; a slot's (or use's) pip spends one when filled and gives one back when empty. */
-function CountPips({ id, count, label, kind, run }: { readonly id: string; readonly count: CountView; readonly label: string; readonly kind: 'slot' | 'use'; readonly run: Run }) {
-  const edit = usePlayEdit(id, run);
-  const spend = kind === 'slot' ? { field: 'spendSlot', slot: count.key } : { field: 'spendUse', use: count.key };
-  const refund = kind === 'slot' ? { field: 'refundSlot', slot: count.key } : { field: 'refundUse', use: count.key };
-
-  return <Pips held={count.held} max={count.max} label={label} onPip={(filled) => void edit(label, filled ? spend : refund)} />;
-}
-
-/** A spell prepared in several slots of a rank is one row, "×2". */
-function groupSpells(spells: ReadonlyArray<CastableSpellView>): ReadonlyArray<{ readonly spell: CastableSpellView; readonly copies: number }> {
-  const groups = new Map<string, { spell: CastableSpellView; copies: number }>();
-
-  for (const spell of spells) {
-    const key = `${spell.name}|${spell.use?.key ?? ''}|${spell.spend ?? ''}`;
-    const group = groups.get(key);
-
-    if (group === undefined) {
-      groups.set(key, { spell, copies: 1 });
-    } else {
-      group.copies += 1;
-    }
-  }
-
-  return [...groups.values()];
-}
-
-function rankLabel(rank: string): string {
-  return rank === 'cantrip' ? 'Cantrips' : `Rank ${rank}`;
-}
-
-function CastingEntry({ id, entry, play, run }: { readonly id: string; readonly entry: CastingEntryView; readonly play: PlayView; readonly run: Run }) {
-  const edit = usePlayEdit(id, run);
-
-  return (
-    <Stack gap={2} data-entry={entry.entry}>
-      <Text size="xs" c="dimmed" tt="capitalize">
-        {entry.label} · {entry.tradition} · {entry.preparation}
-      </Text>
-      {entry.ranks.length === 0 && (
-        <Text size="sm" c="dimmed">
-          No spells.
-        </Text>
-      )}
-      {entry.ranks.map((rank) => {
-        const counts = new Map([...(rank.slots === undefined ? [] : [rank.slots]), ...(rank.pools ?? [])].map((count) => [count.key, count]));
-
-        return (
-          <Stack key={rank.rank} gap={0} data-rank={rank.rank}>
-            <Group justify="space-between" wrap="nowrap">
-              <Text size="sm" fw={600}>
-                {rankLabel(rank.rank)}
-              </Text>
-              <Group gap={8} wrap="nowrap">
-                {rank.slots !== undefined && <CountPips id={id} count={rank.slots} label={`${entry.label} rank ${rank.rank} slot`} kind="slot" run={run} />}
-                {(rank.pools ?? []).map((pool) => (
-                  <Group key={pool.key} gap={3} wrap="nowrap" title={`${pool.label} slots`} data-pool={pool.label}>
-                    <Text size="xs" c="dimmed">
-                      {pool.label}
-                    </Text>
-                    <CountPips id={id} count={pool} label={`${pool.label} rank ${rank.rank} slot`} kind="slot" run={run} />
-                  </Group>
-                ))}
-              </Group>
-            </Group>
-            {groupSpells(rank.spells).map(({ spell, copies }, index) => {
-              let action: { readonly command: Record<string, unknown>; readonly disabled: boolean } | undefined;
-              const slots = spell.spend === undefined ? undefined : counts.get(spell.spend);
-
-              if (entry.preparation === 'focus') {
-                action = spell.cantrip ? undefined : { command: { field: 'spendResource', resource: 'focus-points', amount: 1 }, disabled: play.focusPoints.held === 0 };
-              } else if (spell.use !== undefined) {
-                action = { command: { field: 'spendUse', use: spell.use.key }, disabled: spell.use.held === 0 };
-              } else if (slots !== undefined) {
-                action = { command: { field: 'spendSlot', slot: slots.key }, disabled: slots.held === 0 };
-              }
-
-              return (
-                <Group key={`${spell.name}-${index}`} justify="space-between" wrap="nowrap" pl="xs" data-spell={spell.name}>
-                  <Text size="sm" truncate>
-                    {spell.name}
-                    {copies > 1 ? ` ×${copies}` : ''}
-                  </Text>
-                  <Group gap={4} wrap="nowrap">
-                    {spell.use !== undefined && <CountPips id={id} count={spell.use} label={`${spell.name} daily cast`} kind="use" run={run} />}
-                    {action === undefined ? (
-                      <Text size="xs" c="dimmed">
-                        at will
-                      </Text>
-                    ) : (
-                      <Button size="compact-xs" variant="light" disabled={action.disabled} aria-label={`Cast ${spell.name}`} onClick={() => void edit(`Cast ${spell.name}`, action.command)}>
-                        Cast
-                      </Button>
-                    )}
-                  </Group>
-                </Group>
-              );
-            })}
-          </Stack>
-        );
-      })}
-    </Stack>
-  );
-}
-
 function UseRow({ id, use, run }: { readonly id: string; readonly use: UseView; readonly run: Run }) {
   const edit = usePlayEdit(id, run);
 
@@ -655,7 +513,7 @@ function ListsCard({ id, result, run }: { readonly id: string; readonly result: 
           <Tabs.Panel value="spells" data-testid="play-spells">
             <Stack gap="sm">
               {play.casting.map((entry) => (
-                <CastingEntry key={entry.entry} id={id} entry={entry} play={play} run={run} />
+                <CastingBlock key={entry.entry} id={id} entry={entry} play={play} run={run} mode="play" />
               ))}
             </Stack>
           </Tabs.Panel>

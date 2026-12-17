@@ -174,9 +174,13 @@ describe('play at the table', () => {
       expect(rank1?.spells.every((spell) => spell.spend === rank1.slots?.key || spell.spend === curriculum)).toBe(true);
 
       const innate = play.casting.find((entry) => entry.entry === 'glimmer-of-dread');
+      expect(innate?.source).toBe('innate');
       expect(innate?.ranks).toEqual([
-        { rank: '1', spells: [{ name: 'Fear', rank: 1, cantrip: false, use: expect.objectContaining({ held: 1, max: 1 }) }] },
+        { rank: '1', spells: [expect.objectContaining({ name: 'Fear', rank: 1, cantrip: false, actions: '2', use: expect.objectContaining({ held: 1, max: 1 }) })] },
       ]);
+      expect(wizard?.source).toBe('class');
+      expect(wizard?.attack?.key).toBe('spell-attack:wizard');
+      expect(wizard?.dc?.key).toBe('spell-dc:wizard');
       expect(play.casting.find((entry) => entry.preparation === 'focus')?.ranks.flatMap((rank) => rank.spells).length).toBeGreaterThan(0);
 
       expect(play.uses).toEqual([

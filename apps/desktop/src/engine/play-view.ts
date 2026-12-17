@@ -27,6 +27,8 @@ import {
   resourceMaxima,
   slotCountKey,
   spellContent,
+  staffSources,
+  itemContent,
   trackerUseKey,
 } from '@pioneer/character/domain';
 import type { CharacterDocument, CountedMaxima, SlotContent, StatisticSources, Tracker } from '@pioneer/character/domain';
@@ -63,6 +65,8 @@ export interface UseView extends CountView {
 }
 
 export interface CastableSpellView {
+  /** The spell's content id, for its details. */
+  readonly id: string;
   readonly name: string;
   /** The rank it is cast at. */
   readonly rank: number;
@@ -73,7 +77,18 @@ export interface CastableSpellView {
   readonly spend?: string;
   /** An innate spell's daily cast, when it has one (cantrips are at will). */
   readonly use?: CountView;
+  /** A prepared slot's spell already cast today (play state `expended`). */
+  readonly expended?: boolean;
+  /** The rank the spell is printed at, when it is cast heightened above it. */
+  readonly baseRank?: number;
+  /** What casting it costs in actions (`1`, `2`, `1 to 3`, `reaction`, `10 minutes`). */
+  readonly actions?: string;
+  /** A staff's spell: the staff and what it costs in charges. */
+  readonly staff?: { readonly item: string; readonly charges: number; readonly problem?: string };
 }
+
+/** Where a spellcasting block comes from: the class, an archetype's dedication, innate, focus, rituals or a staff. */
+export type SpellSourceKind = 'class' | 'archetype' | 'innate' | 'focus' | 'ritual' | 'staff' | 'other';
 
 export interface RankView {
   /** `cantrip` or 1 to 10. */
@@ -89,7 +104,17 @@ export interface CastingEntryView {
   readonly entry: string;
   readonly label: string;
   readonly tradition: string;
-  readonly preparation: 'prepared' | 'spontaneous' | 'innate' | 'focus';
+  readonly preparation: 'prepared' | 'spontaneous' | 'innate' | 'focus' | 'ritual' | 'staff';
+  readonly source: SpellSourceKind;
+  /** The spellcasting attribute, for an entry that has one. */
+  readonly attribute?: string;
+  /** The entry's spell attack and DC, with their breakdowns (the sheet's `spell-attack:<slug>`, `spell-dc:<slug>`). */
+  readonly attack?: StatView;
+  readonly dc?: StatView;
+  /** A prepared entry's spellbook: how many spells it holds, when the player keeps one (ADR 0013). */
+  readonly spellbook?: { readonly spells: number };
+  /** A staff's charges, when it is the one prepared today. */
+  readonly charges?: { readonly held: number; readonly max: number };
   readonly ranks: ReadonlyArray<RankView>;
 }
 
@@ -284,6 +309,9 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
   // Prepared and repertoire spells, by entry and rank.
   const byEntry = new Map<string, Map<string, Array<CastableSpellView>>>();
   const poolsOf = new Map<string, Set<string>>();
+  const expendedSlots = new Set((play.expended ?? []).map(String));
+  const lookup = slots.lookup;
+  const statOf = (key: string): StatView | undefined => sheet.spellcasting.flatMap((entry) => [entry.attack, entry.dc]).find((stat) => stat.key === key);
 
   for (const slot of preparedSlots(document, preparedReads(document, slots))) {
     const ranks = byEntry.get(String(slot.entry)) ?? new Map<string, Array<CastableSpellView>>();
@@ -300,12 +328,19 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
     if (slot.pick !== undefined) {
       const spend = slot.rank === 'cantrip' ? undefined : String(slotCountKey(slot.entry, slot.pool?.slug, slot.rank));
 
+      const expended = slot.preparation === 'prepared' && expendedSlots.has(String(slot.key));
+      const own = Number(slot.pick.rank);
+
       list.push({
+        id: String(slot.pick.id),
         name: String(slot.pick.name),
         rank: Number(slot.castRank),
         cantrip: slot.rank === 'cantrip',
         ...(slot.preparation === 'prepared' ? { slot: String(slot.key) } : {}),
         ...(spend === undefined ? {} : { spend }),
+        ...(expended ? { expended } : {}),
+        ...(!slot.pick.cantrip && own < Number(slot.castRank) ? { baseRank: own } : {}),
+        ...actionsOf(slot.pick.cast),
       });
     }
 
@@ -323,7 +358,20 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
     }
 
     const slug = String(entry.slug);
-    const base = { entry: slug, label: humanise(slug), tradition: String(entry.tradition), preparation: preparation as CastingEntryView['preparation'] };
+    const attack = statOf(`spell-attack:${slug}`);
+    const dc = statOf(`spell-dc:${slug}`);
+    const book = document.build.spellbooks[entry.slug];
+    const base = {
+      entry: slug,
+      label: humanise(slug),
+      tradition: String(entry.tradition),
+      preparation: preparation as CastingEntryView['preparation'],
+      source: sourceKind(preparation, lookup.entry(entry.origin.entry)?.rollOptions.map(String) ?? [], lookup.entry(entry.origin.entry)?.kind),
+      attribute: String(entry.attribute),
+      ...(attack === undefined ? {} : { attack }),
+      ...(dc === undefined ? {} : { dc }),
+      ...(book === undefined ? {} : { spellbook: { spells: book.length } }),
+    };
 
     if (preparation === 'innate') {
       const innate = characterInnate([entry], spells, document.level)[0]?.spells ?? [];
@@ -334,7 +382,7 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
         const use = spell.cantrip ? undefined : count(document, counted, String(innateUseKey(entry.slug, spell.id, rank)), 'uses');
         const list = ranks.get(key) ?? [];
 
-        list.push({ name: String(spell.name), rank: Number(rank), cantrip: spell.cantrip, ...(use === undefined ? {} : { use }) });
+        list.push({ id: String(spell.id), name: String(spell.name), rank: Number(rank), cantrip: spell.cantrip, ...(use === undefined ? {} : { use }), ...actionsOf(spell.cast) });
         ranks.set(key, list);
       }
 
@@ -346,7 +394,7 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
       const own = focus.entries.find((each) => each.entry.slug === entry.slug)?.spells ?? [];
       const cantrips = own.filter((spell) => spell.cantrip);
       const others = own.filter((spell) => !spell.cantrip);
-      const toView = (spell: (typeof own)[number]): CastableSpellView => ({ name: String(spell.name), rank: Number(focus.rank), cantrip: spell.cantrip });
+      const toView = (spell: (typeof own)[number]): CastableSpellView => ({ id: String(spell.id), name: String(spell.name), rank: Number(focus.rank), cantrip: spell.cantrip, ...actionsOf(spell.cast) });
 
       casting.push({
         ...base,
@@ -381,6 +429,8 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
 
     casting.push({ ...base, ranks: views });
   }
+
+  casting.push(...ritualEntries(document, registry, names), ...staffEntries(document, registry, spells, entries, names));
 
   // Uses: feats and actions, item activations, wands. Innate casts and trackers are shown with their own.
   const itemNames = new Map(document.inventory.items.map((item) => [String(item.id), names.get(String(item.item)) ?? humanise(String(item.item))]));
@@ -463,4 +513,117 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
     uses,
     trackers,
   };
+}
+
+const ACTION_WORDS: Readonly<Record<string, string>> = { one: '1', two: '2', three: '3', free: 'free', reaction: 'reaction', time: 'longer' };
+
+/** The actions casting takes, as the spell row's icon reads them: `1`, `1–3`, `reaction`, `longer`. */
+function actionsOf(cast: ReadonlyArray<string>): { readonly actions?: string } {
+  const words = cast.map((each) => ACTION_WORDS[each] ?? each);
+
+  if (words.length === 0) {
+    return {};
+  }
+
+  const counts = words.filter((word) => /^\d$/u.test(word));
+
+  return { actions: counts.length > 1 ? `${counts[0]}–${counts.at(-1)}` : words.join(' or ') };
+}
+
+/**
+ * Where an entry comes from, read from the content entry whose rule element made it: an archetype's dedication (or any
+ * archetype feat), the class (or a class feature), or something else (an ancestry feat, a background); innate and
+ * focus entries are their own kind.
+ */
+function sourceKind(preparation: string, options: ReadonlyArray<string>, kind: string | undefined): SpellSourceKind {
+  if (preparation === 'innate' || preparation === 'focus') {
+    return preparation;
+  }
+
+  if (options.includes('trait:dedication') || options.includes('trait:archetype')) {
+    return 'archetype';
+  }
+
+  return kind === 'class' || kind === 'classfeature' || kind === 'class-feature' ? 'class' : 'other';
+}
+
+/** The rituals the character knows, as one block: no slots, each cast by its own checks. */
+function ritualEntries(document: CharacterDocument, registry: ContentRegistry, names: ReadonlyMap<string, string>): Array<CastingEntryView> {
+  if (document.build.rituals.length === 0) {
+    return [];
+  }
+
+  const all = new Map(registry.packs.flatMap((pack) => pack.otherEntries).filter((entry) => entry.kind === 'ritual').map((entry) => [String(entry.id), entry]));
+
+  const spells = document.build.rituals.map((id): CastableSpellView => {
+    const entry = all.get(String(id));
+    const rank = Number((entry?.data as { readonly rank?: number } | undefined)?.rank ?? 1);
+
+    return { id: String(id), name: entry === undefined ? (names.get(String(id)) ?? 'Unknown ritual (content not loaded)') : String(entry.name), rank, cantrip: false, actions: 'longer' };
+  });
+
+  const ranks = new Map<string, Array<CastableSpellView>>();
+
+  for (const spell of spells.toSorted((left, right) => left.rank - right.rank || left.name.localeCompare(right.name))) {
+    ranks.set(String(spell.rank), [...(ranks.get(String(spell.rank)) ?? []), spell]);
+  }
+
+  return [
+    {
+      entry: 'rituals',
+      label: 'Rituals',
+      tradition: 'any',
+      preparation: 'ritual',
+      source: 'ritual',
+      ranks: [...ranks].map(([rank, list]) => ({ rank, spells: list })),
+    },
+  ];
+}
+
+/** Each staff the character holds or wears, with its spells and, for the one prepared today, its charges. */
+function staffEntries(
+  document: CharacterDocument,
+  registry: ContentRegistry,
+  spells: ReturnType<typeof spellContent>,
+  entries: ReturnType<typeof characterSpellcasting>,
+  names: ReadonlyMap<string, string>,
+): Array<CastingEntryView> {
+  const sources = staffSources({
+    inventory: document.inventory.items,
+    items: itemContent(registry),
+    spells,
+    entries,
+    charges: document.play.resources.staff,
+  });
+
+  return sources.map((source): CastingEntryView => {
+    const ranks = new Map<string, Array<CastableSpellView>>();
+
+    for (const each of source.spells) {
+      const key = each.spell?.cantrip === true ? 'cantrip' : String(each.rank);
+      const problem = each.problem === undefined ? undefined : humanise(String(each.problem));
+
+      ranks.set(key, [
+        ...(ranks.get(key) ?? []),
+        {
+          id: String(each.id),
+          name: each.spell === undefined ? (names.get(String(each.id)) ?? 'Unknown spell (content not loaded)') : String(each.spell.name),
+          rank: Number(each.rank),
+          cantrip: each.spell?.cantrip === true,
+          staff: { item: String(source.item.id), charges: Number(each.charges), ...(problem === undefined ? {} : { problem }) },
+          ...actionsOf(each.spell?.cast ?? []),
+        },
+      ]);
+    }
+
+    return {
+      entry: `staff:${String(source.item.id)}`,
+      label: names.get(String(source.item.item)) ?? 'Staff',
+      tradition: [...new Set(source.spells.flatMap((each) => (each.entry === undefined ? [] : [String(each.entry.tradition)])))].join(', ') || '—',
+      preparation: 'staff',
+      source: 'staff',
+      ...(source.charges === undefined ? {} : { charges: { held: Number(source.charges.left), max: Number(source.charges.max) } }),
+      ranks: [...ranks].toSorted(([left], [right]) => (left === 'cantrip' ? -1 : right === 'cantrip' ? 1 : Number(left) - Number(right))).map(([rank, list]) => ({ rank, spells: list })),
+    };
+  });
 }

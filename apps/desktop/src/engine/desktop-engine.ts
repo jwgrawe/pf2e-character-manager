@@ -86,6 +86,9 @@ import { inventoryView, shopItems, spellListViews, toggleViews } from './invento
 import type { InventoryView, ShopItemView, SpellListView, ToggleView } from './inventory-view';
 import { englishMessage } from './messages';
 import { playLabel } from './play-labels';
+import { spellFacts } from './spell-detail';
+import { spellbookView } from './spellbook-view';
+import type { SpellbookView } from './spellbook-view';
 import { playView } from './play-view';
 import type { PlayView } from './play-view';
 import { CampaignProfile, DEFAULT_PROFILE_ID, newProfile, OPTIONAL_RULES, profileVariantSlugs, unsupportedRulesOn } from './profile';
@@ -943,6 +946,13 @@ export class DesktopEngine {
       names.set(String(line.id), names.get(String(line.item)) ?? 'an item');
     }
 
+    // A prepared cast names its slot: name it by the spell prepared there.
+    if (command.field === 'castPrepared' || command.field === 'uncastPrepared') {
+      const pick = document.build.choices[command.slot];
+
+      names.set(String(command.slot), pick === undefined ? 'a spell' : (names.get(String(pick)) ?? 'a spell'));
+    }
+
     return this.#logged(id, playLabel(command, names), async () => this.#applyPlay(id, command));
   }
 
@@ -1233,7 +1243,7 @@ export class DesktopEngine {
   }
 
   /** One content entry in full: its facts and description, for the option the user is looking at. */
-  public async detail(id: string, value: string): Promise<EntryDetailView | undefined> {
+  public async detail(id: string, value: string, castRank?: number): Promise<EntryDetailView | undefined> {
     const { document } = await this.#character(id);
     const { registry, names, packs } = await this.#buildContext(document);
     const parsed = ContentId.safeParse(value);
@@ -1312,10 +1322,8 @@ export class DesktopEngine {
       if (typeof hp === 'number') facts.push({ label: 'Hit Points', value: `${hp} + Constitution modifier per level` });
     }
 
-    if (entry.kind === 'spell') {
-      const rank = data['rank'];
-
-      if (rank !== undefined) facts.push({ label: 'Rank', value: String(rank) });
+    if (entry.kind === 'spell' || entry.kind === 'ritual') {
+      facts.push(...spellFacts(data, castRank));
     }
 
     const pack = packs.get(String(entry.pack));
@@ -1332,6 +1340,14 @@ export class DesktopEngine {
       facts,
       description: richTextView(entry.description, names),
     };
+  }
+
+  /** A prepared entry's spellbook, and the spells of its list that could be learned (ADR 0013). */
+  public async spellbook(id: string, entry: string, query = ''): Promise<SpellbookView | undefined> {
+    const { document } = await this.#character(id);
+    const { slots } = await this.#context(document);
+
+    return spellbookView(document, slots, entry, query);
   }
 
   /** Items and kits the character's content offers, for adding to the inventory. */

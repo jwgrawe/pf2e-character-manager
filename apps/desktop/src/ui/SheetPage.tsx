@@ -8,6 +8,7 @@ import { InventoryCard } from './sheet/InventoryCard';
 import { ModesCard, SpellsCard } from './sheet/PlayCards';
 import { NotesView } from './notes/NotesView';
 import { PlayMode } from './sheet/PlayMode';
+import { SpellcastingCard } from './sheet/Spellcasting';
 import { Row, Skills, Strikes } from './sheet/StatBlocks';
 import { Vitals } from './sheet/Vitals';
 
@@ -64,7 +65,7 @@ export function Sheet({
         <Grid.Col span={{ base: 12, sm: 6, lg: 4 }}>
           <Stack gap="sm">
             <Strikes view={view} />
-            {view.spellcasting.length > 0 && (
+            {view.spellcasting.length > 0 && result === undefined && (
               <Card withBorder p="sm">
                 <Text className="card-title" mb={6}>
                   Spellcasting
@@ -84,7 +85,8 @@ export function Sheet({
           </Stack>
         </Grid.Col>
         <Grid.Col span={{ base: 12, sm: 12, lg: 4 }}>
-          {result !== undefined && <SpellsCard spells={result.spells} {...(play?.onPrepare === undefined ? {} : { onPrepare: play.onPrepare })} />}
+          {result !== undefined && play !== undefined && <SpellcastingCard id={play.id} play={result.play} {...(play.onPrepare === undefined ? {} : { onPrepare: play.onPrepare })} />}
+          {result !== undefined && play === undefined && <SpellsCard spells={result.spells} />}
         </Grid.Col>
         {play !== undefined && result !== undefined && (
           <Grid.Col span={12}>

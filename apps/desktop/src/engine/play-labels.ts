@@ -82,6 +82,17 @@ export function playLabel(command: PlayCommand, names: ReadonlyMap<string, strin
       return 'Refocus';
     case 'startSession':
       return 'Start of session';
+    case 'castPrepared':
+    case 'uncastPrepared': {
+      const [, entry, ...rest] = String(command.slot).split(':');
+      const rank = rest.at(-2) ?? '?';
+      const name = names.get(String(command.slot)) ?? 'a spell';
+
+      return `${command.field === 'castPrepared' ? 'Cast' : 'Took back the cast of'} ${name} (rank ${rank} ${humanise(entry ?? '')} slot)`;
+    }
+    case 'castStaff':
+    case 'uncastStaff':
+      return `${command.field === 'castStaff' ? 'Cast' : 'Took back the cast of'} ${names.get(String(command.spell)) ?? 'a spell'} from ${names.get(String(command.item)) ?? 'a staff'}`;
     case 'setToggle':
       return `${humanise(String(command.toggle).split(':').at(-1) ?? '')} ${command.state.on ? `set${command.state.suboption === undefined ? ' on' : ` to ${humanise(String(command.state.suboption))}`}` : 'off'}`;
     default:
