@@ -424,7 +424,12 @@ function descriptionOf(
 }
 
 /** Problems the checked pack has as content: rule elements that would do nothing, options nothing can set. */
-function contentProblems(pack: ContentPack, base: ContentRegistry, placed: ReadonlyArray<Placed>): Array<HomebrewProblem> {
+function contentProblems(
+  pack: ContentPack,
+  base: ContentRegistry,
+  placed: ReadonlyArray<Placed>,
+  manifestFile: string,
+): Array<HomebrewProblem> {
   const fileOf = new Map(placed.map(({ slug, file }) => [slug, file]));
   const problems: Array<HomebrewProblem> = [];
 
@@ -436,8 +441,8 @@ function contentProblems(pack: ContentPack, base: ContentRegistry, placed: Reado
           entry: entry.name,
           path: `rules.${index}`,
           message:
-            'ListSpells is read from the build (feats, features, heritages, ancestries, classes, backgrounds, ' +
-            `deities); on a ${entry.kind} it would add nothing`,
+            'ListSpells is read from the build (feats, features, ancestries, heritages, backgrounds, classes, ' +
+            `archetypes, deities); on a ${entry.kind} it would add nothing`,
         });
       }
     }
@@ -461,7 +466,7 @@ function contentProblems(pack: ContentPack, base: ContentRegistry, placed: Reado
 
     if (existing !== undefined && existing !== kind) {
       problems.push({
-        file: 'pack',
+        file: manifestFile,
         path: `namespaces.${namespace}`,
         message: `"${namespace}" is ${existing} in the content already loaded; a pack may not read it as ${kind}`,
       });
@@ -549,7 +554,7 @@ export function compileHomebrew(source: HomebrewSource, base: ContentRegistry = 
     .map(([, value]) => value);
   const contents = packContentsFromFiles(packFile, kindFiles);
   const contentPack = contentPackFromContents(contents);
-  const found = contentProblems(contentPack, base, placed);
+  const found = contentProblems(contentPack, base, placed, source.manifest.name);
 
   return found.length > 0 ? { ok: false, problems: found } : { ok: true, files, contents, pack: contentPack };
 }

@@ -79,7 +79,12 @@ function bonus(rule: JsonObject, problems: Array<SugarProblem>): JsonObject {
   }
 
   return withCommon(
-    { key: 'FlatModifier', selectors: Array.isArray(to) ? to : [to ?? null], type: rule['type'] ?? null, value: rule['bonus'] ?? null },
+    {
+      key: 'FlatModifier',
+      selectors: Array.isArray(to) ? to : [to ?? null],
+      type: rule['type'] ?? null,
+      value: rule['bonus'] ?? null,
+    },
     rule,
   );
 }
