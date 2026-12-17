@@ -69,6 +69,16 @@ All three are done; see [homebrew-format.md](homebrew-format.md) and [ADR 0008](
 | P2 | Full sheet pass about 160 ms at level 10 | Fine with memoisation or a worker; optimise later |
 | P3 | A campaign profile's impact check works out every character in full under the proposed profile: about 150 ms per character in the browser worker (8 characters 1.2–1.3 s, 20 characters 2.8–3.3 s; ADR 0012) | Fine for an occasional, confirmed action. If profiles grow large: show progress per character, skip characters a change can't affect, or reuse the cached derivation for the "before" side |
 
+## Spellcasting, abilities and companions (ADR 0013)
+
+| # | Issue | Notes |
+|---|---|---|
+| S1 | Companions, familiars and eidolons have no computed stat block in the desktop app | Pioneer has companions in a repository of their own, not in the character document; the app keeps them as named custom entries with notes. A linked mini-sheet needs companions in the document (or a companion file beside the character) and a derive pass for them. |
+| S2 | No content flag says which prepared casters keep a spellbook | The app offers a spellbook for arcane prepared entries (or one already kept); a `Spellbook` flag on `SpellcastingEntry` would make it content driven. |
+| S3 | The action list's frequencies are read in the app from entry data | `abilityActions` in `available-actions.ts` is not exported; export it, or put the frequency on `AvailableAction`. |
+| S4 | A spontaneous caster's staff cast (1 charge and a slot) has no UI | `castStaff` with `slot` is in the engine; the staff block's Cast spends charges only. |
+| S5 | Witch familiar spells and a Witch Dedication's cantrips | A level-5 Wizard with Witch Dedication shows the witch entry with no spells and no open slots; check how the dedication's cantrips reach the familiar's repository (`familiar-spells.ts`). |
+
 ## Optional rules (ADR 0012)
 
 All six GM Core optional rules (Free Archetype, ABP, PWoL, Gradual Ability Boosts, Dual Class, Ancestry Paragon) work through Pioneer's variant rules, and `apps/desktop/src/engine/optional-rules.test.ts` asserts each one's numbers or slots on its own. None is disabled in the app. Still untested:

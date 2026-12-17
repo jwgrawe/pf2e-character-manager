@@ -59,7 +59,9 @@ If a change cannot be checked safely, the fallback is to lock those settings whi
 - Books, homebrew and rules are managed per profile, in one place, with clear grouping: Remaster books; legacy books (off by default); homebrew packs; optional rules.
 - Show what each book adds (counts), and warn when a character uses content from a book being disabled.
 
-## Spellcasting (needs dedicated design)
+## Spellcasting
+
+> **Status (Phase 5 part 2, [ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md)):** built as described below: one block per source on the sheet and in play, spell details with breakdowns, optional spellbooks for arcane prepared casters, casting that records which prepared spell was cast, staves' charges. Scrolls and wands stay items.
 
 Spells are central and complex. The UI must cover every way a character can have and use spells, including several sources at once (multiclass archetypes, innate spells from ancestry, items).
 
@@ -87,6 +89,8 @@ Spells carried *as items* stay **items**, with casting from them where the rules
 
 ## Class abilities and resources
 
+> **Status:** the actions list, toggles and counters are built and content driven ([ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md)). Companions, familiars and eidolons are named entries with notes for now; linked mini-sheets wait on the engine (backlog).
+
 Every class's features need a usable interface, not just spellcasting. Generic building blocks, driven by data where possible:
 
 - **An actions list** of everything the character can do, with action costs (◆/◆◆/◆◆◆/reaction/free), traits and requirements. It can be filtered: encounter, exploration, downtime, skill actions.
@@ -96,6 +100,8 @@ Every class's features need a usable interface, not just spellcasting. Generic b
 - **Class-specific choices** in Build mode: doctrine, bloodline, racket, innovation, implements, and so on.
 
 ## Inventories
+
+> **Status:** built ([ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md)): on person with containers, named storage locations with their own coins, moving items (or part of a stack) and coins. The action cost of moving an item is not tracked.
 
 Characters can have **several inventories (locations)**:
 

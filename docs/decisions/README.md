@@ -16,3 +16,4 @@ Short records of significant decisions: context, decision, consequences. A recor
 | [0010](0010-reference-oracles.md) | Reference oracles for rules accuracy (OCF engine, Pathbuilder exports) | Accepted |
 | [0011](0011-play-mode-state-and-theme.md) | Play mode, play-state saving, undo and the theme | Accepted |
 | [0012](0012-campaign-profiles.md) | Campaign profiles, optional rules and the character's free text | Accepted |
+| [0013](0013-spellcasting-class-abilities-inventories.md) | Spellcasting by source, prepared casts and spellbooks; class abilities; inventories by place | Accepted |

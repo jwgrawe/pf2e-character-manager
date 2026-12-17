@@ -40,7 +40,7 @@ Effort figures are rough judgement in "agent-days": one focused day of AI agent 
 | Header hierarchy (HP, AC, saves and Perception before attributes); dark theme by default with a light / follow-system setting | Done |
 | Builder picks under 200 ms | Median 145 ms; p90 230 ms |
 | Exit criterion: usable during a session | Waiting on the owner |
-| Which prepared spell was expended (slots are counted per rank and pool) | Open |
+| Which prepared spell was expended (slots are counted per rank and pool) | Done in Phase 5 part 2 (play state `expended`, schema 32) |
 
 ### Phase 5 part 1 status
 
@@ -55,3 +55,21 @@ Effort figures are rough judgement in "agent-days": one focused day of AI agent 
 | Notes in named sections, notes on picks and items, custom entries | Done |
 | Labelled manual adjustments as typed modifiers (stacking, breakdowns, on/off, target validation) | Done |
 | Dual Class with two spellcasting classes; optional rules in combination | Untested |
+
+### Phase 5 part 2 status (spellcasting, class abilities, inventories)
+
+See [ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md).
+
+| Item | Status |
+|---|---|
+| One spellcasting block per source on the sheet and in play: class, archetype (dedication), innate, focus pools, rituals, staves (charges); tradition, attribute, spell attack and DC with breakdowns | Done |
+| Spell details: rank and cast rank, traditions, cast, range, area, targets, defense, duration, heightening, text, with the entry's attack/DC breakdowns | Done |
+| Prepared casters: spellbook kept optionally (learn, remove; slots then offer the book plus listed spells, HB-2 included), slots incl. curriculum/font pools, heightening shown; cleric/druid prepare from the whole list | Done (schema 33) |
+| Spontaneous casters: repertoire and signature spells in the build slots; casting spends the rank's slot | Done (existing build slots; casting UI) |
+| Casting in play records which prepared spell was cast; undo; daily preparations give it back | Done (schema 32) |
+| Focus pool (max 3), innate spells with daily uses, cantrips auto-heightened, rituals known | Done |
+| Staff charges as a resource with Cast from the staff block | Done for charges; a spontaneous caster's charge + slot cast is engine-only |
+| Actions list (cost glyphs, traits, modes filter, availability with reasons, frequency and uses, skill roll), stances and modes as toggles, resource counters | Done, all content driven |
+| Companions and familiars | Named entries with notes (manager v2); stat blocks open (engine backlog) |
+| Storage locations (items and coins), moving items (part of a stack) and coins, containers on the person, Bulk only for what is carried, invested only on person, per-place worth | Done (schema 31) |
+| Free Archetype slot "0 available" in `18-timeline.png` | A screenshot timing issue, not an engine bug: the e2e now waits for the options (15 dedications in 90 ms) |
