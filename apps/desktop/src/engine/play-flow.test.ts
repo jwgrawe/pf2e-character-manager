@@ -12,6 +12,7 @@ import { DEFAULT_BOOKS } from './content-index';
 import { DesktopEngine } from './desktop-engine';
 import type { BuildView, SheetResult } from './desktop-engine';
 import type { HomebrewItem } from './homebrew-sources';
+import { newProfile } from './profile';
 import { catalogFetcher } from './testing/catalog-fetcher';
 
 const EXAMPLES = path.join(import.meta.dir, '../../../../content/homebrew-examples/our-campaign');
@@ -110,7 +111,10 @@ function stat(sheet: SheetResult, key: string): number | undefined {
 }
 
 beforeAll(async () => {
-  const configured = await engine.configure({ books: [...DEFAULT_BOOKS], homebrew: [await exampleSource(), PLAY_TEST] });
+  const configured = await engine.configure({
+    profiles: [{ ...newProfile('default', 'Default', DEFAULT_BOOKS), homebrew: ['our-campaign', 'play-test'] }],
+    homebrew: [await exampleSource(), PLAY_TEST],
+  });
 
   expect(configured.homebrew.map((pack) => [pack.id, pack.ok, pack.problems])).toEqual([
     ['our-campaign', true, []],
@@ -118,7 +122,6 @@ beforeAll(async () => {
   ]);
 
   id = (await engine.createDraft('Tilly')).summary.id;
-  await engine.setHomebrew(id, ['our-campaign', 'play-test']);
   await pick('ancestry', 'Gnome');
   await pick('heritage', 'Chameleon Gnome');
   await pick('background', 'Scholar');

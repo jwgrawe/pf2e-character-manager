@@ -1,4 +1,4 @@
-import { Alert, Badge, Button, Card, Center, Checkbox, Chip, Group, List, Loader, Modal, Stack, Stepper, Table, Text, TextInput, Title } from '@mantine/core';
+import { Alert, Badge, Button, Card, Center, Checkbox, Chip, Group, List, Loader, Modal, Select, Stack, Stepper, Table, Text, TextInput, Title } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
 
 import type { BuildView } from '../../engine/desktop-engine';
@@ -57,41 +57,54 @@ function coinsFrom(copper: number): { pp: number; gp: number; sp: number; cp: nu
   return { pp: 0, gp: Math.floor(copper / 100), sp: Math.floor((copper % 100) / 10), cp: copper % 10 };
 }
 
-/** The homebrew packs the draft may use; shown on the first step so their ancestries, feats and spells are offered. */
-function HomebrewChoice({ id, build }: { readonly id: string; readonly build: BuildView }) {
-  const setCharacterHomebrew = useApp((state) => state.setCharacterHomebrew);
+/**
+ * The campaign profile the new character belongs to, picked first: its books, homebrew and optional rules decide what
+ * every later step offers.
+ */
+function ProfileChoice({ id, build }: { readonly id: string; readonly build: BuildView }) {
+  const profiles = useApp((state) => state.settings.profiles);
+  const moveCharacter = useApp((state) => state.moveCharacter);
   const [error, setError] = useState<string>();
-
-  if (build.homebrew.available.length === 0) {
-    return null;
-  }
-
-  const toggle = async (pack: string, on: boolean): Promise<void> => {
-    const next = on ? [...build.homebrew.enabled, pack] : build.homebrew.enabled.filter((each) => each !== pack);
-
-    try {
-      setError(undefined);
-      await setCharacterHomebrew(id, next);
-    } catch (caught) {
-      setError(describe(caught));
-    }
-  };
+  const current = profiles.find((profile) => profile.id === build.profile.id);
 
   return (
-    <Card withBorder p="xs">
-      <Group gap="md">
-        <Text size="sm" fw={600}>
-          Homebrew for this character:
+    <Card withBorder p="xs" data-testid="wizard-profile">
+      <Group gap="sm" wrap="nowrap" align="center">
+        <Text size="sm" fw={600} style={{ whiteSpace: 'nowrap' }}>
+          Campaign profile
         </Text>
-        {build.homebrew.available.map((pack) => (
-          <Checkbox
-            key={pack.id}
-            size="xs"
-            label={pack.title}
-            checked={build.homebrew.enabled.includes(pack.id)}
-            onChange={(event) => void toggle(pack.id, event.currentTarget.checked)}
-          />
-        ))}
+        <Select
+          size="xs"
+          aria-label="Campaign profile"
+          data={profiles.map((profile) => ({ value: profile.id, label: profile.name }))}
+          value={build.profile.id}
+          allowDeselect={false}
+          onChange={(value) => {
+            if (value !== null && value !== build.profile.id) {
+              setError(undefined);
+              void moveCharacter(id, value).catch((caught: unknown) => setError(describe(caught)));
+            }
+          }}
+          w={220}
+        />
+        <Group gap={4}>
+          {build.profile.rules.map((rule) => (
+            <Badge key={rule} size="sm" variant="light" color="grape">
+              {rule}
+            </Badge>
+          ))}
+          {build.homebrew.enabled.map((pack) => (
+            <Badge key={pack} size="sm" variant="light" color="orange">
+              homebrew: {build.homebrew.available.find((each) => each.id === pack)?.title ?? pack}
+            </Badge>
+          ))}
+          {current !== undefined && (
+            <Text size="xs" c="dimmed">
+              {current.books.length} book{current.books.length === 1 ? '' : 's'}
+              {current.legacyContent ? ', legacy content allowed' : ''}
+            </Text>
+          )}
+        </Group>
       </Group>
       {error !== undefined && (
         <Text size="xs" c="red">
@@ -471,7 +484,7 @@ export function CreatePage({ id }: { readonly id: string }) {
               {step.hint}
             </Text>
           )}
-          {step.key === 'ancestry' && <HomebrewChoice id={id} build={view} />}
+          {step.key === 'ancestry' && <ProfileChoice id={id} build={view} />}
           {step.key === 'attributes' && (
             <>
               <Text size="sm" c="dimmed">

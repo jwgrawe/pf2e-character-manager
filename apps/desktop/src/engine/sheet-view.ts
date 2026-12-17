@@ -17,6 +17,8 @@ import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import type { Selector } from '@pioneer/rules/sdk';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
+import { isManualLine } from './adjustments';
+
 /** How a number is shown: a modifier (`+5`) or a value (AC 16, 17 HP, 25 feet). */
 export type StatDisplay = 'modifier' | 'value';
 
@@ -167,7 +169,8 @@ export function signed(value: number): string {
 export function nameIndex(registry: ContentRegistry): ReadonlyMap<string, string> {
   const names = new Map<string, string>();
 
-  for (const entry of [...registry.ancestries(), ...registry.creatures(), ...registry.statistics()]) {
+  // Variant rules (Automatic Bonus Progression's potency lines) are named in breakdowns too.
+  for (const entry of [...registry.ancestries(), ...registry.creatures(), ...registry.statistics(), ...registry.variantRules()]) {
     const { name } = entry.definition as { readonly name?: string };
 
     if (name !== undefined) {
@@ -390,7 +393,10 @@ export function statView(
   const conditional: Array<ConditionalView> = [];
 
   for (const line of result.lines) {
-    const base = { label: labelText(line.modifier.label, context), type: String(line.modifier.type), value: line.value };
+    const text = labelText(line.modifier.label, context);
+    // A labelled manual adjustment reads "Manual: <label>" wherever it shows.
+    const label = isManualLine(line.modifier.origin) ? `Manual: ${text}` : text;
+    const base = { label, type: String(line.modifier.type), value: line.value };
 
     if (line.status.kind === 'conditional') {
       conditional.push({

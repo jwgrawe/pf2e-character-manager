@@ -19,6 +19,8 @@
 import type { CharacterPatch, PlayCommand, Tracker } from '@pioneer/character/domain';
 import { create } from 'zustand';
 
+import type { AdjustmentInput } from '../engine/adjustments';
+import type { CustomEntry, NoteSection } from '../engine/character-extras';
 import type { BundleIndex } from '../engine/content-index';
 import type { ContentIssue } from '../engine/content-loader';
 import type {
@@ -31,13 +33,15 @@ import type {
   EmbeddedPackOffer,
   GenerateRequest,
   PreparationView,
+  ProfileImpact,
   SheetResult,
 } from '../engine/desktop-engine';
+import { CampaignProfile, profileIdFor } from '../engine/profile';
 import type { EngineClient } from '../engine/engine-client';
 import type { HomebrewPackStatus, HomebrewSourceText } from '../engine/homebrew-sources';
 import { characterFileName } from '../storage/storage-adapter';
 import type { Library, SaveOptions, StorageAdapter } from '../storage/storage-adapter';
-import { DEFAULT_SETTINGS, readSettings, writeSettings } from './library-settings';
+import { DEFAULT_SETTINGS, readSettingsFile, withCharacterHomebrew, writeSettings } from './library-settings';
 import type { LibrarySettings } from './library-settings';
 
 export type Route =
@@ -48,6 +52,8 @@ export type Route =
   /** Level-up and build editing of a library character. */
   | { readonly name: 'build'; readonly id: string }
   | { readonly name: 'homebrew' }
+  /** Campaign profiles: books, homebrew and optional rules; `id` opens one for editing. */
+  | { readonly name: 'profiles'; readonly id?: string }
   | { readonly name: 'settings' }
   | { readonly name: 'about' };
 
@@ -127,13 +133,40 @@ interface AppState {
   forgetLibrary(): Promise<void>;
   navigate(route: Route): void;
   openSheet(id: string): void;
-  createCharacter(request: GenerateRequest): Promise<string>;
-  importCharacter(text: string): Promise<{ id: string; warnings: ReadonlyArray<string>; embedded: ReadonlyArray<EmbeddedPackOffer> }>;
-  saveBooks(books: ReadonlyArray<string>): Promise<void>;
+  createCharacter(request: GenerateRequest, profile?: string): Promise<string>;
+  importCharacter(text: string, profile?: string): Promise<{ id: string; warnings: ReadonlyArray<string>; embedded: ReadonlyArray<EmbeddedPackOffer> }>;
   markSheetPainted(id: string): void;
 
-  /** Starts the creation wizard on a new draft. */
-  startWizard(): Promise<void>;
+  /** What a proposed version of a profile would do to its characters (nothing is changed). */
+  profileImpact(profile: CampaignProfile): Promise<ProfileImpact>;
+  /** What moving a character to another profile would do to it. */
+  moveImpact(id: string, profile: string): Promise<ProfileImpact>;
+  /** Saves an edited profile (refused while it is locked); its characters are worked out again. */
+  saveProfile(profile: CampaignProfile): Promise<void>;
+  /** A new profile named `name`, a copy of `from` when given (its lock off); returns its id. */
+  createProfile(name: string, from?: string): Promise<string>;
+  /** Locks or unlocks a profile. */
+  setProfileLocked(id: string, locked: boolean): Promise<void>;
+  /** The profile new characters go to. */
+  setDefaultProfile(id: string): Promise<void>;
+  /** Deletes a profile; its characters move to `reassignTo` first, and it is refused when it has some and none is given. */
+  deleteProfile(id: string, reassignTo?: string): Promise<void>;
+  /** Moves a character to another profile; the file is written at once. */
+  moveCharacter(id: string, profile: string): Promise<void>;
+
+  /** Sets a character's note sections; written at once. */
+  setNotes(id: string, sections: ReadonlyArray<NoteSection>): Promise<void>;
+  /** Sets or (with empty text) removes the note on a pick, item, spell or custom entry; written at once. */
+  setEntryNote(id: string, key: string, text: string): Promise<void>;
+  /** Sets a character's custom entries; written at once. */
+  setCustomEntries(id: string, entries: ReadonlyArray<CustomEntry>): Promise<void>;
+  /** Labelled manual adjustments; written at once. */
+  addAdjustment(id: string, input: AdjustmentInput): Promise<void>;
+  toggleAdjustment(id: string, adjustment: string, enabled: boolean): Promise<void>;
+  removeAdjustment(id: string, adjustment: string): Promise<void>;
+
+  /** Starts the creation wizard on a new draft in `profile` (the default one when absent). */
+  startWizard(profile?: string): Promise<void>;
   /** Saves the draft into the library and opens its sheet. */
   finishWizard(): Promise<void>;
   /** Drops the draft. */
@@ -163,8 +196,6 @@ interface AppState {
   readVersion(id: string, version: string): Promise<string>;
   /** Puts an earlier version back; the current text goes into the history first, so this can be undone. */
   restoreVersion(id: string, version: string): Promise<void>;
-  /** The homebrew packs a character uses. */
-  setCharacterHomebrew(id: string, packs: ReadonlyArray<string>): Promise<EditResult>;
   /** Writes a character's unsaved build edits. */
   saveCharacter(id: string): Promise<void>;
   /** Drops a character's unsaved build edits: the saved file is read back. */
@@ -337,7 +368,7 @@ export const useApp = create<AppState>()((set, get) => {
   /** Reads the library's homebrew and hands it to the engine with the enabled books. */
   async function configure(library: Library, settings: LibrarySettings): Promise<{ issues: Array<Issue>; index: BundleIndex }> {
     const homebrew = await library.listHomebrew();
-    const configured = await deps().engine.call('configure', { books: settings.books, homebrew });
+    const configured = await deps().engine.call('configure', { profiles: settings.profiles, defaultProfile: settings.defaultProfile, homebrew });
     set({ homebrew: configured.homebrew });
 
     return { issues: contentIssues(configured.issues), index: configured.index };
@@ -351,16 +382,26 @@ export const useApp = create<AppState>()((set, get) => {
 
     try {
       let settings: LibrarySettings = DEFAULT_SETTINGS;
+      let upgraded = false;
 
       try {
-        settings = readSettings(await library.readSettings());
+        const read = readSettingsFile(await library.readSettings());
+        settings = read.settings;
+        upgraded = read.upgradedFrom !== undefined;
       } catch (error) {
-        issues.push({ source: 'library.json', message: `${describe(error)} — using the default books` });
+        issues.push({ source: 'library.json', message: `${describe(error)} — using a default profile with the default books; the file is left as it is` });
+      }
+
+      const files = await library.listCharacters();
+
+      if (upgraded) {
+        // Homebrew used to be enabled per character: the default profile allows every pack a character used.
+        settings = withCharacterHomebrew(settings, files.map((file) => characterHomebrew(file.text)));
+        await library.writeSettings(writeSettings(settings));
       }
 
       const configured = await configure(library, settings);
       issues.push(...configured.issues);
-      const files = await library.listCharacters();
       const hydrated = await deps().engine.call('hydrate', files);
       issues.push(...hydrated.issues.map((issue) => ({ source: `characters/${issue.fileName}`, message: issue.message })));
 
@@ -452,6 +493,23 @@ export const useApp = create<AppState>()((set, get) => {
     await refresh(id);
 
     return result;
+  }
+
+  /** Writes `library.json` with `settings`, hands the profiles to the engine and works open sheets and builds out again. */
+  async function writeProfiles(settings: LibrarySettings): Promise<void> {
+    const library = requireLibrary();
+    const text = writeSettings(settings);
+
+    await serial(async () => {
+      await deps().engine.call('setProfiles', settings.profiles, settings.defaultProfile);
+      await library.writeSettings(text);
+      set({ settings });
+      const summaries = await Promise.all(get().characters.map(async (character) => deps().engine.call('summary', character.summary.id).catch(() => character.summary)));
+      set((state) => ({ characters: state.characters.map((character) => summaries.find((summary) => summary.id === character.summary.id) === undefined ? character : { ...character, summary: summaries.find((summary) => summary.id === character.summary.id) ?? character.summary }) }));
+    });
+
+    const ids = new Set([...Object.keys(get().sheets), ...Object.keys(get().builds)]);
+    await Promise.all([...ids].map(async (id) => refresh(id)));
   }
 
   return {
@@ -551,11 +609,11 @@ export const useApp = create<AppState>()((set, get) => {
       }
     },
 
-    async createCharacter(request) {
+    async createCharacter(request, profile) {
       set({ busy: 'Creating character…' });
 
       try {
-        const created = await deps().engine.call('generate', request);
+        const created = await deps().engine.call('generate', request, profile ?? get().settings.defaultProfile);
         const added = await saveNew(created.summary, created.text);
         get().openSheet(added.summary.id);
 
@@ -565,11 +623,11 @@ export const useApp = create<AppState>()((set, get) => {
       }
     },
 
-    async importCharacter(text) {
+    async importCharacter(text, profile) {
       set({ busy: 'Importing character…' });
 
       try {
-        const imported = await deps().engine.call('importFile', text);
+        const imported = await deps().engine.call('importFile', text, profile);
         const added = await saveNew(imported.summary, imported.text);
 
         return { id: added.summary.id, warnings: imported.warnings, embedded: imported.embedded };
@@ -578,17 +636,113 @@ export const useApp = create<AppState>()((set, get) => {
       }
     },
 
-    async saveBooks(books) {
-      const { library } = get();
+    async profileImpact(profile) {
+      return serial(async () => deps().engine.call('profileImpact', profile));
+    },
 
-      if (library === undefined) {
+    async moveImpact(id, profile) {
+      return serial(async () => deps().engine.call('moveImpact', id, profile));
+    },
+
+    async saveProfile(profile) {
+      const parsed = CampaignProfile.parse(profile);
+      const current = get().settings.profiles.find((each) => each.id === parsed.id);
+
+      if (current?.locked === true) {
+        throw new Error(`The profile "${current.name}" is locked: unlock it to change it`);
+      }
+
+      await writeProfiles({
+        ...get().settings,
+        profiles: current === undefined ? [...get().settings.profiles, parsed] : get().settings.profiles.map((each) => (each.id === parsed.id ? parsed : each)),
+      });
+    },
+
+    async createProfile(name, from) {
+      const { settings } = get();
+      const source = from === undefined ? undefined : settings.profiles.find((each) => each.id === from);
+      const id = profileIdFor(name, new Set(settings.profiles.map((each) => each.id)));
+      const books = source?.books ?? settings.profiles.find((each) => each.id === settings.defaultProfile)?.books ?? [];
+      const profile = CampaignProfile.parse({ ...(source ?? {}), id, name, books, locked: false });
+      await writeProfiles({ ...settings, profiles: [...settings.profiles, profile] });
+
+      return id;
+    },
+
+    async setProfileLocked(id, locked) {
+      const { settings } = get();
+      await writeProfiles({ ...settings, profiles: settings.profiles.map((each) => (each.id === id ? { ...each, locked } : each)) });
+    },
+
+    async setDefaultProfile(id) {
+      const { settings } = get();
+
+      if (!settings.profiles.some((each) => each.id === id)) {
+        throw new Error(`No profile ${id}`);
+      }
+
+      await writeProfiles({ ...settings, defaultProfile: id });
+    },
+
+    async deleteProfile(id, reassignTo) {
+      const { settings, characters } = get();
+      const profile = settings.profiles.find((each) => each.id === id);
+
+      if (profile === undefined) {
         return;
       }
 
-      const settings: LibrarySettings = { ...get().settings, books: [...books] };
-      await library.writeSettings(writeSettings(settings));
-      set({ settings });
-      await open(library);
+      if (settings.profiles.length === 1) {
+        throw new Error('A library keeps at least one profile');
+      }
+
+      const using = characters.filter((character) => character.summary.profile === id);
+
+      if (using.length > 0) {
+        if (reassignTo === undefined || reassignTo === id || !settings.profiles.some((each) => each.id === reassignTo)) {
+          throw new Error(`${using.length} character${using.length === 1 ? ' uses' : 's use'} "${profile.name}": move ${using.length === 1 ? 'it' : 'them'} to another profile first`);
+        }
+
+        for (const character of using) {
+          await get().moveCharacter(character.summary.id, reassignTo);
+        }
+      }
+
+      const remaining = settings.profiles.filter((each) => each.id !== id);
+      const defaultProfile = settings.defaultProfile === id ? (reassignTo ?? remaining[0]?.id ?? '') : settings.defaultProfile;
+      await writeProfiles({ ...settings, profiles: remaining, defaultProfile });
+    },
+
+    async moveCharacter(id, profile) {
+      await serial(async () => {
+        await flushPending();
+        // Written at once, as a play save is: unsaved build edits go with it.
+        await applied(id, await deps().engine.call('setProfile', id, profile), true);
+      });
+    },
+
+    async setNotes(id, sections) {
+      await serial(async () => applied(id, await deps().engine.call('setNotes', id, sections), true));
+    },
+
+    async setEntryNote(id, key, text) {
+      await serial(async () => applied(id, await deps().engine.call('setEntryNote', id, key, text), true));
+    },
+
+    async setCustomEntries(id, entries) {
+      await serial(async () => applied(id, await deps().engine.call('setCustomEntries', id, entries), true));
+    },
+
+    async addAdjustment(id, input) {
+      await serial(async () => applied(id, await deps().engine.call('addAdjustment', id, input), true));
+    },
+
+    async toggleAdjustment(id, adjustment, enabled) {
+      await serial(async () => applied(id, await deps().engine.call('toggleAdjustment', id, adjustment, enabled), true));
+    },
+
+    async removeAdjustment(id, adjustment) {
+      await serial(async () => applied(id, await deps().engine.call('removeAdjustment', id, adjustment), true));
     },
 
     markSheetPainted(id) {
@@ -610,7 +764,7 @@ export const useApp = create<AppState>()((set, get) => {
       );
     },
 
-    async startWizard() {
+    async startWizard(profile) {
       const previous = get().draft;
 
       if (previous !== undefined) {
@@ -622,7 +776,7 @@ export const useApp = create<AppState>()((set, get) => {
       set({ busy: 'Starting a new character…' });
 
       try {
-        const draft = await deps().engine.call('createDraft', '');
+        const draft = await deps().engine.call('createDraft', '', profile ?? get().settings.defaultProfile);
         set({ draft: draft.summary, route: { name: 'create', id: draft.summary.id } });
         await Promise.all([get().loadBuild(draft.summary.id), get().loadSheet(draft.summary.id)]);
       } finally {
@@ -749,10 +903,6 @@ export const useApp = create<AppState>()((set, get) => {
         updateSummary(summary);
         await refresh(id);
       });
-    },
-
-    async setCharacterHomebrew(id, packs) {
-      return serial(async () => applied(id, await deps().engine.call('setHomebrew', id, packs), false));
     },
 
     async saveCharacter(id) {
@@ -885,6 +1035,17 @@ export const useApp = create<AppState>()((set, get) => {
 /** The engine, for read-only queries pages make themselves (a slot's options, an entry's details, the item list). */
 export function engineClient(): EngineClient {
   return deps().engine;
+}
+
+/** The homebrew packs a character file's character uses (`character.packs`); none for a file that can't be read. */
+function characterHomebrew(text: string): Array<string> {
+  try {
+    const packs = (JSON.parse(text) as { readonly character?: { readonly packs?: unknown } }).character?.packs;
+
+    return Array.isArray(packs) ? packs.filter((pack): pack is string => typeof pack === 'string') : [];
+  } catch {
+    return [];
+  }
 }
 
 export function initApp(adapter: StorageAdapter, client: EngineClient): void {

@@ -11,6 +11,7 @@ import { DEFAULT_BOOKS } from './content-index';
 import { DesktopEngine } from './desktop-engine';
 import type { BuildView } from './desktop-engine';
 import type { HomebrewItem } from './homebrew-sources';
+import { newProfile } from './profile';
 import { catalogFetcher } from './testing/catalog-fetcher';
 
 const EXAMPLES = path.join(import.meta.dir, '../../../../content/homebrew-examples/our-campaign');
@@ -28,6 +29,10 @@ async function exampleSource(): Promise<HomebrewItem> {
 
 const engine = new DesktopEngine(catalogFetcher);
 let id = '';
+/** The campaign's profile, which allows its homebrew, and one with the books alone. */
+const CAMPAIGN = { ...newProfile('campaign', 'Our campaign', DEFAULT_BOOKS), homebrew: ['our-campaign'] };
+const PLAIN = newProfile('plain', 'Books only', DEFAULT_BOOKS);
+const PROFILES = { profiles: [CAMPAIGN, PLAIN], defaultProfile: 'campaign' };
 
 function slot(build: BuildView, predicate: (slot: BuildView['slots'][number]) => boolean): BuildView['slots'][number] {
   const found = build.slots.find(predicate);
@@ -68,7 +73,7 @@ async function fillOpen(build: BuildView, group: string, preferred: ReadonlyArra
 }
 
 beforeAll(async () => {
-  const configured = await engine.configure({ books: [...DEFAULT_BOOKS], homebrew: [await exampleSource()] });
+  const configured = await engine.configure({ ...PROFILES, homebrew: [await exampleSource()] });
 
   expect(configured.homebrew.map((pack) => [pack.id, pack.ok, pack.problems])).toEqual([['our-campaign', true, []]]);
 }, TIMEOUT);
@@ -86,7 +91,7 @@ describe('homebrew sources in the library', () => {
           { name: 'feat.yaml', text: '- name: Bad Feat\n  level: 1\n  rules:\n    - bonus: 1\n      to: [perception]\n' },
         ],
       };
-      const result = await engine.configure({ books: [...DEFAULT_BOOKS], homebrew: [good, broken] });
+      const result = await engine.configure({ ...PROFILES, homebrew: [good, broken] });
 
       expect(result.homebrew.map((pack) => [pack.id, pack.ok])).toEqual([
         ['our-campaign', true],
@@ -97,12 +102,12 @@ describe('homebrew sources in the library', () => {
 
       // A YAML syntax error names the file.
       const syntax = await engine.configure({
-        books: [...DEFAULT_BOOKS],
+        ...PROFILES,
         homebrew: [{ kind: 'source', directory: 'oops', files: [{ name: 'pack.yaml', text: 'id: [oops' }] }],
       });
       expect(syntax.homebrew[0]?.problems[0]?.file).toBe('homebrew/oops/pack.yaml');
 
-      await engine.configure({ books: [...DEFAULT_BOOKS], homebrew: [good] });
+      await engine.configure({ ...PROFILES, homebrew: [good] });
     },
     TIMEOUT,
   );
@@ -120,7 +125,7 @@ describe('creating a gnome wizard and levelling it to 5 with the campaign homebr
       expect(slot(build, (each) => each.key === 'ancestry').status).toBe('open');
       expect(build.homebrew.available.map((pack) => pack.id)).toEqual(['our-campaign']);
 
-      await engine.setHomebrew(id, ['our-campaign']);
+      expect(build.profile).toMatchObject({ id: 'campaign', name: 'Our campaign', issues: [] });
       await pick('ancestry', 'Gnome');
       const detail = await engine.detail(id, (await engine.options(id, 'ancestry')).find((option) => option.label === 'Gnome')?.value ?? '');
       expect(detail?.facts.find((fact) => fact.label === 'Hit Points')?.value).toBe('8');
@@ -247,11 +252,16 @@ describe('creating a gnome wizard and levelling it to 5 with the campaign homebr
       const file = JSON.parse(text) as { character: { packs: Array<string> } };
       expect(file.character.packs).toEqual(['our-campaign']);
 
-      // Taking the homebrew away leaves its picks, flagged as needing re-selection.
-      await engine.setHomebrew(id, []);
+      // A profile without the homebrew leaves its picks, flagged as needing re-selection, and still worked out.
+      await engine.setProfile(id, 'plain');
       let build = await engine.build(id);
       expect(build.invalid).toBeGreaterThan(0);
-      expect(build.slots.find((each) => each.status === 'invalid')?.reason).toContain('not loaded');
+      expect(build.slots.find((each) => each.status === 'invalid')?.reason).toBe(`From Our Campaign Homebrew, which the profile "Books only" doesn't allow`);
+      expect(build.profile.issues.some((issue) => issue.startsWith('Frostbreath Lineage comes from Our Campaign Homebrew'))).toBe(true);
+      // Its options are offered as not available, with the reason.
+      const feat = build.slots.find((each) => each.status === 'invalid' && each.selectionName === 'Frostbreath Lineage');
+      const options = await engine.options(id, feat?.key ?? '');
+      expect(options.find((option) => option.label === 'Frostbreath Lineage')).toMatchObject({ available: false, note: `From Our Campaign Homebrew, which the profile "Books only" doesn't allow` });
 
       // Reloading the saved text puts it back.
       await engine.reload(id, text);

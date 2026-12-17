@@ -1,4 +1,4 @@
-import { Alert, Badge, Button, Card, Code, Group, List, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Alert, Anchor, Badge, Button, Card, Code, Group, List, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { useState } from 'react';
 
 import type { HomebrewPackStatus, HomebrewProblemView } from '../engine/homebrew-sources';
@@ -63,11 +63,12 @@ function PackCard({ status }: { readonly status: HomebrewPackStatus }) {
 
 /**
  * The library's `homebrew/` folder: compiled packs (`*.json`) and source folders (YAML/JSON, compiled with the
- * homebrew compiler when the library loads). Each pack shows its problems by file › entry › path. Packs are enabled
- * per character, on the character's build page.
+ * homebrew compiler when the library loads). Each pack shows its problems by file › entry › path. Packs are allowed
+ * per campaign profile, on the Profiles page.
  */
 export function HomebrewPage() {
   const homebrew = useApp((state) => state.homebrew);
+  const navigate = useApp((state) => state.navigate);
   const library = useApp((state) => state.library);
   const busy = useApp((state) => state.busy);
   const reloadHomebrew = useApp((state) => state.reloadHomebrew);
@@ -108,7 +109,11 @@ export function HomebrewPage() {
       <Text size="sm" c="dimmed">
         Put compiled packs (<Code>*.json</Code>) or source folders (<Code>pack.yaml</Code> and entry files, see the homebrew
         format guide) in <Code>{library === undefined ? 'homebrew/' : `${library.location}/homebrew/`}</Code>, then
-        Reload. Enable a pack for a character in the creation wizard or on its build page.
+        Reload. Allow a pack in a campaign profile on the{' '}
+        <Anchor size="sm" onClick={() => navigate({ name: 'profiles' })}>
+          Profiles
+        </Anchor>{' '}
+        page; every character in that profile can then use it.
       </Text>
       {message !== undefined && (
         <Alert color={message.ok ? 'teal' : 'red'} withCloseButton onClose={() => setMessage(undefined)}>

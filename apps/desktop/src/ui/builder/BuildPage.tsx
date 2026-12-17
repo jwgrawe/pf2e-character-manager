@@ -1,60 +1,14 @@
-import { Alert, Badge, Button, Card, Center, Group, List, Loader, Modal, MultiSelect, ScrollArea, Stack, Text, Title, UnstyledButton } from '@mantine/core';
+import { Alert, Anchor, Badge, Button, Center, Group, List, Loader, Modal, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
 
 import type { SlotView } from '../../engine/build-view';
 import { useApp } from '../../state/app-store';
+import { LevelTimeline } from './LevelTimeline';
 import { LiveStrip } from './LiveStrip';
 import { SlotPicker } from './SlotPicker';
 
-const LEVELS = Array.from({ length: 20 }, (_unused, index) => index + 1);
-
 function describe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
-}
-
-function LevelRow({
-  level,
-  slots,
-  current,
-  active,
-  onClick,
-}: {
-  readonly level: number;
-  readonly slots: ReadonlyArray<SlotView>;
-  readonly current: number;
-  readonly active: boolean;
-  readonly onClick: () => void;
-}) {
-  const open = slots.filter((slot) => slot.status === 'open').length;
-  const invalid = slots.filter((slot) => slot.status === 'invalid').length;
-  const planned = level > current;
-
-  return (
-    <UnstyledButton className={`slot-row${active ? ' active' : ''}`} onClick={onClick} data-level={level} aria-current={active ? 'true' : undefined}>
-      <Group justify="space-between" wrap="nowrap" gap={4}>
-        <Text size="sm" fw={level === current ? 700 : 500} c={planned ? 'dimmed' : 'inherit'}>
-          Level {level}
-        </Text>
-        <Group gap={2} wrap="nowrap">
-          {invalid > 0 && (
-            <Badge size="xs" color="red" title="Picks that need re-selection">
-              {invalid}
-            </Badge>
-          )}
-          {open > 0 && !planned && (
-            <Badge size="xs" color="orange" variant="outline" title="Open choices">
-              {open}
-            </Badge>
-          )}
-          {slots.length > 0 && open === 0 && invalid === 0 && !planned && (
-            <Badge size="xs" color="teal" variant="light">
-              ✓
-            </Badge>
-          )}
-        </Group>
-      </Group>
-    </UnstyledButton>
-  );
 }
 
 /**
@@ -70,7 +24,7 @@ export function BuildPage({ id }: { readonly id: string }) {
   const edit = useApp((state) => state.edit);
   const saveCharacter = useApp((state) => state.saveCharacter);
   const revertCharacter = useApp((state) => state.revertCharacter);
-  const setCharacterHomebrew = useApp((state) => state.setCharacterHomebrew);
+  const navigate = useApp((state) => state.navigate);
   const [level, setLevel] = useState<number>();
   const [error, setError] = useState<string>();
   const [leaving, setLeaving] = useState(false);
@@ -200,32 +154,26 @@ export function BuildPage({ id }: { readonly id: string }) {
           </List>
         </Alert>
       )}
-      {view.homebrew.available.length > 0 && (
-        <MultiSelect
-          size="xs"
-          label="Homebrew packs for this character"
-          data={view.homebrew.available.map((pack) => ({ value: pack.id, label: pack.title }))}
-          value={[...view.homebrew.enabled]}
-          onChange={(packs) => void run(() => setCharacterHomebrew(id, packs))}
-          maw={520}
-          clearable
-        />
-      )}
+      <Group gap={6} data-testid="build-profile">
+        <Text size="sm" c="dimmed">
+          Profile:
+        </Text>
+        <Anchor size="sm" onClick={() => navigate({ name: 'profiles', id: view.profile.id })}>
+          {view.profile.name}
+        </Anchor>
+        {view.profile.rules.map((rule) => (
+          <Badge key={rule} size="xs" variant="light" color="grape">
+            {rule}
+          </Badge>
+        ))}
+        {view.homebrew.enabled.length > 0 && (
+          <Badge size="xs" variant="light" color="orange">
+            Homebrew: {view.homebrew.enabled.join(', ')}
+          </Badge>
+        )}
+      </Group>
       <Group align="flex-start" wrap="nowrap" gap="sm">
-        <Card withBorder p={4} w={150} style={{ flexShrink: 0 }}>
-          <ScrollArea.Autosize mah={520}>
-            <Stack gap={2}>
-              {LEVELS.map((each) => (
-                <LevelRow key={each} level={each} slots={byLevel.get(each) ?? []} current={view.level} active={each === shownLevel} onClick={() => setLevel(each)} />
-              ))}
-              {view.hidden.length > 0 && (
-                <Text size="xs" c="dimmed" p={4}>
-                  {view.hidden.length} kept pick{view.hidden.length === 1 ? '' : 's'} for slots the character no longer has
-                </Text>
-              )}
-            </Stack>
-          </ScrollArea.Autosize>
-        </Card>
+        <LevelTimeline timeline={view.timeline} shown={shownLevel} onSelect={setLevel} hidden={view.hidden.length} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <Text size="sm" c="dimmed" mb={4}>
             {shownLevel > view.level

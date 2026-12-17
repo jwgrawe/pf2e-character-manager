@@ -9,6 +9,7 @@ import { CharactersPage } from './ui/CharactersPage';
 import { CommunityUseNotice } from './ui/CommunityUseNotice';
 import { FirstRun } from './ui/FirstRun';
 import { HomebrewPage } from './ui/HomebrewPage';
+import { ProfilesPage } from './ui/profiles/ProfilesPage';
 import { SettingsPage } from './ui/SettingsPage';
 import { SheetPage } from './ui/SheetPage';
 
@@ -24,6 +25,8 @@ function Page({ route }: { readonly route: Route }) {
       return <BuildPage id={route.id} />;
     case 'homebrew':
       return <HomebrewPage />;
+    case 'profiles':
+      return <ProfilesPage selected={route.id} />;
     case 'settings':
       return <SettingsPage />;
     case 'about':
@@ -75,6 +78,7 @@ export function App() {
           </Group>
           <Group gap={4} wrap="nowrap">
             <NavButton route={{ name: 'characters' }} label="Characters" />
+            <NavButton route={{ name: 'profiles' }} label="Profiles" />
             <NavButton route={{ name: 'homebrew' }} label="Homebrew" />
             <NavButton route={{ name: 'settings' }} label="Settings" />
             <NavButton route={{ name: 'about' }} label="About & licences" />

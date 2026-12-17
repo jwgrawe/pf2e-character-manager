@@ -5,6 +5,7 @@ import { ContentRegistry, contentPackFromContents } from '@pioneer/rules/rule-el
 import { CharacterId } from '@pioneer/character/domain';
 import { readPioneerCharacter } from '@pioneer/interop/pioneer';
 
+import { splitCharacterFile } from './character-extras';
 import { DEFAULT_BOOKS } from './content-index';
 import { BundledContent } from './content-loader';
 import { DesktopEngine, LOCAL_USER, referencedPacks, sheetView } from './desktop-engine';
@@ -80,7 +81,7 @@ describe('DesktopEngine', () => {
     async () => {
       await engine.configure({ books: [...DEFAULT_BOOKS], homebrew: [] });
       const created = await engine.generate({ seed: 1234, role: 'melee' });
-      const read = readPioneerCharacter(JSON.parse(created.text), {
+      const read = readPioneerCharacter(splitCharacterFile(JSON.parse(created.text)).pioneer as never, {
         id: CharacterId.parse('00000000-0000-4000-8000-000000000001'),
         ownerId: LOCAL_USER,
       });

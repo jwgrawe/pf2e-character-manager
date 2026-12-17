@@ -53,17 +53,33 @@ import type {
 import { ContentReference, readPioneerCharacter } from '@pioneer/interop/pioneer';
 import { applyDamage, cryptoRandom, DiceExpressionText, parseDiceExpression, rollDice } from '@pioneer/rules/dice';
 import { damageTargetOf, deriveStrikes } from '@pioneer/rules/engine';
-import type { ContentRegistry, ContentSource } from '@pioneer/rules/rule-elements';
-import { AncestryId, ContentId, PackId } from '@pioneer/rules/sdk';
+import type { StatisticInputs, StatisticResult } from '@pioneer/rules/engine';
+import type { ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentId } from '@pioneer/rules/sdk';
 import type { Selector } from '@pioneer/rules/sdk';
 import { newId, systemClock, UserId } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { buildSlots, entryPackIndex, slotOptions } from './build-view';
-import type { BuildContext, OptionView, SlotView } from './build-view';
+import { buildSlots, entryPackIndex, levelSummaries, slotOptions } from './build-view';
+import type { BuildContext, LevelSummary, OptionView, SlotView } from './build-view';
+import {
+  CharacterExtras,
+  CustomEntry,
+  EntryNoteKey,
+  newExtras,
+  NoteSection,
+  readExtras,
+  richTextPlain,
+  splitCharacterFile,
+  joinCharacterFile,
+} from './character-extras';
+import type { ImportedText } from './character-extras';
+import { adjustmentTargets, adjustmentViews, ADJUSTMENT_TYPES } from './adjustments';
+import type { AdjustmentInput, AdjustmentTarget, AdjustmentView } from './adjustments';
 import { BundledContent } from './content-loader';
 import type { BundleFetcher, ContentIssue, LoadTiming } from './content-loader';
+import { CORE_RULES_PACK } from './content-index';
 import type { BundleIndex } from './content-index';
 import type { HomebrewItem, HomebrewPackStatus } from './homebrew-sources';
 import { inventoryView, shopItems, spellListViews, toggleViews } from './inventory-view';
@@ -72,6 +88,7 @@ import { englishMessage } from './messages';
 import { playLabel } from './play-labels';
 import { playView } from './play-view';
 import type { PlayView } from './play-view';
+import { CampaignProfile, DEFAULT_PROFILE_ID, newProfile, OPTIONAL_RULES, profileVariantSlugs, unsupportedRulesOn } from './profile';
 import { richTextView } from './rich-text-view';
 import type { BlockView } from './rich-text-view';
 import {
@@ -98,8 +115,10 @@ export interface CharacterSummary {
   readonly className: string | undefined;
   /** The packs the character's file names content from (official books and homebrew). */
   readonly packs: ReadonlyArray<string>;
-  /** The homebrew packs enabled for the character. */
+  /** The homebrew packs enabled for the character: its profile's. */
   readonly homebrew: ReadonlyArray<string>;
+  /** The campaign profile the character belongs to. */
+  readonly profile: string;
 }
 
 /** A character file the library holds. */
@@ -114,7 +133,12 @@ export interface FileIssue {
 }
 
 export interface ConfigureRequest {
-  readonly books: ReadonlyArray<string>;
+  /** The library's campaign profiles; without them, one default profile with `books`. */
+  readonly profiles?: ReadonlyArray<CampaignProfile>;
+  /** The profile new characters, and files written before profiles, belong to. */
+  readonly defaultProfile?: string;
+  /** The books of the default profile when no profiles are given (tests, older callers). */
+  readonly books?: ReadonlyArray<string>;
   readonly homebrew: ReadonlyArray<HomebrewItem>;
 }
 
@@ -183,6 +207,54 @@ export interface SheetResult {
   readonly play: PlayView;
   /** This session's play edits, newest last, and whether they can be undone or redone. */
   readonly log: PlayLogView;
+  /** Labelled manual adjustments, with a problem for any whose target the character has no statistic for. */
+  readonly adjustments: ReadonlyArray<AdjustmentView>;
+  /** The character's campaign profile, and what it reports: picks it doesn't allow, unsupported rules. */
+  readonly profile: ProfileStatus;
+  /** Notes, entry notes and custom entries. */
+  readonly extras: CharacterExtras;
+}
+
+export interface ProfileStatus {
+  readonly id: string;
+  readonly name: string;
+  /** The optional rules in force, by name. */
+  readonly rules: ReadonlyArray<string>;
+  readonly issues: ReadonlyArray<string>;
+}
+
+/** One number the impact check compares. */
+export interface NumberChange {
+  readonly key: string;
+  readonly label: string;
+  readonly before: number | undefined;
+  readonly after: number | undefined;
+}
+
+/** What a proposed profile does to one character. */
+export interface CharacterImpact {
+  readonly id: string;
+  readonly name: string;
+  readonly level: number;
+  /** Headline numbers that change. */
+  readonly numbers: ReadonlyArray<NumberChange>;
+  /** Picks that would need re-selection (newly invalid, or from content the profile no longer allows). */
+  readonly broken: ReadonlyArray<string>;
+  /** Slots the character would gain, open (Free Archetype's feats, a second class…). */
+  readonly gained: ReadonlyArray<string>;
+  /** Slots the character would lose, with picks kept for when they come back. */
+  readonly lost: ReadonlyArray<string>;
+  /** Problems the proposed profile adds. */
+  readonly issues: ReadonlyArray<string>;
+  /** Whether nothing changes at all. */
+  readonly unchanged: boolean;
+}
+
+export interface ProfileImpact {
+  readonly profile: string;
+  readonly characters: ReadonlyArray<CharacterImpact>;
+  /** How long the check took in the worker, in ms. */
+  readonly ms: number;
 }
 
 export interface PlayLogView {
@@ -248,6 +320,11 @@ export interface BuildView {
   /** The homebrew packs enabled for the character, and those the library could add. */
   readonly homebrew: { readonly enabled: ReadonlyArray<string>; readonly available: ReadonlyArray<{ readonly id: string; readonly title: string }> };
   readonly issues: ReadonlyArray<string>;
+  /** Levels 1–20 at a glance: the choices of each by kind, their state, and the class features gained there. */
+  readonly timeline: ReadonlyArray<LevelSummary>;
+  readonly profile: ProfileStatus;
+  /** Notes on picks, by `slot:<key>`. */
+  readonly entryNotes: Readonly<Record<string, string>>;
 }
 
 export interface EntryDetailView {
@@ -338,15 +415,21 @@ export class DesktopEngine {
   readonly #homebrewStore = new InMemoryEmbeddedHomebrew();
   /** Packs each character's file names (official and homebrew), as read. */
   readonly #characterPacks = new Map<string, ReadonlySet<string>>();
-  #books: ReadonlyArray<string> = [];
   #official = new Set<string>();
+  /** The library's campaign profiles, by id, and the one new characters go to. */
+  #profiles = new Map<string, CampaignProfile>([[DEFAULT_PROFILE_ID, newProfile(DEFAULT_PROFILE_ID, 'Default', [])]]);
+  #defaultProfile = DEFAULT_PROFILE_ID;
+  /** Each character's notes, entry notes, custom entries and profile (the file's `manager` member). */
+  readonly #extras = new Map<string, CharacterExtras>();
+  /** Why a character's file named a profile the library doesn't have, by character. */
+  readonly #profileProblems = new Map<string, string>();
   #homebrew: ReadonlyArray<HomebrewPackStatus> = [];
   readonly #registries = new Map<string, Promise<Loaded>>();
   #nameCache: { registry: ContentRegistry; names: ReadonlyMap<string, string> } | undefined;
   /** Each character's play edits this session, for the log and undo. */
   readonly #playLogs = new Map<string, PlayLog>();
   /** The last build timeline worked out per character, for the document (play state aside) and registry it read. */
-  readonly #timelines = new Map<string, { readonly key: string; readonly registry: ContentRegistry; readonly result: ReturnType<typeof buildSlots> }>();
+  readonly #timelines = new Map<string, { readonly key: string; readonly registry: ContentRegistry; readonly slots: SlotContent; readonly result: ReturnType<typeof buildSlots> }>();
 
   public constructor(fetcher: BundleFetcher, clock: Clock = systemClock) {
     this.#content = new BundledContent(fetcher);
@@ -354,16 +437,31 @@ export class DesktopEngine {
   }
 
   /** Sets the enabled books and loads the library's homebrew (compiled packs and sources). */
-  public async configure({ books, homebrew }: ConfigureRequest): Promise<ConfigureResult> {
+  public async configure({ books, homebrew, profiles, defaultProfile }: ConfigureRequest): Promise<ConfigureResult> {
     const index = await this.#content.index();
     this.#official = new Set(index.packs.map((pack) => pack.id));
-    const issues: Array<ContentIssue> = books
-      .filter((book) => !this.#official.has(book))
-      .map((book) => ({ source: book, message: 'Enabled in settings, but this build has no such book' }));
+    const given = profiles ?? [newProfile(DEFAULT_PROFILE_ID, 'Default', books ?? [])];
+    const issues: Array<ContentIssue> = given.flatMap((profile) =>
+      profile.books
+        .filter((book) => !this.#official.has(book))
+        .map((book) => ({ source: `profile ${profile.name}`, message: `Allows ${book}, but this build has no such book` })),
+    );
 
-    this.#books = books.filter((book) => this.#official.has(book));
+    this.#profiles = new Map(given.map((profile) => [profile.id, CampaignProfile.parse(profile)]));
+    this.#defaultProfile = defaultProfile !== undefined && this.#profiles.has(defaultProfile) ? defaultProfile : (given[0]?.id ?? DEFAULT_PROFILE_ID);
     this.#homebrew = await this.#content.loadHomebrew(homebrew);
     this.#registries.clear();
+    const loaded = this.#loadedHomebrew();
+
+    for (const profile of this.#profiles.values()) {
+      for (const pack of profile.homebrew.filter((each) => !loaded.has(each))) {
+        issues.push({ source: `profile ${profile.name}`, message: `Allows the homebrew pack ${pack}, which did not load (see Homebrew)` });
+      }
+
+      for (const rule of unsupportedRulesOn(profile)) {
+        issues.push({ source: `profile ${profile.name}`, message: `${rule.name} is on, but not supported yet: ${rule.unsupported ?? ''}` });
+      }
+    }
 
     for (const status of this.#homebrew) {
       for (const problem of status.problems) {
@@ -407,16 +505,66 @@ export class DesktopEngine {
     return pending;
   }
 
-  /** The content for no character in particular: the enabled books and every loaded homebrew pack. */
-  async #base(extra: Iterable<string> = []): Promise<Loaded> {
-    return this.#registry([...this.#books, ...extra], this.#loadedHomebrew());
+  /** The default profile's books. */
+  #defaultBooks(): ReadonlyArray<string> {
+    return this.#profile(this.#defaultProfile).books;
   }
 
-  /** The content one character is worked out over: the enabled books, the packs its file names, its homebrew. */
-  async #forCharacter(document: CharacterDocument): Promise<Loaded> {
+  /** The profile `id`, or the default one when there is no such profile. */
+  #profile(id: string | undefined): CampaignProfile {
+    return (id === undefined ? undefined : this.#profiles.get(id)) ?? this.#profiles.get(this.#defaultProfile) ?? newProfile(DEFAULT_PROFILE_ID, 'Default', []);
+  }
+
+  /** The profile a character is worked out under: the one its file names, else the default (reported). */
+  #profileOf(id: string): CampaignProfile {
+    return this.#profile(this.#extras.get(id)?.profile);
+  }
+
+  /** The content for no character in particular: the default profile's books and every loaded homebrew pack. */
+  async #base(extra: Iterable<string> = []): Promise<Loaded> {
+    return this.#registry([...this.#defaultBooks(), ...extra], this.#loadedHomebrew());
+  }
+
+  /**
+   * The content one character is worked out over: its profile's books and homebrew, and the packs its file names, so
+   * a pick from content the profile no longer allows still resolves (and is reported, never dropped).
+   */
+  async #forCharacter(document: CharacterDocument, profile: CampaignProfile = this.#profileOf(String(document.id))): Promise<Loaded> {
     const named = this.#characterPacks.get(String(document.id)) ?? new Set<string>();
 
-    return this.#registry([...this.#books, ...named], [...named, ...document.packs.map(String)]);
+    return this.#registry([...profile.books, ...named], [...profile.homebrew, ...named]);
+  }
+
+  /** The variant rules `profile` puts in force, from `registry`'s core rules; a missing one is an issue. */
+  #variants(profile: CampaignProfile, registry: ContentRegistry): { variants: ReadonlyArray<VariantRuleEntry>; issues: Array<string> } {
+    const wanted = profileVariantSlugs(profile);
+    const bySlug = new Map(registry.variantRules().map((entry) => [String(entry.definition.slug), entry]));
+    const variants = wanted.flatMap((slug) => {
+      const entry = bySlug.get(slug);
+
+      return entry === undefined ? [] : [entry];
+    });
+    const issues = wanted
+      .filter((slug) => !bySlug.has(slug))
+      .map((slug) => `${OPTIONAL_RULES.find((rule) => rule.variant === slug)?.name ?? slug} is on, but the core rules pack does not define it`);
+
+    return { variants, issues };
+  }
+
+  /** Everything one character is worked out from under `profile`: content, variant rules and slot content. */
+  async #context(document: CharacterDocument, profile: CampaignProfile = this.#profileOf(String(document.id))): Promise<{
+    loaded: Loaded;
+    registry: ContentRegistry;
+    variants: ReadonlyArray<VariantRuleEntry>;
+    slots: SlotContent;
+    profile: CampaignProfile;
+    variantIssues: Array<string>;
+  }> {
+    const loaded = await this.#forCharacter(document, profile);
+    const { registry } = loaded;
+    const { variants, issues } = this.#variants(profile, registry);
+
+    return { loaded, registry, variants, slots: slotContentOf(registry, variants), profile, variantIssues: issues };
   }
 
   #names(registry: ContentRegistry): ReadonlyMap<string, string> {
@@ -434,12 +582,18 @@ export class DesktopEngine {
       forCharacter: (character: Character): ContentSource => ({
         registry: async () => (await this.#forCharacter(character.document)).registry,
       }),
+      variantRules: async (character: Character, loaded?: ContentRegistry) => {
+        const profile = this.#profileOf(String(character.id));
+        const registry = loaded ?? (await this.#forCharacter(character.document, profile)).registry;
+
+        return this.#variants(profile, registry).variants;
+      },
     };
   }
 
   #services(): { characters: CharacterService; files: PioneerFileService; generator: GenerateCharacterService; play: PlayService } {
     const content = this.#source();
-    const books: ContentSource = { registry: async () => (await this.#registry(this.#books, [])).registry };
+    const books: ContentSource = { registry: async () => (await this.#registry(this.#defaultBooks(), [])).registry };
 
     return {
       characters: new CharacterService(this.#repository, content, this.#clock),
@@ -476,7 +630,8 @@ export class DesktopEngine {
       background: name(BACKGROUND_SLOT),
       className: name(CLASS_SLOT),
       packs: [...(this.#characterPacks.get(String(character.id)) ?? [])].toSorted(),
-      homebrew: character.document.packs.map(String),
+      homebrew: [...this.#profileOf(String(character.id)).homebrew],
+      profile: this.#extras.get(String(character.id))?.profile ?? this.#defaultProfile,
     };
   }
 
@@ -508,8 +663,8 @@ export class DesktopEngine {
   }
 
   /** Reads a Pioneer character file into the repository as a new character, with what it warns about. */
-  async #importText(text: string): Promise<{ character: Character; warnings: Array<string>; embedded: Array<EmbeddedPackOffer> }> {
-    const raw: unknown = JSON.parse(text);
+  async #importText(text: string, profile?: string): Promise<{ character: Character; warnings: Array<string>; embedded: Array<EmbeddedPackOffer> }> {
+    const { pioneer: raw, extras: rawExtras } = splitCharacterFile(JSON.parse(text));
     const packs = referencedPacks(raw);
     const { files } = this.#services();
     const json = z.json().parse(raw);
@@ -519,7 +674,15 @@ export class DesktopEngine {
 
     const preview = await files.preview(LOCAL_USER, json);
     const character = await files.import(LOCAL_USER, json);
-    this.#characterPacks.set(String(character.id), packs);
+    const id = String(character.id);
+    this.#characterPacks.set(id, packs);
+
+    try {
+      this.#setExtras(id, readExtras(rawExtras, { defaultProfile: profile ?? this.#defaultProfile, imported: importedText(character.document) }).extras, profile);
+    } catch (error) {
+      await this.discard(id);
+      throw error;
+    }
 
     const warnings = preview.unmatched.map(
       (group) =>
@@ -559,6 +722,18 @@ export class DesktopEngine {
     return { characters, issues, timing };
   }
 
+  /** Keeps a character's extras; a profile the library lacks is reported, and the default one used meanwhile. */
+  #setExtras(id: string, extras: CharacterExtras, profile?: string): void {
+    const kept = profile === undefined ? extras : { ...extras, profile };
+    this.#extras.set(id, kept);
+
+    if (this.#profiles.has(kept.profile)) {
+      this.#profileProblems.delete(id);
+    } else {
+      this.#profileProblems.set(id, `The file names the profile "${kept.profile}", which this library doesn't have; the default profile is used until it is moved to one`);
+    }
+  }
+
   /** A character's file text: the Pioneer character format, content named by pack and slug. */
   async #fileText(id: CharacterId): Promise<string> {
     const named = this.#characterPacks.get(String(id)) ?? new Set<string>();
@@ -566,37 +741,45 @@ export class DesktopEngine {
     // kept in the file (and flagged on the sheet), never lost.
     const content: ContentSource = { registry: async () => (await this.#base(named)).registry };
     const files = new PioneerFileService({ repository: this.#repository, content, clock: this.#clock, homebrew: this.#homebrewStore });
-    const file = await files.export(LOCAL_USER, id);
+    const file = (await files.export(LOCAL_USER, id)) as unknown as Record<string, unknown>;
+    const extras = this.#extras.get(String(id)) ?? newExtras(this.#defaultProfile);
+    // The character's homebrew in force is its profile's: the file says so, for any reader of it.
+    const character = { ...(file['character'] as Record<string, unknown>), packs: [...this.#profileOf(String(id)).homebrew].toSorted() };
 
-    return `${JSON.stringify(file, null, 2)}\n`;
+    return `${JSON.stringify(joinCharacterFile({ ...file, character }, extras), null, 2)}\n`;
   }
 
   async #saved(character: Character, cleared: ReadonlyArray<string> = []): Promise<EditResult> {
-    return { summary: await this.#summaryOf(character), text: await this.#fileText(character.id), cleared };
+    const text = await this.#fileText(character.id);
+    // What the file names now: a pick from a book outside the profile keeps that book loaded.
+    this.#characterPacks.set(String(character.id), referencedPacks(splitCharacterFile(JSON.parse(text)).pioneer));
+
+    return { summary: await this.#summaryOf(character), text, cleared };
   }
 
   /** A new level-1 character made by the character generator from the enabled books. */
-  public async generate(request: GenerateRequest): Promise<SavedCharacter> {
+  public async generate(request: GenerateRequest, profile: string = this.#defaultProfile): Promise<SavedCharacter> {
     const body: GenerateCharacterBody = {
       ...(request.name === undefined || request.name.trim() === '' ? {} : { name: request.name.trim() }),
       ...(request.role === undefined ? {} : { role: request.role }),
       ...(request.seed === undefined ? {} : { seed: request.seed }),
     } as GenerateCharacterBody;
-    const { generator } = this.#services();
+    const books: ContentSource = { registry: async () => (await this.#registry(this.#profile(profile).books, [])).registry };
+    const generator = new GenerateCharacterService(this.#repository, books, this.#clock);
     const { character } = await generator.generate(LOCAL_USER, body);
-    const text = await this.#fileText(character.id);
+    this.#setExtras(String(character.id), newExtras(this.#profile(profile).id));
+    const saved = await this.#saved(character);
 
-    this.#characterPacks.set(String(character.id), referencedPacks(JSON.parse(text)));
-
-    return { summary: await this.#summaryOf(character), text, warnings: [], embedded: [] };
+    return { summary: saved.summary, text: saved.text, warnings: [], embedded: [] };
   }
 
   /**
    * A new, empty level-1 character for the creation wizard: named, with nothing picked (not even an ancestry) and at
    * full Hit Points (no damage taken). It lives in the engine only until the wizard saves its file.
    */
-  public async createDraft(name: string): Promise<EditResult> {
-    const { registry } = await this.#base();
+  public async createDraft(name: string, profile: string = this.#defaultProfile): Promise<EditResult> {
+    const chosen = this.#profile(profile);
+    const { registry } = await this.#registry(chosen.books, chosen.homebrew);
     const [ancestry] = registry.ancestries();
 
     if (ancestry === undefined) {
@@ -613,13 +796,14 @@ export class DesktopEngine {
     }).apply({ field: 'clearSlot', slot: ANCESTRY_SLOT } as CharacterPatch, now);
     const character = await this.#repository.insert(created, { actor: LOCAL_USER, command: CharacterCommand.CreateCharacter });
     this.#characterPacks.set(String(character.id), new Set());
+    this.#setExtras(String(character.id), newExtras(chosen.id));
 
     return this.#saved(character);
   }
 
   /** A character from a Pioneer character file the user picked; the returned text is what the library saves. */
-  public async importFile(text: string): Promise<SavedCharacter> {
-    const { character, warnings, embedded } = await this.#importText(text);
+  public async importFile(text: string, profile?: string): Promise<SavedCharacter> {
+    const { character, warnings, embedded } = await this.#importText(text, profile);
 
     return { summary: await this.#summaryOf(character), text: await this.#fileText(character.id), warnings, embedded };
   }
@@ -636,14 +820,17 @@ export class DesktopEngine {
   /** Puts a character back as its saved file has it: unsaved edits are dropped. */
   public async reload(id: string, text: string): Promise<CharacterSummary> {
     const current = await this.#character(id);
-    const read = readPioneerCharacter(JSON.parse(text), { id: current.id, ownerId: LOCAL_USER });
+    const { pioneer, extras } = splitCharacterFile(JSON.parse(text));
+    const read = readPioneerCharacter(pioneer as never, { id: current.id, ownerId: LOCAL_USER });
 
     if (!read.ok) {
       throw new Error(`The saved file can no longer be read (${read.problem})`);
     }
 
+    const { extras: readBack } = readExtras(extras, { defaultProfile: this.#defaultProfile, imported: importedText(read.character) });
     const saved = await this.#restore(id, read.character);
-    this.#characterPacks.set(id, referencedPacks(JSON.parse(text)));
+    this.#setExtras(id, readBack);
+    this.#characterPacks.set(id, referencedPacks(pioneer));
     this.#playLogs.delete(id);
 
     return this.#summaryOf(saved);
@@ -681,6 +868,9 @@ export class DesktopEngine {
     this.#playLogs.delete(id);
     await this.#repository.archive(CharacterId.parse(id), this.#clock.now(), { actor: LOCAL_USER, command: CharacterCommand.ArchiveCharacter });
     this.#characterPacks.delete(id);
+    this.#extras.delete(id);
+    this.#profileProblems.delete(id);
+    this.#timelines.delete(id);
   }
 
   /** The file text of a character as it is now. */
@@ -840,10 +1030,9 @@ export class DesktopEngine {
     }
 
     const { document } = await this.#character(id);
-    const { registry } = await this.#forCharacter(document);
-    const slots = slotContentOf(registry);
-    const inputs = characterStatisticInputs(registry, document, { slots });
-    const target = damageTargetOf(characterDefences(document, { registry, slots, inputs, variants: [] }));
+    const { registry, slots, variants } = await this.#context(document);
+    const inputs = characterStatisticInputs(registry, document, { slots, variants });
+    const target = damageTargetOf(characterDefences(document, { registry, slots, inputs, variants }));
     const application = applyDamage(rollDice(parsed.expression, cryptoRandom), target, { critical: request.critical === true });
     const lines = application.immediate.flatMap((instance) => instance.lines.map((line) => englishMessage(line)));
     const label = `Took ${application.taken} damage${type === '' ? '' : ` (${request.amount} ${type}${lines.length > 0 ? `; ${lines.join(', ')}` : ''})`}`;
@@ -893,8 +1082,7 @@ export class DesktopEngine {
   /** What daily preparations asks about: item modes from worn and invested items, and the prepared slots. */
   public async preparation(id: string): Promise<PreparationView> {
     const { document } = await this.#character(id);
-    const { registry } = await this.#forCharacter(document);
-    const slots = slotContentOf(registry);
+    const { registry, slots } = await this.#context(document);
     const names = this.#names(registry);
     const modes = toggleViews(document, itemContent(registry), slots).filter((toggle) => toggle.fromItem);
     const prepared = preparedSlots(document, preparedReads(document, slots))
@@ -932,29 +1120,40 @@ export class DesktopEngine {
     });
   }
 
-  /** Sets the homebrew packs a character uses. Picks from a pack taken away stay, flagged as content not loaded. */
-  public async setHomebrew(id: string, packs: ReadonlyArray<string>): Promise<EditResult> {
-    const current = await this.#character(id);
-    const loaded = this.#loadedHomebrew();
-    const unknown = packs.filter((pack) => !loaded.has(pack));
-
-    if (unknown.length > 0) {
-      throw new Error(`Not a loaded homebrew pack: ${unknown.join(', ')}`);
+  /**
+   * Moves a character to another campaign profile. Picks the new profile doesn't allow stay, flagged; slots it no
+   * longer has keep their picks for when they come back.
+   */
+  public async setProfile(id: string, profile: string): Promise<EditResult> {
+    if (!this.#profiles.has(profile)) {
+      throw new Error(`No profile ${profile}`);
     }
 
+    const character = await this.#character(id);
+    const extras = this.#extras.get(id) ?? newExtras(profile);
+    this.#setExtras(id, { ...extras, profile });
     this.#playLogs.delete(id);
-    const document: CharacterDocument = { ...current.document, packs: [...new Set(packs)].toSorted().map((pack) => PackId.parse(pack)) };
-    const next = new Character({ document, version: current.version, createdAt: current.createdAt, updatedAt: this.#clock.now() });
-    const saved = await this.#repository.update(next, current.version, { actor: LOCAL_USER, command: CharacterCommand.SetLevel });
+    this.#timelines.delete(id);
 
-    return this.#saved(saved);
+    return this.#saved(character);
   }
 
-  async #buildContext(document: CharacterDocument): Promise<BuildContext & { loaded: Loaded }> {
-    const loaded = await this.#forCharacter(document);
-    const { registry } = loaded;
+  async #buildContext(document: CharacterDocument, profile?: CampaignProfile): Promise<BuildContext & { loaded: Loaded; variantIssues: ReadonlyArray<string> }> {
+    const context = await this.#context(document, profile);
+    const { registry } = context;
+    const allowed = allowedPacks(context.profile);
+    const packs = this.#packInfo(registry);
 
-    return { registry, slots: slotContentOf(registry), names: this.#names(registry), packs: this.#packInfo(registry), entryPacks: entryPackIndex(registry), loaded };
+    return {
+      registry,
+      slots: context.slots,
+      names: this.#names(registry),
+      packs,
+      entryPacks: entryPackIndex(registry),
+      loaded: context.loaded,
+      variantIssues: context.variantIssues,
+      disallowed: (pack) => (allowed.has(pack) ? undefined : `From ${packs.get(pack)?.title ?? pack}, which the profile "${context.profile.name}" doesn't allow`),
+    };
   }
 
   /**
@@ -965,12 +1164,12 @@ export class DesktopEngine {
     const key = JSON.stringify({ ...document, play: undefined });
     const known = this.#timelines.get(id);
 
-    if (known !== undefined && known.key === key && known.registry === context.registry) {
+    if (known !== undefined && known.key === key && known.registry === context.registry && known.slots === context.slots) {
       return known.result;
     }
 
     const result = buildSlots(document, context);
-    this.#timelines.set(id, { key, registry: context.registry, result });
+    this.#timelines.set(id, { key, registry: context.registry, slots: context.slots, result });
 
     return result;
   }
@@ -981,7 +1180,9 @@ export class DesktopEngine {
     const context = await this.#buildContext(document);
     const { slots, hidden } = this.#timeline(id, document, context);
     const level = Number(document.level);
-    const issues = context.loaded.issues.map((issue) => `${issue.source}: ${issue.message}`);
+    const issues = [...context.loaded.issues.map((issue) => `${issue.source}: ${issue.message}`), ...context.variantIssues];
+    const profile = this.#profileStatus(id, document, context);
+    const extras = this.#extras.get(id) ?? newExtras(this.#defaultProfile);
 
     return {
       id,
@@ -992,10 +1193,13 @@ export class DesktopEngine {
       open: slots.filter((slot) => slot.status === 'open' && slot.level <= level).length,
       invalid: slots.filter((slot) => slot.status === 'invalid' && slot.level <= level).length,
       homebrew: {
-        enabled: document.packs.map(String),
+        enabled: [...this.#profileOf(id).homebrew],
         available: this.#homebrew.filter((status) => status.ok && status.id !== undefined).map((status) => ({ id: status.id ?? '', title: status.title ?? status.id ?? '' })),
       },
       issues,
+      timeline: levelSummaries(slots, level, classFeatureLevels(document, context.registry, context.names)),
+      profile,
+      entryNotes: Object.fromEntries(Object.entries(extras.entryNotes).filter(([key]) => key.startsWith('slot:'))),
     };
   }
 
@@ -1122,21 +1326,23 @@ export class DesktopEngine {
   public async sheet(id: string): Promise<SheetResult> {
     const character = await this.#character(id);
     const { document } = character;
-    const loaded = await this.#forCharacter(document);
-    const { registry } = loaded;
+    const context = await this.#context(document);
+    const { loaded, registry, slots, variants } = context;
     const started = performance.now();
     const names = this.#names(registry);
-    const view = sheetView(document, registry, names, id);
+    const derived = deriveSheet(document, registry, names, id, variants);
+    const { view } = derived;
     const deriveMs = performance.now() - started;
-    const slots = slotContentOf(registry);
-    const inputs = characterStatisticInputs(registry, document, { slots, variants: [] });
-    const play = playView({ document, registry, slots, names, sources: { registry, slots, inputs, variants: [] }, sheet: view });
+    const { inputs } = derived;
+    const play = playView({ document, registry, slots, names, sources: { registry, slots, inputs, variants }, sheet: view });
+    const adjustments = adjustmentViews(document, derived.statistics, derived.targets);
+    const extras = this.#extras.get(id) ?? newExtras(this.#defaultProfile);
     const strength = view.attributes.find((attribute) => attribute.key === 'attribute:str')?.total ?? 0;
     const homebrewPacks = new Set(registry.packs.filter((pack) => String(pack.manifest.license) === 'homebrew').map((pack) => String(pack.id)));
     const max = view.hp.total;
 
     return {
-      view,
+      view: { ...view, issues: [...view.issues, ...context.variantIssues, ...adjustments.flatMap((each) => (each.problem === undefined ? [] : [`Manual adjustment "${each.label}": ${each.problem}`]))] },
       timing: { load: loaded.timing, deriveMs },
       contentIssues: loaded.issues,
       hitPoints: {
@@ -1149,30 +1355,392 @@ export class DesktopEngine {
       spells: spellListViews(document, registry, slots),
       play,
       log: this.#logView(id),
+      adjustments,
+      profile: this.#profileStatus(id, document, { registry, entryPacks: entryPackIndex(registry), packs: this.#packInfo(registry), profile: context.profile }),
+      extras,
     };
+  }
+
+  /** The character's profile, and what it reports: a profile the library lacks, picks it doesn't allow. */
+  #profileStatus(
+    id: string,
+    document: CharacterDocument,
+    context: { readonly registry: ContentRegistry; readonly entryPacks: ReadonlyMap<string, string>; readonly packs: ReadonlyMap<string, { readonly title: string }>; readonly profile?: CampaignProfile },
+  ): ProfileStatus {
+    const profile = context.profile ?? this.#profileOf(id);
+    const problem = this.#profileProblems.get(id);
+
+    return {
+      id: profile.id,
+      name: profile.name,
+      rules: OPTIONAL_RULES.filter((rule) => profile.rules[rule.id]).map((rule) => rule.name),
+      issues: [
+        ...(problem === undefined ? [] : [problem]),
+        ...disallowedPicks(document, profile, context.entryPacks, this.#names(context.registry)).map(
+          (pick) => `${pick.name} comes from ${context.packs.get(pick.pack)?.title ?? pick.pack}, which the profile "${profile.name}" doesn't allow`,
+        ),
+      ],
+    };
+  }
+
+  /**
+   * What a proposed version of a profile would do to each of its characters, worked out in full under it: headline
+   * numbers that change, picks that would need re-selection or come from content it no longer allows, slots gained
+   * or lost, and new problems. Nothing is changed.
+   */
+  public async profileImpact(proposed: CampaignProfile): Promise<ProfileImpact> {
+    const started = performance.now();
+    const next = CampaignProfile.parse(proposed);
+    const current = this.#profiles.get(next.id);
+    const ids = [...this.#extras.entries()].filter(([, extras]) => extras.profile === next.id).map(([id]) => id);
+    const characters: Array<CharacterImpact> = [];
+
+    for (const id of ids) {
+      const impact = await this.#impact(id, current ?? next, next);
+
+      if (impact !== undefined) {
+        characters.push(impact);
+      }
+    }
+
+    return { profile: next.id, characters, ms: performance.now() - started };
+  }
+
+  /** What moving one character to the profile `profile` would do to it, as the impact check reports it. */
+  public async moveImpact(id: string, profile: string): Promise<ProfileImpact> {
+    const started = performance.now();
+    const target = this.#profiles.get(profile);
+
+    if (target === undefined) {
+      throw new Error(`No profile ${profile}`);
+    }
+
+    const impact = await this.#impact(id, this.#profileOf(id), target);
+
+    return { profile, characters: impact === undefined ? [] : [impact], ms: performance.now() - started };
+  }
+
+  /** Replaces the library's profiles (after an edit); content already loaded stays loaded. */
+  public async setProfiles(profiles: ReadonlyArray<CampaignProfile>, defaultProfile: string): Promise<ReadonlyArray<string>> {
+    const parsed = profiles.map((profile) => CampaignProfile.parse(profile));
+
+    if (parsed.length === 0 || !parsed.some((profile) => profile.id === defaultProfile)) {
+      throw new Error('The default profile must be one of the profiles');
+    }
+
+    this.#profiles = new Map(parsed.map((profile) => [profile.id, profile]));
+    this.#defaultProfile = defaultProfile;
+    this.#timelines.clear();
+
+    for (const [id, extras] of this.#extras) {
+      this.#setExtras(id, extras);
+    }
+
+    return parsed.flatMap((profile) => unsupportedRulesOn(profile).map((rule) => `${profile.name}: ${rule.name} is not supported yet`));
+  }
+
+  /** One character under `before` and under `after`, compared; undefined when it is not in the repository. */
+  async #impact(id: string, before: CampaignProfile, after: CampaignProfile): Promise<CharacterImpact | undefined> {
+    let document: CharacterDocument;
+
+    try {
+      ({ document } = await this.#character(id));
+    } catch {
+      return undefined;
+    }
+
+    const was = await this.#evaluate(id, document, before);
+    const will = await this.#evaluate(id, document, after);
+    const numbers = [...will.numbers.entries()]
+      .map(([key, value]) => ({ key, label: value.label, before: was.numbers.get(key)?.total, after: value.total }))
+      .filter((change) => change.before !== change.after);
+
+    for (const [key, value] of was.numbers) {
+      if (!will.numbers.has(key)) {
+        numbers.push({ key, label: value.label, before: value.total, after: undefined });
+      }
+    }
+
+    const broken = [...will.broken.entries()].filter(([key]) => !was.broken.has(key)).map(([, text]) => text);
+    const gained = [...will.open.entries()].filter(([key]) => !was.open.has(key) && !was.filled.has(key)).map(([, text]) => text);
+    const lost = [...was.filled.entries()].filter(([key]) => !will.filled.has(key) && !will.broken.has(key)).map(([, text]) => text);
+    const issues = will.issues.filter((issue) => !was.issues.includes(issue));
+
+    return {
+      id,
+      name: String(document.name),
+      level: Number(document.level),
+      numbers,
+      broken,
+      gained,
+      lost,
+      issues,
+      unchanged: numbers.length === 0 && broken.length === 0 && gained.length === 0 && lost.length === 0 && issues.length === 0,
+    };
+  }
+
+  /** One character worked out under `profile`, for the impact check. */
+  async #evaluate(
+    id: string,
+    document: CharacterDocument,
+    profile: CampaignProfile,
+  ): Promise<{
+    numbers: Map<string, { label: string; total: number | undefined }>;
+    broken: Map<string, string>;
+    open: Map<string, string>;
+    filled: Map<string, string>;
+    issues: Array<string>;
+  }> {
+    const context = await this.#buildContext(document, profile);
+    const { variants } = this.#variants(profile, context.registry);
+    const { view } = deriveSheet(document, context.registry, context.names, id, variants);
+    // Under its own profile the character's timeline is usually cached already.
+    const { slots } = profile === this.#profileOf(id) ? this.#timeline(id, document, context) : buildSlots(document, context);
+    const level = Number(document.level);
+    const numbers = new Map<string, { label: string; total: number | undefined }>();
+    const keep = (stat: { readonly key: string; readonly label: string; readonly total: number | undefined } | undefined): void => {
+      if (stat !== undefined) {
+        numbers.set(stat.key, { label: stat.label, total: stat.total });
+      }
+    };
+
+    [view.hp, view.ac, ...view.saves, view.perception, view.classDc, view.speed, ...view.spellcasting.flatMap((entry) => [entry.attack, entry.dc]), ...view.skills, ...view.strikes.map((strike) => strike.attack), ...view.attributes].forEach(keep);
+
+    const at = (slot: SlotView): string => `Level ${slot.level}: ${slot.label}${slot.selectionName === undefined ? '' : ` (${slot.selectionName})`}`;
+    const current = slots.filter((slot) => slot.level <= level);
+    const status = this.#profileStatus(id, document, { ...context, profile });
+
+    return {
+      numbers,
+      broken: new Map(current.filter((slot) => slot.status === 'invalid').map((slot) => [slot.key, `${at(slot)} — ${slot.reason ?? 'needs re-selection'}`])),
+      open: new Map(current.filter((slot) => slot.status === 'open').map((slot) => [slot.key, at(slot)])),
+      filled: new Map(current.filter((slot) => slot.status === 'filled').map((slot) => [slot.key, at(slot)])),
+      issues: [...view.issues, ...context.variantIssues, ...status.issues],
+    };
+  }
+
+  /** A character's summary as it is now (after a profile edit, say). */
+  public async summary(id: string): Promise<CharacterSummary> {
+    return this.#summaryOf(await this.#character(id));
+  }
+
+  /** A character's notes, entry notes, custom entries and profile. */
+  public async extras(id: string): Promise<CharacterExtras> {
+    await this.#character(id);
+
+    return this.#extras.get(id) ?? newExtras(this.#defaultProfile);
+  }
+
+  /** Replaces a character's extras after checking them; the profile stays as it is (`setProfile` moves it). */
+  async #editExtras(id: string, change: (extras: CharacterExtras) => CharacterExtras): Promise<EditResult> {
+    const character = await this.#character(id);
+    const current = this.#extras.get(id) ?? newExtras(this.#defaultProfile);
+    const parsed = CharacterExtras.safeParse({ ...change(current), profile: current.profile });
+
+    if (!parsed.success) {
+      throw new Error(parsed.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`).join('; '));
+    }
+
+    this.#extras.set(id, parsed.data);
+
+    return this.#saved(character);
+  }
+
+  /** Sets the character's note sections (titles and text), in order. */
+  public async setNotes(id: string, sections: ReadonlyArray<NoteSection>): Promise<EditResult> {
+    const ids = sections.map((section) => section.id);
+
+    if (new Set(ids).size !== ids.length) {
+      throw new Error('Two note sections have the same id');
+    }
+
+    return this.#editExtras(id, (extras) => ({ ...extras, notes: [...sections] }));
+  }
+
+  /** Sets (or, with empty text, removes) the note on a pick, item, spell or custom entry. */
+  public async setEntryNote(id: string, key: string, text: string): Promise<EditResult> {
+    const parsed = EntryNoteKey.safeParse(key);
+
+    if (!parsed.success) {
+      throw new Error(`Not a note target: ${key}`);
+    }
+
+    return this.#editExtras(id, (extras) => {
+      const { [key]: _old, ...rest } = extras.entryNotes;
+
+      return { ...extras, entryNotes: text.trim() === '' ? rest : { ...rest, [key]: text } };
+    });
+  }
+
+  /** Sets the character's custom entries (abilities, actions, items, features, notes), in order. */
+  public async setCustomEntries(id: string, entries: ReadonlyArray<CustomEntry>): Promise<EditResult> {
+    const ids = entries.map((entry) => entry.id);
+
+    if (new Set(ids).size !== ids.length) {
+      throw new Error('Two custom entries have the same id');
+    }
+
+    return this.#editExtras(id, (extras) => {
+      const kept = new Set(ids.map((each) => `custom:${each}`));
+      const entryNotes = Object.fromEntries(Object.entries(extras.entryNotes).filter(([key]) => !key.startsWith('custom:') || kept.has(key)));
+
+      return { ...extras, customEntries: [...entries], entryNotes };
+    });
+  }
+
+  /** What a manual adjustment can target for this character: its statistics, by name. */
+  public async adjustmentTargets(id: string): Promise<ReadonlyArray<AdjustmentTarget>> {
+    const { document } = await this.#character(id);
+    const { registry, variants } = await this.#context(document);
+
+    return deriveSheet(document, registry, this.#names(registry), id, variants).targets;
+  }
+
+  /**
+   * Adds a labelled manual adjustment: a typed modifier on one statistic, applied by the engine with the stacking
+   * rules and listed in its breakdown as "Manual: <label>". A target the character has no statistic for is refused.
+   */
+  public async addAdjustment(id: string, input: AdjustmentInput): Promise<EditResult> {
+    const targets = await this.adjustmentTargets(id);
+
+    if (!targets.some((target) => target.key === input.target)) {
+      throw new Error(`"${input.target}" is not a statistic this character has; pick one of the listed targets`);
+    }
+
+    if (!Number.isInteger(input.value) || input.value === 0 || Math.abs(input.value) > 1000) {
+      throw new Error('An adjustment is a whole number from −1000 to 1000, not 0');
+    }
+
+    if (!ADJUSTMENT_TYPES.includes(input.type)) {
+      throw new Error(`Not a bonus type: ${input.type}`);
+    }
+
+    const label = input.label.trim();
+
+    if (label === '') {
+      throw new Error('An adjustment needs a label');
+    }
+
+    return this.edit(id, {
+      field: 'addCustomEffect',
+      effect: { name: label, reason: input.note?.trim() || label, lines: [{ target: input.target, value: input.value, type: input.type }] },
+    } as unknown as CharacterPatch);
+  }
+
+  /** Switches a manual adjustment on or off. */
+  public async toggleAdjustment(id: string, adjustment: string, enabled: boolean): Promise<EditResult> {
+    return this.edit(id, { field: 'toggleCustomEffect', id: adjustment, enabled } as unknown as CharacterPatch);
+  }
+
+  /** Removes a manual adjustment (the file keeps it, marked removed, as Pioneer's record does). */
+  public async removeAdjustment(id: string, adjustment: string): Promise<EditResult> {
+    return this.edit(id, { field: 'removeCustomEffect', id: adjustment, reason: 'Removed in the character manager' } as unknown as CharacterPatch);
   }
 }
 
-/** Slot content by registry: building it indexes every pack, and the domain's read caches are keyed by it. */
-const SLOT_CONTENT = new WeakMap<ContentRegistry, SlotContent>();
+/** The packs a profile allows: the core rules, its books and its homebrew. */
+export function allowedPacks(profile: CampaignProfile): Set<string> {
+  return new Set([CORE_RULES_PACK, ...profile.books, ...profile.homebrew]);
+}
 
-/** The slot content of `registry` with no variant rules in force, built once per registry. */
-export function slotContentOf(registry: ContentRegistry): SlotContent {
-  const known = SLOT_CONTENT.get(registry) ?? slotContent(registry);
-  SLOT_CONTENT.set(registry, known);
+/** The picks and items of `document` whose content comes from a pack `profile` doesn't allow. */
+export function disallowedPicks(
+  document: CharacterDocument,
+  profile: CampaignProfile,
+  entryPacks: ReadonlyMap<string, string>,
+  names: ReadonlyMap<string, string>,
+): Array<{ readonly id: string; readonly name: string; readonly pack: string }> {
+  const allowed = allowedPacks(profile);
+  const ids = new Set<string>([
+    ...Object.values(document.build.choices).map(String),
+    ...document.inventory.items.map((line) => String(line.item)),
+  ]);
+
+  return [...ids].flatMap((id) => {
+    const pack = entryPacks.get(id);
+
+    return pack === undefined || allowed.has(pack) ? [] : [{ id, name: names.get(id) ?? id, pack }];
+  });
+}
+
+/** The text Pioneer's character carries (an import's notes, appearance and personality), as plain text. */
+function importedText(document: CharacterDocument): ImportedText {
+  return {
+    notes: richTextPlain(document.notes),
+    appearance: richTextPlain(document.appearance),
+    personality: richTextPlain(document.personality),
+  };
+}
+
+/**
+ * The class features each class of the character grants at each level, by name: its `GrantItem`s, at the level their
+ * `self:level` predicate opens them (1st without one).
+ */
+export function classFeatureLevels(document: CharacterDocument, registry: ContentRegistry, names: ReadonlyMap<string, string>): Map<number, Array<string>> {
+  const levels = new Map<number, Array<string>>();
+  const classes = [CLASS_SLOT, 'second-class'].map((slot) => document.build.choices[slot as keyof typeof document.build.choices]).filter((value) => value !== undefined);
+
+  for (const value of classes) {
+    const entry = registry.packs.flatMap((pack) => pack.otherEntries).find((each) => String(each.id) === String(value));
+    const rules = (entry as { readonly rules?: ReadonlyArray<{ readonly key?: string; readonly item?: unknown; readonly predicate?: unknown }> } | undefined)?.rules ?? [];
+
+    for (const rule of rules) {
+      if (rule.key !== 'GrantItem' || typeof rule.item !== 'string') {
+        continue;
+      }
+
+      const name = names.get(rule.item);
+
+      if (name === undefined) {
+        continue;
+      }
+
+      const match = /\{"gte":\["self:level",(\d+)\]\}/u.exec(JSON.stringify(rule.predicate ?? {}));
+      const level = match === null ? 1 : Number(match[1]);
+      levels.set(level, [...(levels.get(level) ?? []), name]);
+    }
+  }
+
+  return levels;
+}
+
+/**
+ * Slot content by registry and variant rules in force: building it indexes every pack, and the domain's read caches
+ * are keyed by it.
+ */
+const SLOT_CONTENT = new WeakMap<ContentRegistry, Map<string, SlotContent>>();
+
+/** The slot content of `registry` with `variants` in force, built once per registry and set of variants. */
+export function slotContentOf(registry: ContentRegistry, variants: ReadonlyArray<VariantRuleEntry> = []): SlotContent {
+  const byVariants = SLOT_CONTENT.get(registry) ?? new Map<string, SlotContent>();
+  const key = variants.map((variant) => String(variant.id)).toSorted().join(',');
+  const known = byVariants.get(key) ?? slotContent(registry, variants);
+  byVariants.set(key, known);
+  SLOT_CONTENT.set(registry, byVariants);
 
   return known;
 }
 
-/** Every number of the sheet for `document` over `registry`. */
+/** Every number of the sheet for `document` over `registry`, with `variants` in force (none by default). */
 export function sheetView(
   document: CharacterDocument,
   registry: ContentRegistry,
   names: ReadonlyMap<string, string>,
   id: string,
+  variants: ReadonlyArray<VariantRuleEntry> = [],
 ): SheetView {
-  const variants: [] = [];
-  const slots = slotContentOf(registry);
+  return deriveSheet(document, registry, names, id, variants).view;
+}
+
+/** The sheet, with the statistics and inputs it was read from and what a manual adjustment can target. */
+export function deriveSheet(
+  document: CharacterDocument,
+  registry: ContentRegistry,
+  names: ReadonlyMap<string, string>,
+  id: string,
+  variants: ReadonlyArray<VariantRuleEntry> = [],
+): { view: SheetView; statistics: ReadonlyMap<Selector, StatisticResult>; inputs: StatisticInputs; targets: ReadonlyArray<AdjustmentTarget> } {
+  const slots = slotContentOf(registry, variants);
   const inputs = characterStatisticInputs(registry, document, { slots, variants });
   const sources = { registry, slots, inputs, variants };
   const statistics = characterStatistics(document, sources);
@@ -1210,7 +1778,7 @@ export function sheetView(
     issues.push('Nothing could be derived: the core rules pack (proficiency table) is not loaded');
   }
 
-  return {
+  const view: SheetView = {
     id,
     name: String(document.name),
     level: Number(document.level),
@@ -1234,6 +1802,8 @@ export function sheetView(
     strikes: strikes.map((strike) => strikeView(strike, context)),
     issues,
   };
+
+  return { view, statistics, inputs, targets: adjustmentTargets(view) };
 }
 
 function humaniseEntry(slug: string): string {

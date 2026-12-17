@@ -71,9 +71,14 @@ describe('app store', () => {
     await useApp.getState().start();
   }, TIMEOUT);
 
-  test('opens the library', () => {
+  test('opens the library, upgrading a version 1 library.json to a default profile', async () => {
     expect(useApp.getState().phase).toBe('ready');
     expect(useApp.getState().characters).toEqual([]);
+    expect(JSON.parse((await library.readSettings()) ?? '{}')).toMatchObject({
+      version: 2,
+      defaultProfile: 'default',
+      profiles: [{ id: 'default', name: 'Default', books: [...DEFAULT_BOOKS], homebrew: [], legacyContent: false, locked: false }],
+    });
   });
 
   test(
@@ -252,11 +257,14 @@ describe('app store', () => {
       expect(status).toMatchObject({ ok: true, form: 'source', title: 'Our Campaign Homebrew' });
 
       useApp.getState().openBuild(ezren);
-      await useApp.getState().setCharacterHomebrew(ezren, ['our-campaign']);
-      expect(useApp.getState().unsaved[ezren]).toBe(true);
+      const [profile] = useApp.getState().settings.profiles;
+      await useApp.getState().saveProfile({ ...(profile ?? (undefined as never)), homebrew: ['our-campaign'] });
+      expect(JSON.parse((await library.readSettings()) ?? '{}').profiles[0].homebrew).toEqual(['our-campaign']);
+      expect(useApp.getState().characters.find((character) => character.summary.id === ezren)?.summary.homebrew).toEqual(['our-campaign']);
       await useApp.getState().saveCharacter(ezren);
       const file = JSON.parse((await fileText(library, ezren)) ?? '{}');
       expect(file.character.packs).toEqual(['our-campaign']);
+      expect(file.manager).toMatchObject({ schemaVersion: 1, profile: 'default' });
 
       // A broken edit to a source file: the pack no longer loads, and the problem names file › entry › path.
       library.editHomebrewSource('our-campaign', 'feat.yaml', 'feats:\n  - name: Bad Feat\n    level: 1\n    rules:\n      - type: NotARule\n');

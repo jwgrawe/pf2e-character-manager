@@ -97,6 +97,32 @@ export interface BuildContext {
   readonly packs: ReadonlyMap<string, { readonly title: string; readonly homebrew: boolean }>;
   /** The pack each entry id comes from. */
   readonly entryPacks: ReadonlyMap<string, string>;
+  /**
+   * Why a pack's content may not be picked (the campaign profile doesn't allow it); undefined when it may. A pick from
+   * such a pack needs re-selection, and the pack's options are offered as not available.
+   */
+  readonly disallowed?: (pack: string) => string | undefined;
+}
+
+/** One kind of choice at one level of the timeline, with how many of its slots are in each state. */
+export interface LevelChip {
+  readonly label: string;
+  readonly total: number;
+  readonly filled: number;
+  readonly open: number;
+  readonly invalid: number;
+  readonly planned: number;
+  /** The picks made, by name. */
+  readonly picks: ReadonlyArray<string>;
+}
+
+/** One level of the timeline: its choices by kind, their state, and the class features gained there. */
+export interface LevelSummary {
+  readonly level: number;
+  readonly state: 'done' | 'open' | 'invalid' | 'planned' | 'empty';
+  readonly current: boolean;
+  readonly chips: ReadonlyArray<LevelChip>;
+  readonly features: ReadonlyArray<string>;
 }
 
 /** The pack each entry of `registry` comes from, by entry id. */
@@ -107,10 +133,11 @@ export function entryPackIndex(registry: ContentRegistry): Map<string, string> {
     for (const entry of pack.otherEntries) {
       index.set(String(entry.id), String(pack.id));
     }
+  }
 
-    for (const ancestry of pack.ancestries) {
-      index.set(String((ancestry as { readonly id?: unknown }).id), String(pack.id));
-    }
+  // A pack's ancestries are definitions without ids; the registry's entries carry both.
+  for (const ancestry of registry.ancestries()) {
+    index.set(String(ancestry.id), String(ancestry.pack.id));
   }
 
   return index;
@@ -229,17 +256,85 @@ export function slotView(slot: CharacterSlot, level: number, context: BuildConte
   }
 }
 
+/** A filled or planned slot whose pick comes from a pack the profile doesn't allow, as needing re-selection. */
+function withProfileCheck(slot: SlotView, context: BuildContext): SlotView {
+  if (context.disallowed === undefined || slot.selection === undefined || (slot.status !== 'filled' && slot.status !== 'planned')) {
+    return slot;
+  }
+
+  const pack = context.entryPacks.get(slot.selection);
+  const reason = pack === undefined ? undefined : context.disallowed(pack);
+
+  return reason === undefined ? slot : { ...slot, status: 'invalid', reason };
+}
+
 /** Every slot from 1st to 20th level, each at the level it opens, and the picks kept for slots the character lost. */
 export function buildSlots(document: CharacterDocument, context: BuildContext): { slots: Array<SlotView>; hidden: Array<SlotView> } {
   const feats = featKeys(document, context.slots);
   const slots = levelTimeline(document, context.slots).flatMap((row) =>
-    row.slots.map((slot) => slotView(slot, Number(row.level), context, feats)),
+    row.slots.map((slot) => withProfileCheck(slotView(slot, Number(row.level), context, feats), context)),
   );
   const hidden = characterSlots(document, context.slots)
     .filter((slot) => slot.status === SlotStatus.Hidden)
     .map((slot) => slotView(slot, Number(document.level), context, feats));
 
   return { slots, hidden };
+}
+
+/** The kind of choice a slot is, as the timeline groups them: "Class feat", "Boosts", "Skill increase", "Spells"… */
+function chipLabel(slot: SlotView): string {
+  switch (slot.group) {
+    case 'attributes':
+      return 'Boosts';
+    case 'spells':
+      return 'Spells';
+    case 'skills':
+      return slot.kind === 'language' ? 'Languages' : slot.label;
+    case 'feats':
+      return slot.kind === 'choice' ? slot.label : 'Familiar';
+    case 'class':
+      return slot.kind === 'root' ? slot.label : 'Class choices';
+    case 'ancestry':
+    case 'heritage':
+      return slot.kind === 'root' ? slot.label : 'Ancestry choices';
+    case 'background':
+      return slot.kind === 'root' ? slot.label : 'Background choices';
+  }
+}
+
+/**
+ * Levels 1–20 at a glance for the build timeline: each level's choices grouped by kind with their state, the class
+ * features gained there (`features`, by level), and whether the level is done, has open choices or picks needing
+ * re-selection, or is still a plan.
+ */
+export function levelSummaries(slots: ReadonlyArray<SlotView>, current: number, features: ReadonlyMap<number, ReadonlyArray<string>>): Array<LevelSummary> {
+  return Array.from({ length: 20 }, (_unused, index) => {
+    const level = index + 1;
+    const chips = new Map<string, { label: string; total: number; filled: number; open: number; invalid: number; planned: number; picks: Array<string> }>();
+
+    for (const slot of slots.filter((each) => each.level === level)) {
+      const label = chipLabel(slot);
+      const chip = chips.get(label) ?? { label, total: 0, filled: 0, open: 0, invalid: 0, planned: 0, picks: [] };
+      chip.total += 1;
+
+      if (slot.status === 'filled' || slot.status === 'open' || slot.status === 'invalid' || slot.status === 'planned') {
+        chip[slot.status] += 1;
+      }
+
+      if (slot.selectionName !== undefined) {
+        chip.picks.push(slot.selectionName);
+      }
+
+      chips.set(label, chip);
+    }
+
+    const all = [...chips.values()];
+    const invalid = all.some((chip) => chip.invalid > 0);
+    const open = all.some((chip) => chip.open > 0);
+    const state: LevelSummary['state'] = invalid ? 'invalid' : level > current ? 'planned' : open ? 'open' : all.length === 0 ? 'empty' : 'done';
+
+    return { level, state, current: level === current, chips: all, features: [...(features.get(level) ?? [])] };
+  });
 }
 
 /** `document` with the pick in `key` taken out, so the slot reads open and offers what it would take. */
@@ -252,6 +347,13 @@ function withoutPick(document: CharacterDocument, key: string): CharacterDocumen
 /** The level a planned slot opens at: options are read with the character at that level. */
 function atLevel(document: CharacterDocument, level: number): CharacterDocument {
   return level > document.level ? { ...document, level: level as CharacterDocument['level'] } : document;
+}
+
+/** Why the option `value` may not be picked under the profile, if it may not. */
+function profileRefusal(context: BuildContext, value: string): string | undefined {
+  const pack = context.entryPacks.get(value);
+
+  return pack === undefined || context.disallowed === undefined ? undefined : context.disallowed(pack);
 }
 
 function sourceOf(context: BuildContext, value: string): { source?: string; homebrew?: boolean } {
@@ -317,12 +419,15 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
   if (feat !== undefined) {
     return feat.options.map((option): OptionView => {
       const value = String(option.value);
-      const ok = available.has(value);
+      const refused = profileRefusal(context, value);
+      const ok = available.has(value) && refused === undefined;
       const prerequisites = option.prerequisites === undefined ? undefined : plainText(option.prerequisites);
       const unmetClauses = (option.clauses ?? []).filter((clause) => clause.status !== 'met').map((clause) => `${String(clause.text)} (${clause.status})`);
       let note: string | undefined;
 
-      if (!ok) {
+      if (refused !== undefined) {
+        note = refused;
+      } else if (!ok) {
         if (option.locked !== undefined) {
           note = 'Another dedication needs more of its archetype feats first';
         } else if (option.status === 'unmet') {
@@ -356,7 +461,9 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
   const skills = skillContent(context.registry);
 
   return [...available].map((value): OptionView => {
-    const refusal = slotRefusal(document, context.slots, { slot: slot.key, selection: value as never });
+    const refused = profileRefusal(context, value);
+    const engineRefusal = slotRefusal(document, context.slots, { slot: slot.key, selection: value as never });
+    const refusal = refused === undefined ? (engineRefusal === undefined ? undefined : englishMessage(engineRefusal.message)) : refused;
     const spell = slot.subject.kind === SlotSubjectKind.Spell || slot.subject.kind === SlotSubjectKind.Signature || slot.subject.kind === SlotSubjectKind.FamiliarSpell ? spells.spell(value as never) : undefined;
     const skill = slot.subject.kind === SlotSubjectKind.Skill ? skills.skill(value as never) : undefined;
     const label = spell === undefined ? skill === undefined ? pickName(context, value) : String(skill.name) : String(spell.name);
@@ -369,7 +476,7 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
       value,
       label,
       available: refusal === undefined,
-      ...(refusal === undefined ? {} : { note: englishMessage(refusal.message) }),
+      ...(refusal === undefined ? {} : { note: refusal }),
       ...(detail === undefined ? {} : { detail }),
       ...entryFacts(context, value),
       ...sourceOf(context, value),
