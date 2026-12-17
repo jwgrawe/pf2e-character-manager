@@ -270,7 +270,8 @@ function RulesTab({ draft, locked, onChange }: { readonly draft: CampaignProfile
 /** Deleting a profile: refused while it has characters, unless they move to another profile first. */
 function DeleteProfileModal({ profile, onClose }: { readonly profile: CampaignProfile; readonly onClose: () => void }) {
   const profiles = useApp((state) => state.settings.profiles);
-  const characters = useApp((state) => state.characters.filter((character) => character.summary.profile === profile.id));
+  const all = useApp((state) => state.characters);
+  const characters = all.filter((character) => character.summary.profile === profile.id);
   const deleteProfile = useApp((state) => state.deleteProfile);
   const others = profiles.filter((each) => each.id !== profile.id);
   const [target, setTarget] = useState<string | null>(others[0]?.id ?? null);

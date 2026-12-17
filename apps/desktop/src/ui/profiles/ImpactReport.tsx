@@ -124,7 +124,9 @@ export function ImpactModal({
       <Stack gap="sm">
         <Text size="sm">
           Checked {impact.characters.length} character{impact.characters.length === 1 ? '' : 's'} in {Math.round(impact.ms)} ms:{' '}
-          {changed === 0 ? 'nothing changes for any of them.' : `${changed} change${broken > 0 ? `, ${broken} with picks that need re-selection` : ''}.`}
+          {changed === 0
+            ? 'nothing changes for any of them.'
+            : `${changed === impact.characters.length ? (changed === 1 ? 'it changes' : 'all of them change') : `${changed} of them change`}${broken > 0 ? `; ${broken} ${broken === 1 ? 'has' : 'have'} picks that need re-selection` : ''}.`}
         </Text>
         {broken > 0 && (
           <Alert color="red" p="xs">
