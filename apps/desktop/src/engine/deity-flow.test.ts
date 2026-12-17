@@ -113,14 +113,34 @@ describe('the deity slot with the default books', () => {
   );
 
   test(
-    'with Divine Mysteries on too, the core deities are offered from both books and the rest from Divine Mysteries',
+    "with Divine Mysteries on too, each core deity is offered once, as Player Core's copy, and the rest from Divine Mysteries",
     async () => {
       const id = await champion('all');
       const options = await engine.options(id, 'deity');
-      const iomedae = options.filter((option) => option.label === 'Iomedae').map((option) => option.source);
+      const labels = options.map((option) => option.label);
 
-      expect(iomedae.toSorted()).toEqual(['Lost Omens Divine Mysteries', 'Player Core']);
-      expect(options.some((option) => option.label === 'Aakriti' && option.available)).toBe(true);
+      expect(labels.length).toBe(new Set(labels).size);
+      expect(options.filter((option) => CORE_DEITIES.includes(option.label)).map((option) => option.source)).toEqual(CORE_DEITIES.map(() => 'Player Core'));
+      expect(options.some((option) => option.label === 'Aakriti' && option.source === 'Lost Omens Divine Mysteries' && option.available)).toBe(true);
+    },
+    TIMEOUT,
+  );
+
+  test(
+    "a character who picked Divine Mysteries' Iomedae keeps it: it resolves, and it is the one Iomedae offered",
+    async () => {
+      const pack = JSON.parse(await readFile(path.join(import.meta.dir, '../../../../content/packs/divine-mysteries/deity.json'), 'utf8')) as Array<{ id: string; name: string }>;
+      const divineMysteries = pack.find((entry) => entry.name === 'Iomedae')?.id;
+      const id = await champion('all');
+      await engine.edit(id, { field: 'selectSlot', slot: 'deity', selection: divineMysteries } as never);
+      const build = await engine.build(id);
+
+      expect(deitySlot(build)).toMatchObject({ status: 'filled', selection: divineMysteries, selectionName: 'Iomedae' });
+      expect(build.issues).toEqual([]);
+
+      const iomedae = (await engine.options(id, 'deity')).filter((option) => option.label === 'Iomedae');
+      expect(iomedae).toEqual([expect.objectContaining({ value: divineMysteries, source: 'Lost Omens Divine Mysteries', current: true, available: true })]);
+      expect((await engine.sheet(id)).view.issues.filter((issue) => /deity|iomedae/iu.test(issue))).toEqual([]);
     },
     TIMEOUT,
   );

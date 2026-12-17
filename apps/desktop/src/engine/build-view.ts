@@ -397,6 +397,37 @@ function profileRefusal(context: BuildContext, value: string): string | undefine
   return pack === undefined || context.disallowed === undefined ? undefined : context.disallowed(pack);
 }
 
+/**
+ * One option per deity when two books print it (ADR 0016): Player Core's twenty core deities are its own entries and
+ * also Divine Mysteries' (ADR 0015). A deity whose other copy names its book among its sources is that copy's reprint
+ * and is left out, so with both books on, Player Core's copy (whose sources name Divine Mysteries) is the one offered.
+ * The character's current pick is always kept, so a Divine Mysteries pick still shows and resolves; only the choice
+ * list changes, not what a pick may be.
+ */
+export function withoutReprintedDeities(context: BuildContext, values: ReadonlyArray<string>, current?: string): Array<string> {
+  const deities = values.flatMap((value) => {
+    const parsed = ContentId.safeParse(value);
+    const entry = parsed.success ? context.slots.lookup.entry(parsed.data) : undefined;
+
+    return entry === undefined || String(entry.kind) !== 'deity'
+      ? []
+      : [{ value, slug: String(entry.slug), pack: context.entryPacks.get(value), books: entry.sources.flatMap((source) => (source.kind === 'book' ? [String(source.book)] : [])) }];
+  });
+  const dropped = new Set<string>();
+
+  for (const copy of deities) {
+    const others = deities.filter((other) => other.value !== copy.value && other.slug === copy.slug);
+    const reprinted = copy.pack !== undefined && others.some((other) => other.books.includes(copy.pack ?? ''));
+    const keptCurrent = others.some((other) => other.value === current);
+
+    if (copy.value !== current && (reprinted || keptCurrent)) {
+      dropped.add(copy.value);
+    }
+  }
+
+  return values.filter((value) => !dropped.has(value));
+}
+
 function sourceOf(context: BuildContext, value: string): { source?: string; homebrew?: boolean } {
   const packId = context.entryPacks.get(value);
   const pack = packId === undefined ? undefined : context.packs.get(packId);
@@ -513,7 +544,7 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
     return Number(selector !== undefined && (String(selector) === 'skill:lore' || String(selector).startsWith('skill:lore:')));
   };
 
-  return [...available].map((value): OptionView => {
+  return withoutReprintedDeities(context, [...available], current === undefined ? undefined : String(current)).map((value): OptionView => {
     const refused = profileRefusal(context, value);
     const engineRefusal = slotRefusal(document, context.slots, { slot: slot.key, selection: value as never });
     const refusal = refused === undefined ? (engineRefusal === undefined ? undefined : englishMessage(engineRefusal.message)) : refused;
