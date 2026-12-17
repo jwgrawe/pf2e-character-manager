@@ -1,7 +1,7 @@
 import { characterGrants, featSlots } from '@pioneer/character/domain';
 import type { CharacterDocument, FeatSlot, SlotContent } from '@pioneer/character/domain';
 import { ChoiceValue } from '@pioneer/rules/rule-elements';
-import { ContentId } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 
@@ -103,10 +103,21 @@ function listed(text: string, names: ReadonlyArray<PathbuilderName>): boolean {
   return names.some((name) => foldName(name) === foldName(text));
 }
 
+/** The kinds whose `ChoiceSet`s the class features an export lists answer: the class's own (a doctrine, a school). */
+const CLASS_KINDS: ReadonlySet<ContentKind> = new Set([ContentKind.Class, ContentKind.ClassFeature]);
+
+/** Whether `entry` is a class or class feature, whose choices (Doctrine, Arcane School, Racket) the export's specials name. */
+function classChoice(content: SlotContent, entry: ContentId): boolean {
+  const kind = content.lookup.entry(entry)?.kind;
+
+  return kind !== undefined && CLASS_KINDS.has(kind);
+}
+
 /**
  * The picks that answer the `ChoiceSet`s the placed feats ask, by the option whose label or value is their choice. A
  * placed feat with no choice of its own is answered by the option an export's class feature names: the "Bloodline: Hag"
- * a Sorcerer Dedication's bloodline grants.
+ * a Sorcerer Dedication's bloodline grants. So is a choice the class or a class feature asks: the "Cloistered Cleric"
+ * a cleric's Doctrine picks (E6).
  */
 function answers(
   document: CharacterDocument,
@@ -116,10 +127,11 @@ function answers(
   return Object.fromEntries(
     characterGrants(document, content).open.flatMap((slot) => {
       const choice = chosen.get(slot.origin.entry);
+      const answerable = placed.has(slot.origin.entry) || classChoice(content, slot.origin.entry);
 
       const option =
         choice === undefined
-          ? slot.options.find((each) => placed.has(slot.origin.entry) && listed(each.label, features))
+          ? slot.options.find((each) => answerable && listed(each.label, features))
           : slot.options.find((each) => [each.label, each.value].some((text) => foldName(text) === foldName(choice)));
 
       return option === undefined ? [] : [[slot.key, ChoiceValue.parse(option.value)]];
@@ -161,11 +173,6 @@ function advance(
   const current = documentWith(document, round.picks);
   const open = featSlots(current, slots).filter((slot) => !(slot.key in current.build.choices));
   const claimed = claim(open, round.left);
-
-  if (claimed.size === 0) {
-    return undefined;
-  }
-
   const placed = new Set(claimed.values());
 
   const chosen = new Map([
@@ -187,6 +194,11 @@ function advance(
     ...placedPicks,
     ...answers(documentWith(document, placedPicks), slots, { chosen, features: known, placed: placedIds }),
   };
+
+  // Done once no feat fits and no class choice is left to answer; answering one may open another (a doctrine's).
+  if (claimed.size === 0 && Object.keys(picks).length === Object.keys(round.picks).length) {
+    return undefined;
+  }
 
   return { picks, chosen, left: round.left.filter((each) => !placed.has(each)) };
 }
