@@ -66,7 +66,7 @@ function rankLabel(rank: string): string {
   return rank === 'cantrip' ? 'Cantrips' : `Rank ${rank}`;
 }
 
-/** A spell prepared in several slots of a rank is one row, "×2", except in a prepared entry, where each slot is cast apart. */
+/** A spell prepared in several slots of a rank is one row, "×2", except a prepared entry's ranked slots, each cast apart. */
 function groupSpells(spells: ReadonlyArray<CastableSpellView>, apart: boolean): ReadonlyArray<{ readonly spell: CastableSpellView; readonly copies: number }> {
   if (apart) {
     return spells.map((spell) => ({ spell, copies: 1 }));
@@ -396,7 +396,7 @@ export function CastingBlock({
                 ))}
               </Group>
             </Group>
-            {groupSpells(rank.spells, entry.preparation === 'prepared').map(({ spell, copies }, index) => {
+            {groupSpells(rank.spells, entry.preparation === 'prepared' && rank.rank !== 'cantrip').map(({ spell, copies }, index) => {
               const action = live ? castAction(entry, spell, play, counts) : undefined;
               const free = spell.cantrip || entry.preparation === 'ritual';
 
