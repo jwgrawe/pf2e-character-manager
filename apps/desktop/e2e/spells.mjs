@@ -76,6 +76,8 @@ try {
   // One block per source, each with its own attack and DC.
   check((await spells().locator('[data-entry="wizard"][data-source="class"]').count()) === 1, 'the wizard block is the class source');
   check((await spells().locator('[data-source="archetype"]').count()) >= 1, 'the Witch Dedication gives an archetype block');
+  check((await spells().locator('[data-source="archetype"] [data-spell]').count()) >= 2, 'and it lists its prepared cantrip and 1st-rank spell (S5)');
+  check((await spells().locator('[data-entry="witch-focus"]').count()) === 0, 'the patron’s hex stays the witch class’s');
   check((await spells().locator('[data-source="focus"]').count()) >= 1, 'the focus pool has its block');
   const wizard = spells().locator('[data-entry="wizard"]');
   check((await wizard.locator('button[data-stat="spell-attack:wizard"]').count()) === 1, 'the wizard block shows its spell attack');

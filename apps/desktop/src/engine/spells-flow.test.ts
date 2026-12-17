@@ -213,3 +213,76 @@ describe('spellcasting', () => {
     TIMEOUT,
   );
 });
+
+describe('S5: an archetype’s spellcasting block (Witch Dedication)', () => {
+  let witch = '';
+
+  async function choose(key: string, label: string): Promise<void> {
+    const option = (await engine.options(witch, key)).find((each) => each.label === label);
+
+    if (option === undefined || !option.available) {
+      throw new Error(`${key} does not offer ${label}`);
+    }
+
+    await engine.edit(witch, { field: 'selectSlot', slot: key, selection: option.value } as never);
+  }
+
+  test(
+    'a level-4 wizard with Witch Dedication and Basic Witch Spellcasting prepares and casts witch spells',
+    async () => {
+      witch = (await engine.createDraft('Hexa')).summary.id;
+      await choose('ancestry', 'Gnome');
+      await choose('heritage', 'Chameleon Gnome');
+      await choose('background', 'Scholar');
+      await choose('class', 'Wizard');
+      const school = (await engine.build(witch)).slots.find((each) => each.label === 'Arcane School');
+      await choose(school?.key ?? '', 'School of Battle Magic');
+
+      const fill = async (group: string, preferred: ReadonlyArray<string> = []): Promise<void> => {
+        const build = await engine.build(witch);
+
+        for (const each of build.slots.filter((slot) => slot.group === group && slot.status === 'open' && slot.level <= build.level)) {
+          const options = (await engine.options(witch, each.key)).filter((option) => option.available);
+          const choice = preferred.map((label) => options.find((option) => option.label === label)).find((option) => option !== undefined) ?? options[0];
+
+          if (choice !== undefined) {
+            await engine.edit(witch, { field: 'selectSlot', slot: each.key, selection: choice.value } as never);
+          }
+        }
+      };
+
+      for (const group of ['class', 'background', 'attributes']) {
+        await fill(group, ['Intelligence', 'Dexterity', 'Constitution', 'Wisdom']);
+      }
+
+      await engine.edit(witch, { field: 'level', value: 4 } as never);
+      let build = await engine.build(witch);
+      await choose(build.slots.find((each) => each.group === 'feats' && each.level === 2 && /wizard feat/iu.test(each.label))?.key ?? '', 'Witch Dedication');
+      await fill('feats', ["Faith's Flamekeeper"]);
+      build = await engine.build(witch);
+      await choose(build.slots.find((each) => each.group === 'feats' && each.level === 4 && /wizard feat/iu.test(each.label))?.key ?? '', 'Basic Witch Spellcasting');
+      await fill('spells', ['Divine Lance', 'Light', 'Bless', 'Heal']);
+
+      const { play } = await engine.sheet(witch);
+      const block = play.casting.find((entry) => entry.entry === 'witch');
+      expect(block).toMatchObject({ source: 'archetype', preparation: 'prepared', tradition: 'divine', attribute: 'int' });
+      // Trained (level 4 + 2) and Int +4: attack +10, DC 20.
+      expect([block?.attack?.total, block?.dc?.total]).toEqual([10, 20]);
+      // One cantrip a day from the dedication, one 1st-rank slot from Basic Witch Spellcasting at 4th level.
+      expect(block?.ranks.map((rank) => [rank.rank, rank.spells.length, rank.slots?.max])).toEqual([
+        ['cantrip', 1, undefined],
+        ['1', 1, 1],
+      ]);
+      // The patron's hex is the witch class's only.
+      expect(play.casting.some((entry) => entry.entry === 'witch-focus')).toBe(false);
+
+      const rank1 = block?.ranks.find((rank) => rank.rank === '1');
+      const spell = rank1?.spells[0];
+      await engine.playEdit(witch, { field: 'castPrepared', slot: spell?.slot } as never);
+      const after = (await engine.sheet(witch)).play.casting.find((entry) => entry.entry === 'witch')?.ranks.find((rank) => rank.rank === '1');
+      expect(after?.spells[0]?.expended).toBe(true);
+      expect(after?.slots?.held).toBe(0);
+    },
+    TIMEOUT,
+  );
+});

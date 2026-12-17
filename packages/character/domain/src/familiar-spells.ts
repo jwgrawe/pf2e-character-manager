@@ -15,6 +15,15 @@ const FAMILIAR_SPELL_PREFIX = 'familiar:';
 /** The class whose familiar is its spell repository: the witch's (Player Core 2, Witch). */
 export const FAMILIAR_REPOSITORY_ENTRY = Slug.parse('witch');
 
+/** The roll option a witch by class has; a character with the witch entry without it has it from Witch Dedication. */
+const WITCH_CLASS_OPTION = 'class:witch';
+
+/** What a Witch Dedication's familiar starts out knowing: two cantrips (Player Core, Witch Dedication). */
+const DEDICATION_CANTRIPS = 2;
+
+/** Each rank of slot the witch archetype gives adds two spells of that rank (Basic Witch Spellcasting). */
+const DEDICATION_SPELLS_PER_RANK = 2;
+
 /** What the familiar starts out knowing (Witch): 10 cantrips, five 1st-rank spells and one from the patron's lesson. */
 const STARTING_CANTRIPS = 10;
 const STARTING_FIRST_RANK = 5;
@@ -32,6 +41,8 @@ export const FamiliarSlotKind = {
   Lesson: 'lesson',
   /** One of the two spells the patron teaches at a level. */
   Level: 'level',
+  /** One of the two spells of a rank a Witch Dedication's familiar learns when the archetype gives a slot of it. */
+  Rank: 'rank',
 } as const;
 
 export type FamiliarSlotKind = ValueOf<typeof FamiliarSlotKind>;
@@ -60,11 +71,14 @@ const ReachOf = { Cantrip: 'cantrip', First: 'first', Top: 'top' } as const;
 
 type ReachOf = ValueOf<typeof ReachOf>;
 
+/** Which spells a slot takes: one of `ReachOf`, or exactly the given rank (a dedication's familiar). */
+type Reach = ReachOf | SpellRank;
+
 /** A slot a familiar has before the spells it takes are known: its key, kind and the rank it takes. */
 interface Place {
   readonly key: SlotKey;
   readonly kind: FamiliarSlotKind;
-  readonly rank: ReachOf;
+  readonly rank: Reach;
   readonly level: Level | undefined;
 }
 
@@ -103,6 +117,30 @@ function placesAt(level: Level): ReadonlyArray<Place> {
   return [...cantrips, ...first, lesson, ...taught];
 }
 
+/**
+ * The slots a Witch Dedication's familiar has: two cantrips, and two spells of each rank the archetype's slots reach
+ * (`ranks`, from Basic, Expert and Master Witch Spellcasting).
+ */
+function dedicationPlaces(ranks: ReadonlyArray<SpellRank>): ReadonlyArray<Place> {
+  const cantrips = Array.from({ length: DEDICATION_CANTRIPS }, (_unused, index): Place => ({
+    key: SlotKey.parse(`${FAMILIAR_SPELL_PREFIX}cantrip:${index}`),
+    kind: FamiliarSlotKind.Cantrip,
+    rank: ReachOf.Cantrip,
+    level: undefined,
+  }));
+
+  const ranked = ranks.flatMap((rank) =>
+    Array.from({ length: DEDICATION_SPELLS_PER_RANK }, (_unused, index): Place => ({
+      key: SlotKey.parse(`${FAMILIAR_SPELL_PREFIX}rank:${rank}:${index}`),
+      kind: FamiliarSlotKind.Rank,
+      rank,
+      level: undefined,
+    })),
+  );
+
+  return [...cantrips, ...ranked];
+}
+
 /** The spells the witch's own prepared slots of `rank` offer: every one the tradition and her access give, by name. */
 function offeredAt(slots: ReadonlyArray<PreparedSlot>, rank: PreparedRank): ReadonlyArray<SpellOption> {
   return (
@@ -124,7 +162,8 @@ export function familiarSpellSlots(document: CharacterDocument, reads: PreparedR
     return [];
   }
 
-  const top = slots.findLast((slot) => slot.pool === undefined && slot.rank !== SlotRank.Cantrip)?.rank;
+  const own = slots.filter((slot) => slot.pool === undefined && slot.rank !== SlotRank.Cantrip);
+  const top = own.at(-1)?.rank;
 
   const rankOf = {
     [ReachOf.Cantrip]: SlotRank.Cantrip,
@@ -132,10 +171,21 @@ export function familiarSpellSlots(document: CharacterDocument, reads: PreparedR
     [ReachOf.Top]: top ?? SpellRank.parse(1),
   } as const;
 
-  return placesAt(Level.parse(document.level)).map((place): FamiliarSpellSlot => {
-    const rank = rankOf[place.rank];
+  // A witch by class has the patron's familiar; one with the entry from Witch Dedication has a familiar that knows two
+  // cantrips and two spells of each rank the archetype gives a slot of.
+  const byClass = reads.resolution.rollOptions.some((option) => String(option) === WITCH_CLASS_OPTION);
+  const ranks = [...new Set(own.map((slot) => slot.rank).filter((rank) => rank !== SlotRank.Cantrip))].toSorted(
+    (left, right) => left - right,
+  );
+  const places = byClass ? placesAt(Level.parse(document.level)) : dedicationPlaces(ranks);
+
+  return places.map((place): FamiliarSpellSlot => {
+    const exact = typeof place.rank === 'number' ? place.rank : undefined;
+    const rank = exact ?? rankOf[place.rank as ReachOf];
     const { key } = place;
-    const options = offeredAt(slots, rank).filter((spell) => place.rank !== ReachOf.First || spell.rank === 1);
+    const options = offeredAt(slots, rank).filter(
+      (spell) => (place.rank !== ReachOf.First || spell.rank === 1) && (exact === undefined || spell.rank === exact),
+    );
     const stored = document.build.choices[key];
     const pick = options.find((spell) => spell.id === stored);
 
