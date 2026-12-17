@@ -1,0 +1,11 @@
+# Decision records
+
+Short records of significant decisions: context, decision, consequences. A record is never deleted. When a decision changes, a new record supersedes the old one, and the old one is marked as superseded.
+
+| # | Title | Status |
+|---|---|---|
+| [0001](0001-desktop-app-typescript-tauri.md) | Desktop app in TypeScript with a Tauri 2 shell | Accepted |
+| [0002](0002-licensing.md) | MIT for code; game content licensed separately | Accepted |
+| [0003](0003-content-from-foundry-pf2e.md) | Official content converted from Foundry VTT pf2e data | Accepted |
+| [0004](0004-build-our-own-not-fork-wanderers-guide.md) | Build our own app rather than fork Wanderer's Guide | Accepted |
+| [0005](0005-engine-foundation.md) | Rules engine foundation: Pioneer, OCF, or from scratch | Proposed (spike running) |
