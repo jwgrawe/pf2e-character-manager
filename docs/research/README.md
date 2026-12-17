@@ -25,3 +25,4 @@ Research notes from the planning phase, December 2026. They are working notes: c
 - [tauri_spike.md](02-build-path/tauri_spike.md): Tauri 2 reputation, security audit and advisories; toolchain proof incl. a Windows installer cross-built from Linux.
 
 - [pioneer_handson.md](02-build-path/pioneer_handson.md): Pioneer hands-on: tests, accuracy against 262 Pathbuilder exports, content breadth, homebrew HB-1 to HB-5, performance, extraction.
+- [ocf_handson.md](02-build-path/ocf_handson.md): OCF hands-on: tests, hand-checked iconics, performance, homebrew HB-1 to HB-5, editor, Foundry-to-OCF converter prototype.

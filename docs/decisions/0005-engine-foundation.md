@@ -1,6 +1,6 @@
 # 0005: Rules engine foundation
 
-- **Status:** Accepted, 2026-12-17. Pioneer is the foundation; the role of OCF as a test oracle is pending its spike.
+- **Status:** Accepted, 2026-12-17. Pioneer is the foundation, and OCF is a development-time test oracle.
 
 ## Context
 
@@ -58,4 +58,26 @@ The hands-on spike is in [pioneer_handson.md](../research/02-build-path/pioneer_
 
 - We own about 100k lines of AI-written code. We rely on its test suite and add golden characters and the homebrew test cases.
 - **Content updates:** diff each new Foundry release against the committed packs and merge. Do not regenerate, because the committed packs contain hand fixes.
-- **OCF** is not used as the engine. Using it as an independent oracle for core-book characters is being evaluated.
+- **OCF** is not used as the engine. It is used as an independent oracle in tests for core-book characters; see the addendum below.
+
+## Addendum: OCF hands-on result (2026-12-17)
+
+The OCF spike ([ocf_handson.md](../research/02-build-path/ocf_handson.md)) found OCF to be the more polished engine:
+
+- 49k unit tests and 3,514 conformance cases pass.
+- Hand-checks of Foundry iconics Merisiel and Valeros (level 5) match on every value.
+- Faster: a sheet in about 20–40 ms, and rules load in under 1 s.
+- All five homebrew test cases are expressible after a 12-line engine fix.
+
+It still covers only Player Core 1/2 and GM Core. Its Foundry converter prototype automatically converts about 40–50% of a new book, and new classes must be written by hand. The owner's campaign uses books beyond the core three, and "as much content as reasonably possible" is a requirement, so **content breadth decides**: Pioneer stays the engine (96% of Foundry's Remaster content, Foundry-native meanings).
+
+**What we take from OCF:**
+- It is a **test oracle**. Core-book characters are computed by both engines and every value is compared. OCF is Apache-2.0 and its `orc-2e` data is ORC, used as development-only test fixtures.
+- **App requirements it surfaced:**
+  - prompt for item modes during daily preparations;
+  - track once-per-day innate spells;
+  - set current HP on creation;
+  - show roll-time bonuses, weaknesses and resistances.
+- **Editor design:** its schema-generated forms are a reference for the "advanced" panel of our homebrew editor.
+
+Upstream bugs found in OCF (patches in the spike notes) may be reported upstream.
