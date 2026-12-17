@@ -22,6 +22,7 @@ import type { HitEffect } from './strike-hit-effects';
 import { strikeRules } from './strike-rules';
 import type { ExtraDice, RuleSplash, StrikeNote, StrikeRules, StrikeScope } from './strike-rules';
 import type { CriticalWeakness } from './strike-weaknesses';
+import { WeaponRoll, weaponDomains } from './weapon-domains';
 
 /** The family each weapon's attack roll is derived under: `strike:<weapon slug>`. */
 const ATTACK = 'strike';
@@ -126,25 +127,26 @@ export interface StrikeRulesInput {
   readonly situations?: ReadonlyMap<Selector, ReadonlySet<RuleId>> | undefined;
 }
 
-/** The selectors and domains of a weapon's attack roll, as Foundry names them, and `picked:<flag>-attack` for each pick of it. */
+/** The selectors and domains of a weapon's attack roll, as Foundry names them (`weaponDomains`). */
 function attackTargets(weapon: WeaponInputs): ReadonlySet<ModifierTarget> {
-  const { slug, picked = [] } = weapon;
-  const picks = picked.map((flag) => `picked:${flag}-attack`);
-
   return new Set(
-    [`${ATTACK}:${slug}`, ATTACK, `${slug}-attack`, 'attack', 'attack-roll', 'strike-attack-roll', ...picks].map(
-      (target) => ModifierTarget.parse(target),
-    ),
+    [
+      `${ATTACK}:${weapon.slug}`,
+      ATTACK,
+      'attack',
+      'attack-roll',
+      'strike-attack-roll',
+      ...weaponDomains(weapon, WeaponRoll.Attack),
+    ].map((target) => ModifierTarget.parse(target)),
   );
 }
 
-/** The selectors and domains of a weapon's damage roll, as Foundry names them. */
+/** The selectors and domains of a weapon's damage roll, as Foundry names them (`weaponDomains`). */
 function damageTargets(weapon: WeaponInputs): ReadonlySet<ModifierTarget> {
-  const { slug, picked = [] } = weapon;
-  const picks = picked.map((flag) => `picked:${flag}-damage`);
-
   return new Set(
-    [`${DAMAGE}:${slug}`, DAMAGE, `${slug}-damage`, 'damage', ...picks].map((target) => ModifierTarget.parse(target)),
+    [`${DAMAGE}:${weapon.slug}`, DAMAGE, 'damage', ...weaponDomains(weapon, WeaponRoll.Damage)].map((target) =>
+      ModifierTarget.parse(target),
+    ),
   );
 }
 

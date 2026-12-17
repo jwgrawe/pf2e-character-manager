@@ -1,9 +1,10 @@
 import { Domain, Selector, StatisticPer } from '@pioneer/rules/sdk';
-import type { AttributeModifiers, Slug, StatisticDefinition } from '@pioneer/rules/sdk';
+import type { Attribute, AttributeModifiers, Slug, StatisticDefinition } from '@pioneer/rules/sdk';
 
 import { sourceAttribute } from './source-inputs';
 import type { SourceInputs } from './source-inputs';
 import type { StatisticInputs } from './statistic-inputs';
+import { WeaponRoll, weaponDomains } from './weapon-domains';
 
 /**
  * A statistic as the graph evaluates it: a definition derived once, or one weapon's or spellcasting entry's
@@ -24,21 +25,28 @@ export interface StatisticInstance {
 const SEPARATOR = ':';
 const ATTRIBUTE_DOMAIN_SUFFIX = '-based';
 
-/** The families a weapon's `picked:<flag>-<roll>` domain reaches: its attack roll and its flat damage (ADR-0075). */
-const PICKED_ROLLS: ReadonlyMap<string, string> = new Map([
-  ['strike', 'attack'],
-  ['strike-damage', 'damage'],
+/** The families derived per weapon whose instances take Foundry's per-weapon domains (`weaponDomains`). */
+const WEAPON_ROLLS: ReadonlyMap<string, WeaponRoll> = new Map([
+  ['strike', WeaponRoll.Attack],
+  ['strike-damage', WeaponRoll.Damage],
 ]);
 
-/** The domains a weapon's picks add to its instance of `family`: `picked:<flag>-damage` for each flag that picked it. */
-function pickedDomains(family: StatisticDefinition, source: SourceInputs): ReadonlyArray<Domain> {
-  const roll = PICKED_ROLLS.get(family.selector);
+/**
+ * The domains a weapon adds to its instance of `family`: Foundry's per-weapon domains (`weapon-damage`,
+ * `melee-strike-attack-roll`, `picked:<flag>-damage` and the rest), with the attribute the instance is keyed to.
+ */
+function weaponFamilyDomains(
+  family: StatisticDefinition,
+  source: SourceInputs,
+  attribute: Attribute,
+): ReadonlyArray<Domain> {
+  const roll = WEAPON_ROLLS.get(family.selector);
 
   if (roll === undefined || source.per !== StatisticPer.Weapon) {
     return [];
   }
 
-  return (source.weapon.picked ?? []).map((flag) => Domain.parse(`picked:${flag}-${roll}`));
+  return weaponDomains(source.weapon, roll, attribute);
 }
 
 function same(selector: Selector): Selector {
@@ -70,7 +78,9 @@ function instanceOf(
 
   const keyAttribute = sourceAttribute(source, attributes);
   const domain = Domain.parse(`${keyAttribute}${ATTRIBUTE_DOMAIN_SUFFIX}`);
-  const added = [domain, ...pickedDomains(family, source)].filter((each) => !family.domains.includes(each));
+  const added = [domain, ...weaponFamilyDomains(family, source, keyAttribute)].filter(
+    (each) => !family.domains.includes(each),
+  );
   const domains = added.length === 0 ? family.domains : [...family.domains, ...added];
 
   return { ...family, selector: selector.data, domains, keyAttribute };

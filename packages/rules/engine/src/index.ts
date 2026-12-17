@@ -208,6 +208,7 @@ export {
 } from './effect-line';
 
 export { FIST_DAMAGE, FIST_TRAITS } from './strike-fist';
+export { WeaponRoll, weaponDomains } from './weapon-domains';
 
 export { type EffectScope, summariseEffects, type SummarisedEntry } from './effect-summary';
 
