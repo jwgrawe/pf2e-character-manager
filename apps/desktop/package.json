@@ -1,0 +1,45 @@
+{
+  "name": "@pf2e-cm/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Tauri 2 + React desktop app for the PF2e Character Manager",
+  "scripts": {
+    "content": "bun scripts/bundle-content.ts",
+    "dev": "vite",
+    "build": "bun scripts/bundle-content.ts && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test src",
+    "e2e": "node e2e/drive.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:build:linux": "tauri build --bundles deb",
+    "tauri:build:windows-cross": "tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis"
+  },
+  "dependencies": {
+    "@mantine/core": "9.9.1",
+    "@mantine/hooks": "9.9.1",
+    "@pioneer/character": "workspace:*",
+    "@pioneer/content": "workspace:*",
+    "@pioneer/interop": "workspace:*",
+    "@pioneer/rules": "workspace:*",
+    "@pioneer/shared": "workspace:*",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-dialog": "2.9.0",
+    "@tauri-apps/plugin-fs": "2.8.0",
+    "marked": "18.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.4"
+  }
+}

@@ -1,0 +1,95 @@
+import { Alert, AppShell, Button, Center, Group, Loader, Stack, Text, Title } from '@mantine/core';
+
+import { useApp } from './state/app-store';
+import type { Route } from './state/app-store';
+import { AboutPage } from './ui/AboutPage';
+import { CharactersPage } from './ui/CharactersPage';
+import { CommunityUseNotice } from './ui/CommunityUseNotice';
+import { FirstRun } from './ui/FirstRun';
+import { SettingsPage } from './ui/SettingsPage';
+import { SheetPage } from './ui/SheetPage';
+
+function Page({ route }: { readonly route: Route }) {
+  switch (route.name) {
+    case 'characters':
+      return <CharactersPage />;
+    case 'sheet':
+      return <SheetPage id={route.id} />;
+    case 'settings':
+      return <SettingsPage />;
+    case 'about':
+      return <AboutPage />;
+  }
+}
+
+function NavButton({ route, label }: { readonly route: Route; readonly label: string }) {
+  const current = useApp((state) => state.route);
+  const navigate = useApp((state) => state.navigate);
+  const active = current.name === route.name || (route.name === 'characters' && current.name === 'sheet');
+
+  return (
+    <Button variant={active ? 'light' : 'subtle'} size="sm" onClick={() => navigate(route)}>
+      {label}
+    </Button>
+  );
+}
+
+export function App() {
+  const phase = useApp((state) => state.phase);
+  const route = useApp((state) => state.route);
+  const fatal = useApp((state) => state.fatal);
+  const library = useApp((state) => state.library);
+
+  if (phase === 'starting') {
+    return (
+      <Center h="100vh">
+        <Loader />
+      </Center>
+    );
+  }
+
+  if (phase === 'no-library') {
+    return <FirstRun />;
+  }
+
+  return (
+    <AppShell header={{ height: 56 }} footer={{ height: 34 }} padding="md">
+      <AppShell.Header>
+        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
+          <Group gap="xs" wrap="nowrap">
+            <Title order={4} style={{ whiteSpace: 'nowrap' }}>
+              PF2e Character Manager
+            </Title>
+            <Text size="xs" c="dimmed" truncate maw={360} title={library?.location}>
+              {library?.location}
+            </Text>
+          </Group>
+          <Group gap={4} wrap="nowrap">
+            <NavButton route={{ name: 'characters' }} label="Characters" />
+            <NavButton route={{ name: 'settings' }} label="Settings" />
+            <NavButton route={{ name: 'about' }} label="About & licences" />
+          </Group>
+        </Group>
+      </AppShell.Header>
+      <AppShell.Main>
+        {phase === 'opening' && (
+          <Center mih={300}>
+            <Stack align="center">
+              <Loader />
+              <Text c="dimmed">Opening library and loading content…</Text>
+            </Stack>
+          </Center>
+        )}
+        {phase === 'failed' && (
+          <Alert color="red" title="The library could not be opened">
+            {fatal}
+          </Alert>
+        )}
+        {phase === 'ready' && <Page route={route} />}
+      </AppShell.Main>
+      <AppShell.Footer px="md">
+        <CommunityUseNotice compact />
+      </AppShell.Footer>
+    </AppShell>
+  );
+}
