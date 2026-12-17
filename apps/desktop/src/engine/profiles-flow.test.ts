@@ -160,6 +160,27 @@ describe('profiles and content', () => {
   );
 
   test(
+    'an imported file from another library goes to the default profile, or the one asked for, and says so',
+    async () => {
+      const text = JSON.stringify({ ...JSON.parse(await engine.fileText(party[1] ?? '')), manager: { ...JSON.parse(await engine.fileText(party[1] ?? '')).manager, profile: 'their-campaign' } });
+      const stray = await engine.importFile(text);
+
+      expect(stray.summary.profile).toBe('default');
+      expect(stray.warnings).toContain(`The file's campaign profile "their-campaign" isn't in this library, so the character was put in "Default"`);
+      expect(JSON.parse(stray.text).manager.profile).toBe('default');
+      expect((await engine.sheet(stray.summary.id)).profile.issues).toEqual([]);
+
+      const asked = await engine.importFile(text, 'other');
+      expect(asked.summary.profile).toBe('other');
+      expect(asked.warnings.some((warning) => warning.includes('their-campaign'))).toBe(false);
+
+      await engine.discard(stray.summary.id);
+      await engine.discard(asked.summary.id);
+    },
+    TIMEOUT,
+  );
+
+  test(
     'a file written before profiles reads into the default profile, and keeps its text after a save',
     async () => {
       const text = JSON.parse(await engine.fileText(party[1] ?? ''));

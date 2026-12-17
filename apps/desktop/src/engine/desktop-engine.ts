@@ -340,6 +340,19 @@ export interface EntryDetailView {
   readonly description: ReadonlyArray<BlockView>;
 }
 
+/** The campaign profile a character file's `manager` member names, if it names one. */
+function fileProfile(text: string): string | undefined {
+  try {
+    const { extras } = splitCharacterFile(JSON.parse(text));
+    const profile = extras !== null && typeof extras === 'object' && 'profile' in extras ? extras.profile : undefined;
+
+    return typeof profile === 'string' ? profile : undefined;
+  } catch {
+    // An unreadable file is reported by the import itself.
+    return undefined;
+  }
+}
+
 /** The pack ids a Pioneer character file names content from (`{ "source": <pack>, "slug": … }`). */
 export function referencedPacks(json: unknown): Set<string> {
   const packs = new Set<string>();
@@ -803,7 +816,14 @@ export class DesktopEngine {
 
   /** A character from a Pioneer character file the user picked; the returned text is what the library saves. */
   public async importFile(text: string, profile?: string): Promise<SavedCharacter> {
-    const { character, warnings, embedded } = await this.#importText(text, profile);
+    // A file from another library may name a profile this one lacks: it goes to the default profile, and says so.
+    const named = fileProfile(text);
+    const stranger = profile === undefined && named !== undefined && !this.#profiles.has(named);
+    const { character, warnings, embedded } = await this.#importText(text, stranger ? this.#defaultProfile : profile);
+
+    if (stranger) {
+      warnings.push(`The file's campaign profile "${named}" isn't in this library, so the character was put in "${this.#profile(this.#defaultProfile).name}"`);
+    }
 
     return { summary: await this.#summaryOf(character), text: await this.#fileText(character.id), warnings, embedded };
   }
