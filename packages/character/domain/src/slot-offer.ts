@@ -3,6 +3,7 @@ import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { Level, SlotKey } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
+import { ALTERNATE_BOOSTS_SLOT } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MAX, CHARACTER_LEVEL_MIN } from './character-fields';
 import { documentSkills, withPickedLore } from './custom-lore';
@@ -17,7 +18,15 @@ import { SkillSlotKind, skillSlots } from './skill-training';
 import type { SkillSlot } from './skill-training';
 import { languageReads, picksOf, preparedReads, resolveSlotsAt, skillReads, slotContextOf } from './slot-reads';
 import type { SlotContent } from './slot-reads';
-import { boostRefusal, boostSlotIn, flawRefusal, flawSlotIn, NOT_OFFERED, SlotRefusalField } from './slot-refusals';
+import {
+  alternateBoostsRefusal,
+  boostRefusal,
+  boostSlotIn,
+  flawRefusal,
+  flawSlotIn,
+  NOT_OFFERED,
+  SlotRefusalField,
+} from './slot-refusals';
 import type { SlotRefusal } from './slot-refusals';
 import { isSpellPickKey, spellPickRefusal } from './spell-pick-refusal';
 
@@ -282,6 +291,10 @@ export function slotRefusal(
 
   if (flaw !== undefined) {
     return flawRefusal(flaw, pick.selection);
+  }
+
+  if (pick.slot === ALTERNATE_BOOSTS_SLOT) {
+    return alternateBoostsRefusal(pick.slot, pick.selection);
   }
 
   const named = withPickedLore(document, pick);

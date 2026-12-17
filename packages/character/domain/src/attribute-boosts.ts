@@ -98,6 +98,21 @@ export interface BoostSet {
 
 const ATTRIBUTES: ReadonlyArray<Attribute> = Object.values(Attribute);
 
+/**
+ * The slot that records alternate ancestry boosts (Player Core, "Alternate Ancestry Boosts"): with
+ * `ALTERNATE_BOOSTS` picked in it, the ancestry gives two free boosts and no flaws in place of its own boosts and flaws.
+ * Taking them is optional, so an empty slot is never missing.
+ */
+export const ALTERNATE_BOOSTS_SLOT: SlotKey = SlotKey.parse('alternate-boosts:1:ancestry');
+
+/** The pick that turns alternate ancestry boosts on, in `ALTERNATE_BOOSTS_SLOT`. */
+export const ALTERNATE_BOOSTS = 'alternate';
+
+/** Whether the character takes alternate ancestry boosts: two free boosts and no flaws from its ancestry. */
+export function usesAlternateBoosts(document: CharacterDocument): boolean {
+  return document.build.choices[ALTERNATE_BOOSTS_SLOT] === ALTERNATE_BOOSTS;
+}
+
 /** A free boost may raise any attribute. */
 const FREE_BOOST: Boost = ATTRIBUTES;
 const FIRST_LEVEL = Level.parse(CHARACTER_LEVEL_MIN);
@@ -114,6 +129,9 @@ const FREE_BOOST_LEVELS: ReadonlyArray<Level> = [
 ];
 
 const FREE_BOOSTS: ReadonlyArray<Boost> = Array.from({ length: FREE_BOOSTS_PER_LEVEL }, () => FREE_BOOST);
+
+/** Alternate ancestry boosts: two free boosts. */
+const ALTERNATE_ANCESTRY_BOOSTS: ReadonlyArray<Boost> = [FREE_BOOST, FREE_BOOST];
 
 /**
  * Gradual Attribute Boosts (GM Core): the four boosts of each fifth level come one a level over it and the three before.
@@ -225,8 +243,8 @@ function boostSet(document: CharacterDocument, { level, source, boosts, places }
 const BOOST_SETS = new WeakMap<BoostContent, WeakMap<CharacterDocument['build'], ReadonlyArray<BoostSet>>>();
 
 /**
- * Every set of boosts the character has up to 20th level, lowest level first: its ancestry's, background's and
- * class's at 1st level, once each is picked, and four free boosts at 1st, 5th, 10th, 15th and 20th.
+ * Every set of boosts the character has up to 20th level, lowest level first: its ancestry's (two free boosts with
+ * alternate ancestry boosts), background's and class's at 1st level, once each is picked, and four free boosts at 1st, 5th, 10th, 15th and 20th.
  */
 export function boostSets(document: CharacterDocument, content: BoostContent): ReadonlyArray<BoostSet> {
   const byBuild = BOOST_SETS.get(content) ?? new WeakMap<CharacterDocument['build'], ReadonlyArray<BoostSet>>();
@@ -241,7 +259,10 @@ function readBoostSets(document: CharacterDocument, content: BoostContent): Read
   const ancestry = pickedId(document, ANCESTRY_SLOT);
   const background = pickedId(document, BACKGROUND_SLOT);
   const characterClass = pickedId(document, CLASS_SLOT);
-  const ancestryBoosts = ancestry === undefined ? undefined : content.ancestry(ancestry)?.boosts;
+  const ancestryContent = ancestry === undefined ? undefined : content.ancestry(ancestry);
+
+  const ancestryBoosts =
+    ancestryContent !== undefined && usesAlternateBoosts(document) ? ALTERNATE_ANCESTRY_BOOSTS : ancestryContent?.boosts;
   const backgroundBoosts = background === undefined ? undefined : content.background(background);
   const classKey = characterClass === undefined ? undefined : content.keyAttribute(characterClass);
 
@@ -285,11 +306,15 @@ export function boostSlots(document: CharacterDocument, content: BoostContent): 
   return boostSets(document, content).flatMap((set) => set.slots);
 }
 
-/** The flaws of the character's ancestry; undefined while it has none picked, or its content isn't loaded. */
+/**
+ * The flaws of the character's ancestry, none with alternate ancestry boosts; undefined while it has none picked, or
+ * its content isn't loaded.
+ */
 function ancestryFlaws(document: CharacterDocument, content: BoostContent): ReadonlyArray<Attribute> | undefined {
   const ancestry = pickedId(document, ANCESTRY_SLOT);
+  const flaws = ancestry === undefined ? undefined : content.ancestry(ancestry)?.flaws;
 
-  return ancestry === undefined ? undefined : content.ancestry(ancestry)?.flaws;
+  return flaws !== undefined && usesAlternateBoosts(document) ? [] : flaws;
 }
 
 /**

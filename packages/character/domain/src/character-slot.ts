@@ -34,6 +34,8 @@ export const SlotSubjectKind = {
   Root: 'root',
   Boost: 'boost',
   Flaw: 'flaw',
+  /** The choice of alternate ancestry boosts (Player Core): two free boosts and no flaws in place of the ancestry's own. */
+  AlternateBoosts: 'alternate-boosts',
   Skill: 'skill',
   Language: 'language',
   Choice: 'choice',
@@ -57,6 +59,8 @@ export const SlotSubject = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal(SlotSubjectKind.Boost), source: z.enum(BoostSource), level: Level }),
   /** A voluntary ancestry flaw: its key numbers it. */
   z.strictObject({ kind: z.literal(SlotSubjectKind.Flaw) }),
+  /** Alternate ancestry boosts taken: its key is `ALTERNATE_BOOSTS_SLOT`. */
+  z.strictObject({ kind: z.literal(SlotSubjectKind.AlternateBoosts) }),
   /** A trained skill or a skill increase, at the level it comes at. */
   z.strictObject({ kind: z.literal(SlotSubjectKind.Skill), source: z.enum(SkillSlotKind), level: Level }),
   /** A language slot, at the level it comes at; `entry` is the feature whose `Language` element opened it. */

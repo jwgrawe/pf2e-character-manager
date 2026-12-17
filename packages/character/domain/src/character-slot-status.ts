@@ -6,7 +6,7 @@ import type { ContentText, RollOption } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
-import { boostSets, flawSlots } from './attribute-boosts';
+import { ALTERNATE_BOOSTS, ALTERNATE_BOOSTS_SLOT, boostSets, flawSlots } from './attribute-boosts';
 import type { BoostSet, BoostSlot } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MAX } from './character-fields';
@@ -196,6 +196,31 @@ function flawStatuses(
   });
 }
 
+/**
+ * Alternate ancestry boosts, when taken: filled, or invalid when the slot holds anything but `ALTERNATE_BOOSTS`. Not
+ * taking them is the default, so an empty slot isn't listed.
+ */
+function alternateBoostStatuses(picks: ReadonlyMap<SlotKey, ChoiceValue>): Array<CharacterSlot> {
+  const stored = picks.get(ALTERNATE_BOOSTS_SLOT);
+
+  if (stored === undefined) {
+    return [];
+  }
+
+  const read: SlotRead = {
+    key: ALTERNATE_BOOSTS_SLOT,
+    subject: { kind: SlotSubjectKind.AlternateBoosts },
+    stored,
+    planned: undefined,
+  };
+
+  return [
+    stored === ALTERNATE_BOOSTS
+      ? validSlot(read, undefined)
+      : invalidSlot(read, stored, message(SlotInvalidMessage.NotOffered)),
+  ];
+}
+
 /** The reason a skill pick that names a loaded skill counts for nothing. */
 const SKILL_PROBLEMS: Readonly<Record<SkillPickProblem, string>> = {
   [SkillPickProblem.Trained]: SlotInvalidMessage.SkillTrained,
@@ -318,8 +343,8 @@ function hiddenPicks(context: SlotContext, listed: ReadonlyArray<CharacterSlot>)
 }
 
 /**
- * Every slot the character has, with its status (#419): its own slots, then its boosts by level and the voluntary
- * flaws it took (#550), then its trained skills and skill increases (#464), then its language slots (#470), then the
+ * Every slot the character has, with its status (#419): its own slots, then alternate ancestry boosts when taken, its
+ * boosts by level and the voluntary flaws it took (#550), then its trained skills and skill increases (#464), then its language slots (#470), then the
  * `ChoiceSet` slots its entries grant, then the prepared spell slots at its level (#478), then picks kept for slots it
  * no longer has. A slot on the character at its level reads as open, filled or invalid there; one that opens only
  * above it reads at the lowest level it opens, as planned, or invalid at that level. A stored pick for a slot found at
@@ -333,11 +358,13 @@ export function characterSlots(document: CharacterDocument, content: SlotContent
   const { roots, choices } = grantStatuses(Level.parse(document.level), context, { check, grantsAt });
   const boosts = boostStatuses(document, content, picks);
   const flaws = flawStatuses(document, content, picks);
+  const alternate = alternateBoostStatuses(picks);
   const skills = skillStatuses(document, content);
   const languages = languageStatuses(document, content);
 
   const listed = [
     ...roots,
+    ...alternate,
     ...boosts,
     ...flaws,
     ...skills,

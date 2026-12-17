@@ -135,7 +135,8 @@ function kindOf(subject: SlotSubject, content: SlotContent): ChoiceSourceKind {
       return ChoiceSourceKind.General;
     }
 
-    case SlotSubjectKind.Flaw: {
+    case SlotSubjectKind.Flaw:
+    case SlotSubjectKind.AlternateBoosts: {
       return ChoiceSourceKind.Ancestry;
     }
 

@@ -73,6 +73,8 @@ const CANDIDATES: Readonly<Record<SlotSubjectKind, Candidates>> = {
     idsOf(familiarAbilitySlots(document, content).find((slot) => slot.key === key)?.options),
   /** A voluntary flaw is never filled for the character. */
   [SlotSubjectKind.Flaw]: () => [],
+  /** Alternate ancestry boosts are the player's choice, never filled for the character. */
+  [SlotSubjectKind.AlternateBoosts]: () => [],
 };
 
 /**

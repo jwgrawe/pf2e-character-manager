@@ -3,7 +3,7 @@ import type { SlotKey } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 
-import { boostSets, flawSlots } from './attribute-boosts';
+import { ALTERNATE_BOOSTS, ALTERNATE_BOOSTS_SLOT, boostSets, flawSlots } from './attribute-boosts';
 import type { BoostContent, BoostSet, BoostSlot, FlawSlot } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 
@@ -74,4 +74,16 @@ export function flawRefusal({ slots, flaw }: FlawSlotIn, selection: ChoiceValue)
   const taken = slots.some((other) => other.key !== flaw.key && other.pick === selection);
 
   return taken ? { field: SlotRefusalField.Selection, message: message('character.validation.flawTaken') } : undefined;
+}
+
+/**
+ * Why `selection` can't go in the alternate ancestry boosts slot, or undefined when it can: the slot takes only
+ * `ALTERNATE_BOOSTS`. Undefined as well for any other slot, which this doesn't judge.
+ */
+export function alternateBoostsRefusal(slot: SlotKey, selection: ChoiceValue): SlotRefusal | undefined {
+  if (slot !== ALTERNATE_BOOSTS_SLOT) {
+    return undefined;
+  }
+
+  return selection === ALTERNATE_BOOSTS ? undefined : NOT_OFFERED;
 }

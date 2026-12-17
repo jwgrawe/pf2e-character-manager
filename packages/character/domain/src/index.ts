@@ -155,6 +155,8 @@ export {
 } from './counted-resources';
 
 export {
+  ALTERNATE_BOOSTS,
+  ALTERNATE_BOOSTS_SLOT,
   type AncestryBoosts,
   attributeModifiers,
   type Boost,
@@ -167,6 +169,7 @@ export {
   BoostSource,
   type FlawSlot,
   flawSlots,
+  usesAlternateBoosts,
 } from './attribute-boosts';
 
 export { repeatedBoosts } from './repeated-boosts';
