@@ -29,8 +29,20 @@ export interface BoostSlotIn {
   readonly boost: BoostSlot;
 }
 
+/** Boost sets already read, by content and document: documents and content are never changed in place. */
+const BOOST_SETS = new WeakMap<BoostContent, WeakMap<CharacterDocument, ReturnType<typeof boostSets>>>();
+
+function boostSetsOf(document: CharacterDocument, boosts: BoostContent): ReturnType<typeof boostSets> {
+  const byDocument = BOOST_SETS.get(boosts) ?? new WeakMap<CharacterDocument, ReturnType<typeof boostSets>>();
+  BOOST_SETS.set(boosts, byDocument);
+  const known = byDocument.get(document) ?? boostSets(document, boosts);
+  byDocument.set(document, known);
+
+  return known;
+}
+
 export function boostSlotIn(document: CharacterDocument, boosts: BoostContent, slot: SlotKey): BoostSlotIn | undefined {
-  for (const set of boostSets(document, boosts)) {
+  for (const set of boostSetsOf(document, boosts)) {
     const boost = set.slots.find((each) => each.key === slot);
 
     if (boost !== undefined) {

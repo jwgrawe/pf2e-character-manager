@@ -104,12 +104,29 @@ function skillRefusal(slot: SkillSlot, skills: SkillContent, selection: ChoiceVa
   return slot.options.some((skill) => skill.id === named.id) ? undefined : SKILL_REFUSALS[slot.kind];
 }
 
+/**
+ * Skill slots already read, by content, document and slot: a slot's options ask `slotRefusal` once per candidate with
+ * the same document, and documents and content are never changed in place.
+ */
+const SKILL_SLOTS = new WeakMap<SlotContent, WeakMap<CharacterDocument, Map<SlotKey, SkillSlot | undefined>>>();
+
 /** The skill slot `slot`, read with its own pick left out, if it is one the character has at some level. */
 function skillSlotIn(document: CharacterDocument, content: SlotContent, slot: SlotKey): SkillSlot | undefined {
+  const byDocument = SKILL_SLOTS.get(content) ?? new WeakMap<CharacterDocument, Map<SlotKey, SkillSlot | undefined>>();
+  SKILL_SLOTS.set(content, byDocument);
+  const known = byDocument.get(document) ?? new Map<SlotKey, SkillSlot | undefined>();
+  byDocument.set(document, known);
+
+  if (known.has(slot)) {
+    return known.get(slot);
+  }
+
   const { [slot]: _own, ...choices } = document.build.choices;
   const without: CharacterDocument = { ...document, build: { ...document.build, choices } };
+  const found = skillSlots(without, skillReads(without, content)).find((each) => each.key === slot);
+  known.set(slot, found);
 
-  return skillSlots(without, skillReads(without, content)).find((each) => each.key === slot);
+  return found;
 }
 
 /** Every language slot's key starts so: `language:1:0`, `language:<entry>:<rule>:0`. */
