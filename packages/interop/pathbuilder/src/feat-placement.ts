@@ -113,6 +113,32 @@ function classChoice(content: SlotContent, entry: ContentId): boolean {
   return kind !== undefined && CLASS_KINDS.has(kind);
 }
 
+/** The books an entry is from, by `kind:book` or `kind:url`, to tell a remaster option from its legacy namesake. */
+function books(content: SlotContent, id: string): ReadonlySet<string> {
+  const parsed = ContentId.safeParse(id);
+  const entry = parsed.success ? content.lookup.entry(parsed.data) : undefined;
+
+  return new Set(
+    (entry?.sources ?? []).map((source) =>
+      source.kind === 'book' ? `book:${source.book}` : `${source.kind}:${JSON.stringify(source)}`,
+    ),
+  );
+}
+
+/**
+ * The first of `options` an export names, preferring one from a book the entry asking is from: a player-core druid's
+ * Druidic Order offers both Storm Orders, and the export means the player-core one, which grants Tempest Surge.
+ */
+function sameBookFirst<T extends { readonly value: string }>(
+  content: SlotContent,
+  asking: ContentId,
+  options: ReadonlyArray<T>,
+): T | undefined {
+  const own = books(content, asking);
+
+  return options.find((option) => [...books(content, option.value)].some((book) => own.has(book))) ?? options[0];
+}
+
 /**
  * The picks that answer the `ChoiceSet`s the placed feats ask, by the option whose label or value is their choice. A
  * placed feat with no choice of its own is answered by the option an export's class feature names: the "Bloodline: Hag"
@@ -129,10 +155,11 @@ function answers(
       const choice = chosen.get(slot.origin.entry);
       const answerable = placed.has(slot.origin.entry) || classChoice(content, slot.origin.entry);
 
-      const option =
+      const named =
         choice === undefined
-          ? slot.options.find((each) => answerable && listed(each.label, features))
-          : slot.options.find((each) => [each.label, each.value].some((text) => foldName(text) === foldName(choice)));
+          ? slot.options.filter((each) => answerable && listed(each.label, features))
+          : slot.options.filter((each) => [each.label, each.value].some((text) => foldName(text) === foldName(choice)));
+      const option = sameBookFirst(content, slot.origin.entry, named);
 
       return option === undefined ? [] : [[slot.key, ChoiceValue.parse(option.value)]];
     }),

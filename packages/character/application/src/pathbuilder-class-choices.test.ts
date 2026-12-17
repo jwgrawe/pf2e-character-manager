@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import { characterStatisticInputs, characterStatistics, slotContent } from '@pioneer/character/domain';
+import type { CharacterDocument } from '@pioneer/character/domain';
+import { documentFocus } from '@pioneer/interop/pathbuilder';
+import type { PathbuilderFileJson } from '@pioneer/interop/pathbuilder';
 import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
@@ -90,8 +93,76 @@ const PSYCHIC = {
   },
 };
 
+/** A level 1 human storm druid: player-core's Druidic Order offers the legacy Storm Order beside the remaster one. */
+const STORM_DRUID = {
+  success: true,
+  build: {
+    name: 'Gale',
+    class: 'Druid',
+    level: 1,
+    ancestry: 'Human',
+    heritage: 'Skilled Human',
+    background: 'Herbalist',
+    keyability: 'wis',
+    languages: ['Common'],
+    rituals: [],
+    abilities: {
+      str: 10,
+      dex: 14,
+      con: 14,
+      int: 10,
+      wis: 18,
+      cha: 10,
+      breakdown: {
+        ancestryFree: ['Wis', 'Con'],
+        ancestryBoosts: [],
+        ancestryFlaws: [],
+        backgroundBoosts: ['Wis', 'Con'],
+        classBoosts: ['Wis'],
+        mapLevelledBoosts: { '1': ['Wis', 'Dex', 'Con', 'Str'] },
+      },
+    },
+    proficiencies: {},
+    mods: {},
+    feats: [['Storm Born', null, 'Awarded Feat', 1]],
+    specials: ['Anathema', 'Storm Order', 'Wildsong', 'Voice of Nature', 'Druid Spellcasting'],
+    focus: {
+      primal: {
+        wis: { abilityBonus: 4, proficiency: 2, itemBonus: 0, focusCantrips: [], focusSpells: ['Tempest Surge'] },
+      },
+    },
+    focusPoints: 1,
+  },
+};
+
+/** Player Core's Tempest Surge, the focus spell the remaster Storm Order grants. */
+const TEMPEST_SURGE = '61f84b31-8da0-5b2f-89a8-9ae353d08524';
+
+/** Player Core with the legacy Core Rulebook beside it, whose Storm Order shares the remaster one's name. */
+const withLegacy = new ContentRegistry();
+
+await Promise.all(
+  contentCatalog
+    .filter((loader) => ['core-rules', 'player-core', 'core-rulebook'].includes(String(loader.id)))
+    .map(async (loader) => withLegacy.load(loader)),
+);
+
+/** `exported` imported over the packs `content` holds. */
+async function importedDocument(exported: PathbuilderFileJson, content: ContentRegistry): Promise<CharacterDocument> {
+  const service = new PathbuilderImportService(
+    {
+      characters: new InMemoryCharacterRepository(),
+      content: { registry: async () => content },
+      variants: new InMemoryCharacterVariantRepository(),
+    },
+    fixedClock('2026-12-17T10:00:00Z'),
+  );
+
+  return (await service.importPathbuilder(UserId.parse(newId()), exported)).character.document;
+}
+
 /** The character's statistic `selector` once `exported` is imported over the official packs. */
-async function imported(exported: object, selector: string): Promise<unknown> {
+async function imported(exported: PathbuilderFileJson, selector: string): Promise<unknown> {
   const service = new PathbuilderImportService(
     {
       characters: new InMemoryCharacterRepository(),
@@ -124,5 +195,16 @@ describe('a Pathbuilder cleric (E6)', () => {
 
     // Third Doctrine (Cloistered Cleric) at 7: expert, +11 at level 7; Wisdom +4.
     expect(dc).toMatchObject({ ok: true, total: 10 + 11 + 4 });
+  });
+});
+
+describe('a Pathbuilder storm druid', () => {
+  test('takes the Storm Order from the book its class is from, so the order grants Tempest Surge and a Focus Point', async () => {
+    const slots = slotContent(withLegacy, [], true);
+    const focus = documentFocus(await importedDocument(STORM_DRUID, withLegacy), slots);
+    const spells = focus.entries.flatMap(({ entry }) => entry.focusSpells.map(String));
+
+    expect(spells).toEqual([TEMPEST_SURGE]);
+    expect(Number(focus.pool)).toBe(1);
   });
 });
