@@ -1,0 +1,161 @@
+/**
+ * Play mode end to end, in the production build with the browser library kept in localStorage (`?persist`), so a
+ * reload is a restart: import the sample homebrew and a Gnome Wizard wearing the HB-3 slime, take fire damage (the
+ * slime's weakness applies), add frightened 2 and see AC and Will drop, cast a spell from a slot, spend focus and
+ * hero points, Rest, do daily preparations switching the slime's mode, then reload and check it was all kept.
+ * Saves screenshots 13–14.
+ *
+ *   bun run build && node e2e/play.mjs
+ */
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { appDir, launch } from './harness.mjs';
+
+const fixtureDir = mkdtempSync(join(tmpdir(), 'pf2e-play-'));
+const fixture = join(fixtureDir, 'tilly.json');
+execFileSync('bun', ['e2e/make-play-fixture.ts', fixture], { cwd: appDir, stdio: 'inherit' });
+
+const { base, page, errors, shot, close } = await launch();
+const started = Date.now();
+const log = (text) => console.log(`${((Date.now() - started) / 1000).toFixed(1)}s ${text}`);
+const timings = [];
+
+function check(condition, message) {
+  if (!condition) throw new Error(`check failed: ${message}`);
+  log(`ok: ${message}`);
+}
+
+async function until(condition, message, ms = 30000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (await condition()) return;
+    await page.waitForTimeout(50);
+  }
+  throw new Error(`timed out: ${message}`);
+}
+
+const play = () => page.getByTestId('play-mode');
+const number = async (locator) => Number(/[+−-]?\d+/u.exec((await locator.first().textContent()) ?? '')?.[0].replace('−', '-'));
+const hp = () => number(page.locator('[data-testid="vitals"] [data-testid="hit-points"]'));
+const keyStat = (key) => number(page.locator(`[data-testid="vitals"] button[data-stat="${key}"]`));
+const held = async (locator) => Number(await locator.first().getAttribute('data-held'));
+const pips = (label) => play().locator(`[role="group"][aria-label^="${label}:"]`);
+const saved = () => page.locator('[data-testid="save-status"][data-status="saved"]').waitFor({ timeout: 30000 });
+
+/** Clicks and waits for `changed` to hold, timing the round trip (engine edit and repaint). */
+async function act(label, click, changed) {
+  const t = performance.now();
+  await click();
+  await until(changed, label);
+  timings.push([label, Math.round(performance.now() - t)]);
+}
+
+try {
+  // A fresh browser library.
+  await page.goto(`${base}?persist`);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole('button', { name: 'Use an in-memory library' }).click();
+  await page.getByRole('heading', { name: 'Characters' }).waitFor();
+
+  await page.getByRole('button', { name: 'Homebrew' }).click();
+  await page.getByRole('button', { name: 'Import sample (Our Campaign Homebrew)' }).click();
+  await page.locator('[data-pack="our-campaign"]', { hasText: 'loaded' }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'Characters' }).click();
+  await page.locator('input[type="file"]').setInputFiles(fixture);
+  await page.getByText('Import complete').waitFor({ timeout: 30000 });
+  await page.locator('.mantine-Card-root', { hasText: 'Tilly Brightwhistle' }).getByRole('button', { name: 'Open sheet' }).click();
+  await page.getByTestId('sheet-mode').getByText('Play').click();
+  await play().waitFor({ timeout: 30000 });
+  log('play mode open');
+
+  // Damage: 3 fire against the slime's weakness 1 is 4.
+  const max = await hp();
+  await page.getByLabel('Amount').fill('3');
+  await page.locator('input[aria-label="Damage type"]').fill('fire');
+  await page.getByRole('option', { name: 'fire', exact: true }).click();
+  await act('damage', () => page.getByRole('button', { name: 'Damage', exact: true }).click(), async () => (await hp()) === max - 4);
+  check(/weakness/iu.test((await page.getByTestId('last-damage').textContent()) ?? ''), `3 fire damage takes 4 with the slime's weakness (${max} → ${max - 4})`);
+
+  // Frightened 2: −2 status to AC and saves.
+  const ac = await keyStat('ac');
+  const will = await keyStat('save:will');
+  await page.locator('input[aria-label="Add condition"]').fill('Frightened');
+  await page.getByRole('option', { name: 'Frightened', exact: true }).click();
+  await page.getByLabel('Condition value').fill('2');
+  await act('condition', () => page.getByTestId('conditions').getByRole('button', { name: 'Add', exact: true }).click(), async () => (await keyStat('ac')) === ac - 2);
+  check((await keyStat('save:will')) === will - 2, `frightened 2: AC ${ac} → ${ac - 2}, Will ${will} → ${will - 2}`);
+  check(/−2 status/u.test((await page.locator('[data-condition="Frightened"]').textContent()) ?? ''), 'the condition says what it does');
+
+  // Cast from a 1st-rank Wizard slot.
+  const rank1 = play().locator('[data-entry="wizard"] [data-rank="1"]');
+  const slots = await held(rank1.locator('[role="group"]'));
+  await act('cast', () => rank1.getByRole('button', { name: /^Cast / }).first().click(), async () => (await held(rank1.locator('[role="group"]'))) === slots - 1);
+  check(true, `casting a spell uses a rank-1 slot (${slots} → ${slots - 1})`);
+
+  // A focus spell, and a hero point.
+  const focus = await held(pips('Focus points'));
+  const focusSpell = play().locator('[data-entry]').filter({ hasText: /·\s*focus/u }).first().getByRole('button', { name: /^Cast / }).first();
+  await act('focus', () => focusSpell.click(), async () => (await held(pips('Focus points'))) === focus - 1);
+  const hero = await held(pips('Hero points'));
+  await act('hero', () => page.getByTestId('points').getByRole('button', { name: 'Spend', exact: true }).click(), async () => (await held(pips('Hero points'))) === hero - 1);
+  check(true, `focus ${focus} → ${focus - 1}, hero points ${hero} → ${hero - 1}`);
+  await saved();
+  await page.mouse.move(0, 0);
+  await shot('13-play-mode.png');
+
+  // Rest heals; daily preparations switch the slime to Sticky Skin and bring the slot and focus back.
+  const hurt = await hp();
+  await act('rest', () => page.getByRole('button', { name: 'Rest', exact: true }).click(), async () => (await hp()) > hurt);
+  check(true, `Rest regains Hit Points (${hurt} → ${await hp()})`);
+  await page.getByRole('button', { name: 'Daily preparations…' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Daily preparations' });
+  await dialog.locator('[data-mode]').first().waitFor({ timeout: 30000 });
+  await dialog.getByText('Sticky Skin').click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  await shot('14-daily-preparations.png');
+  await act('daily preparations', () => dialog.getByRole('button', { name: 'Prepare' }).click(), async () => (await held(rank1.locator('[role="group"]'))) === slots);
+  await dialog.waitFor({ state: 'detached' });
+  check((await held(pips('Focus points'))) === focus, 'daily preparations bring the slot and Focus Point back');
+  await page.getByRole('tab', { name: /^Log/ }).click();
+  check((await page.getByTestId('play-log').textContent())?.includes('Daily preparations'), 'the action log shows daily preparations');
+  await page.getByRole('tab', { name: 'Spells' }).click();
+
+  // Undo and redo the preparations.
+  await act('undo', () => page.getByRole('button', { name: 'Undo', exact: true }).click(), async () => (await held(rank1.locator('[role="group"]'))) === slots - 1);
+  await act('redo', () => page.getByRole('button', { name: 'Redo', exact: true }).click(), async () => (await held(rank1.locator('[role="group"]'))) === slots);
+  check(true, 'undo and redo daily preparations');
+
+  // Persistence: the play state is saved with the file; reload the app (a restart) and it is all there.
+  const before = { hp: await hp(), hero: await held(pips('Hero points')), ac: await keyStat('ac') };
+  await saved();
+  await page.reload();
+  // The app reopens the last character, in the mode it was left in.
+  await page.getByRole('heading', { name: 'Tilly Brightwhistle' }).waitFor({ timeout: 30000 });
+  await play().waitFor({ timeout: 30000 });
+  await page.getByTestId('hit-points').waitFor();
+  const after = { hp: await hp(), hero: await held(pips('Hero points')), ac: await keyStat('ac') };
+  check(JSON.stringify(after) === JSON.stringify(before), `after a restart: ${JSON.stringify(after)}`);
+  check((await page.locator('[data-condition="Frightened"]').count()) === 1, 'frightened is still there');
+  await page.getByTestId('sheet-mode').getByText('Sheet').click();
+  await page.getByTestId('modes').locator('input[value="sticky"]').waitFor({ state: 'attached', timeout: 30000 });
+  check(await page.getByTestId('modes').locator('input[value="sticky"]').isChecked(), 'the slime is still in Sticky Skin');
+
+  console.log('play edits (click → repainted):', timings.map(([label, ms]) => `${label} ${ms} ms`).join(', '));
+  log('done');
+  if (errors.length > 0) {
+    console.log('page errors:', errors);
+    process.exitCode = 1;
+  }
+} catch (error) {
+  await page.screenshot({ path: join(fixtureDir, 'failure.png') }).catch(() => undefined);
+  console.log(`failure screenshot: ${join(fixtureDir, 'failure.png')}`);
+  console.log('page errors:', errors);
+  throw error;
+} finally {
+  await close();
+}
