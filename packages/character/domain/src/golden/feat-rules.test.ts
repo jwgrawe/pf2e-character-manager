@@ -7,12 +7,16 @@
  * - E9 Untrained Improvisation: untrained skills add the level − 2, the level − 1 from 5th, the full level from 7th.
  * - E10 Ancestral Longevity: one skill the character picks is trained.
  * - E11 Scout: the background trains a Lore of the terrain picked (Forest Lore, Cavern Lore).
+ * - E12 Champion: Cause is a choice of the seven causes, whose reaction it grants; a champion needs a deity.
  */
 import { deriveStrikes } from '@pioneer/rules/engine';
 import { Selector } from '@pioneer/rules/sdk';
 import { describe, expect, test } from 'bun:test';
 
 import { characterStatisticInputs, characterStatistics, characterStrikeRules } from '../character-statistics';
+import { characterGrants } from '../class-build';
+import { characterSlots } from '../character-slot-status';
+import { slotCandidates } from '../slot-candidates';
 import { buildGolden } from './golden-build';
 import type { GoldenBuild, GoldenPick, GoldenSpec } from './golden-build';
 import { officialRegistry } from './golden-registry';
@@ -185,5 +189,43 @@ describe('E11: Scout terrain Lore', () => {
     // Trained at 1st level (+3) and Int +0.
     expect(goldenSheet(registry, scout).skills[lore]).toBe(3);
     expect(goldenSheet(registry, scout).skills['survival']).toBe(3);
+  });
+});
+
+describe('E12: Champion cause and deity', () => {
+  const champion = (picks: ReadonlyArray<GoldenPick>): GoldenBuild => human(1, 'class:champion', picks);
+  // The grant lookup's slugs have no kind: `retributive-strike`.
+  const granted = (build: GoldenBuild): ReadonlyArray<string> =>
+    characterGrants(build.document, build.content).items.map(({ entry }) => String(entry.slug));
+
+  test('Cause offers the seven causes', () => {
+    const build = champion([]);
+    const cause = characterSlots(build.document, build.content).find(({ key }) => build.open.includes(`${key} (Cause)`));
+    const offered = cause === undefined ? [] : slotCandidates(build.document, build.content, cause);
+
+    expect(offered.map((value) => String(build.content.lookup.entry(value as never)?.slug)).toSorted()).toEqual([
+      'desecration',
+      'grandeur',
+      'iniquity',
+      'justice',
+      'liberation',
+      'obedience',
+      'redemption',
+    ]);
+  });
+
+  test.each([
+    ['class-feature:justice', 'retributive-strike'],
+    ['class-feature:iniquity', 'destructive-vengeance'],
+  ])('%s grants %s', (cause, reaction) => {
+    const build = champion([{ slot: /Cause/u, value: cause }]);
+
+    expect(build.unused).toEqual([]);
+    expect(granted(build)).toContain(reaction);
+  });
+
+  test('the deity slot is open until a deity is picked', () => {
+    expect(champion([]).open).toContain('deity (root)');
+    expect(human(1, 'class:fighter', []).open).not.toContain('deity (root)');
   });
 });

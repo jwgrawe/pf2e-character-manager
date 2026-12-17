@@ -2,10 +2,11 @@ import { describe, expect, test } from 'bun:test';
 
 import { buildGolden } from './golden-build';
 import type { GoldenSpec } from './golden-build';
-import { officialRegistry } from './golden-registry';
+import { GOLDEN_PACKS, officialRegistry } from './golden-registry';
 import { goldenSheet } from './golden-sheet';
 
-const registry = await officialRegistry();
+// Divine Mysteries holds the deities, Iomedae among them.
+const registry = await officialRegistry([...GOLDEN_PACKS, 'divine-mysteries']);
 
 /**
  * A level 10 skilled human acolyte champion (Player Core 2) with a +2 striking longsword, +1 resilient full plate
@@ -20,6 +21,8 @@ const SEELAH: GoldenSpec = {
     { slot: 'heritage', value: 'heritage:skilled-human' },
     { slot: 'background', value: 'background:acolyte' },
     { slot: 'class', value: 'class:champion' },
+    { slot: 'deity', value: 'Iomedae' },
+    { slot: /Cause/, value: 'class-feature:justice' },
     { slot: /^boost:1:ancestry/, value: 'str' },
     { slot: /^boost:1:ancestry/, value: 'cha' },
     { slot: /^boost:1:background/, value: 'wis' },

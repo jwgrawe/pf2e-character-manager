@@ -10760,7 +10760,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "cause",
+        "prompt": "Select a cause.",
+        "choices": {
+          "kind": "class-feature",
+          "filter": {
+            "nodes": [
+              "item:tag:champion-cause",
+              "item:tag:class-archetype",
+              {
+                "not": 1
+              }
+            ],
+            "roots": [0, 2]
+          }
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "cause"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.D4k8wuq1ncHFCBZz"
     },

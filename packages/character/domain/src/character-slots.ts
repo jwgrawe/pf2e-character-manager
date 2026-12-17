@@ -71,14 +71,14 @@ export function hasSecondClass(rootSlots: ReadonlyArray<RootSlotDefinition>): bo
 
 /**
  * Root slots a character may leave empty, each with the options that make it one to fill: any character may worship
- * a deity, and a cleric must (Player Core's Deity class feature). Empty, such a slot is listed only while one of
- * its options is set, as an empty voluntary flaw never is.
+ * a deity, and a cleric and a champion must (the Deity class features of Player Core and Player Core 2). Empty, such a
+ * slot is listed only while one of its options is set, as an empty voluntary flaw never is.
  */
 export const OPTIONAL_ROOT_SLOTS: ReadonlyMap<SlotKey, ReadonlyArray<RollOption>> = new Map([
-  [DEITY_SLOT, [RollOption.parse('feature:deity-cleric')]],
+  [DEITY_SLOT, [RollOption.parse('feature:deity-cleric'), RollOption.parse('feature:deity-champion')]],
 ]);
 
-/** Whether one of the character's roll options makes it need a deity: a cleric's does. */
+/** Whether one of the character's roll options makes it need a deity: a cleric's and a champion's do. */
 export function needsDeity(rollOptions: ReadonlyArray<RollOption>): boolean {
   const neededBy = OPTIONAL_ROOT_SLOTS.get(DEITY_SLOT) ?? [];
 
