@@ -18,6 +18,9 @@ const derivable = (key: string, selector: string, attribute: Attribute): Derivab
 
 const skill = (name: string, attribute: Attribute): Derivable => derivable(name, `skill:${name}`, attribute);
 
+/** A skill's selector starts so: an untrained one takes Untrained Improvisation's bonus. */
+const SKILL_PREFIX = 'skill:';
+
 const DERIVABLE: ReadonlyArray<Derivable> = [
   derivable('perception', 'perception', Attribute.Wisdom),
   derivable('fortitude', 'save:fortitude', Attribute.Constitution),
@@ -83,16 +86,53 @@ function modsTotal(value: PathbuilderImport, key: string): number {
   return sum([...untyped.map(([, amount]) => amount), ...bonuses]);
 }
 
-/** A total from a fixed part, the rank's number plus the level when trained or better, and the listed bonuses. */
-function total(value: PathbuilderImport, key: string, fixed: number): number | undefined {
+const UNTRAINED_IMPROVISATION = 'untrained improvisation';
+
+/**
+ * The proficiency bonus Untrained Improvisation gives an untrained skill, which Pathbuilder adds to the skill but
+ * doesn't list among its bonuses: the level less 2, from 5th the level less 1, from 7th the level (Player Core).
+ * Nothing without the feat.
+ */
+function untrainedBonus(value: PathbuilderImport): number {
+  const taken = value.feats.some(({ name }) => String(name).toLowerCase() === UNTRAINED_IMPROVISATION);
+
+  if (!taken) {
+    return 0;
+  }
+
+  const { level } = value;
+
+  if (level >= 7) {
+    return level;
+  }
+
+  return level >= 5 ? level - 1 : Math.max(0, level - 2);
+}
+
+/**
+ * A total from a fixed part, the rank's number plus the level when trained or better (an untrained skill's
+ * Untrained Improvisation bonus otherwise), and the listed bonuses.
+ */
+function total(
+  value: PathbuilderImport,
+  { key, selector }: Pick<Derivable, 'key' | 'selector'>,
+  fixed: number,
+): number | undefined {
   const rank = value.reported.proficiencies[key];
 
-  return rank === undefined ? undefined : fixed + rank + (rank > 0 ? value.level : 0) + modsTotal(value, key);
+  if (rank === undefined) {
+    return undefined;
+  }
+
+  const untrained = String(selector).startsWith(SKILL_PREFIX) ? untrainedBonus(value) : 0;
+
+  return fixed + rank + (rank > 0 ? value.level : untrained) + modsTotal(value, key);
 }
 
 /**
  * The totals Pathbuilder's export gives the saves, Perception, skills and class DC (10 and the key attribute),
- * worked from the ranks, attributes, level and listed bonuses it reports. One without a rank has none.
+ * worked from the ranks, attributes, level, listed bonuses and Untrained Improvisation it reports. One without a rank
+ * has none.
  */
 export function derivedTotals(value: PathbuilderImport): Array<[Selector, number]> {
   const keyAttribute = AttributeSchema.safeParse(value.reported.keyability).data;
@@ -100,11 +140,13 @@ export function derivedTotals(value: PathbuilderImport): Array<[Selector, number
   const all: Array<[Selector, number | undefined]> = [
     ...DERIVABLE.map(({ key, selector, attribute }): [Selector, number | undefined] => [
       selector,
-      total(value, key, value.attributes.get(attribute)),
+      total(value, { key, selector }, value.attributes.get(attribute)),
     ]),
     [
       CLASS_DC,
-      keyAttribute === undefined ? undefined : total(value, CLASS_DC_KEY, BASE_DC + value.attributes.get(keyAttribute)),
+      keyAttribute === undefined
+        ? undefined
+        : total(value, { key: CLASS_DC_KEY, selector: CLASS_DC }, BASE_DC + value.attributes.get(keyAttribute)),
     ],
   ];
 

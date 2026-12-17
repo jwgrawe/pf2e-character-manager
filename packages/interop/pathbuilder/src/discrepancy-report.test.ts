@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { CharacterLevel } from '@pioneer/character/domain';
 import { SpellPreparation } from '@pioneer/rules/rule-elements';
 import { Proficiency, Selector } from '@pioneer/rules/sdk';
 
-import { DERIVED_TOTAL_STATISTICS } from './derived-totals';
+import { DERIVED_TOTAL_STATISTICS, derivedTotals } from './derived-totals';
 import {
   ARMOR_CLASS,
   DiscrepancyKind,
@@ -16,6 +17,7 @@ import {
 } from './discrepancy-report';
 import type { PioneerSpellSlots } from './discrepancy-report';
 import mordredFixture from './fixtures/mordred.json';
+import { PathbuilderName } from './import-kind';
 import { readPathbuilderExport } from './read-pathbuilder-export';
 import type { PathbuilderImport } from './read-pathbuilder-export';
 
@@ -298,5 +300,37 @@ describe('discrepancyReport', () => {
     });
 
     expect(report).toStrictEqual({ compared: 0, differences: [] });
+  });
+});
+
+describe('derivedTotals', () => {
+  /** Mordred with Untrained Improvisation at `level` (level − 2, − 1 from 5th, the level from 7th): Society untrained. */
+  function improvising(level: number): ReadonlyMap<string, number> {
+    const [first] = mordred.feats;
+
+    if (first === undefined) {
+      throw new Error('Mordred has feats');
+    }
+
+    const feat = { ...first, name: PathbuilderName.parse('Untrained Improvisation') };
+    const value: PathbuilderImport = { ...mordred, level: CharacterLevel.parse(level), feats: [...mordred.feats, feat] };
+
+    return new Map(derivedTotals(value).map(([selector, total]) => [String(selector), total]));
+  }
+
+  test('adds Untrained Improvisation to an untrained skill, as Pathbuilder does', () => {
+    const without = new Map(derivedTotals(mordred).map(([selector, total]) => [String(selector), total]));
+    expect(without.get('skill:society')).toBe(1);
+    expect([3, 4, 5, 6, 7, 12].map((level) => improvising(level).get('skill:society'))).toStrictEqual([
+      1 + 1,
+      1 + 2,
+      1 + 4,
+      1 + 5,
+      1 + 7,
+      1 + 12,
+    ]);
+    // Trained Arcana and the saves keep the trained bonus.
+    expect(improvising(12).get('skill:arcana')).toBe(1 + 2 + 12);
+    expect(improvising(12).get('save:will')).toBe(3 + 6 + 12 + 1);
   });
 });
