@@ -26,15 +26,28 @@ function check(condition, message) {
   log(`ok: ${message}`);
 }
 
+/** Double-click to the slot showing the pick, and click on a slot to its options listed, per slot. */
+const pickTimes = [];
+const optionTimes = [];
+
 /** The picker's options are loaded for `key` and no pick is in flight. */
 async function settled(key) {
   await page.locator(`[data-options-for="${key}"][data-loading="false"]`).waitFor({ timeout: 30000 });
 }
 
+function summary(times) {
+  const sorted = times.map(([, ms]) => ms).toSorted((a, b) => a - b);
+  const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+  const worst = times.toSorted((a, b) => b[1] - a[1]).slice(0, 3).map(([key, ms]) => `${key} ${ms} ms`);
+  return `${times.length} · median ${at(0.5)} ms · p90 ${at(0.9)} ms · max ${sorted.at(-1)} ms (${worst.join(', ')})`;
+}
+
 /** Picks `label` (or, without one, the first available option) for the slot `key`. */
 async function pick(key, label) {
+  const t = performance.now();
   await page.locator(`.slot-row[data-slot="${key}"]`).click();
   await settled(key);
+  optionTimes.push([key, Math.round(performance.now() - t)]);
   const option =
     label === undefined
       ? page.locator('.option-row:not(.unavailable)').first()
@@ -42,10 +55,12 @@ async function pick(key, label) {
   if ((await option.count()) === 0) throw new Error(`${key}: no available option ${label ?? ''}`);
   const chosen = label ?? (await option.first().getAttribute('data-option'));
   const value = await option.first().getAttribute('data-value');
+  const clicked = performance.now();
   await option.first().dblclick();
   await page
     .locator(`.slot-row[data-slot="${key}"][data-selection="${value}"]:not([data-status="open"]):not([data-status="invalid"])`)
     .waitFor({ timeout: 30000 });
+  pickTimes.push([key, Math.round(performance.now() - clicked)]);
   return chosen;
 }
 
@@ -227,6 +242,8 @@ try {
   await page.getByRole('heading', { name: 'Fizzwick', exact: true }).waitFor();
   check(true, 'duplicate, rename and delete');
 
+  console.log(`picks (double-click → slot shows it): ${summary(pickTimes)}`);
+  console.log(`options (click a slot → its options listed): ${summary(optionTimes)}`);
   log('done');
   if (errors.length > 0) {
     console.log('page errors:', errors);

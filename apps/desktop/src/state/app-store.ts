@@ -425,12 +425,13 @@ export const useApp = create<AppState>()((set, get) => {
     const { sheets, builds, route } = get();
     const wanted: Array<Promise<void>> = [];
 
-    if (sheets[id] !== undefined || (route.name === 'sheet' && route.id === id) || route.name === 'create' || route.name === 'build') {
-      wanted.push(get().loadSheet(id));
-    }
-
+    // The worker answers in order: the build first, so a pick shows in its slot before the sheet is worked out.
     if (builds[id] !== undefined) {
       wanted.push(get().loadBuild(id));
+    }
+
+    if (sheets[id] !== undefined || (route.name === 'sheet' && route.id === id) || route.name === 'create' || route.name === 'build') {
+      wanted.push(get().loadSheet(id));
     }
 
     await Promise.all(wanted);

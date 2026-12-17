@@ -47,6 +47,7 @@ import type {
   GenerateCharacterBody,
   PlayCommand,
   PlayState,
+  SlotContent,
   Tracker,
 } from '@pioneer/character/domain';
 import { ContentReference, readPioneerCharacter } from '@pioneer/interop/pioneer';
@@ -344,6 +345,8 @@ export class DesktopEngine {
   #nameCache: { registry: ContentRegistry; names: ReadonlyMap<string, string> } | undefined;
   /** Each character's play edits this session, for the log and undo. */
   readonly #playLogs = new Map<string, PlayLog>();
+  /** The last build timeline worked out per character, for the document (play state aside) and registry it read. */
+  readonly #timelines = new Map<string, { readonly key: string; readonly registry: ContentRegistry; readonly result: ReturnType<typeof buildSlots> }>();
 
   public constructor(fetcher: BundleFetcher, clock: Clock = systemClock) {
     this.#content = new BundledContent(fetcher);
@@ -838,7 +841,7 @@ export class DesktopEngine {
 
     const { document } = await this.#character(id);
     const { registry } = await this.#forCharacter(document);
-    const slots = slotContent(registry);
+    const slots = slotContentOf(registry);
     const inputs = characterStatisticInputs(registry, document, { slots });
     const target = damageTargetOf(characterDefences(document, { registry, slots, inputs, variants: [] }));
     const application = applyDamage(rollDice(parsed.expression, cryptoRandom), target, { critical: request.critical === true });
@@ -891,7 +894,7 @@ export class DesktopEngine {
   public async preparation(id: string): Promise<PreparationView> {
     const { document } = await this.#character(id);
     const { registry } = await this.#forCharacter(document);
-    const slots = slotContent(registry);
+    const slots = slotContentOf(registry);
     const names = this.#names(registry);
     const modes = toggleViews(document, itemContent(registry), slots).filter((toggle) => toggle.fromItem);
     const prepared = preparedSlots(document, preparedReads(document, slots))
@@ -951,14 +954,32 @@ export class DesktopEngine {
     const loaded = await this.#forCharacter(document);
     const { registry } = loaded;
 
-    return { registry, slots: slotContent(registry), names: this.#names(registry), packs: this.#packInfo(registry), entryPacks: entryPackIndex(registry), loaded };
+    return { registry, slots: slotContentOf(registry), names: this.#names(registry), packs: this.#packInfo(registry), entryPacks: entryPackIndex(registry), loaded };
+  }
+
+  /**
+   * The build timeline of `document`, reused while neither the document (its play state aside, which no slot reads)
+   * nor the content changes: the builder asks for it after every pick and again for each slot's options.
+   */
+  #timeline(id: string, document: CharacterDocument, context: BuildContext): ReturnType<typeof buildSlots> {
+    const key = JSON.stringify({ ...document, play: undefined });
+    const known = this.#timelines.get(id);
+
+    if (known !== undefined && known.key === key && known.registry === context.registry) {
+      return known.result;
+    }
+
+    const result = buildSlots(document, context);
+    this.#timelines.set(id, { key, registry: context.registry, result });
+
+    return result;
   }
 
   /** Every choice slot of the character from 1st to 20th level, with status, for the wizard and level-up. */
   public async build(id: string): Promise<BuildView> {
     const { document } = await this.#character(id);
     const context = await this.#buildContext(document);
-    const { slots, hidden } = buildSlots(document, context);
+    const { slots, hidden } = this.#timeline(id, document, context);
     const level = Number(document.level);
     const issues = context.loaded.issues.map((issue) => `${issue.source}: ${issue.message}`);
 
@@ -982,7 +1003,7 @@ export class DesktopEngine {
   public async options(id: string, slot: string): Promise<ReadonlyArray<OptionView>> {
     const { document } = await this.#character(id);
     const context = await this.#buildContext(document);
-    const view = buildSlots(document, context).slots.find((each) => each.key === slot);
+    const view = this.#timeline(id, document, context).slots.find((each) => each.key === slot);
 
     return slotOptions(document, slot, context, view?.level ?? Number(document.level));
   }
@@ -1107,7 +1128,7 @@ export class DesktopEngine {
     const names = this.#names(registry);
     const view = sheetView(document, registry, names, id);
     const deriveMs = performance.now() - started;
-    const slots = slotContent(registry);
+    const slots = slotContentOf(registry);
     const inputs = characterStatisticInputs(registry, document, { slots, variants: [] });
     const play = playView({ document, registry, slots, names, sources: { registry, slots, inputs, variants: [] }, sheet: view });
     const strength = view.attributes.find((attribute) => attribute.key === 'attribute:str')?.total ?? 0;
@@ -1132,6 +1153,17 @@ export class DesktopEngine {
   }
 }
 
+/** Slot content by registry: building it indexes every pack, and the domain's read caches are keyed by it. */
+const SLOT_CONTENT = new WeakMap<ContentRegistry, SlotContent>();
+
+/** The slot content of `registry` with no variant rules in force, built once per registry. */
+export function slotContentOf(registry: ContentRegistry): SlotContent {
+  const known = SLOT_CONTENT.get(registry) ?? slotContent(registry);
+  SLOT_CONTENT.set(registry, known);
+
+  return known;
+}
+
 /** Every number of the sheet for `document` over `registry`. */
 export function sheetView(
   document: CharacterDocument,
@@ -1140,7 +1172,7 @@ export function sheetView(
   id: string,
 ): SheetView {
   const variants: [] = [];
-  const slots = slotContent(registry, variants);
+  const slots = slotContentOf(registry);
   const inputs = characterStatisticInputs(registry, document, { slots, variants });
   const sources = { registry, slots, inputs, variants };
   const statistics = characterStatistics(document, sources);
