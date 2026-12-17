@@ -22,4 +22,6 @@ Research notes from the planning phase, December 2026. They are working notes: c
 - [lesser_known_projects.md](02-build-path/lesser_known_projects.md): smaller and newer projects, including Pioneer and OCF.
 - [pioneer_evaluation.md](02-build-path/pioneer_evaluation.md) and [ocf_evaluation.md](02-build-path/ocf_evaluation.md): read-only reviews.
 
-Hands-on spike results will be added here as they complete.
+- [tauri_spike.md](02-build-path/tauri_spike.md): Tauri 2 reputation, security audit and advisories; toolchain proof incl. a Windows installer cross-built from Linux.
+
+Hands-on engine spike results will be added here as they complete.

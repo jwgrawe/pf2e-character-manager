@@ -26,3 +26,18 @@
 - The same UI could be published as a website later. Only storage would need a browser adapter.
 - Windows installers are built either on GitHub Actions `windows-latest` runners or by cross-compiling (see the Tauri spike notes).
 - Linux uses WebKitGTK, which has known NVIDIA quirks; macOS uses WebKit. These are secondary targets.
+
+## Verification (2026-12-17)
+
+The Tauri spike ([notes](../research/02-build-path/tauri_spike.md)) confirmed the toolchain:
+
+- **Version:** Tauri 2.13.1.
+- **Security audit:** Tauri 2.0 was audited by Radically Open Security (2024), and all findings were fixed before release.
+- **Scoped file access works:** a folder picked by the user is granted at runtime; paths outside it and commands that were not granted are refused.
+- **Windows installer:** an NSIS installer of 1.65 MiB was cross-built from Linux.
+
+Plan for builds and distribution:
+
+- **Releases** are built with GitHub Actions on `windows-latest` using `tauri-apps/tauri-action`, producing NSIS and MSI installers.
+- **Signing:** none for now. Unsigned builds show a SmartScreen "Run anyway" prompt. If the app is ever published, use SignPath Foundation or the Microsoft Store.
+- **Version floor:** pin Tauri at 2.13 or later, and run `cargo audit` and Dependabot in CI.
