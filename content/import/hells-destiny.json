@@ -1,0 +1,3069 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "action:seek-and-destroy",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.h3NqgU6MEEF7mgzH",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "action:shadows-in-the-moonlight",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.EZcykqDJzQyZmJ7E",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "action:special-forces-composite-bows",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.RbUQXGU4JjBLXp8P",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "upgrade",
+            "property": "dice-faces",
+            "selectors": ["short-salvo-inline-damage"],
+            "slug": "base",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "action:special-forces-mounted-marauders",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sNRLmAcKLm1lwMRo",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.movement.terrain.difficult.ignored",
+            "phase": "afterDerived",
+            "predicate": ["terrain:land"],
+            "value": {
+              "environment": "all",
+              "feature": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "action:special-forces-quick-formation",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.QcP0PgtdLXNYhXu9",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "key": "RollOption",
+            "option": "change-formation",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeFormation.Loose.Label",
+                "predicate": [
+                  {
+                    "not": "special-forces-shielded"
+                  }
+                ],
+                "value": "loose"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeFormation.TurtleShell.Label",
+                "predicate": ["special-forces-shielded"],
+                "value": "turtle-shell"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeFormation.Wedge.Label",
+                "value": "wedge"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Weakness",
+          "raw": {
+            "key": "Weakness",
+            "mode": "remove",
+            "predicate": ["change-formation:loose"],
+            "type": ["area-damage", "splash-damage"],
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "action:special-forces-shielded",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fFuXJyklCDreob4t",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "key": "GrantItem",
+            "uuid": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.Shield Block"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:advodaza",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.kgycwEZ7ByvNVdMw",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 3,
+              "value": 3
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Claw.damage",
+          "raw": {
+            "damage": "1d12",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "definition": [
+              {
+                "or": ["damage:type:void", "damage:type:mental"]
+              }
+            ],
+            "key": "Resistance",
+            "label": "idol armor",
+            "type": "custom",
+            "value": 15
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:alcabanoth",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.kgycwEB7ByvNVdMw",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 3,
+              "value": 3
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Claw.damage",
+          "raw": {
+            "damage": "1d12",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "definition": [
+              {
+                "or": ["damage:type:void", "damage:type:mental"]
+              }
+            ],
+            "key": "Resistance",
+            "label": "idol armor",
+            "type": "custom",
+            "value": 15
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:angelic-host",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.HvshmY1KE8p6a2ry",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["item:type:spell"],
+            "selector": ["healing"],
+            "value": "@spell.level * 2"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "invalid-data",
+          "field": "items.spell",
+          "raw": "Heal"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Heal"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:anguished-hellfire",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.RkRec3jq3kVw3Sbt",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "water"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:archheathens-fool",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.MHEoQsOgWmmEtIer",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "(34 when broken)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hardness.value",
+            "phase": "afterDerived",
+            "predicate": [
+              {
+                "or": [
+                  "construct-armor",
+                  {
+                    "lt": ["hp-percent", 50]
+                  }
+                ]
+              }
+            ],
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:aspexia-rugatonn",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.ZW8HmGzshP1wA1xJ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 2,
+              "value": 2
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "predicate": ["item:slug:mace", "target:trait:holy"],
+            "selector": ["strike-attack-roll"],
+            "text": "{item|description}",
+            "title": "{item|name} <span class=\"action-glyph\">R</span>",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:athervox",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.p7FX9rZtabV2TezU",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "forest passage, trackless journey"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. primal"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": "poison-breath-inline-damage",
+            "text": "{item|description}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "predicate": ["thrusting-tail"],
+            "selector": ["tail-attack"],
+            "text": "PF2E.AttackEffects.InterruptAction",
+            "title": "{item|name}",
+            "visibility": "gm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:bdellavritra",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.oMhBS7YPDTSWLSjg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet, truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Jaws.damage",
+          "raw": {
+            "damage": "1d6",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:brimstone-corps",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.7IqiSn10q9ctmzys",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "option": "change-formation",
+            "selection": "marching-column",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeFormation.MarchingColumn.Label",
+                "value": "marching-column"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeFormation.Wedge.Label",
+                "value": "wedge"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:champion-of-asmodeus",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.NZOqqzi4ThvJfpm8",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 2,
+              "value": 2
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Religious Symbol of Asmodeus"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:crowncrusher-bulwark",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.6FW3MILVXOy6mMrY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "spells"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:cultist-of-torment",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.tNayeQ1obcNXoLNj",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "domain": "all",
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.CultistOfTorment.AmplifyTorment.Label",
+            "option": "amplify-torment",
+            "selection": "100",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.CultistOfTorment.AmplifyTorment.UnderFull",
+                "value": "100"
+              },
+              {
+                "label": "PF2E.NPCAbility.CultistOfTorment.AmplifyTorment.UnderHalf",
+                "value": "50"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "upgrade",
+            "predicate": ["amplify-torment:50"],
+            "property": "dice-faces",
+            "selectors": ["strike-damage"],
+            "slug": "amplify-torment",
+            "value": 12
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:daidian-ruel",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.IbvbPibwyao7gYLh",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": " (46 with shield raised)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "rejuvenation, void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.CriticalSpecialization",
+          "raw": {
+            "key": "CriticalSpecialization"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:deific-vessel-of-asmodeus",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.yixNj7rlxuH6L3bg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.AdjustStrike",
+          "raw": {
+            "definition": [
+              {
+                "not": "item:slug:hellfire-jet"
+              }
+            ],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "property-runes",
+            "value": "greaterFlaming"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.CriticalSpecialization",
+          "raw": {
+            "key": "CriticalSpecialization"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:disciple-of-the-thread",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.bf1gVRrQkDfKU2On",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.CriticalSpecialization",
+          "raw": {
+            "key": "CriticalSpecialization"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Tailoring Toolkit (Sterling)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:divine-warden-army",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.cBX661jAttv6WWBL",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:dottari-excruciator-division",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.RwK0eh7c0FZGHAh8",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:dream-drowner",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.2nNAWLXJC6MklMKD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:elder-sweet-hag",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.zrzoj0L0ZwfCbHXr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "option": "change-shape",
+            "selection": "hag",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Hag",
+                "value": "hag"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Medium",
+                "value": "humanoid-medium"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:elven-waverider-troop",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.0AW7BbU0geVPnCfO",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:fiendish-mantis",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.zQraVA7SUjd6qGNh",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": [
+              "encounter:round:1",
+              {
+                "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+              }
+            ],
+            "selectors": ["strike-attack-roll", "spell-attack-roll", "strike-damage", "attack-spell-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:first-class-cavalry",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.7IqiSn10q5ctmzys",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:first-class-vordines",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.oRSpgjem7NFCsxPt",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:fog-hound",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.15TyWlbDQWNjMKeL",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(Can't Speak Any Language)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:golden-fiend-sister",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.rDPyK576gsRLZFeL",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 3,
+              "value": 3
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageDice",
+          "raw": {
+            "diceNumber": "@item.flags.system.rulesSelections.oneMillimeterPunch",
+            "key": "DamageDice",
+            "predicate": ["one-millimeter-punch"],
+            "selector": "unarmed-damage"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Keys"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:gorthoklek",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.BlTEvlCUKPOfBYMR",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "spellcasting",
+          "raw": {
+            "rituals": {
+              "dc": 42
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 30 (deactivated by holy)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "deactivatedBy": ["holy"],
+            "key": "FastHealing",
+            "type": "regeneration",
+            "value": 30
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "includesSelf": false,
+                "predicate": [
+                  "target:trait:unholy",
+                  {
+                    "lt": ["target:level", "self:level"]
+                  }
+                ],
+                "uuid": "Compendium.pf2e.bestiary-effects.Item.Effect: Commander's Aura"
+              }
+            ],
+            "key": "Aura",
+            "radius": 150,
+            "slug": "commanders-aura",
+            "traits": ["divine"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "option": "change-shape",
+            "selection": "nessari",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Devil.Nessari",
+                "value": "nessari"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Small",
+                "value": "humanoid-small"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Medium",
+                "value": "humanoid-medium"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Large",
+                "value": "humanoid-large"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "predicate": ["item:slug:spiked-chain", "target:trait:holy"],
+            "selector": ["strike-attack-roll"],
+            "text": "{item|description}",
+            "title": "{item|name} <span class=\"action-glyph\">R</span>",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:grachius-alazario",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.LcBtbiGZf9d6R2k9",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "+2 Greater Striking Staff of Fire (Major)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:greater-hellcat",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.U0pKGj1yJemGAXyc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Can't speak any language, Fiendish telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.Frightened",
+            "option": "target:condition:frightened",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:hellfire-hydra",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.TB2tEOhonITJWcM0",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "hellfire regeneration"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "smoke vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Fiery Fangs.damage",
+          "raw": {
+            "damage": "2d8",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "water"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:hellknight-amalgamite",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.k8WIz2ewPr5c4ufQ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 10 (deactivated by piercing)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:hellknight-dragoon-squad",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.zBLBcf920EzpZve3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+2 circumstance bonus to saves vs fear effects"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "predicate": ["target:trait:troop"],
+                "uuid": "Compendium.pf2e.bestiary-effects.Item.Effect: Break the Weak Link"
+              }
+            ],
+            "key": "Aura",
+            "predicate": [
+              {
+                "gte": ["hp-remaining", 100]
+              }
+            ],
+            "radius": 10,
+            "traits": ["emotion", "fear", "mental"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:hellknight-hunter-squad",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.kyfHWoDxuOkJfGEj",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 circumstance vs. emotion effects"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:hellknight-paralictor",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.uXidfspAKUhZUmdd",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "(43 with shield raised)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:hellknight-sea-brigade",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.02AGznZTv5jjcnOg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "troop defenses"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:house-thrune-elite-infantry",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.TW3yT4azbVM6GV18",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:ignaro-vollai",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.RHgSOud92ADrlg04",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "+1 Dottari Robes"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Precious Metals"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Material Component Pouch"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:infernal-tide",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.lTXJpFCZDZTtVY3R",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:kaisentia",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.xLxmvzs3cirsybw3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.CriticalSpecialization",
+          "raw": {
+            "key": "CriticalSpecialization"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Tailoring Toolkit (Sterling)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:liabriz-corborra",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.UxXIgjkispdVsCox",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 2,
+              "value": 2
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Warhammer (Shattered)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Religious Symbol of Asmodeus"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:majordomo-cizoboseth",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.0Hng8SRW8VZVmZ67",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:mareshiah",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.1wH5Zqnq5SuSMtQw",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet, truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "definition": ["ward contract"],
+            "key": "Immunity",
+            "type": "custom"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:meliar-aructus",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.kgLbyWMp0hiXkPfu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:merztorlegon",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.TsjXoxA1F21dpVfN",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:nemyra",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.gRy6Ci6zb1s4Nvy5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "option": "change-shape",
+            "selection": "nymph",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Nymph.DryadQueen",
+                "value": "nymph"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Small",
+                "value": "humanoid-small"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Medium",
+                "value": "humanoid-medium"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:nyvorlas-yandor",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.P8Rd7OxbsyH9GmNM",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "option": "shift-energy-runes",
+            "selection": "cold",
+            "suboptions": [
+              {
+                "label": "PF2E.TraitAcid",
+                "value": "acid"
+              },
+              {
+                "label": "PF2E.TraitCold",
+                "value": "cold"
+              },
+              {
+                "label": "PF2E.TraitElectricity",
+                "value": "electricity"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              },
+              {
+                "label": "PF2E.TraitForce",
+                "value": "force"
+              },
+              {
+                "label": "PF2E.TraitSonic",
+                "value": "sonic"
+              },
+              {
+                "label": "PF2E.TraitVitality",
+                "value": "vitality"
+              },
+              {
+                "label": "PF2E.TraitVoid",
+                "value": "void"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "type": "{item|flags.system.rulesSelections.shiftEnergyRunes}",
+            "value": 10
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:spell-dodge"],
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}",
+                "title": "{item|name}"
+              }
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:magical-static"],
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}",
+                "title": "{item|name}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:oath-howler",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.nIs0ovRqqu91DVWC",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swiftness"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+2 status to all saves vs. auditory and sonic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "oathsense"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "oathsense"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:ochiastis",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.JOYXVke4ESgbB9Bq",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Quill.damage",
+          "raw": {
+            "damage": "1d8",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "option": "change-shape",
+            "selection": "ochiastis",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Devil.Ochiastis",
+                "value": "ochiastis"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Small",
+                "value": "humanoid-small"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Medium",
+                "value": "humanoid-medium"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:oourax",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.O5v3PGh70M7nGTpm",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "hellfire-magic",
+              {
+                "or": [
+                  "item:slug:chain-lightning",
+                  "item:slug:fireball",
+                  "item:slug:ignition",
+                  "item:slug:wall-of-fire"
+                ]
+              }
+            ],
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}",
+                "title": "{item|name}"
+              }
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "remove",
+            "predicate": ["hellfire-magic", "item:slug:ignition"],
+            "property": "dice-number",
+            "selectors": ["spell-damage"],
+            "value": 4
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "remove",
+            "predicate": ["hellfire-magic", "item:slug:wall-of-fire"],
+            "property": "dice-number",
+            "selectors": ["spell-damage"],
+            "value": 2
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "remove",
+            "predicate": ["hellfire-magic", "item:slug:fireball"],
+            "property": "dice-number",
+            "selectors": ["spell-damage"],
+            "value": 3
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "remove",
+            "predicate": ["hellfire-magic", "item:slug:chain-lightning"],
+            "property": "dice-number",
+            "selectors": ["spell-damage"],
+            "value": 8
+          }
+        },
+        {
+          "type": "field",
+          "reason": "invalid-data",
+          "field": "items.spell",
+          "raw": "Wall of Fire"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Wall of Fire"
+        },
+        {
+          "type": "field",
+          "reason": "invalid-data",
+          "field": "items.spell",
+          "raw": "Fireball"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Fireball"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:page-and-chapter",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.VfGqVfBayJxFMT41",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+2 status to all saves vs. linguistic effects"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Fountain Pen.damage",
+          "raw": {
+            "damage": "4d4",
+            "damageType": "poison",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:palace-guard",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.GDjw3SstcYGdLzjz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": " (38 with shield raised)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:pure-legion-squad",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.6P4BDBCf2590YTrQ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:quelaunt",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.G5OY8UMEOrbycZZc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "fly"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+2 to will saves vs. emotion"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(Can't Speak Any Language), Telepathy 100 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:rayhnne",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.5C7hkEe0ieCbGkVZ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Boot Knife"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:reynard-hawk",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.qsS9EAPMfav5mmzK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:devils-dance"],
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}",
+                "title": "{item|name}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:rotrovio",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.mqDLr6NgxTwkGIhg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.trigger",
+          "raw": "Call of Asmodeus"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Religious Symbol of Asmodeus"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:sedacthy-warband",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.5VwNNFHv7o3vFBbK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Sea Speech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:special-forces-unit",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.Ma74LwDVshp1RZ1y",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:talmandor",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.gl2s2vXwFLBPgNCg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "speak with animals, truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": ["attack"],
+            "text": "{item|description}",
+            "title": "{item|name}",
+            "visibility": "gm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "unholy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:tareth-ivici",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.4iIpjKl1KThYRTgK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+2 circumstance to all saves vs. fear"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "(+33 to Sense Motive)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Staff of Office"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Wand of Alarm (Rank 3)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:the-foresworn",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.s1n8ODrha9Dnr2e3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "(rejuvenation, void healing)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.CriticalSpecialization",
+          "raw": {
+            "key": "CriticalSpecialization"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:threshold-kerulkagon",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.NR6G3uioSuMeR3IP",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+2 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:thrune-agent",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.efy0n774Fkc2UHE5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.offGuardable",
+            "value": "@actor.level"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": [
+              "encounter:round:1",
+              {
+                "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+              },
+              {
+                "or": ["self:participant:initiative:stat:deception", "self:participant:initiative:stat:stealth"]
+              }
+            ],
+            "selectors": ["strike-attack-roll", "spell-attack-roll", "strike-damage", "attack-spell-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "House Thrune Signet Ring"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:thrune-assassin",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.jOASgCgSyk3enLfP",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swift sneak"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.offGuardable",
+            "value": 8
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": [
+              "encounter:round:1",
+              {
+                "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+              }
+            ],
+            "selectors": ["strike-attack-roll", "spell-attack-roll", "strike-damage", "attack-spell-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:torment-binder",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.6OtvMTyXhxUdZI44",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Spirit Pitch.damage",
+          "raw": {
+            "damage": "2d6",
+            "damageType": "spirit",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:ulat-kini-kidnappers",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.nN1fOQT8FDgbmQdx",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:ulat-kini-scout",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.JAwScVNFA5P8ttAg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Ranseur.damage",
+          "raw": {
+            "damage": "1d8",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:urdun-gravelhands",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.R34RybN7nVDrGkgz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+2 vs. poison"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["initiative"],
+            "text": "{item|description}",
+            "title": "{item|name} <span class=\"action-glyph\">F</span>",
+            "visibility": "gm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.AdjustStrike",
+          "raw": {
+            "definition": ["item:slug:fist"],
+            "key": "AdjustStrike",
+            "mode": "remove",
+            "predicate": ["break-bottle"],
+            "property": "weapon-traits",
+            "value": "unarmed"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.AdjustStrike",
+          "raw": {
+            "definition": ["item:slug:fist"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["break-bottle"],
+            "property": "weapon-traits",
+            "value": "versatile-p"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Cheap Beer"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Freezing Sling Bullets"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:uro-adom",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.Gl5VnhnelHLLaYlg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["initiative"],
+            "text": "{item|description}",
+            "title": "{item|name} <span class=\"action-glyph\">R</span>"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": ["longsword-attack"],
+            "text": "{item|description}",
+            "title": "{item|name}",
+            "visibility": "gm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "10-foot Length of Chain"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:vanda-spitelash",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.1y6sYotLFK9UxFAo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 2,
+              "value": 2
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Religious Symbol of Asmodeus"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:vicious-levaloch-squad",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.GuiX0E1byR2pt7K4",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "(commanded by weak deimavigga or Aspexia Rugatonn for initiative)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "key": "Immunity",
+            "mode": "remove",
+            "type": ["spirit"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:vinculatti",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.U8sn8DRSb8bENEn6",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "fearsense (precise) 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:vorrea-talminari",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.GCaffz5WyKsrVPpo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. fear"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:voulgarghas",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.EQEkptGB09lv92mI",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet, truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Jaws.damage",
+          "raw": {
+            "damage": "1d6",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:wretched-diabolist",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.uEyZiYMHXsmZT5P1",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:xoxren-killiani",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.JDkeGtpP71D8yvCE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "effect:effect-soused-ruse",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.Z0aDpqGq715rZXJg",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "feat:as-on-the-board-so-on-the-battlefield",
+      "foundry": "Compendium.pf2e.feats-srd.Item.UhIQ1lgwwtoeHFmf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "feat:improvise-strategy",
+      "foundry": "Compendium.pf2e.feats-srd.Item.XbMfMJq2sCQHdo1w",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "feat:patronize-the-arts",
+      "foundry": "Compendium.pf2e.feats-srd.Item.5lGNRo5QarJHrkaA",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "feat:stoic-as-hell",
+      "foundry": "Compendium.pf2e.feats-srd.Item.9Co9SUJmey3LrlLl",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "feat:tactical-acumen",
+      "foundry": "Compendium.pf2e.feats-srd.Item.d2opppdcH19LrAgy",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "spell:wish-market",
+      "foundry": "Compendium.pf2e.spells-srd.Item.cYW9M2yE16dTTnCF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:obrimar",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.Xd3vwXHxGYrFB43X",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 2,
+              "value": 2
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "items.quantity",
+          "raw": "Mace"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hells-destiny",
+      "slug": "creature:racid-illito",
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.uFM9iFdJCHFFlKeg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Acid Flask (Moderate).damage",
+          "raw": {
+            "damage": "2d6",
+            "damageType": "acid",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Alchemist's Fire (Moderate).damage",
+          "raw": {
+            "damage": "2",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["serpent-dagger-damage"],
+            "text": "{item|description}",
+            "title": "{item|name} <span class=\"action-glyph\">F</span>",
+            "visibility": "gm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "items.quantity",
+          "raw": "Acid Flask (Moderate)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "items.quantity",
+          "raw": "Alchemist's Fire (Moderate)"
+        }
+      ]
+    }
+  ]
+}

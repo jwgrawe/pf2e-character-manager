@@ -1,0 +1,3276 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "action:elemental-attack",
+      "foundry": "Compendium.pf2e.adventure-specific-actions.Item.6U04OKtvRURExkli",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.TraitAir",
+                "value": {
+                  "damage": "slashing",
+                  "element": "air"
+                }
+              },
+              {
+                "label": "PF2E.TraitEarth",
+                "value": {
+                  "damage": "bludgeoning",
+                  "element": "earth"
+                }
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": {
+                  "damage": "fire",
+                  "element": "fire"
+                }
+              },
+              {
+                "label": "PF2E.TraitMetal",
+                "value": {
+                  "damage": "piercing",
+                  "element": "metal"
+                }
+              },
+              {
+                "label": "PF2E.TraitWater",
+                "value": {
+                  "damage": "bludgeoning",
+                  "element": "water"
+                }
+              },
+              {
+                "label": "PF2E.TraitWood",
+                "value": {
+                  "damage": "bludgeoning",
+                  "element": "wood"
+                }
+              }
+            ],
+            "flag": "elementalAttack",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Element"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "{item|flags.system.rulesSelections.elementalAttack.element}"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[type:@item.flags.system.rulesSelections.elementalAttack.damage]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "armor:dragon-turtle-armor",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.YFAaJntmFK2fPqi5",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "consumable:sanctified-beans",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vmsKlURWyWTGoO6o",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "consumable:spirit-trap",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.x6V1tlDDBTVj5XnW",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "consumable:spiritsight-tea",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EMviiUBFb5hB1X5Q",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "consumable:travelers-fulu",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5DiekAhNEjr6Vwi3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "effect",
+          "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Traveler's Fulu"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] "
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:akashti",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.ozi0MnBHVjQQbfNJ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 21,
+            "baseType": "claw",
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 2,
+                "die": "d6",
+                "modifier": 11
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Claw",
+            "predicate": [
+              {
+                "not": "manifest-body"
+              }
+            ],
+            "slug": "claw",
+            "traits": ["agile", "finesse", "magical", "unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageDice",
+          "raw": {
+            "damageType": "mental",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "label": "PF2E.BattleForm.Attack.Claw",
+            "selector": "{item|id}-damage"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:animated-axe",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.V67VC975O8iC1Yq2",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "19 when broken"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Battle Axe.damage",
+          "raw": {
+            "damage": "1d6",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hardness.value",
+            "phase": "afterDerived",
+            "predicate": [
+              {
+                "or": [
+                  "construct-armor",
+                  {
+                    "lt": ["hp-percent", 50]
+                  }
+                ]
+              }
+            ],
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:animated-cookware-swarm",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.WHb1ycftTkk1QNoJ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "(12 when broken); construct armor"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hardness.value",
+            "phase": "afterDerived",
+            "predicate": [
+              {
+                "or": [
+                  "construct-armor",
+                  {
+                    "lt": ["hp-percent", 50]
+                  }
+                ]
+              }
+            ],
+            "value": 0
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "{item|flags.system.rulesSelections.sliceAndPound}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:argyrzei",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.1zClr6JrKhMo2xCu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "cursesense"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:bakeneko",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.BK4gQmGPX4BW4hyb",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:dalgyal-gwishin",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.ELmJu6nt0nW1hvqz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language); telepathy 120 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:exorcist",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.z1FBK5Mi6nWxvkn2",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:false-governor",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.HxgtQw1rldkMf83o",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 24,
+            "baseType": "claw",
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 3,
+                "die": "d4",
+                "modifier": 14
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Claw",
+            "predicate": [
+              {
+                "not": "manifest-body"
+              }
+            ],
+            "slug": "claw",
+            "traits": ["agile", "finesse", "magical", "unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageDice",
+          "raw": {
+            "damageType": "mental",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "label": "PF2E.BattleForm.Attack.Claw",
+            "selector": "{item|id}-damage"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:fan-hongrui",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.OqE7v9KwZNEO3zHp",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "thicket walker"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Frond.damage",
+          "raw": {
+            "damage": "1d4",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:guhdggi",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.Z97fXdQ6kTe7PUIr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Broken Spear"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Wicker Cage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:gurglegut-level-12",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.QZcSgUKKxaBe8OM1",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Jug of Rice Wine"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:heh-shan-bao-level-13",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.PLV1wW0Aa5SNUQM4",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet, universal language"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:hong-meigui",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.P6BnwxID1zxZlt9D",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "fast healing 10, one more breath, void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "rigor mortis"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "breathsense (precise) 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:hu-ban-niang",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.0QfL4oXQrDfhfZDs",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status vs. fear, nerves of steel"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Smoking Pipe"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:ijda",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.QCTOHTwnEo6eq82T",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Broken Katana"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:imprecasia",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.K68BqK1Ero3x8NsK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "scent curse"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:jinkin",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.4fQfYZY6N9oUC9Ws",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Shortsword.damage",
+          "raw": {
+            "damage": "1d6-2",
+            "damageType": "piercing"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Shingle Tile.damage",
+          "raw": {
+            "damage": "1d6-2",
+            "damageType": "bludgeoning"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:kagekuma",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.183L006AcuLnHJbY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "27 with bundle"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "or 15 feet with bundle"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.BaseSpeed",
+          "raw": {
+            "force": true,
+            "key": "BaseSpeed",
+            "predicate": ["bundle:manifest"],
+            "selector": "land",
+            "value": 15
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": ["bundle:shed"],
+            "selectors": ["bite-attack-roll", "bite-damage", "kusarigama-attack-roll", "kusarigama-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Broken Kusarigama"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:kalen-bray",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.m9A7aYawYu0zkSFY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:kugaptees-centipede",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.vY66lXcqlGgwaWah",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "mandibles-damage",
+            "text": "{item|description}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:kugaptees-drakauthix",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.L0IUMSl4uON0zV65",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "sporesight (imprecise) 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:mago-kai",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.skJTZHJZgIAZ9oGN",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Temple Bell Ringer"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:matsuki-shou",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.KhGtAbhgupqJyqET",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "cataracts, wood-grain speaker"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Carpenter's Toolkit (Sterling)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Calabash Bottle"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:meokdan",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.k77t59tuHjiDEXRm",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "definition": ["item:type:condition", "item:slug:fatigued", "starvation-or-thirst"],
+            "key": "Immunity",
+            "label": "PF2E.IWR.Custom.FatiguedFromStarvationOrThirst",
+            "type": "custom"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.Nindoru.Meokdan.BoneClub.Label",
+            "option": "bone-club",
+            "selection": "new",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.Nindoru.Meokdan.BoneClub.New",
+                "value": "new"
+              },
+              {
+                "label": "PF2E.NPCAbility.Nindoru.Meokdan.BoneClub.Shattered",
+                "value": "shattered"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 10,
+            "baseType": "club",
+            "category": "simple",
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d6",
+                "modifier": 6
+              }
+            },
+            "group": "club",
+            "key": "Strike",
+            "label": "PF2E.NPCAbility.Nindoru.Meokdan.BoneClub.NewLabel",
+            "predicate": ["bone-club:new"],
+            "slug": "bone-club",
+            "traits": ["magical"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 10,
+            "baseType": "club",
+            "category": "simple",
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 1,
+                "die": "d4",
+                "modifier": 6
+              }
+            },
+            "group": "club",
+            "key": "Strike",
+            "label": "PF2E.NPCAbility.Nindoru.Meokdan.BoneClub.ShatteredLabel",
+            "predicate": ["bone-club:shattered"],
+            "slug": "shattered-bone-club",
+            "traits": ["magical"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Bone Club"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:mercenary-enforcer",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.wFcdatjBVDsVzbDO",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "26 with shield raised"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:mo-douqiu-the-hedonist",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.dP5gbdIHXsYFJCvi",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "selfEffect",
+          "raw": "Compendium.pf2e.bestiary-effects.Item.Effect: Extend Neck"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:monk-of-kugaptee",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.Cc1BuVVrQ5nGG2Hs",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "predicate": [
+              {
+                "or": ["item:slug:fist", "item:trait:monk"]
+              }
+            ],
+            "selector": "strike-attack-roll",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "predicate": [
+              "target:mode:living",
+              {
+                "or": ["item:slug:fist", "item:trait:monk"]
+              }
+            ],
+            "selector": "strike-damage",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-grunt",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.52dTAJPXCnE48a5a",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-impersonator-arcane",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.QSa1PbcvbgDv8Zpr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-impersonator-divine",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.dqsQutshiegWaFPQ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-impersonator-martial",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.AsfjgDmWkUxPI6m8",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-impersonator-occult",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.Mt053Q3jCVLXp6us",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-impersonator-primal",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.6UkZJRICusE2EOhS",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-impersonator-skilled",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.3KNblm2fWM6XLiS7",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-occultist",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.zhw2TOrXkWyvle5S",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "key": "Immunity",
+            "mode": "remove",
+            "predicate": ["impersonate-shape"],
+            "type": ["inhaled", "olfactory", "visual"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.perception.vision",
+            "predicate": ["impersonate-shape"],
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:noppera-bo-trickster",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.APu2EqTJ4QdHkwtR",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "key": "Immunity",
+            "mode": "remove",
+            "predicate": ["impersonate-shape"],
+            "type": ["inhaled", "olfactory", "visual"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.perception.vision",
+            "predicate": ["impersonate-shape"],
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:path-maiden",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.USMiwD8crKdeFybh",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:path-maiden-springs-path",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.3Hwt7nNXIBlDovJi",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:phantom-boar",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.I9BbG4LH6LP4zlhK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:phantom-gecko",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.OV671fn8SuClbJip",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Ghost Sound"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:phantom-raven",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.dGKC9fWrGLTI7zP3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:phantom-wolf",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.R805QpID53EycZ5E",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Ghost Sound"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:red-hooded-thatchling",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.N69YhHyRWfpfvESy",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "thicket walker"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Frond.damage",
+          "raw": {
+            "damage": "1d4",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:ren-mei-li",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.ONN4yz1NzvvCGBUv",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:rin",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.xxx8mtBmNnwrGUGO",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "rejuvenation, void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:shimmerthief",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.OoTnmIkunSTCPet3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "shimmervision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:shinigami",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.5GZ9o5DlIQIZgLb8",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "fast healing 40"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "{item|flags.system.rulesSelections.releaseSoul}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Pouch of Four Gems"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:shisagishin",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.MNqc1mJwPOOfjoVr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:shrine-caretaker",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.oe7BIYlQXZas3TNE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Fire Fist.damage",
+          "raw": {
+            "damage": "1d6",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Fire Mote.damage",
+          "raw": {
+            "damage": "1d6",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "water"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:shrine-maiden",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.oai45noF4GX3LZvX",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Key Ring"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:silsyche",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.Qmg2GRJivmrKxJ4C",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "rejuvenation"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:sojiruh",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.TVi4RDeqw7GDsxp0",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "predicate": [
+              "self:manifest-armor",
+              {
+                "or": ["item:damage:type:bludgeoning", "item:damage:type:force", "item:damage:type:slashing"]
+              }
+            ],
+            "selector": "damage-received",
+            "text": "{item|description}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Broken Shortsword"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:stingy",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.43fI9XHecCCvirYr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Stinger.damage",
+          "raw": {
+            "damage": "1d4-3",
+            "damageType": "piercing"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:stone-spider",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.4iZxxQFySmU6EOfn",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 14,
+            "damage": {
+              "base": {
+                "damageType": "piercing",
+                "dice": 2,
+                "die": "d8",
+                "modifier": 7
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.NPCAbility.StoneSpider.StoneFangs",
+            "predicate": ["inhabit-vessel"],
+            "slug": "stone-fangs",
+            "traits": ["finesse"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "doubleVs": ["non-magical"],
+            "exceptions": ["force", "ghost-touch", "spirit"],
+            "key": "Resistance",
+            "predicate": [
+              {
+                "not": "inhabit-vessel"
+              }
+            ],
+            "type": "all-damage",
+            "value": 6
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:taunting-monks-skull",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.2FOiW8VcaDyd8EIz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "any one language spoken in life"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:thatchling",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.7Fua7064VlF0Y14D",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "thicket walker"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:very-drunken-jinkin",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.Cxe6UXbm4kHLNRyC",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Club.damage",
+          "raw": {
+            "damage": "1d6-2",
+            "damageType": "bludgeoning"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Club.damage",
+          "raw": {
+            "damage": "1d6-2",
+            "damageType": "bludgeoning"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Club (Table Leg or Bottle)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:willowshore-waldgeist",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.HSozUsLp1ufDkJIr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "speak with plants"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:xin-yue",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.ExTKQvgLI72XGk98",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Shortsword.damage",
+          "raw": {
+            "damage": "1d6",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:yuni",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.uQG6HB7OIXaPCwtD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing, rejuvenation"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:zhi-hui",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.uFg1TnTBpXNYGF9o",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing, rejuvenation"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Remove Curse"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Remove Disease"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Restoration"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Restore Senses"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:zoudou-the-zealous",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.rYUegSA59suduHs4",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "no face"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "item:trait:divine",
+              {
+                "or": ["steal-face", "impersonate-shape"]
+              }
+            ],
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}"
+              }
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Weakness",
+          "raw": {
+            "definition": ["self:effect:deafened"],
+            "key": "Weakness",
+            "label": "{item|name}",
+            "type": "custom",
+            "value": 1
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "key": "Immunity",
+            "mode": "remove",
+            "predicate": ["impersonate-shape"],
+            "type": ["inhaled", "olfactory", "visual"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.perception.vision",
+            "predicate": ["impersonate-shape"],
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Bulky Robes (Functions as Explorer's Clothing)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Twisted Knot of Wood (Religious Symbol of Kugaptee)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Tattered Ledger"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-blessed-coins",
+      "foundry": "Compendium.pf2e.campaign-effects.Item.A1VCJqeusccB7OOH",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "config": "skills"
+            },
+            "flag": "skillOne",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Skill"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "config": "skills"
+            },
+            "flag": "skillTwo",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Skill"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "config": "skills"
+            },
+            "flag": "skillThree",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Skill"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": [
+              "{item|flags.system.rulesSelections.skillOne}",
+              "{item|flags.system.rulesSelections.skillTwo}",
+              "{item|flags.system.rulesSelections.skillThree}"
+            ],
+            "type": "item",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-impersonated-ability",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.kkP0tagXmAYuSH3u",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "allowDuplicate": false,
+            "key": "GrantItem",
+            "predicate": ["impersonated-ability:attack-of-opportunity"],
+            "uuid": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.Attack of Opportunity"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "allowDuplicate": false,
+            "key": "GrantItem",
+            "predicate": ["impersonated-ability:shield-carrier"],
+            "uuid": "Compendium.pf2e.equipment-srd.Item.Sturdy Shield (Minor)"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "allowDuplicate": false,
+            "key": "GrantItem",
+            "predicate": ["impersonated-ability:shield-carrier"],
+            "uuid": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.Shield Block"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-merchants-bludgeon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.qlsPMC8G5Wyf2f71",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "flag": "merchantsBludgeonNunchaku",
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "granter": "cascade"
+            },
+            "track": true,
+            "uuid": "Compendium.pf2e.equipment-srd.Item.Nunchaku"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.merchantsBludgeonNunchaku}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "property": "runes-potency",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.merchantsBludgeonNunchaku}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "property": "runes-striking",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{actor|flags.system.trackedItems.merchantsBludgeonNunchaku}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["fortune-cord-damage:acid"],
+            "property": "property-runes",
+            "value": "corrosive"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{actor|flags.system.trackedItems.merchantsBludgeonNunchaku}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["fortune-cord-damage:electricity"],
+            "property": "property-runes",
+            "value": "shock"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{actor|flags.system.trackedItems.merchantsBludgeonNunchaku}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["fortune-cord-damage:fire"],
+            "property": "property-runes",
+            "value": "flaming"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{actor|flags.system.trackedItems.merchantsBludgeonNunchaku}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["fortune-cord-damage:cold"],
+            "property": "property-runes",
+            "value": "frost"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-near-death-experience",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.3HaT8gBo8krdVniF",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "subtract",
+            "path": "system.attributes.dying.recoveryDC",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-near-death-experience-healing",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.ejnUAEdbvj6uPuNJ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": [
+              {
+                "label": "PF2E.Check.Result.Degree.Check.criticalSuccess",
+                "value": 5
+              },
+              {
+                "label": "PF2E.Check.Result.Degree.Check.success",
+                "value": 1
+              }
+            ],
+            "flag": "healing",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.DegreeOfSuccess"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FastHealing",
+          "raw": {
+            "key": "FastHealing",
+            "value": "@item.flags.system.rulesSelections.healing"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-resurrection-tea",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Wa5s0Perw2DGHGCA",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.SpecificRule.Actions.OneAction",
+                "value": 1
+              },
+              {
+                "label": "PF2E.SpecificRule.TeaCeremony.Label",
+                "value": 3
+              }
+            ],
+            "flag": "tea",
+            "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "subtract",
+            "path": "system.attributes.dying.recoveryDC",
+            "value": "@item.flags.system.rulesSelections.tea"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-spirit-power-passion",
+      "foundry": "Compendium.pf2e.campaign-effects.Item.ECCyLvt5uRw8Qv8V",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.Color.Blue",
+                "value": "#0000FF"
+              },
+              {
+                "label": "PF2E.Color.Cyan",
+                "value": "#43D6D6"
+              },
+              {
+                "label": "PF2E.Color.Green",
+                "value": "#00FF00"
+              },
+              {
+                "label": "PF2E.Color.Indigo",
+                "value": "#4B0082"
+              },
+              {
+                "label": "PF2E.Color.Magenta",
+                "value": "#FF00FF"
+              },
+              {
+                "label": "PF2E.Color.Orange",
+                "value": "#FFA400"
+              },
+              {
+                "label": "PF2E.Color.Red",
+                "value": "#FF0000"
+              },
+              {
+                "label": "PF2E.Color.Violet",
+                "value": "#9400D3"
+              },
+              {
+                "label": "PF2E.Color.White",
+                "value": "#AAAAAA"
+              },
+              {
+                "label": "PF2E.Color.Yellow",
+                "value": "#FAFA00"
+              }
+            ],
+            "flag": "color",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Color"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-transformative-polish",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.8WnFg5HMKX8JEDLl",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:slug:lumber-lords-axe"],
+            "key": "AdjustStrike",
+            "mode": "remove",
+            "property": "materials",
+            "value": "cold-iron"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "effect:effect-whiskers-sense",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.05mIW5FMX2socBY9",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "grantee": "cascade"
+            },
+            "uuid": "Compendium.pf2e.equipment-effects.Item.Effect: Parry"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:cape-of-justice",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vXMIKXn3RHh3UET8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][show-dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:dragon-turtle-artillery",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.zBXPmr6w8VxBvwZW",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:fortune-cord",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.cuWnhVyMCHqOA2Hl",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "{item|flags.system.rulesSelections.fortuneCordDamage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:hairpin-of-blooming-flowers",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EHMGDwY0oSZAHz8Y",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:injigos-loving-embrace",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.MV9tQYR5vsjPeyar",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][show-dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:jiang-shi-bell",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.TFlgUM4CqPBmzhRC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:kinburis-sandals-of-bounding",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LuW0KcoGUJ49dFCJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:lacquered-waist-drum",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.qTfLcil8S2E0ffnX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:skyfang-crystal",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vSctvZGoJYTHjpZV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:spider-lily-tattoo",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.F4jOdM3qhYELTz1I",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "feat:go-with-the-flow",
+      "foundry": "Compendium.pf2e.feats-srd.Item.u96anl3ACNhBqnbT",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "feat:sleep-of-the-reborn",
+      "foundry": "Compendium.pf2e.feats-srd.Item.zz2kOAHYBxbLtOV0",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.attributes.hp.recoveryMultiplier",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:destroy-mindscape",
+      "foundry": "Compendium.pf2e.spells-srd.Item.dQGn0eAyvYMDdj0h",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "the mindscape"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:gnaw-at-the-moon",
+      "foundry": "Compendium.pf2e.spells-srd.Item.yrsgOdj5oqp7lEQY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "yourself and the secondary casters"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:last-nights-vigil",
+      "foundry": "Compendium.pf2e.spells-srd.Item.INEAWirvb8c1eAFD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature whom you love"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:mindscape-shift",
+      "foundry": "Compendium.pf2e.spells-srd.Item.VJgSQBYwXGDbMmiW",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "yourself and the secondary casters"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:open-the-wall-of-ghosts",
+      "foundry": "Compendium.pf2e.spells-srd.Item.PvkEzzCaDT07DcJb",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "the Wall of Ghosts"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:regale-the-lost-ones",
+      "foundry": "Compendium.pf2e.spells-srd.Item.FQZaQXiKtHdVjSc5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "a settlement with a level equal to or lower than twice the ritual's level"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:sweetest-solstice",
+      "foundry": "Compendium.pf2e.spells-srd.Item.wAJ8mXPYbyAg0qWX",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "a settlement with a level equal to or lower than twice the ritual's level"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "ritual:transmigrate",
+      "foundry": "Compendium.pf2e.spells-srd.Item.8Lk9K3tRnV68MQPW",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "the PCs"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "spell:entangle-fate",
+      "foundry": "Compendium.pf2e.spells-srd.Item.11haL5O9KMpY5Fv7",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "2 to 4 creatures in range"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "spell:fated-healing",
+      "foundry": "Compendium.pf2e.spells-srd.Item.X3RUan7TVqo6UpUG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "2 creatures who are hostile toward each other"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "weapon:branch-of-the-great-sugi",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.h7RtjyqHouB3pGgr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "weapon:dragonfire-halfbow",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ergvi4pLRMndtiQj",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["action:command-an-animal", "dragonfire-halfbow"],
+            "selector": "nature",
+            "type": "item",
+            "value": "@item.system.runes.potency"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "weapon:lumber-lords-axe",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QNRa5r2I00YtEoIV",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["action:lie"],
+            "requiresEquipped": false,
+            "selector": "skill-check",
+            "type": "status",
+            "value": -4
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "weapon:silversoul-bomb",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oE3fHS3CUs15bZ4r",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{item|id}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "materials",
+            "value": "silver"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "weapon:silversoul-bomb-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mfc9IT94CPnKKBG8",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{item|id}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "materials",
+            "value": "silver"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "weapon:silversoul-bomb-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.R7I0KwKM3PNZn0zJ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{item|id}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "materials",
+            "value": "silver"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "creature:heh-shan-bao",
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.bIoWSQbvs2yeL7PG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "spellcasting.preparation",
+          "raw": {
+            "name": "Scroll Thaumaturgy",
+            "preparation": "items"
+          }
+        }
+      ]
+    }
+  ]
+}

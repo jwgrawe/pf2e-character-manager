@@ -1,6 +1,6 @@
 # 0005: Rules engine foundation
 
-- **Status:** Proposed. Hands-on spikes are running; this record will be updated with the results.
+- **Status:** Accepted, 2026-12-17. Pioneer is the foundation; the role of OCF as a test oracle is pending its spike.
 
 ## Context
 
@@ -40,6 +40,22 @@ Three ways to get a rules engine that computes the sheet from content plus the p
 - Can be extracted into a plain TypeScript workspace.
 - Performance.
 
-## Leaning
+## Decision
 
-Pioneer as the engine and importer, frozen at a green commit and owned by us from then on, with OCF as a test oracle for core-book characters. To be confirmed by the spikes.
+Adopt **Pioneer's rules, character, interop and content libraries**, vendored at commit `175ac491` and maintained as our own fork. We do not track upstream; useful upstream fixes may be cherry-picked when their licence still allows it.
+
+## Evidence
+
+The hands-on spike is in [pioneer_handson.md](../research/02-build-path/pioneer_handson.md).
+
+- **Tests:** about 7,500 tests, with only one stale assertion failing. After extraction into this repository: 7,422 pass, 0 fail, and `tsc` is clean.
+- **Content breadth:** 96% of Foundry 8.7.2's Remaster character documents. The re-import against 8.7.2 works.
+- **Homebrew:** HB-1, HB-3, HB-4 and HB-5 are expressible today, with HB-3's Deception training needing a workaround. HB-2 needs a spell-access rule element.
+- **Accuracy:** checked against 262 Pathbuilder exports. Attack bonuses match exactly whenever the import is right. Most mismatches come from the Pathbuilder importer, not the engine. The real engine and content bugs found are listed in [engine-backlog.md](../engine-backlog.md).
+- **Performance:** loading all packs is slow (15 s, 1.1 GB); core books only take 3.2 s. A full level-10 sheet takes about 160 ms, and an edit about 8 ms. Bundling packs at build time and loading them lazily is required.
+
+## Consequences
+
+- We own about 100k lines of AI-written code. We rely on its test suite and add golden characters and the homebrew test cases.
+- **Content updates:** diff each new Foundry release against the committed packs and merge. Do not regenerate, because the committed packs contain hand fixes.
+- **OCF** is not used as the engine. Using it as an independent oracle for core-book characters is being evaluated.

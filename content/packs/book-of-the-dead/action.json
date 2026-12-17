@@ -1,0 +1,4267 @@
+[
+  {
+    "id": "7537bba1-b919-5836-992a-ce22e0ca7505",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:augury",
+    "name": "Augury",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar can glimpse the strands of fate to give you a cryptic clue regarding your future. Your familiar can cast "
+          },
+          {
+            "type": "ref",
+            "id": "dfab75a2-997b-5597-b7d7-3b9ad9e935dc"
+          },
+          {
+            "type": "text",
+            "text": " once per day using your magical tradition and spell DC. You must be at least 8th level to select this ability."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.mKmBgQmPmiLOlEvw"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "level",
+            "level": 8
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "9cc9162e-f3bd-5983-8bf2-e3c59ae6c087",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:beheaded-furious-headbutt",
+    "name": "(Beheaded) Furious Headbutt",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per round"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The beheaded makes a wild Strike, taking a -2 penalty to its AC until the end of its next turn. If the Strike damages a creature, it deals additional damage equal to the beheaded's level."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "option:furious-headbutt"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "untyped",
+        "value": -2,
+        "predicate": {
+          "nodes": ["option:furious-headbutt"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["damage"],
+        "type": "untyped",
+        "value": "@level",
+        "predicate": {
+          "nodes": ["option:furious-headbutt"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.1p2UcxwgYDQzVqov"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "23056fd2-08e4-5ee6-80ac-01b31c0cd59e",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:beheaded-lifesense-60-feet",
+    "name": "(Beheaded) Lifesense 60 feet",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The beheaded has imprecise "
+          },
+          {
+            "type": "ref",
+            "id": "5c038026-249a-5255-81c6-1f7a20ba0149"
+          },
+          {
+            "type": "text",
+            "text": " out to 60 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.4pBHIGtTK9yQmZ7h"
+    },
+    "data": {
+      "category": "interaction"
+    }
+  },
+  {
+    "id": "348645a8-c606-58c6-a62c-7dd5e2aa143f",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:beheaded-whispering",
+    "name": "(Beheaded) Whispering",
+    "rarity": "common",
+    "traits": ["aura", "emotion", "fear", "mental"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "30 feet. The beheaded constantly whispers twisted incantations in unknown languages secret and foul. Foes that enter or begin their turn in the area must succeed at a Will save or be "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": ". The aura uses the moderate DC for the beheaded's level."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Aura",
+        "slug": "whispering",
+        "radius": 30,
+        "traits": ["emotion", "fear", "mental"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.X0KoXRDEJYYtwGgK"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "de20fae5-17e5-53b6-b4f3-8b33fa5abfda",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:blood-feast",
+    "name": "Blood Feast",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your vampiric animal companion attacks a bleeding foe and drinks its blood. Your companion attempts a Strike against a creature currently taking persistent bleed damage. The Strike deals 2d8 additional. If the Strike hits and deals damage, your vampiric animal companion gains temporary Hit Points equal to half your level that last for up to 1 minute."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.AOWwwXVDWwliFlWj"
+    },
+    "data": {
+      "cost": "two"
+    }
+  },
+  {
+    "id": "48b6e124-9726-56e9-b4e5-a83ba0343924",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:collect-spirit-remnant",
+    "name": "Collect Spirit Remnant",
+    "rarity": "common",
+    "traits": ["concentrate", "manipulate"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You're holding your spirit dwelling"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You brandish your spirit dwelling at the location where a haunt, ghost, or other incorporeal undead was destroyed within the last minute and pray or recite ritual incantations. You coax the spirit remnant into your spirit dwelling."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.LWrR6UiGm3eCAALJ"
+    },
+    "data": {
+      "cost": "three",
+      "category": "interaction",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "You're holding your spirit dwelling"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e7c06280-6a56-52d1-b39e-9acb6c9d7fb6",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:consume-flesh",
+    "name": "Consume Flesh",
+    "rarity": "common",
+    "traits": ["manipulate"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You are adjacent to the corpse of a Small or larger creature that died in the last hour"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You devour a chunk of the corpse. You become satiated for 1 hour."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.1If9lLVoZdO8woVg"
+    },
+    "data": {
+      "cost": "one",
+      "category": "interaction",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are adjacent to the corpse of a Small or larger creature that died in the last hour"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "173ef221-de89-5283-9cfb-770bac753030",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:drain-life",
+    "name": "Drain Life",
+    "rarity": "common",
+    "traits": ["divine", "eidolon", "void"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your eidolon attacks a living creature and drains some of the creature's life force to feed your shared link. Your eidolon Strikes a living enemy. If the Strike hits and deals damage, the target must attempt a Fortitude save, with the following effects. On a critical hit, the enemy uses the result one degree worse than it rolled."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " No effect."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your eidolon drains a small amount of life force. The enemy takes additional void damage equal to half your level."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your eidolon drains enough life force to satisfy itself. The enemy takes additional void damage equal to half your level and is "
+          },
+          {
+            "type": "ref",
+            "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+            "label": "Drained 1"
+          },
+          {
+            "type": "text",
+            "text": ". Your eidolon gains temporary Hit Points equal to the enemy's level, which last for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your eidolon drains an incredible amount of life force and is thoroughly glutted with energy. As failure, but the enemy is "
+          },
+          {
+            "type": "ref",
+            "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+            "label": "Drained 2"
+          },
+          {
+            "type": "text",
+            "text": " and the temporary Hit Points are equal to double the enemy's level."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.JPHWzD2soqjffeSU"
+    },
+    "data": {
+      "cost": "two"
+    }
+  },
+  {
+    "id": "158d3c2f-c769-5e95-ae4a-9425037f4ba8",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:drink-blood",
+    "name": "Drink Blood",
+    "rarity": "common",
+    "traits": ["divine"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A "
+          },
+          {
+            "type": "ref",
+            "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "b374c4c9-d230-5167-8878-38e08932a071"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": ", or willing creature is within your reach"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You sink your fangs into that creature and drink its blood. This requires an "
+          },
+          {
+            "type": "check",
+            "statistic": "skill:athletics"
+          },
+          {
+            "type": "text",
+            "text": " check against the victim's Fortitude DC if the victim is grabbed, and automatically succeeds for any of the other conditions. If you succeed, the creature becomes "
+          },
+          {
+            "type": "ref",
+            "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+            "label": "Drained 1"
+          },
+          {
+            "type": "text",
+            "text": ", and you gain temporary HP equal to the target's level that last for 10 minutes. Further uses against the target don't increase the drained condition or grant you more temporary HP."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.49F65W6VwuXhmv8K"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A Grabbed, Paralyzed, Restrained, Unconscious, or willing creature is within your reach"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "28b9798e-cc50-5bf3-a57e-724ac25e4a97",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:final-spite",
+    "name": "Final Spite",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You're reduced to 0 Hit Points"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You make a Strike before falling "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.jbmXxq56swDYw8hy"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "You're reduced to 0 Hit Points"
+            }
+          ]
+        }
+      ],
+      "frequency": {
+        "max": 1,
+        "per": "day"
+      }
+    }
+  },
+  {
+    "id": "a6998c21-695e-5bd4-8b8e-39fc14d52bc3",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:gallop",
+    "name": "Gallop",
+    "rarity": "common",
+    "traits": ["move"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The skeletal mount Strides twice, with a +10-foot circumstance bonus to its Speed."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "option:gallop",
+        "toggleable": true
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["land-speed"],
+        "type": "circumstance",
+        "value": 10,
+        "predicate": {
+          "nodes": ["option:gallop"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.jtuWJa6Iyyd3gkVv"
+    },
+    "data": {
+      "cost": "two"
+    }
+  },
+  {
+    "id": "e665ae80-9a29-5fe6-959d-58749c214e97",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:graveknight-clutching-armor",
+    "name": "(Graveknight) Clutching Armor",
+    "rarity": "common",
+    "traits": ["arcane"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A creature attempts to move away from the graveknight"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The graveknight's armor animates and attempts to Grab the triggering creature. It makes an Athletics check to "
+          },
+          {
+            "type": "ref",
+            "id": "380d34f1-f6f6-5820-b9dd-c01ee4e19fd5"
+          },
+          {
+            "type": "text",
+            "text": " using the graveknight's Athletics modifier - 2. The armor can continue to Grapple the creature normally."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Since the armor is grappling the creature, the graveknight doesn't need a free hand to do so."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "option:clutching-armor",
+        "toggleable": true
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "untyped",
+        "value": -2,
+        "predicate": {
+          "nodes": ["action:grapple", "option:clutching-armor"],
+          "roots": [0, 1]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fmUBaLklyVmNt3VD"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A creature attempts to move away from the graveknight"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e0ac419b-139a-5a96-9f1a-726200399bdf",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:graveknight-eager-for-battle",
+    "name": "(Graveknight) Eager for Battle",
+    "rarity": "common",
+    "traits": ["fortune"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When the graveknight rolls initiative, they roll twice and take the better result. They're "
+          },
+          {
+            "type": "ref",
+            "id": "6517bbf2-8085-534b-be6a-187d52739fa0"
+          },
+          {
+            "type": "text",
+            "text": " during their first round after rolling initiative and can use this extra action to Step, Stride, or Strike."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollTwice",
+        "selectors": ["initiative"],
+        "keep": "higher"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AkkmaixGqzw75h7W"
+    },
+    "data": {
+      "category": "interaction"
+    }
+  },
+  {
+    "id": "2ee54c63-3236-5481-84ce-0c2155061d49",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:graveknight-empty-save-for-dust",
+    "name": "(Graveknight) Empty Save for Dust",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The graveknight's armor contains nothing more than swirling dust that puffs out from joints in their armor. A living creature that touches or is touched by the graveknight (including one hit by the graveknight's fist Strike) must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:reflex"
+          },
+          {
+            "type": "text",
+            "text": " saving throw or become contaminated with the dust. While contaminated, the targeted creature is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " and gains weakness to the graveknight's energy damage equal to half the graveknight's level. The contamination ends after 1 minute or when the creature is doused with water, whichever occurs first."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.03knx0BWuYBNciXI"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "c22b5ef7-7246-5783-a7ab-0620fccd1b46",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:graveknight-graveknights-shield",
+    "name": "(Graveknight) Graveknight's Shield",
+    "rarity": "common",
+    "traits": ["arcane"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The graveknight's curse extends to their shield, or the graveknight's armor uses a portion of itself to produce a shield."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The graveknight has a shield that uses the statistics of a "
+          },
+          {
+            "type": "ref",
+            "id": "6f0a245f-ec33-5437-b381-7ee03c8aebc6",
+            "label": "Sturdy Shield"
+          },
+          {
+            "type": "text",
+            "text": " of a level no higher than the graveknight's level - 1."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The shield is quasi-independent of the graveknight and automatically protects the graveknight from harm. When the shield is raised, it automatically uses Shield Block to reduce the damage of the first attack against the graveknight each round without the graveknight needing to spend their reaction to do so."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The shield automatically rejuvenates with the rest of the graveknight and must be destroyed in the same manner as the graveknight's armor."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.mZpX54PgTxPta5y4"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "719536e1-2a5e-59ec-8737-de9593d96e46",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:graveknight-portentous-glare",
+    "name": "(Graveknight) Portentous Glare",
+    "rarity": "common",
+    "traits": ["aura", "divine", "emotion", "fear", "mental", "visual"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "30 feet. The graveknight's visage is one of overwhelming menace. When a creature ends its turn in the aura, it must attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:will"
+          },
+          {
+            "type": "text",
+            "text": " saving throw. A creature that fails is "
+          },
+          {
+            "type": "ref",
+            "id": "cd164d22-2d8e-5fd2-b8b2-03e1360df1e7",
+            "label": "Doomed 1"
+          },
+          {
+            "type": "text",
+            "text": " (or doomed 1 and "
+          },
+          {
+            "type": "ref",
+            "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure). The graveknight can activate or deactivate the aura by using an Interact action to open or close their helmet visor."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Aura",
+        "slug": "portentous-glare",
+        "radius": 30,
+        "traits": ["divine", "emotion", "fear", "mental", "visual"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.0MBZJdTv863X2jwz"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "5d78989f-c266-5b63-aed5-5850c6d3634b",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:host-spirit",
+    "name": "Host Spirit",
+    "rarity": "common",
+    "traits": ["exploration", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You attempt one skill check to perform an exploration activity, even if it normally requires you to be trained to do so. You're trained in the skill just long enough to make that single check (to a maximum of 10 minutes)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Whether or not the check succeeds, in the next 24 hours you must perform a minor favor to appease the spirit who aided you, determined by the GM (usually something sensation related, such as tasting a certain food, listening to a specific song, or smoking a pipe). You can't Host Spirit again until you've performed the favor. If you haven't completed it after 24 hours, you're "
+          },
+          {
+            "type": "ref",
+            "id": "5e3582c3-701c-5169-9c69-4221096722c2"
+          },
+          {
+            "type": "text",
+            "text": " until the obligation is fulfilled."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.yXk0G8l0leaqHh1U"
+    },
+    "data": {
+      "category": "interaction",
+      "frequency": {
+        "max": 1,
+        "per": "day"
+      }
+    }
+  },
+  {
+    "id": "19b1813e-e3fe-58d2-ab9f-e69812853f50",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lay-down-arms",
+    "name": "Lay Down Arms",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You pull your arm off, harmlessly severing it from your body and dropping it in an adjacent square. You can also use this action to reattach your severed arm if it's adjacent to you; it immediately functions normally. If the detached limb was at 0 Hit Points, it takes 10 minutes to reattach it instead of a single action."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.x1qSEkzHAviQ5jry"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "c0bb837e-19b2-573e-862a-27077407dc72",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-animate-cage",
+    "name": "(Lich) Animate Cage",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The lich has placed their "
+          },
+          {
+            "type": "text",
+            "text": "soul cage",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " inside an animated object that fights fiercely to defend itself, or at the very least to elude capture. If the lich's body is destroyed, the lich can control this animated object directly, although they can't cast any spells while inside the vessel. The lich's body is often restored inside this object, being ejected from the animated object after 1d10 days in the normal manner for a "
+          },
+          {
+            "type": "text",
+            "text": "soul cage",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ". The animated object is usually at least 4 levels lower than the lich, but it doesn't engage in combat unless directly threatened or if the lich is in control of it."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.EyFVoDiReJsBx1rf"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "a51aaec4-8ef6-563a-94dd-34f62028aeaf",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-aura-of-rot",
+    "name": "(Lich) Aura of Rot",
+    "rarity": "common",
+    "traits": ["arcane", "aura"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The lich is surrounded by pervasive, supernatural rot. Unattended food and drink within 30 feet of the lich immediately spoils. Anyone attempting to eat or drink within this area must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 5
+          },
+          {
+            "type": "text",
+            "text": " or become "
+          },
+          {
+            "type": "ref",
+            "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " as the sustenance spoils before it can be ingested (ruining potions and other magical food and drink). Ordinary plants that remain within this aura for more than 1 minute wither and begin to die (depending on their size, this might take significantly longer)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Aura",
+        "slug": "lich-aura-of-rot",
+        "radius": 30,
+        "traits": ["arcane"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.px2XMvw2s5RLV0X1"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "6d7ede3c-f938-558e-84ee-781a20f7a29f",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-familiar-soul",
+    "name": "(Lich) Familiar Soul",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The lich has an undead familiar. Instead of a traditional "
+          },
+          {
+            "type": "text",
+            "text": "soul cage",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ", this lich stores their soul in the body of their undead familiar. While doing so makes it significantly more vulnerable, the moment the lich's body is destroyed, it can take over the body of the familiar. After 1 hour, the lich can use this body to cast spells, assuming it has an appendage capable of making somatic components. After 1d10 days, the lich's body reforms as normal."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.nxF03w5vKrw1jmxQ"
+    },
+    "data": {
+      "category": "interaction"
+    }
+  },
+  {
+    "id": "bb7b075a-f6eb-5fe1-a5bc-25b1183afb0b",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-mask-death",
+    "name": "(Lich) Mask Death",
+    "rarity": "common",
+    "traits": ["arcane"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The lich changes their appearance to look as they did in life. This effect lasts indefinitely, but if the lich takes damage, their rotten flesh beneath becomes visible until this ability is used again."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.7TYLgIMDGgUfbgGY"
+    },
+    "data": {
+      "cost": "one",
+      "category": "interaction"
+    }
+  },
+  {
+    "id": "2b8d4e6c-eb98-5708-b7de-d5d00267f016",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-metamagic-alteration",
+    "name": "(Lich) Metamagic Alteration",
+    "rarity": "common",
+    "traits": ["concentrate", "spellshape"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If the lich's next action is to "
+          },
+          {
+            "type": "ref",
+            "id": "5e7b32f6-95d4-5b66-9956-03c679d22fa2"
+          },
+          {
+            "type": "text",
+            "text": ", they can alter it in one of two ways."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Increase the range of that spell by 30 feet (giving it a range of 30 feet if it's a touch spell)."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Alternatively, the lich can change the area of the spell if the spell has an area and doesn't have a duration. If the spell is a burst with a radius of at least 10 feet, increase the radius by 5 feet. If it is a line or a cone that has an area of 15 feet or smaller, add 10 feet to the area."
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.3VN2BLNE5zakeDCM"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "b51032a5-3b63-5167-bf04-bb1ebcede402",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-pillage-mind",
+    "name": "(Lich) Pillage Mind",
+    "rarity": "common",
+    "traits": ["arcane", "mental"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The lich deals damage with their hand Strike"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The lich pulls a memory or thought from the target's mind. The lich Recalls Information with a skill of their choice, using the target's bonus with the skill instead of their own. If there's a very specific piece of information the lich hopes to uncover, and the target knows that information, the target can attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:will"
+          },
+          {
+            "type": "text",
+            "text": " save to keep it secret. On a critical success, the target can give the lich faulty information instead."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.tdqw4QXzA2x7fDLT"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "offensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The lich deals damage with their hand Strike"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "1290c0b7-5783-54b3-8336-310f45e90149",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-steal-soul",
+    "name": "(Lich) Steal Soul",
+    "rarity": "common",
+    "traits": ["arcane", "evil"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A creature dies within 30 feet of the lich"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The creature must attempt one final "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude"
+          },
+          {
+            "type": "text",
+            "text": " save. On a failure, the lich siphons the soul from the dying creature, storing it in a black mote of energy that orbits the lich's skull. The creature can't be brought back from the dead while its soul is trapped in this way. Once per day, as a single action, the lich can consume a mote to heal a number of Hit Points equal to double the soul's level. This utterly destroys the soul, making the creature impossible to bring back to life without a wish, miracle, or similar magic. The lich can have a number of motes orbiting them equal to their Charisma modifier (to a minimum of one mote); if the lich gains an additional mote, the oldest one is released, its soul free to travel to the afterlife."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.hfT7YDwx0UX4expm"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "offensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A creature dies within 30 feet of the lich"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "03de6ab7-1e41-5625-877c-3c3438ebff1c",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:lich-unholy-touch",
+    "name": "(Lich) Unholy Touch",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The lich's touch is suffused with evil, dealing spirit damage instead of void. On a critical hit, the target also takes persistent spirit damage equal to half the lich's level."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.OeLdzrhIrDOvsm3E"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "f82f8ac8-317f-5d61-93ae-29ff7963b817",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:screaming-skull",
+    "name": "Screaming Skull",
+    "rarity": "common",
+    "traits": ["auditory", "emotion", "fear", "mental"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The skeleton removes its skull and throws it, making a jaws Strike with a range of 20 feet. Regardless of whether it hits, the target and all enemies within 10 feet must attempt a Will save or be "
+          },
+          {
+            "type": "ref",
+            "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure. This uses a trained DC using the skeleton's Charisma modifier or an expert DC if the skeleton is specialized. At the start of the skeleton's next turn, the head bounces, rolls, or flies back to reattach. The skeleton is blind while its head is away."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.XH133DE3daobeav1"
+    },
+    "data": {
+      "cost": "two"
+    }
+  },
+  {
+    "id": "a67a5db9-be9f-52d2-94fa-96c93f52d358",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:siabrae-blight-mastery",
+    "name": "(Siabrae) Blight Mastery",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Any of the siabrae's spells or effects that would normally be restricted to affecting animals can also affect undead animals. Furthermore, any animals the siabrae takes the form of or summons appear to be diseased, malnourished, or even dead and rotting. (This doesn't affect their statistics.)"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.jciRdEHgGNGFXLsg"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "58bb343d-dd67-5d93-9317-394e8a39b408",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:siabrae-earth-glide",
+    "name": "(Siabrae) Earth Glide",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The siabrae can "
+          },
+          {
+            "type": "ref",
+            "id": "e9bb5325-1817-5195-876b-af2e4e8a3706"
+          },
+          {
+            "type": "text",
+            "text": " through any earthen matter, including rock. When it does so, the siabrae moves at its full burrow Speed, leaving no tunnels or signs of its passing."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.DIYZNvVP28U2UnDb"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "73bc33b8-b509-597d-8fbf-f445272bb56b",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:siabrae-miasma",
+    "name": "(Siabrae) Miasma",
+    "rarity": "common",
+    "traits": ["aura", "disease", "primal"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "20 foot, "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude",
+            "label": "DC equal to the siabrae's spell DC - 4"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A creature that enters the aura or begins its turn there becomes "
+          },
+          {
+            "type": "ref",
+            "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+            "label": "Sickened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a failure (or sickened 4 on a critical failure). An animal, fey, or plant that rolls a failure gets a critical failure instead. Regardless of the result of the saving throw, the creature is temporarily immune to the siabrae's miasma for 1 minute."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Aura",
+        "slug": "miasma",
+        "radius": 20,
+        "traits": ["disease", "primal"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Es8g7kZrLAuNdiD1"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "546cc18c-4ea2-5a17-82f2-f150d0a1ceeb",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:siabrae-rejuvenation",
+    "name": "(Siabrae) Rejuvenation",
+    "rarity": "common",
+    "traits": ["primal"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When a siabrae is destroyed, they can attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 10
+          },
+          {
+            "type": "text",
+            "text": " (they automatically succeed if they're standing on blighted or diseased terrain, and automatically fail if they're standing on sacred ground). If the flat check succeeds, the siabrae's body crumbles to dust and absorbs into the earth. After 1d10 days, the siabrae's body reforms from a mass of unworked stone large enough to create a new body; this stone is in a random location within 1d10 miles of where the siabrae was destroyed. The siabrae emerges from the stone with a peal of thunder, though without any of their gear."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.gbKpCw21tEmehq6e"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "c83d8a2a-a266-5327-a81e-67f9d8199101",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:siabrae-stone-antlers",
+    "name": "(Siabrae) Stone Antlers",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The siabrae grows a pair of stony antlers or horns from its head, which give it an antler attack that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6+2",
+                "damageType": "bludgeoning"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage for every 3 levels and inflicts stony shards. If the siabrae wishes, they can keep these antlers while polymorphed, using the normal statistics of the stone antler attack."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.TIJ7r9lXvNYSIMLI"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "ca1c0ecd-1ccd-5271-ae86-f8b65960405a",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:siabrae-stony-shards",
+    "name": "(Siabrae) Stony Shards",
+    "rarity": "common",
+    "traits": ["curse", "earth", "incapacitation", "primal"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Tiny shards break off the siabrae's antlers when they attack, lodging in the target's wounds and inflicting a terrible curse. A creature damaged by a siabrae's stone antlers Strike must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude"
+          },
+          {
+            "type": "text",
+            "text": " save against the siabrae's spell DC - 4 or become "
+          },
+          {
+            "type": "ref",
+            "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+            "label": "Clumsy 2"
+          },
+          {
+            "type": "text",
+            "text": " for 1d4 rounds on a failure. If the creature critically fails, or fails while already clumsy 2 or greater, the creature is petrified."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.WUXY9F8SLVQSC2b8"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "b3deb163-959e-5b26-aa18-7c4a64860fa2",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-aquatic-bones",
+    "name": "(Skeleton) Aquatic Bones",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The skeleton has bones from aquatic creatures, allowing it to swim using a simple tail, paddles, or similar appendage. The skeleton has a swim Speed of 20 feet and gains the aquatic trait and the "
+          },
+          {
+            "type": "ref",
+            "id": "1fd22f3d-7caa-5f61-b7da-081f4f33c4d7"
+          },
+          {
+            "type": "text",
+            "text": " ability."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "1fd22f3d-7caa-5f61-b7da-081f4f33c4d7"
+      },
+      {
+        "key": "ActorTraits",
+        "add": ["aquatic"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AvoSAlqB8mZfjwr9"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "4a4d3a5f-7939-5b56-bf6f-a80a4ca20e02",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-bone-storm",
+    "name": "(Skeleton) Bone Storm",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The skeleton transforms into a cyclone of bones, taking up the same space, but twice as tall. It then Strides up to double its Speed. It can move through spaces occupied by other creatures, and this movement doesn't trigger reactions. Creatures the bone storm moves through take "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "slashing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage for every 2 levels of the skeleton, with a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:reflex",
+            "basic": true
+          },
+          {
+            "type": "text",
+            "text": " save against the hard DC for the creature's level. A level 1 or lower skeleton only moves; it doesn't deal damage. A creature attempts this save only once even if the bone storm moved through its space multiple times. At the end of the movement, the skeleton reforms."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.yLdiZ2AnjZ8KuT7v"
+    },
+    "data": {
+      "cost": "three",
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "1cf7196c-8666-5404-9068-8f0c9bd20e22",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-crumbling-bones",
+    "name": "(Skeleton) Crumbling Bones",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The skeleton is made from crumbling bones that drift in clouds of dust. The skeleton has a fly Speed of 20 but it must end its turn within no more than 5 feet off the ground, or it falls, taking damage as normal. In addition, the skeleton can move through any space that's large enough for its skull to fit through."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YVw626nVHlWwm4ej"
+    },
+    "data": {}
+  },
+  {
+    "id": "dbd636bd-a44e-5aea-845a-f4633ffa54cf",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-frozen",
+    "name": "(Skeleton) Frozen",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The skeleton's bones are covered in a thin layer of ice. The skeleton gains immunity to cold and weakness 5 to fire and loses resistance to fire. The skeleton is surrounded by an aura of cold that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "max(1,floor(@level/2))",
+                "damageType": "cold"
+              }
+            ],
+            "label": "cold damage equal to half the skeleton's level"
+          },
+          {
+            "type": "text",
+            "text": " to all adjacent creatures at the start of the skeleton's turn ("
+          },
+          {
+            "type": "check",
+            "statistic": "save:reflex",
+            "basic": true
+          },
+          {
+            "type": "text",
+            "text": " save with a standard DC for its level)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Immunity",
+        "type": ["cold"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": 5
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.buyzzomLTrIdVvTU"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "ee02472b-fd3b-5555-81c1-bc16234ca866",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-grave-eruption",
+    "name": "(Skeleton) Grave Eruption",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The skeleton is undetected and buried in dirt, gravel, or other loose material"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The skeleton erupts from the ground, Stands, and makes a melee Strike. The target is "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " against this Strike. If the Strike hits, the target is "
+          },
+          {
+            "type": "ref",
+            "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": " (or "
+          },
+          {
+            "type": "ref",
+            "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical hit)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "option:grave-eruption",
+        "toggleable": true
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.97Eo5oA1WeMJA7nR"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The skeleton is undetected and buried in dirt, gravel, or other loose material"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "49013ace-6a8b-5ae7-9b64-60fb855efa36",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-lacquered",
+    "name": "(Skeleton) Lacquered",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "During the process to create the skeleton, it was covered with several layers of an alchemical lacquer, giving its bones a golden hue and granting added protection. The skeleton gains acid resistance 5 and a +2 status bonus to saves against effects that age or erode the target."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": 5
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "status",
+        "value": 2,
+        "predicate": {
+          "nodes": ["option:lacquered"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Against Effects that Age or Erode the Target"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ZRHUnhaHK2w1el8f"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "1aa32e88-4b15-519b-a451-7adba75ab3b3",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-nimble",
+    "name": "(Skeleton) Nimble",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The skeleton is particularly fast and nimble. Its land Speed increases by 10 feet and it has a climb Speed of 20 feet. In addition, it gains the "
+          },
+          {
+            "type": "ref",
+            "id": "f550c578-ea0f-5806-ae9e-253d886116fb"
+          },
+          {
+            "type": "text",
+            "text": " reaction."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["land-speed"],
+        "type": "untyped",
+        "value": 10
+      },
+      {
+        "key": "GrantItem",
+        "item": "f550c578-ea0f-5806-ae9e-253d886116fb"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.rdQzd5ClgGPP4Qmt"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "cb3a8d42-5d47-5ea7-887d-77c365614630",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:skeleton-rotten",
+    "name": "(Skeleton) Rotten",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The bones of this skeleton are black and rotten, having spent years in polluted water or some other foul substance. The skeleton loses its resistance to piercing and slashing damage and is surrounded by a horrific stench in a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 10
+          },
+          {
+            "type": "text",
+            "text": ". A creature entering or starting its turn in the aura must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude"
+          },
+          {
+            "type": "text",
+            "text": " save against the standard DC of the skeleton's level or become "
+          },
+          {
+            "type": "ref",
+            "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " (plus "
+          },
+          {
+            "type": "ref",
+            "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " for as long as it remains sickened on a critical failure). While within the aura, affected creatures take a -2 circumstance penalty to saves against disease and to recover from the sickened condition. A creature that succeeds at its save is temporarily immune for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This stench remains for 1 hour after the rotten skeleton has been destroyed unless the bones are burned, or the rot is washed away with at least 1 gallon of water."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Aura",
+        "slug": "rotten-skeleton-stench",
+        "radius": 10,
+        "traits": []
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.2GhEuIlgLj02gV9r"
+    },
+    "data": {}
+  },
+  {
+    "id": "f8518047-3f51-5648-966e-0a710ad6b9f0",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:slayers-identification",
+    "name": "Slayer's Identification",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You roll initiative and can observe a creature you know is undead"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You attempt to Recall Knowledge to identify the undead creature with a +1 circumstance bonus. If you're a master in the skill you're using to Recall Knowledge, you gain a +2 circumstance bonus instead."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.JpcegMRqdizrkG0m"
+    },
+    "data": {
+      "cost": "free",
+      "category": "interaction",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "You roll initiative and can observe a creature you know is undead"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "9c05fd70-e28a-5871-b90b-8ded03dc2dbe",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:soul-sight",
+    "name": "Soul Sight",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar gains "
+          },
+          {
+            "type": "ref",
+            "id": "5c038026-249a-5255-81c6-1f7a20ba0149"
+          },
+          {
+            "type": "text",
+            "text": " with a range of 30 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "1f7ec30b-66fa-50a8-8fef-2f40f9c4d1f8",
+        "range": 30
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.o0fxDDUu2ZSWYDTr"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
+    "id": "177d19c3-c2d5-53f0-8c4c-73dc749a4cf6",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:spirit-touch",
+    "name": "Spirit Touch",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar can touch incorporeal creatures. If you have the spell delivery master ability from your familiar, any spell the familiar delivers with it gains the benefits of the "
+          },
+          {
+            "type": "ref",
+            "id": "3e294082-c3ff-58be-ab80-1608b9c6229a"
+          },
+          {
+            "type": "text",
+            "text": " property rune."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.nrPl3Dz7fbnmas7T"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
+    "id": "3f91c901-c126-55a2-8223-b1268e0fec35",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:spirits-mercy",
+    "name": "Spirit's Mercy",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You take vitality or void damage, or you take any type of damage caused by a haunt, ghost, or other incorporeal undead"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Cost",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " 1 spirit wisp or remnant"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You purify a spirit by having it perform a final act of mercy to lessen the damage caused by another spirit. This grants you resistance to vitality and void damage (or resistance to all damage if caused by a haunt or incorporeal undead) against the triggering effect. If you expend a spirit wisp, the resistance is equal to twice your level. If you expend a spirit remnant, the resistance is equal to three times the level of the incorporeal undead or haunt from which you gained the remnant."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.SPtzUNatWJvTK61y"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "You take vitality or void damage, or you take any type of damage caused by a haunt, ghost, or other incorporeal undead"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "fa15af4c-61da-566e-a31e-bd552b4b3228",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:take-a-taste",
+    "name": "Take a Taste",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The zombie has a creature "
+          },
+          {
+            "type": "ref",
+            "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "b374c4c9-d230-5167-8878-38e08932a071"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The zombie tries to grasp and bite a creature. The zombie makes a jaws Strike against the creature. This Strike uses the same statistics as its normal melee Strike, except its damage die is 1d10 and it deals piercing damage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.aHE92WSosMDewe33"
+    },
+    "data": {
+      "cost": "one",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The zombie has a creature Grabbed or Restrained."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "3d46dd86-c84f-50b9-a861-575f898a2654",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:telekinetic-assault",
+    "name": "Telekinetic Assault",
+    "rarity": "common",
+    "traits": ["divine"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your ghost unleashes a flurry of emotions, causing small objects and debris to fly about in a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 20
+          },
+          {
+            "type": "text",
+            "text": ", dealing "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "bludgeoning"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " for every 2 levels the ghost has (basic Reflex save). This uses a trained DC using the ghost's Charisma modifier or an expert DC if the ghost is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.Q8H3lBgiUyGvZYTM"
+    },
+    "data": {
+      "cost": "two",
+      "frequency": {
+        "max": 1,
+        "per": "hour"
+      }
+    }
+  },
+  {
+    "id": "d941d652-a8c0-557d-a028-58091f970160",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-basic-breathsense-60-feet",
+    "name": "(Vampire, Jiang-Shi, Basic) Breathsense 60 feet",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A jiang-shi can't perceive living creatures beyond 5 feet except with their breathsense. A living creature within the listed range who holds its breath is "
+          },
+          {
+            "type": "ref",
+            "id": "53cf375b-c3fa-5d92-afde-135a3c001674"
+          },
+          {
+            "type": "text",
+            "text": " to the jiang-shi for as long as it holds its breath. To hold its breath in this way, a creature must have one hand free to fully plug its nose or cover its mouth."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.OSnNiMdqgARyEVuv"
+    },
+    "data": {
+      "category": "interaction"
+    }
+  },
+  {
+    "id": "95d23f79-6348-5c1a-8aac-f841692b6e23",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-basic-drain-qi",
+    "name": "(Vampire, Jiang-Shi, Basic) Drain Qi",
+    "rarity": "common",
+    "traits": ["divine"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A "
+          },
+          {
+            "type": "ref",
+            "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "b374c4c9-d230-5167-8878-38e08932a071"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": ", or willing creature is within the jiang-shi's reach"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The jiang-shi drains the victim's life energy, or qi, through their breath. This requires an "
+          },
+          {
+            "type": "check",
+            "statistic": "skill:athletics"
+          },
+          {
+            "type": "text",
+            "text": " check against the victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is "
+          },
+          {
+            "type": "ref",
+            "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+            "label": "Drained 1"
+          },
+          {
+            "type": "text",
+            "text": " and the jiang-shi regains HP equal to 10% of its maximum HP, gaining any excess as temporary Hit Points. Draining qi from a creature that's already drained doesn't restore any HP to the jiang-shi but increases the victim's drained condition value by 1, killing the victim when it reaches drained 5. If the victim has the ability to cast ki spells, it can spend 1 Focus Point to avoid becoming drained. This protects it only from the current attack, not from subsequent attempts to Drain Qi."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A victim's drained condition value decreases by 1 every week. If the creature restricts their diet to glutinous rice for at least 1 day and spends 10 minutes dancing, jogging, or otherwise engaging in vigorous physical activity by succeeding at a "
+          },
+          {
+            "type": "check",
+            "statistic": "skill:athletics",
+            "dc": 25
+          },
+          {
+            "type": "text",
+            "text": " check, it reduces its drained condition by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.QMlQ5AvcunCvjlfM"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A Grabbed, Paralyzed, Restrained, Unconscious, or willing creature is within the jiang-shi's reach"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "36169a67-503e-57ce-994b-688bc7faabb8",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-basic-jiang-shi-vulnerabilities",
+    "name": "(Vampire, Jiang-Shi, Basic) Jiang-Shi Vulnerabilities",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "All jiang-shi possess the following vulnerabilities."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Revulsion",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A jiang-shi can't voluntarily come within 10 feet of a brandished mirror or the sound of ringing handbells. A creature can Interact with a mirror or handbell to brandish or ring the item for 1 round (similar to Raising a Shield). If the jiang-shi involuntarily comes within 10 feet of an object of their revulsion, they gain the "
+                },
+                {
+                  "type": "ref",
+                  "id": "f7fea8f9-c457-5b9f-9283-f567fa557184"
+                },
+                {
+                  "type": "text",
+                  "text": " condition, running from the object of their revulsion until they are 10 feet or farther from the object. After 1 round of being exposed to the object of their revulsion, a jiang-shi can attempt a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": 25
+                },
+                {
+                  "type": "text",
+                  "text": " save as a single action, which has the concentrate trait. On a success, they overcome their revulsions for 1d6 rounds (or 1 hour on a critical success)."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bitter Epiphany",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A jiang-shi is afflicted by severe melancholia when reminded of their debased nature and the truth of their existential disconnection from living beings. When a jiang-shi sees an altar with at least 1 Bulk of food offerings to ancestor spirits, they must attempt a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": 25
+                },
+                {
+                  "type": "text",
+                  "text": " save. They are then temporarily immune to Bitter Epiphany for 1 minute."
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The jiang-shi is unaffected."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The jiang-shi is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The jiang-shi is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+            "label": "Stupefied 2"
+          },
+          {
+            "type": "text",
+            "text": " for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The jiang-shi is stupefied 2 and "
+          },
+          {
+            "type": "ref",
+            "id": "6f53a234-670f-5b02-a986-7cce57585fc8"
+          },
+          {
+            "type": "text",
+            "text": " for 1 minute."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.R1vYhCJ2KvT8uAy1"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "2b92b41a-5008-5ba8-b56a-b121d25bf233",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-basic-one-more-breath",
+    "name": "(Vampire, Jiang-Shi, Basic) One More Breath",
+    "rarity": "common",
+    "traits": ["divine", "void"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Unlike other undead, a jiang-shi isn't destroyed at 0 HP. Instead, they fall "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": " and awaken in 1 minute with 1 Hit Point. Scattering at least 1 Bulk of glutinous rice or hen eggs on an unconscious jiang-shi destroys them permanently. If the jiang-shi was reduced to 0 HP by an attack from a weapon made of duskwood, they're destroyed immediately."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.BBqjQN5Gbe4PWP56"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "199f512e-ebae-5ef9-9745-d39633eed2d8",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-basic-rigor-mortis",
+    "name": "(Vampire, Jiang-Shi, Basic) Rigor Mortis",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The jiang-shi ignores difficult terrain and effects that would render them "
+          },
+          {
+            "type": "ref",
+            "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+          },
+          {
+            "type": "text",
+            "text": ". A jiang-shi can't take the "
+          },
+          {
+            "type": "ref",
+            "id": "80533614-c014-5787-ab21-d86157e14897"
+          },
+          {
+            "type": "text",
+            "text": " action. When they "
+          },
+          {
+            "type": "ref",
+            "id": "1a0bed3d-5eb7-554f-ad07-4c8630afd0c8"
+          },
+          {
+            "type": "text",
+            "text": " they don't trigger reactions that are normally triggered by move actions, such as Attacks of Opportunity."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.O6AXB9aZB0K14sS5"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "fd3be9e0-3be4-57a6-8684-1d3230628019",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-basic-warped-fulu",
+    "name": "(Vampire, Jiang-Shi, Basic) Warped Fulu",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The jiang-shi has corrupted the fulu attached to their brow. The jiang-shi is immune to spells cast from a magic item without expending a spell slot, such as from a scroll or wand. A creature can "
+          },
+          {
+            "type": "ref",
+            "id": "4722e9b3-995d-5553-8034-087950993837"
+          },
+          {
+            "type": "text",
+            "text": " the fulu to remove it, rolling against the jiangshi's Perception DC. This immediately ends the jiang-shi's immunity to these effects. If a creature then destroys the removed fulu with an Interact action, the jiang-shi also loses their fast healing ability. A jiang-shi can create a replacement fulu by spending 1 uninterrupted hour inscribing a strip of paper (or similar) with a writing instrument."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "option:warped-fulu",
+        "toggleable": true,
+        "value": true
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.hwrZQSADT36TjDdv"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "faf55f34-a04f-5a9a-8cb4-ca4a062d1e1f",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-minister-dark-enlightenment",
+    "name": "(Vampire, Jiang-Shi, Minister) Dark Enlightenment",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The jiang-shi is no longer limited to seeing living creatures with only their breathsense, and they no longer have the Revulsion vulnerability. They can perceive living creatures normally with either darkvision or breathsense, and they can take the "
+          },
+          {
+            "type": "ref",
+            "id": "80533614-c014-5787-ab21-d86157e14897"
+          },
+          {
+            "type": "text",
+            "text": " action."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.xwbiTvx3qyVEOqh6"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "72a6bd3d-cfdf-53e0-98a8-10553071dfe0",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-minister-distant-steps",
+    "name": "(Vampire, Jiang-Shi, Minister) Distant Steps",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When the jiang-shi "
+          },
+          {
+            "type": "ref",
+            "id": "1a0bed3d-5eb7-554f-ad07-4c8630afd0c8",
+            "label": "Leaps"
+          },
+          {
+            "type": "text",
+            "text": ", they can add 10 feet to the horizontal and/or vertical distance they move without affecting the Leap DC. The jiang-shi can stand and walk on water and other solid or liquid surfaces that wouldn't normally support their weight."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.1AnBJbwfdlvzA7SK"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "dcee1d78-79b0-5791-a9c0-afffab5c68b7",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-jiang-shi-minister-tumult-of-the-blood",
+    "name": "(Vampire, Jiang-Shi, Minister) Tumult of the Blood",
+    "rarity": "common",
+    "traits": ["divine"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The third time a jiang-shi successfully Drains Qi within a single minute, they become "
+          },
+          {
+            "type": "ref",
+            "id": "6517bbf2-8085-534b-be6a-187d52739fa0"
+          },
+          {
+            "type": "text",
+            "text": " for 1 minute. They can use their extra action only to Strike or Stride."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.L7kL2ps5k80XLtwV"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "3603be5a-5920-58b4-b025-be9dc68e9b75",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-vetalarana-basic-drain-thoughts",
+    "name": "(Vampire, Vetalarana, Basic) Drain Thoughts",
+    "rarity": "common",
+    "traits": ["mental", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A "
+          },
+          {
+            "type": "ref",
+            "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "b374c4c9-d230-5167-8878-38e08932a071"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": ", or willing creature is within the vetalarana's reach"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The vetalarana seizes a creature and consumes its memories. This requires an "
+          },
+          {
+            "type": "check",
+            "statistic": "skill:athletics"
+          },
+          {
+            "type": "text",
+            "text": " check against the victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": ", and the vetalarana regains HP equal to 10% of the vetalarana's maximum HP, gaining any excess as temporary Hit Points. Draining Thoughts from a creature that is already stupefied doesn't restore any HP to the vetalarana but increases the victim's stupefied value by 1. Additionally, the vetalarana views one of the victim's memories."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A victim's stupefied condition value decreases by 1 every week."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A victim that becomes stupefied 5 in this way is rendered comatose, becoming permanently "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": ". As long as the vetalarana lives, a comatose victim can't regain consciousness, and its stupefied condition doesn't decrease."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.EpDyZ0mG9beLkBna"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A Grabbed, Paralyzed, Restrained, Unconscious, or willing creature is within the vetalarana's reach"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "f9587ee5-4e43-55e3-89ce-9b76e757d12a",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-vetalarana-basic-mental-rebirth",
+    "name": "(Vampire, Vetalarana, Basic) Mental Rebirth",
+    "rarity": "common",
+    "traits": ["curse", "incapacitation", "mental", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Unlike most other undead, a vetalarana isn't destroyed when they reach 0 HP. Instead, their body is destroyed, crumbling to ash, and their mind is immediately transferred into a creature they rendered comatose through Drain Thoughts. This creature must be within 1 mile; if no such creature is in range, the vetalarana is destroyed. The creature becomes controlled by the vetalarana and loses the stupefied and "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": " conditions. If the creature controlled by a vetalarana in this way is killed, the vetalarana's mind transfers to another creature within 1 mile who they rendered comatose through Drain Thoughts."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "After 1d6 days of being controlled, the controlled creature dies, and its body transforms into that of the vetalarana who rendered it comatose."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.268Q7HdtylwpznvG"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "fc91ce50-50a3-5820-b4c0-0dec64557aeb",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-vetalarana-basic-thoughtsense-100-feet",
+    "name": "(Vampire, Vetalarana, Basic) Thoughtsense 100 feet",
+    "rarity": "common",
+    "traits": ["mental", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The vetalarana senses all non-mindless creatures within 100 feet as a precise sense."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.GgmLWLBLGaFvunTS"
+    },
+    "data": {
+      "category": "interaction"
+    }
+  },
+  {
+    "id": "687a1c9c-9e6b-5e2e-a5f9-5b5736325458",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-vetalarana-basic-vetalarana-vulnerabilities",
+    "name": "(Vampire, Vetalarana, Basic) Vetalarana Vulnerabilities",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "All vetalaranas possess the following weaknesses."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Barred Senses",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A vetalarana can't see or sense through force effects or cold iron, and their mind can't penetrate force effects or cold iron. Such barriers can prevent the transference of a vetalarana's mind through Mental Rebirth."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Revulsion",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A vetalarana delights in consuming memories and secrets, and is disgusted by those who share such sensitive tidbits openly. A vetalarana can't voluntarily come within 10 feet of a creature loudly voicing their intimate personal secrets or most cherished memories aloud. Speaking such information aloud with conviction is a single action that has the auditory, concentrate, and linguistic traits, and protects the creature until the start of its next turn. A vetalarana that involuntarily comes within 10 feet of a creature sharing such information gains the "
+                },
+                {
+                  "type": "ref",
+                  "id": "f7fea8f9-c457-5b9f-9283-f567fa557184"
+                },
+                {
+                  "type": "text",
+                  "text": " condition until they're 10 feet or farther from the creature. After 1 round of being exposed to the secrets of a creature, a vetalarana can attempt a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": 25
+                },
+                {
+                  "type": "text",
+                  "text": " save as a single action, which has the concentrate trait. On a success, they overcome their revulsions for 1d6 rounds (or 1 hour on a critical success)."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vulnerable to Brain Destruction",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A vetalarana whose brain has been destroyed, or is reduced to 0 HP while unable to take mental actions, can't use Mental Rebirth."
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.rwEFqSLw4yIscGrO"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "8b863a48-3bd2-5089-a70f-ef7ea06788e2",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-vetalarana-manipulator-control-comatose",
+    "name": "(Vampire, Vetalarana, Manipulator) Control Comatose",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The vetalarana manipulator spends 10 minutes to take psychic control of the creatures they've rendered comatose with Drain Thoughts. This has the effects of the "
+          },
+          {
+            "type": "ref",
+            "id": "dc3bb06e-92bb-5b57-8b64-bc76e3d979ce"
+          },
+          {
+            "type": "text",
+            "text": " spell, but lasts for up to 6 hours, has a range of 1 mile, and the vetalarana can control a number of comatose victims at a time equal to half the vetalarana's level. A comatose victim can't resist this possession and automatically gets a critical failure on its saving throw against Control Comatose."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "As long as a comatose victim is controlled by a vetalarana manipulator in this way, the victim's stupefied and "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": " conditions are temporarily suppressed."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sWDlb5vJRK092MMt"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "c6d85cef-d03b-5cc6-937a-73360e29f82f",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-vetalarana-manipulator-drain-thoughts",
+    "name": "(Vampire, Vetalarana, Manipulator) Drain Thoughts",
+    "rarity": "common",
+    "traits": ["mental", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A "
+          },
+          {
+            "type": "ref",
+            "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "b374c4c9-d230-5167-8878-38e08932a071"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": ", or willing creature is within the vetalarana's reach"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The vetalarana seizes a creature and consumes its memories. This requires an "
+          },
+          {
+            "type": "check",
+            "statistic": "skill:athletics"
+          },
+          {
+            "type": "text",
+            "text": " check against the victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " ("
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+            "label": "Stupefied 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical success), and the vetalarana regains HP equal to 10% of the vetalarana's maximum HP, gaining any excess as temporary Hit Points. Draining Thoughts from a creature that is already stupefied doesn't restore any HP to the vetalarana but increases the victim's stupefied value by 1. Additionally, the vetalarana views one of the victim's memories. The vetalarana manipulator can choose to alter, enhance, or erase the memory they view as a 4th-rank "
+          },
+          {
+            "type": "ref",
+            "id": "1f048683-4c42-51f0-afdc-351f5fe3af2c"
+          },
+          {
+            "type": "text",
+            "text": " spell."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A victim's stupefied condition value decreases by 1 every week."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A victim that becomes stupefied 5 in this way is rendered comatose, becoming permanently "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": ". As long as the vetalarana lives, a comatose victim can't regain consciousness, and its stupefied condition doesn't decrease."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.wEL7ZDMaSWSSYQG9"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A Grabbed, Paralyzed, Restrained, Unconscious, or willing creature is within the vetalarana's reach"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e37da7b8-c6f9-5e52-94ce-4866999cc7ee",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:vampire-vetalarana-manipulator-paralyzing-claws",
+    "name": "(Vampire, Vetalarana, Manipulator) Paralyzing Claws",
+    "rarity": "common",
+    "traits": ["incapacitation", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Any living creature hit by a vetalarana manipulator's claw Strike must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude"
+          },
+          {
+            "type": "text",
+            "text": " save or become "
+          },
+          {
+            "type": "ref",
+            "id": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947"
+          },
+          {
+            "type": "text",
+            "text": ". The target can attempt a new save at the end of each of its turns to end the effect, and the DC cumulatively decreases by 1 on each such save. Use the moderate DC for the creature's level."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.yfNDFjz7VBvvLwee"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "484c51dc-b568-5615-9e97-c09ca1067299",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:zombie-infested-zombie",
+    "name": "(Zombie) Infested Zombie",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The zombie's flesh is infested with swarming vermin. When the zombie is hit with a critical hit or destroyed, the swarm is set free. Its initiative is immediately after the zombie's. If the swarm is 4 or more levels lower than the zombie, it isn't worth XP (and doesn't add its XP to the encounter budget)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.apVBHJT95t9Fhxpb"
+    },
+    "data": {
+      "category": "defensive"
+    }
+  },
+  {
+    "id": "ccde9486-c2ff-517e-9ee7-82d53ef55b6e",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:zombie-spitting-zombie",
+    "name": "(Zombie) Spitting Zombie",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The zombie spits acid as a ranged Strike with a range of 30 feet. This uses the highest attack bonus among the zombie's Strikes and deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d12",
+                "damageType": "acid"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage per 3 levels of the zombie (or "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "acid"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage below level 3). On a critical hit, the target also takes "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d4",
+                "damageType": "acid",
+                "category": "persistent"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage per 3 levels of the zombie. Once used, the zombie must spend 1 action to cough up enough acid to use this ability again."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.7W6v0oULg9TCz9ym"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "824a8165-f472-5276-a9b0-9a5257d2a3f5",
+    "pack": "book-of-the-dead",
+    "kind": "action",
+    "slug": "action:zombie-tearing-grapple",
+    "name": "(Zombie) Tearing Grapple",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "book-of-the-dead"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The zombies work in groups to rip foes to pieces. Whenever a zombie with this ability successfully "
+          },
+          {
+            "type": "ref",
+            "id": "380d34f1-f6f6-5820-b9dd-c01ee4e19fd5",
+            "label": "Grapples"
+          },
+          {
+            "type": "text",
+            "text": " a foe that's already "
+          },
+          {
+            "type": "ref",
+            "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "b374c4c9-d230-5167-8878-38e08932a071"
+          },
+          {
+            "type": "text",
+            "text": " by another zombie with this ability, they violently struggle over the poor victim, dealing fist damage (or a similar Strike's damage if the zombie doesn't have a fist Strike). If the grapple is a critical success, the target takes double damage and ceases being grabbed or restrained by any other creatures. If the zombie has the "
+          },
+          {
+            "type": "ref",
+            "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+          },
+          {
+            "type": "text",
+            "text": " ability, using Grab deals half its fist Strike damage to the target."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Qf94y985g0o6lEoN"
+    },
+    "data": {
+      "category": "offensive"
+    }
+  }
+]

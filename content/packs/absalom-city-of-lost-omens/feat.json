@@ -1,0 +1,968 @@
+[
+  {
+    "id": "00624324-614a-5f60-90dc-c6e7a413b950",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:aboleth-transmutation",
+    "name": "Aboleth Transmutation",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have tapped into the ancient magic used by alghollthu masters (also known as aboleths) to mold the flesh of your ancestors. You can use this magic to transfigure other beings. You gain 3rd-rank "
+          },
+          {
+            "type": "ref",
+            "id": "180df159-6732-56a6-858a-5dfbb9a88be2"
+          },
+          {
+            "type": "text",
+            "text": " and 2nd-rank "
+          },
+          {
+            "type": "ref",
+            "id": "42fa4e93-acfd-52ff-a186-cef177164f63"
+          },
+          {
+            "type": "text",
+            "text": " as arcane innate spells. You can cast each of these arcane innate spells once per day."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:feet-to-fins",
+            "item:slug:water-breathing",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:feet-to-fins",
+            "item:slug:water-breathing",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:azarketi",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.Thhcli0PR7HBBcPX"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "39014787-e3a4-5683-937d-28c38299ce0f",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:alghollthu-bound",
+    "name": "Alghollthu Bound",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Although you may not even be aware, the alghollthus your ancestors once served maintain a stranglehold on the deepest, tethered parts of your mind."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You receive a +2 circumstance bonus to Will saves against mental effects that would make you controlled, and if you roll a success against such an effect, you get a critical success instead."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "However, you gain none of these benefits against effects originating from alghollthus and instead take a -2 circumstance penalty against mental effects from alghollthus."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:will"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": {
+          "nodes": [
+            "option:mental",
+            "option:controlled",
+            "option:alghollthu",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
+        "display": {
+          "label": "Alghollthu Bound (vs. mental effects that control from non-alghollthu)"
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:will"],
+        "type": "circumstance",
+        "value": -2,
+        "predicate": {
+          "nodes": ["option:mental", "option:alghollthu"],
+          "roots": [0, 1]
+        },
+        "display": {
+          "label": "Alghollthu Bound (vs. mental effect from alghollthu)"
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["save:will"],
+        "title": "Alghollthu Bound",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you roll a success on a save against an mental effect that would control you, you get a critical success instead. This benefit does not apply against effects originating from alghollthus."
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"],
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "AdjustDegreeOfSuccess",
+        "selectors": ["save:will"],
+        "adjustment": {
+          "success": "one-degree-better"
+        },
+        "predicate": {
+          "nodes": [
+            "option:mental",
+            "option:controlled",
+            "option:alghollthu",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.ch3BWG3Z4kDEmuZW"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "77269a0a-5f0b-54c8-b14f-42e31c372009",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:azarketi-lore",
+    "name": "Azarketi Lore",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have learned the history and origins of your people and how to connect to both your land and sea heritage."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You become trained in Athletics and Nature. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice. You also become trained in Azarketi Lore."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:athletics",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:nature",
+        "rank": "trained"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.xjwI1DlJvb7Rg6TG"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "508c772a-841f-5ec4-803a-c48c18b7b0a1",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:azarketi-weapon-aptitude",
+    "name": "Azarketi Weapon Aptitude",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You become familiar with using your weapons both in and out of water. Whenever you critically hit using an azarketi weapon or one of the weapons listed in "
+          },
+          {
+            "type": "ref",
+            "id": "e5161efb-ed6c-5b60-8fe6-1f0aa88e069f"
+          },
+          {
+            "type": "text",
+            "text": ", you apply the weapon's critical specialization effect."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": {
+          "nodes": [
+            "item:trait:azarketi",
+            "item:base:crossbow",
+            "item:base:hand-crossbow",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:trident",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.ALR9knJdktuMWzr4"
+    },
+    "data": {
+      "category": "ancestry",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Azarketi Weapon Familiarity"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "5307a0c1-de0f-517d-827b-a17b6535c7c0",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:azarketi-weapon-expertise",
+    "name": "Azarketi Weapon Expertise",
+    "level": 13,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your mastery with weapons both above and below water is unmatched. Whenever you gain a class feature that grants you expert or greater proficiency in certain weapons, you also gain that proficiency in "
+          },
+          {
+            "type": "ref",
+            "id": "e2d48154-4778-5ebc-90ec-1c0899df90ca",
+            "label": "Crossbows"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "b0f03872-9146-5dc0-97d9-25ddaec03e07",
+            "label": "Hand Crossbows"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "f5c4934d-7a29-5391-b6d2-d0653c5e0f64",
+            "label": "Longspears"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "5fc45239-a3a8-5db4-9c64-44726199f668",
+            "label": "Spears"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "666f90d9-ff83-5622-aa46-35e5639f09a9",
+            "label": "Tridents"
+          },
+          {
+            "type": "text",
+            "text": ", and all azarketi weapons in which you are trained."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.ECcFHAeAmh5F3mxg"
+    },
+    "data": {
+      "category": "ancestry",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Azarketi Weapon Familiarity"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "e5161efb-ed6c-5b60-8fe6-1f0aa88e069f",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:azarketi-weapon-familiarity",
+    "name": "Azarketi Weapon Familiarity",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are familiar with weapons that excel underwater. You are trained with "
+          },
+          {
+            "type": "ref",
+            "id": "e2d48154-4778-5ebc-90ec-1c0899df90ca",
+            "label": "Crossbows"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "b0f03872-9146-5dc0-97d9-25ddaec03e07",
+            "label": "Hand Crossbows"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "f5c4934d-7a29-5391-b6d2-d0653c5e0f64",
+            "label": "Longspears"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "5fc45239-a3a8-5db4-9c64-44726199f668",
+            "label": "Spears"
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "ref",
+            "id": "666f90d9-ff83-5622-aa46-35e5639f09a9",
+            "label": "Tridents"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In addition, you gain access to all uncommon azarketi weapons. For the purpose of determining your proficiency, martial azarketi weapons are simple weapons and advanced azarketi weapons are martial weapons"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "MartialProficiency",
+        "slug": "advanced-azarketi-weapons",
+        "definition": {
+          "nodes": ["item:trait:azarketi", "item:category:advanced"],
+          "roots": [0, 1]
+        },
+        "sameAs": "martial",
+        "display": {
+          "label": "Advanced Azarketi Weapons"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "martial-azarketi-weapons",
+        "definition": {
+          "nodes": [
+            "item:trait:azarketi",
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
+        "sameAs": "simple",
+        "display": {
+          "label": "Martial Azarketi Weapons"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.WUMnFrehmFbj2PIm"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "831c990b-c2af-5d55-b9ee-e00004ec793b",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:cynical",
+    "name": "Cynical",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've been approached with suspicion and distrust throughout your life and return these sentiments back to the strangers you encounter. As a result, you are difficult to deceive. You gain a +1 circumstance bonus to your Perception DC against Lies and Impersonations."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.Vxs9btOk61C7KpP2"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "a6a8b106-2069-5f3e-94cf-15d149a2a97c",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:drag-down",
+    "name": "Drag Down",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "While swimming in water at least 10 feet deep, you grab an adjacent creature (on nearby land or in the water) and pull it below the surface."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Attempt an Athletics check to "
+          },
+          {
+            "type": "ref",
+            "id": "8f3993d3-c46e-5051-9f78-b3a47a077632"
+          },
+          {
+            "type": "text",
+            "text": " the creature. On a success, if the creature is on land, in addition to the normal effects of Grapple, you pull the creature into the water in a space adjacent to you. If the creature is already in the water, on a success, in addition the normal effects of Grapple, you drag the creature 10 feet deeper into the water, moving 10 feet with the creature."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Moving a creature into water or deeper into water using Drag Down is forced movement for the creature but not for you."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.0Iv3VbR1DMPbZIjD"
+    },
+    "data": {
+      "category": "ancestry",
+      "action": {
+        "cost": "two"
+      }
+    }
+  },
+  {
+    "id": "03e11582-5f67-50b2-a91a-7460d3d892b4",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:irezoko-tattoo",
+    "name": "Irezoko Tattoo",
+    "level": 4,
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Access",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You are a member of the College of Mysteries"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your face bears an intricate magical tattoo known as the "
+          },
+          {
+            "type": "text",
+            "text": "irezoko",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ", a badge of your understanding of your chosen field of magic and a recognition of your advancement within Absalom's College of Mysteries. Choose a class that you are a member of that grants you access to a focus pool. When you take this feat, it gains the trait that applies to your chosen class. Once per day, you may concentrate upon the pattern of your "
+          },
+          {
+            "type": "text",
+            "text": "irezoko",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " to recover 1 Focus Point as a three-action activity."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.JgfZOEOgnbKNYth4"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Expert in Arcana or Occultism"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "1fe8f0ee-c67f-5c9e-92cf-f9a6b72ba471",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:perfect-dive",
+    "name": "Perfect Dive",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You dive into the water with exceptional skill and connection to the waves, urging the water itself to cushion your fall. You intentionally Leap or otherwise fall into the water, taking no falling damage regardless of the distance."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.MbvPuMVy2VhftJgd"
+    },
+    "data": {
+      "category": "ancestry",
+      "action": {
+        "cost": "one"
+      }
+    }
+  },
+  {
+    "id": "741c1514-6cb6-59b7-86ab-44e3206c9cab",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:replenishing-hydration",
+    "name": "Replenishing Hydration",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You draw life from the water around you. If you submerge in water and rest for 10 minutes, you regain Hit Points equal to your "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "(floor(@level/2))*(@attr.con)"
+              }
+            ],
+            "healing": true,
+            "label": "Constitution modifier × half your level"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.zpQEOqMDoujexNfA"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "290237bd-351c-5008-b594-bc73017a3436",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:riptide",
+    "name": "Riptide",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You are within 10 feet of water at least 10 feet deep, and your Speed is sufficient to reach the water in one Stride."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You successfully "
+          },
+          {
+            "type": "ref",
+            "id": "8f3993d3-c46e-5051-9f78-b3a47a077632"
+          },
+          {
+            "type": "text",
+            "text": " a creature of the same size as you or smaller."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You Stride up to 10 feet to enter the water, bringing the "
+          },
+          {
+            "type": "ref",
+            "id": "cc1bf044-e975-5a64-8b45-a7082c885833"
+          },
+          {
+            "type": "text",
+            "text": " creature with you into the water."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.o1LhDmwymrpEy1u2"
+    },
+    "data": {
+      "category": "ancestry",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Drag Down; expert in Athletics"
+            }
+          ]
+        }
+      ],
+      "action": {
+        "cost": "reaction",
+        "requirementsText": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are within 10 feet of water at least 10 feet deep, and your Speed is sufficient to reach the water in one Stride."
+              }
+            ]
+          }
+        ],
+        "trigger": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You successfully Grapple a creature of the same size as you or smaller."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "1f8d53ed-1032-524e-9ece-ce13da0f06e6",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "feat",
+    "slug": "feat:surface-skimmer",
+    "name": "Surface Skimmer",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["azarketi"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "By sinking gently beneath the waves, you obscure your presence and utilize the water as a barrier between you and land combatants. While you are submerged just below the water's surface, you have cover from attacks made by creatures out of the water."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.nqtO5dNnxT4nZDbB"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  }
+]

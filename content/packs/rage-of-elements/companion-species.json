@@ -1,0 +1,800 @@
+[
+  {
+    "id": "05a7aad0-51b1-532d-b376-87d3f6534ecd",
+    "pack": "rage-of-elements",
+    "kind": "companion-species",
+    "slug": "companion-species:air-elemental",
+    "name": "Air Elemental",
+    "rarity": "uncommon",
+    "traits": ["air", "elemental", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=60"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is an air elemental, such as a zephyr hawk."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Access: You are a member of the storm order."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your air elemental swirls around you with concealing gusts, making it harder for your foes to hit you and possibly giving you a moment to hide. Until the start of your next turn, if you hit with a Strike and deal damage to a creature in your air elemental's reach, you are concealed to that creature until the start of your next turn."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Circling Flyby"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=60"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 1,
+          "dex": 2,
+          "con": 1,
+          "int": -4,
+          "wis": 1,
+          "cha": 1
+        },
+        "ancestryHp": 4,
+        "extraSkill": "stealth",
+        "speed": 0,
+        "movement": {
+          "fly": 50
+        },
+        "attacks": [
+          {
+            "slug": "gust",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["finesse"]
+          }
+        ],
+        "senses": ["darkvision"],
+        "support": "Your air elemental swirls around you with concealing gusts, making it harder for your foes to hit you and possibly giving you a moment to hide. Until the start of your next turn, if you hit with a Strike and deal damage to a creature in your air elemental's reach, you are concealed to that creature until the start of your next turn.",
+        "maneuver": "Circling Flyby",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You are concealed to that creature until the start of your next turn."
+                  }
+                ]
+              }
+            ],
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:circling-flyby"
+      }
+    }
+  },
+  {
+    "id": "0c1c95da-9079-5c9e-a36e-bb979d3ca78c",
+    "pack": "rage-of-elements",
+    "kind": "companion-species",
+    "slug": "companion-species:earth-elemental",
+    "name": "Earth Elemental",
+    "rarity": "uncommon",
+    "traits": ["earth", "elemental", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=61"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is an earth elemental, such as a living boulder or sod hound."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Access: You are a member of the stone order."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your earth elemental cracks the earth beneath your foe's feet, making it difficult for the foe to move. Until the start of your next turn, if you hit with a Strike and deal damage to a creature in your earth elemental's reach, the first square the creature moves into after taking that damage is difficult terrain."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Rolling Knockdown"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=61"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 0,
+          "con": 3,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 10,
+        "extraSkill": "survival",
+        "speed": 20,
+        "movement": {
+          "burrow": 10
+        },
+        "attacks": [
+          {
+            "slug": "fist",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "bludgeoning"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["darkvision"],
+        "support": "Your earth elemental cracks the earth beneath your foe's feet, making it difficult for the foe to move. Until the start of your next turn, if you hit with a Strike and deal damage to a creature in your earth elemental's reach, the first square the creature moves into after taking that damage is difficult terrain.",
+        "maneuver": "Rolling Knockdown",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "first-square-difficult-terrain"
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:rolling-knockdown"
+      }
+    }
+  },
+  {
+    "id": "7c6b82c8-ec94-5780-b354-8bbb914a3554",
+    "pack": "rage-of-elements",
+    "kind": "companion-species",
+    "slug": "companion-species:fire-elemental",
+    "name": "Fire Elemental",
+    "rarity": "uncommon",
+    "traits": ["elemental", "fire", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=62"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a fire elemental, such as a cinder rat or lava otter."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Access: You are a member of the flame order."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: Immunities fire; Weaknesses cold and water (equal to the fire elemental's level)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your fire elemental burns your foes and sets them on fire. Until the start of your next turn, your Strikes that damage a creature in your fire elemental's reach also deal 1d6 persistent fire damage. If your fire elemental is nimble or savage, the persistent fire damage increases to 2d6."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Flamethrower"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=62"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 2,
+          "con": 1,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 4,
+        "extraSkill": "intimidation",
+        "speed": 25,
+        "attacks": [
+          {
+            "slug": "tendril",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "fire"
+            },
+            "traits": ["agile", "finesse"]
+          }
+        ],
+        "senses": ["darkvision"],
+        "special": ["Immunities fire", "Weaknesses cold and water (equal to the fire elemental's level)"],
+        "support": "Your fire elemental burns your foes and sets them on fire. Until the start of your next turn, your Strikes that damage a creature in your fire elemental's reach also deal 1d6 persistent fire damage. If your fire elemental is nimble or savage, the persistent fire damage increases to 2d6.",
+        "maneuver": "Flamethrower",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "fire",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                }
+              ],
+              "roots": [0, 4]
+            },
+            "category": "persistent"
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "fire",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            },
+            "category": "persistent"
+          }
+        ],
+        "maneuverAction": "action:flamethrower"
+      }
+    }
+  },
+  {
+    "id": "9267d929-029a-5f55-a8dc-5fb6e0c935d5",
+    "pack": "rage-of-elements",
+    "kind": "companion-species",
+    "slug": "companion-species:metal-elemental",
+    "name": "Metal Elemental",
+    "rarity": "uncommon",
+    "traits": ["elemental", "metal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=63"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a metal elemental, such as a mercurial. Metal elementals don't have any special access because druids don't have an order dedicated to the elemental magic of metal."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your metal elemental pierces an enemy with metal spikes that cause it to bleed. Until the start of your next turn, your Strikes that damage a creature in your metal elemental's reach also deal 1d6 persistent bleed damage. If your metal elemental is nimble or savage, the persistent bleed damage increases to 2d6."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Spiked Bunker"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=63"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 1,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "intimidation",
+        "speed": 25,
+        "attacks": [
+          {
+            "slug": "spike",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["darkvision"],
+        "support": "Your metal elemental pierces an enemy with metal spikes that cause it to bleed. Until the start of your next turn, your Strikes that damage a creature in your metal elemental's reach also deal 1d6 persistent bleed damage. If your metal elemental is nimble or savage, the persistent bleed damage increases to 2d6.",
+        "maneuver": "Spiked Bunker",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                }
+              ],
+              "roots": [0, 4]
+            },
+            "category": "persistent"
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            },
+            "category": "persistent"
+          }
+        ],
+        "maneuverAction": "action:spiked-bunker"
+      }
+    }
+  },
+  {
+    "id": "f334052c-228e-5cfb-8906-b415ee95cb49",
+    "pack": "rage-of-elements",
+    "kind": "companion-species",
+    "slug": "companion-species:water-elemental",
+    "name": "Water Elemental",
+    "rarity": "uncommon",
+    "traits": ["elemental", "minion", "water"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=64"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a water elemental, such as a brine shark."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Access: You are a member of the wave order."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: Resistances fire (equal to the water elemental's level)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your water elemental waterlogs a foe. The first time before the start of your next turn you hit with a Strike that deals damage to a creature within your water elemental's reach, that creature becomes clumsy 1 until the end of your next turn."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Drench"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=64"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 2,
+          "con": 1,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "survival",
+        "speed": 15,
+        "movement": {
+          "swim": 35
+        },
+        "attacks": [
+          {
+            "slug": "wave",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "bludgeoning"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["darkvision"],
+        "special": ["Resistances fire (equal to the water elemental's level)"],
+        "support": "Your water elemental waterlogs a foe. The first time before the start of your next turn you hit with a Strike that deals damage to a creature within your water elemental's reach, that creature becomes clumsy 1 until the end of your next turn.",
+        "maneuver": "Drench",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "condition",
+              "condition": "clumsy",
+              "value": 1
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            },
+            "duration": {
+              "type": "next-turn-end"
+            }
+          }
+        ],
+        "maneuverAction": "action:drench"
+      }
+    }
+  },
+  {
+    "id": "7e80c969-c901-5c46-bc16-25612f0b5d90",
+    "pack": "rage-of-elements",
+    "kind": "companion-species",
+    "slug": "companion-species:wood-elemental",
+    "name": "Wood Elemental",
+    "rarity": "uncommon",
+    "traits": ["elemental", "minion", "plant", "wood"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=65"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a wood elemental, such as a moss sloth."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Access: You are a member of the leaf order."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your wood elemental entangles your foes with detachable branches and roots. Until the start of your next turn, if you hit with a Strike that deals damage to a creature in your wood elemental's reach, the creature takes a –5-foot circumstance penalty to its Speeds for 1 minute (–10 on a critical success). The creature, or a creature adjacent to it, can use an Interact action to unravel the branches and roots and remove the penalty."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Grabbing Branches"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=65"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 1,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "survival",
+        "speed": 25,
+        "movement": {
+          "climb": 25
+        },
+        "attacks": [
+          {
+            "slug": "branch",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "bludgeoning"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["darkvision"],
+        "support": "Your wood elemental entangles your foes with detachable branches and roots. Until the start of your next turn, if you hit with a Strike that deals damage to a creature in your wood elemental's reach, the creature takes a –5-foot circumstance penalty to its Speeds for 1 minute (–10 on a critical success). The creature, or a creature adjacent to it, can use an Interact action to unravel the branches and roots and remove the penalty.",
+        "maneuver": "Grabbing Branches",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "speed-penalty",
+              "feet": 5
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            },
+            "duration": {
+              "type": "time",
+              "count": 1,
+              "unit": "minute"
+            }
+          },
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "speed-penalty",
+              "feet": 10
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            },
+            "trigger": "critical",
+            "duration": {
+              "type": "time",
+              "count": 1,
+              "unit": "minute"
+            }
+          }
+        ],
+        "maneuverAction": "action:grabbing-branches"
+      }
+    }
+  }
+]

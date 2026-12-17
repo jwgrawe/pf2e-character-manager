@@ -1,0 +1,4005 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "action:stargut-hydra-skymetal-metamorphosis-adamantine",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Bds5RP9grJxhZALW",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "materials",
+            "selector": "strike-damage",
+            "value": "adamantine"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry-feature:hydration-merfolk",
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.DWNRIgt3f92fSTBM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feat-effects] Pathfinder Lost Omens Absalom, City of Lost Omens"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry-feature:magiphage",
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.oQ5478uONrGAWRgF",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "actorFlag": true,
+            "choices": [
+              {
+                "label": "PF2E.TraitArcane",
+                "value": {
+                  "skill": "arcana",
+                  "tradition": "arcane"
+                }
+              },
+              {
+                "label": "PF2E.TraitDivine",
+                "value": {
+                  "skill": "religion",
+                  "tradition": "divine"
+                }
+              },
+              {
+                "label": "PF2E.TraitOccult",
+                "value": {
+                  "skill": "occultism",
+                  "tradition": "occult"
+                }
+              },
+              {
+                "label": "PF2E.TraitPrimal",
+                "value": {
+                  "skill": "nature",
+                  "tradition": "primal"
+                }
+              }
+            ],
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Tradition"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry-feature:robust",
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.S5XriNcxiVvqZEu0",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.encumberedAfterAddend",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.maxAddend",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry:athamaru",
+      "foundry": "Compendium.pf2e.ancestries.Item.Cg1AMgp3zrGmimWd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry:awakened-animal",
+      "foundry": "Compendium.pf2e.ancestries.Item.GFOgV3MzWkYwJoJW",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.ActorSizeLarge",
+                "value": {
+                  "hitPoints": 10,
+                  "size": "large"
+                }
+              },
+              {
+                "label": "PF2E.ActorSizeMedium",
+                "value": {
+                  "hitPoints": 8,
+                  "size": "medium"
+                }
+              },
+              {
+                "label": "PF2E.ActorSizeSmall",
+                "value": {
+                  "hitPoints": 6,
+                  "size": "small"
+                }
+              },
+              {
+                "label": "PF2E.ActorSizeTiny",
+                "value": {
+                  "hitPoints": 6,
+                  "size": "tiny"
+                }
+              }
+            ],
+            "flag": "choice",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.CreatureSize"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "CreatureSize",
+          "raw": {
+            "key": "CreatureSize",
+            "value": "{item|flags.system.rulesSelections.choice.size}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.attributes.ancestryhp",
+            "priority": 51,
+            "value": "{item|flags.system.rulesSelections.choice.hitPoints}"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry:centaur",
+      "foundry": "Compendium.pf2e.ancestries.Item.pJkQlFTvpQ5GjZ5e",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry:merfolk",
+      "foundry": "Compendium.pf2e.ancestries.Item.FUqZRllwn6kmFA8K",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry:minotaur",
+      "foundry": "Compendium.pf2e.ancestries.Item.3wQ49DoWFYQgVsq6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "ancestry:surki",
+      "foundry": "Compendium.pf2e.ancestries.Item.ALOmLePjbc37ca3Y",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.surki.evolutions",
+            "priority": 10,
+            "value": []
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "armor:hodag-leather",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EnTfjcVhcdgd1sLW",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "runes.property",
+          "raw": "deathless"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "class-feature:devourer-of-decay",
+      "foundry": "Compendium.pf2e.classfeatures.Item.T9wA833bzZVlB3Lo",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "primal"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.ParasiticMight.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.ParasiticMight.Title"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "class-feature:ripple-in-the-deep",
+      "foundry": "Compendium.pf2e.classfeatures.Item.lgv4VIoj5TLhm9u0",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "primal"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.OverwhelmingTides.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.OverwhelmingTides.Title"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "class-feature:whisper-of-wings",
+      "foundry": "Compendium.pf2e.classfeatures.Item.4zE3seVFtLPNw9EQ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "primal"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.NimbleFlight.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.NimbleFlight.Title"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "consumable:tarantula-ampoule",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.aP6dJkd3pBNGXwiy",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:almiraj",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.ljcMqo6PKDxsmoth",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "predicate": ["reactive-strike-horn"],
+            "selector": ["horn-attack"],
+            "text": "PF2E.AttackEffects.KnockProneCriticalHit",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:apothecary-bee",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.ooT4XgMteGVulk1U",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "potionsight (precise) 60 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:barded-manticore",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.BTVLegvy1IhceQFf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "predicate": ["arrange-scales"],
+            "type": "{item|flags.system.rulesSelections.arrangeScales}",
+            "value": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:blooming-guardian",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.N3JcyxJZ05tGXZbf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "speak with animals, speak with plants"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "poison",
+            "key": "FlatModifier",
+            "predicate": ["full-bloom"],
+            "selector": "strike-damage",
+            "value": 5
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess", "success"],
+            "predicate": ["full-bloom"],
+            "selector": "strike-attack-roll",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:chaos-falcon",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.DijQ9ujoBeVZBdNB",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "stormsight"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Bolt.damage",
+          "raw": {
+            "damage": "6d6",
+            "damageType": "untyped"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "option": "storm-nexus",
+            "selection": "fire",
+            "suboptions": [
+              {
+                "label": "PF2E.TraitCold",
+                "value": "cold"
+              },
+              {
+                "label": "PF2E.TraitElectricity",
+                "value": "electricity"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:storm-nexus"],
+            "property": "damage-type",
+            "selectors": ["inline-damage"],
+            "value": "{item|flags.system.rulesSelections.stormNexus}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "damageType": "{item|flags.system.rulesSelections.stormNexus}"
+            },
+            "selector": "bolt-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:concert-frog",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.bH0T5d1uXWVRCvbo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "25 (froglets, immune to area damage))"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:decapod-dinghy",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.f0Xp9Z8UH2cRlvOT",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:drthak",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.bFRTPIDVo2tmmj9w",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "sensitive echolocation (precise) 120 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:fangtooth-school",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.Am7MocGZO1bAKr7B",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:flynkett",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.3SNjewODzhPcxx9y",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Acid Spit.damage",
+          "raw": {
+            "damage": "1d8",
+            "damageType": "acid",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:glide", "kettle-up"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.NPCAbility.Flynkett.KettleUp.Note"
+              }
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:kettle-up", "boiling"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.NPCAbility.Flynkett.KettleUp.BoilingEffect"
+              }
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 9,
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 2,
+                "die": "d4",
+                "modifier": 4
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Claw",
+            "predicate": [
+              {
+                "not": "kettle-up"
+              }
+            ],
+            "slug": "claw",
+            "traits": ["agile", "unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "add",
+            "predicate": ["boiling"],
+            "property": "dice-number",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:giant-coppermouth",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.kGqR8nFoGHB3iccK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "greater electrolocation 20 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:giant-tardigrade",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.K7v1B9PG2wag1Diz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Stylet.damage",
+          "raw": {
+            "damage": "1d8",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:goblin-shark",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.9Qx9RrwHo68au5eG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "blood scent, electrolocation 20 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:harbor-seal",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.ezjJIrMEQeLCk7jy",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "whisker sense 30 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": ["aquatic-ambush"],
+            "selectors": ["strike-attack-roll", "strike-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:helicoprion",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.INzhFMFeyJDlIdFR",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "blood scent"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Jaws.damage",
+          "raw": {
+            "damage": "1d8",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:hexmoth",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.fursHtUvfJ7gkmky",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "arcanosense (precise) 120 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Hexbolt.damage",
+          "raw": {
+            "damage": "2d8+6",
+            "damageType": "untyped"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "key": "Immunity",
+            "type": "{item|flags.system.rulesSelections.advancedArcanovore}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:hexdust-wind"],
+            "property": "damage-type",
+            "selectors": ["inline-damage"],
+            "value": "{item|flags.system.rulesSelections.advancedArcanovore}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "damageType": "{item|flags.system.rulesSelections.advancedArcanovore}"
+            },
+            "selector": "hexbolt-damage"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "spells"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:hexworm",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.IX2UM77aXajrTJ6x",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "arcanosense (precise) 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "spells"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:hooplamander",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.ngtgQfPlr4zg45w9",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "40ft in Wheels Up"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Hookclaw.damage",
+          "raw": {
+            "damage": "3d6",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:leopard-seal",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.IjI9p8ZpS7LVBKJC",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "whisker sense 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": ["aquatic-ambush"],
+            "selectors": ["strike-attack-roll", "strike-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:lightning-turtle",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.y4Sh40MIaLp0JH7q",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "greater electrolocation 20 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:magnetic-gecko",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.ShUcJ2v8mqCwCeMf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "greater electrolocation 20 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "predicate": ["repel"],
+            "type": "metal",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:majungasaurus",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.McgVEJXOdaKXIejY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": ["target:condition:frightened"],
+            "selectors": ["strike-attack-roll", "spell-attack-roll", "strike-damage", "attack-spell-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "predicate": ["check:statistic:base:stealth"],
+            "selector": "initiative",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:mammoth-land-star",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.vimDrfh4L7QJnmne",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 20 (reduced by 4 for each missing limb); limb regrowth"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:marp",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.FBB17RW7BoqiBOqL",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "goldsense (imprecise) 60 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:mirror-wolf",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.8DoyRTIl2TM4cDDI",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "key": "Immunity",
+            "mode": "remove",
+            "predicate": ["bond-with-mortal"],
+            "type": ["disease", "paralyzed", "poison"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "mode": "remove",
+            "predicate": ["bond-with-mortal"],
+            "type": "all-damage",
+            "value": 0
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:mjolgat",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.Aos5iPQ6FUaqoSV5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "orescent (precise) 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalFailure"],
+            "selector": "bone-crest-attack",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:mocking-chorus",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.7peOc9dbnQuIx2AP",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "hydra regeneration"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "all (see uncanny mimicry)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:morthak",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.OEY3bg3YOjRPkyzI",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "sensitive echolocation (precise) 90 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:pale-horse",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.X28Cx35MnV8icCSH",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "can't speak any language"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:plated-python",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.iTEmT3ld9s0w0luF",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "stone tunnel"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:prismhydra",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.FUnnTzkARhfNi5cP",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "hydra regeneration"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:rift-chameleon",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.ZyT4d8qw4oYclcb0",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "can't speak any language"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:royal-basilisk",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.kuweiMAfqrigtGj1",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Iron Crown"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:shotalashu",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.O7EJDExSclMdUFWo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "jungle stride"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any languages), empathic communication"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:soniphak",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.bu6iSeOO5ho0IIRS",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "sensitive echolocation (precise) 120 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:stargut-hydra",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.4UWIFQn7WLOMoKEY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "hydra regeneration"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:stonefish-swarm",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.rQYVJHpbcbBw6rnt",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:stony-goat",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.HqZ2TrDL49tHhAvF",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Cud"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:sunscale-serpent",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.PPk05PmGPKCB9X7v",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Immunity",
+          "raw": {
+            "key": "Immunity",
+            "mode": "remove",
+            "predicate": ["bond-with-mortal"],
+            "type": ["disease", "paralyzed", "poison"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "mode": "remove",
+            "predicate": ["bond-with-mortal"],
+            "type": "all-damage",
+            "value": 0
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:swordfish",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.usNtfeE0DVJKg2nu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": "initiative",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:taldan-cave-squirrel",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.hqJN853rWhcwJi6q",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": "initiative",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:thruneosaurus-rex",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.NlG7uRoG4hPE5ink",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:tyrafdir",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.VV19NGsVwqxL3X54",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "hydra regeneration"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 24,
+            "baseType": "jaws",
+            "damage": {
+              "base": {
+                "damageType": "mental",
+                "dice": 2,
+                "die": "d10",
+                "modifier": 9
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.NPCAbility.Tyrafdir.DeceptiveJaws",
+            "predicate": ["self:effect:deceptive-heads"],
+            "slug": "deceptive-jaws",
+            "traits": ["illusion", "mental", "nonlethal", "reach-15"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:vibrant-pup-swarm",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.anyIh7T5RKBjYTc3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:warden-of-caverns-and-burrows",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.NYRk2xqxid0lfNka",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 to all saves vs. primal"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "voice of nature"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Magma Jet.damage",
+          "raw": {
+            "damage": "2d6",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:warden-of-forests-and-meadows",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.Z5c8wJajbyEMNhEB",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "forest passage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 to all saves vs primal"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "scent (imprecise) 1 mile"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "voice of nature"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Horned Crown.damage",
+          "raw": {
+            "damage": "2d6",
+            "damageType": "poison",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.CreatureSize",
+          "raw": {
+            "key": "CreatureSize",
+            "predicate": ["change-shape"],
+            "value": "{item|flags.system.rulesSelections.changeShape}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:warden-of-oceans-and-rivers",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.ApQvWxwCc5vtDvFD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 to all saves vs primal"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "voices of nature"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Aura",
+          "raw": {
+            "key": "Aura",
+            "radius": "@actor.flags.system.bioluminescentMaelstrom.radius",
+            "traits": ["primal", "visual", "water"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.bioluminescentMaelstrom.radius",
+            "priority": 1,
+            "value": 30
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:warden-of-peaks-and-skies",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.nQ6g5UbZFirINZoB",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "unfettered movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 to all saves vs primal"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "stormsight"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "voice of nature"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:weremoose",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.D8Y8P3XHLTMPLYJf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "deer empathy"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "option": "change-shape",
+            "selection": "hybrid",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Hybrid",
+                "value": "hybrid"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Humanoid",
+                "value": "humanoid"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Animal.Animal",
+                "value": "animal"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 11,
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d4",
+                "modifier": 6
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Fist",
+            "predicate": ["change-shape:humanoid"],
+            "slug": "fist",
+            "traits": ["unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 11,
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d8",
+                "modifier": 6
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Hoof",
+            "predicate": ["change-shape:animal"],
+            "slug": "hoof",
+            "traits": ["unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 11,
+            "damage": {
+              "base": {
+                "damageType": "piercing",
+                "dice": 1,
+                "die": "d8",
+                "modifier": 6
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Antler",
+            "predicate": [
+              {
+                "or": ["change-shape:animal", "change-shape:hybrid"]
+              }
+            ],
+            "slug": "antler",
+            "traits": ["unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": "antler-damage",
+            "text": "{item|description}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "creature:wereshark",
+      "foundry": "Compendium.pf2e.howl-of-the-wild-bestiary.Actor.IaTdqm2wFMKkogEC",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "blood scent"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "shark empathy"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "option": "change-shape",
+            "selection": "hybrid",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Hybrid",
+                "value": "hybrid"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Humanoid.Humanoid",
+                "value": "humanoid"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Animal.Animal",
+                "value": "animal"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 14,
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d4",
+                "modifier": 7
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Fist",
+            "predicate": ["change-shape:humanoid"],
+            "slug": "fist",
+            "traits": ["unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 14,
+            "damage": {
+              "base": {
+                "damageType": "piercing",
+                "dice": 1,
+                "die": "d12",
+                "modifier": 7
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Jaws",
+            "predicate": [
+              {
+                "not": "change-shape:humanoid"
+              }
+            ],
+            "slug": "jaws",
+            "traits": ["unarmed"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": "jaws-damage",
+            "text": "{item|description}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:effect-all-are-one",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.Rs64h4dLbYVWvFJe",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "count": true,
+            "key": "RollOption",
+            "option": "all-are-one"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.bioluminescentMaelstrom.radius",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:effect-amphisbaena-spittle",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.s0Qfrd9asEgT9wUL",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:effect-grab-debris",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.bhSG1uP41ilmyzPu",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "attackModifier": 12,
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 2,
+                "die": "d10",
+                "modifier": 6
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.NPCAbility.Scroungefeather.GrabDebris.BrokenBlade",
+            "predicate": ["self:effect:grab-debris:2"],
+            "slug": "broken-blade",
+            "traits": []
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "fire",
+            "key": "FlatModifier",
+            "predicate": ["self:effect:grab-debris:3"],
+            "selector": "tossed-scraps-inline-damage",
+            "value": 3
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "attackModifier": 14,
+            "damage": {
+              "base": {
+                "damageType": "force",
+                "dice": 2,
+                "die": "d6",
+                "modifier": 6
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.NPCAbility.Scroungefeather.GrabDebris.MagicBolt",
+            "predicate": ["self:effect:grab-debris:4"],
+            "range": {
+              "increment": null,
+              "max": 20
+            },
+            "slug": "magic-bolt",
+            "traits": ["magical"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:effect-hydra-mutagen",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.jJ038JXfHdvDindo",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:effect-ommatophoric-mutagen",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.ZxT8Shp8NZaQRjlQ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:effect-shielding-wave",
+      "foundry": "Compendium.pf2e.feat-effects.Item.xYCoyHRLdOXm8Ndr",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.SpecificRule.Merfolk.ShieldingWave.Dry",
+                "value": 2
+              },
+              {
+                "label": "PF2E.SpecificRule.Merfolk.ShieldingWave.Wet",
+                "value": 1
+              }
+            ],
+            "flag": "value",
+            "key": "ChoiceSet"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:effect-wild-mimic-dedication",
+      "foundry": "Compendium.pf2e.feat-effects.Item.G6ytTRTwu9kBi59S",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["origin:mark:wild-mimic-dedication"],
+            "removeAfterRoll": "if-enabled",
+            "selector": "saving-throw",
+            "type": "circumstance",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:spell-effect-albatross-curse",
+      "foundry": "Compendium.pf2e.spell-effects.Item.b8BZHeuz5jH8E2SG",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "EphemeralEffect",
+          "raw": {
+            "affects": "origin",
+            "key": "EphemeralEffect",
+            "selectors": ["strike-attack-roll"],
+            "uuid": "Compendium.pf2e.spell-effects.Item.Spell Effect: Albatross Curse (Circumstance Bonus)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:spell-effect-keen-smell",
+      "foundry": "Compendium.pf2e.spell-effects.Item.VzokjUa8RMYo5Id6",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Sense",
+          "raw": {
+            "acuity": "imprecise",
+            "key": "Sense",
+            "range": "ternary(gte(@item.level,3),60,30)",
+            "selector": "scent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:spell-effect-murmuration",
+      "foundry": "Compendium.pf2e.spell-effects.Item.rZRCgogKkUERRy6Q",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "removeAfterRoll": "if-enabled",
+            "selector": ["attack", "skill-check"],
+            "type": "status",
+            "value": -2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:stance-claw-stance",
+      "foundry": "Compendium.pf2e.feat-effects.Item.CxT12G5HXpGL6xu0",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "baseType": "claw",
+            "category": "unarmed",
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 1,
+                "die": "d6"
+              }
+            },
+            "group": "brawling",
+            "key": "Strike",
+            "label": "PF2E.SpecificRule.Feat.ClawdancerDedication.FrenziedClaw",
+            "replaceAll": true,
+            "slug": "frenzied-claw",
+            "traits": ["agile", "finesse", "grapple", "unarmed", "versatile-p"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "effect:stance-talon-stance",
+      "foundry": "Compendium.pf2e.feat-effects.Item.cvIwUEempg0cfhFB",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "category": "unarmed",
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 1,
+                "die": "d8"
+              }
+            },
+            "group": "brawling",
+            "key": "Strike",
+            "label": "PF2E.SpecificRule.Feat.ClawdancerDedication.SpinningTalon",
+            "replaceAll": true,
+            "slug": "spinning-talon",
+            "traits": ["finesse", "sweep", "unarmed"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:alluring-lantern",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.AoTTRsojnlfrTIe4",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:bleeding-canines",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.HSrZ0rm4GOPLmUNK",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "critical": true,
+            "damageType": "bleed",
+            "key": "FlatModifier",
+            "selector": "{item|id}-damage",
+            "value": "@weapon.system.damage.dice"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:bristling-spines-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.sTs1xUtk0PoeAtes",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:bristling-spines-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.4Pb2znon7PTxVtqM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:bristling-spines-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.3qTVRohDdcCyDA0w",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:cauthooj-bagpipes",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.C7LDHqjqxpmhn8QY",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:dweomerveil",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.2MQsz2hdqyYiXq0O",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["item:trait:{item|flags.system.rulesSelections.dweomerveilTradition}"],
+            "selector": "saving-throw",
+            "type": "item",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:flash-beetle-lantern",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vk8ruSuKiv6pUtlK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "equipment:venom-glands",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oYFeq5nbGKx7VfuF",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "{item|id}-damage",
+            "text": "PF2E.SpecificRule.VenomGlands.Note",
+            "title": "{item|name}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:athamaru-lore",
+      "foundry": "Compendium.pf2e.feats-srd.Item.IK0WZloS3Hiqn4Uc",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.athamaru-lore",
+            "value": {
+              "attribute": "int",
+              "label": "{item|name}",
+              "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:awakened-animal-lore",
+      "foundry": "Compendium.pf2e.feats-srd.Item.0faPAjBozoKxMAo3",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.awakened-animal-lore",
+            "value": {
+              "attribute": "int",
+              "label": "{item|name}",
+              "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:beast-of-burden",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ra23dnNfwyIE3vTY",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.encumberedAfterAddend",
+            "value": 4
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.maxAddend",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:cellular-reconstruction",
+      "foundry": "Compendium.pf2e.feats-srd.Item.11mW5dOCpwROjyV9",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "invalid-data",
+          "field": "action.trigger",
+          "raw": {
+            "cost": "reaction",
+            "frequency": {
+              "max": 1,
+              "per": "day"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:centaur-lore",
+      "foundry": "Compendium.pf2e.feats-srd.Item.tymFMTQHBXwdUoUg",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.centaur-lore",
+            "value": {
+              "attribute": "int",
+              "label": "{item|name}",
+              "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:clawdancer-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.q2Njx3zvDg2IM2sJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:coral-symbiotes",
+      "foundry": "Compendium.pf2e.feats-srd.Item.1UPzQIIa4i1dsg68",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "condition",
+            "key": "ItemAlteration",
+            "mode": "downgrade",
+            "predicate": ["item:damage:type:poison"],
+            "property": "pd-recovery-dc",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:feathered-flechettes",
+      "foundry": "Compendium.pf2e.feats-srd.Item.fxkByzNBsYOcyYp8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:krakens-call",
+      "foundry": "Compendium.pf2e.feats-srd.Item.aa8Qbo9D9WVeOGN5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:lassoing-lash",
+      "foundry": "Compendium.pf2e.feats-srd.Item.9O7DLcXVXpwLVXI6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:mentor-of-legends",
+      "foundry": "Compendium.pf2e.feats-srd.Item.JBjRGWVtVaxLckfH",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:heroism", "spellcasting:innate"],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Centaur.MentorOfLegends.Description"
+              },
+              {
+                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Mentor of Legends]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:merfolk-lore",
+      "foundry": "Compendium.pf2e.feats-srd.Item.CLSRqsf3BDhLfku6",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.merfolk-lore",
+            "value": {
+              "attribute": "int",
+              "label": "{item|name}",
+              "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:merge-with-the-source",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Ekk2iEYMAXYT3EK2",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "filter": [
+                {
+                  "or": [
+                    {
+                      "and": [
+                        "centaur-speaker:faithspeaker",
+                        {
+                          "or": [
+                            "item:slug:angel-form",
+                            "item:slug:daemon-form",
+                            "item:slug:demon-form",
+                            "item:slug:devil-form"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "and": [
+                        "centaur-speaker:greenspeaker",
+                        {
+                          "or": ["item:slug:elemental-form", "item:slug:plant-form"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "itemType": "spell",
+              "slugsAsValues": true
+            },
+            "flag": "spell",
+            "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:{item|flags.system.rulesSelections.spell}", "spellcasting:innate"],
+            "property": "other-tags",
+            "value": "ancestral-spell"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:{item|flags.system.rulesSelections.spell}", "spellcasting:innate"],
+            "property": "other-tags",
+            "value": "ancestral-spell:centaur"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:minotaur-lore",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Aw0kevD364Kqu1qB",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.minotaur-lore",
+            "value": {
+              "attribute": "int",
+              "label": "{item|name}",
+              "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:ostilli-host-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.RxDq7SB7a97EMJbW",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:pack-takedown",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ZeQP0awEkOHWmMRa",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:powerful-lash",
+      "foundry": "Compendium.pf2e.feats-srd.Item.dtkOVLILY8Ywl90I",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "upgrade": true
+            },
+            "predicate": [
+              {
+                "lte": ["item:damage:die:faces", 6]
+              }
+            ],
+            "selector": "lash-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:pummeling-whirlpool",
+      "foundry": "Compendium.pf2e.feats-srd.Item.HoU7pgdW7KPO347H",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "diceNumber": 3,
+            "key": "DamageDice",
+            "predicate": [
+              {
+                "gte": ["self:level", 17]
+              }
+            ],
+            "selector": "{item|id}-inline-damage"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:rapid-hybridization",
+      "foundry": "Compendium.pf2e.feats-srd.Item.QA4IJbtW1NoYJY9M",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": "initiative",
+            "text": "{item|system.description.value}",
+            "title": "<span class=\"action-glyph\">F</span> {item|name}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:rapid-pheromone-recovery",
+      "foundry": "Compendium.pf2e.feats-srd.Item.iOMoUtyauZEAXYSe",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "feat",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:emit-defensive-odor"],
+            "property": "frequency-per",
+            "value": "PT1H"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:roar-mimicry",
+      "foundry": "Compendium.pf2e.feats-srd.Item.vwOU1t8Fd5dDEYia",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:siphon-torment",
+      "foundry": "Compendium.pf2e.feats-srd.Item.XdicxD5jMJ8JSVqk",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:claim-curse", "spellcasting:innate"],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Minotaur.SiphonTorment.Description"
+              },
+              {
+                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Siphon Torment]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:starshot-arrow",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Oa5sEYqqY8gNTo56",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["starshot-arrow"],
+            "property": "damage-type",
+            "selectors": ["ranged-strike-damage"],
+            "slug": "base",
+            "value": "{item|flags.system.rulesSelections.starshotArrow}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:steelhoof",
+      "foundry": "Compendium.pf2e.feats-srd.Item.eXJR3U9UcwMpSWgJ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "upgrade": true
+            },
+            "selector": "hoof-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:surki-lore",
+      "foundry": "Compendium.pf2e.feats-srd.Item.P9KuYKeaH2Scpkgy",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.skills.{actor|flags.system.magiphage.skill}.rank",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.surki-lore",
+            "value": {
+              "attribute": "int",
+              "label": "{item|name}",
+              "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:surki-weapon-familiarity",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Hx4DeunGyzMsoWqv",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "filter": [
+                "item:rarity:common",
+                {
+                  "or": ["item:group:axe", "item:group:hammer"]
+                },
+                {
+                  "not": "item:base:light-hammer"
+                }
+              ],
+              "itemType": "weapon",
+              "slugsAsValues": true
+            },
+            "flag": "weapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "MartialProficiency",
+          "raw": {
+            "definition": [
+              {
+                "or": [
+                  {
+                    "and": ["item:group:pick", "item:category:martial"]
+                  },
+                  {
+                    "and": ["item:base:{item|flags.system.rulesSelections.weapon}", "item:category:martial"]
+                  },
+                  "item:base:light-hammer",
+                  "item:base:sickle",
+                  "item:base:scythe"
+                ]
+              }
+            ],
+            "key": "MartialProficiency",
+            "label": "PF2E.SpecificRule.MartialProficiency.MartialSurkiWeapons",
+            "sameAs": "simple",
+            "slug": "martial-surki-weapons"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "MartialProficiency",
+          "raw": {
+            "definition": [
+              {
+                "or": ["item:group:pick", "item:base:{item|flags.system.rulesSelections.weapon}"]
+              },
+              "item:category:advanced"
+            ],
+            "key": "MartialProficiency",
+            "label": "PF2E.SpecificRule.MartialProficiency.AdvancedSurkiWeapons",
+            "sameAs": "martial",
+            "slug": "advanced-surki-weapons"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "CriticalSpecialization",
+          "raw": {
+            "key": "CriticalSpecialization",
+            "predicate": [
+              {
+                "gte": ["self:level", 5]
+              },
+              {
+                "or": [
+                  "item:group:pick",
+                  "item:base:{item|flags.system.rulesSelections.weapon}",
+                  "item:base:light-hammer",
+                  "item:base:sickle",
+                  "item:base:scythe"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:swarmkeeper-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.a3YLHiWsfAFeFVYO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:thlipit-contestant-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.LKHfdSmIg8ZNWDyc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:versatile-mutation",
+      "foundry": "Compendium.pf2e.feats-srd.Item.oZLRpBqlzFxvf33I",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "count": true,
+            "key": "RollOption",
+            "option": "versatile-mutation-taken"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "selectors": ["spit-ambient-magic-inline-damage"],
+            "value": "{item|flags.system.rulesSelections.versatileMutationDamage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:werecreature-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.AfreuohzCrdqJdRt",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "PF2E.NPCAbility.ChangeShape.Label",
+            "mergeable": true,
+            "option": "change-shape",
+            "suboptions": [
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Hybrid",
+                "value": "hybrid"
+              },
+              {
+                "label": "PF2E.NPCAbility.ChangeShape.Form.Animal.Animal",
+                "value": "animal"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "label": "PF2E.SpecificRule.Werecreature.ChangeShape.AlterationLabel",
+            "mode": "override",
+            "predicate": ["item:slug:change-shape"],
+            "priority": 160,
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.ChangeShape.Werecreature"
+              },
+              {
+                "predicate": ["werecreature:werebat"],
+                "text": "PF2E.SpecificRule.Werecreature.Werebat.Description"
+              },
+              {
+                "predicate": ["werecreature:werebear"],
+                "text": "PF2E.SpecificRule.Werecreature.Werebear.Description"
+              },
+              {
+                "predicate": ["werecreature:wereboar"],
+                "text": "PF2E.SpecificRule.Werecreature.Wereboar.Description"
+              },
+              {
+                "predicate": ["werecreature:werecrocodile"],
+                "text": "PF2E.SpecificRule.Werecreature.Werecrocodile.Description"
+              },
+              {
+                "predicate": ["werecreature:weremoose"],
+                "text": "PF2E.SpecificRule.Werecreature.Weremoose.Description"
+              },
+              {
+                "predicate": ["werecreature:wererat"],
+                "text": "PF2E.SpecificRule.Werecreature.Wererat.Description"
+              },
+              {
+                "predicate": ["werecreature:wereshark"],
+                "text": "PF2E.SpecificRule.Werecreature.Wereshark.Description"
+              },
+              {
+                "predicate": ["werecreature:weretiger"],
+                "text": "PF2E.SpecificRule.Werecreature.Weretiger.Description"
+              },
+              {
+                "predicate": ["werecreature:werewolf"],
+                "text": "PF2E.SpecificRule.Werecreature.Werewolf.Description"
+              }
+            ]
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:wild-mimic-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.U9mK9TXbGriGeMOW",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.wild-mimic-lore",
+            "value": {
+              "attribute": "int",
+              "label": "PF2E.SpecificLore.WildMimic",
+              "rank": "match(when(gte(@actor.system.skills.nature.rank, 4), 2),1)"
+            }
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:wild-witchs-armaments",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Pw2YVi2eJU0GapXN",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "category": "unarmed",
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d4"
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.SpecificRule.Witch.WildWitchsArmaments.LivingHair.StrikeLabel",
+            "predicate": ["witchs-armaments:hair"],
+            "range": {
+              "max": 15
+            },
+            "traits": ["unarmed"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:id:{item|id}"],
+            "property": "other-tags",
+            "value": "witchs-armaments"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:winged-warrior-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.c3JnbVKag8I19OA1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:you-dont-smell-right",
+      "foundry": "Compendium.pf2e.feats-srd.Item.pog3LJUEhSeGikl3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "feat:zoophonic-communication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.VjQfJKeDc46cWtgk",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "heritage:breaker-surki",
+      "foundry": "Compendium.pf2e.heritages.Item.BDBzVaZx3GfZXs5b",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.DiggingWedge",
+              "predicate": [
+                {
+                  "not": "evolution:digging-wedge"
+                }
+              ],
+              "value": "digging-wedge"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.GroundingClawSpikes",
+              "predicate": [
+                {
+                  "not": "evolution:claw-spikes"
+                }
+              ],
+              "value": "claw-spikes"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "damage": {
+              "base": {
+                "damageType": "slashing",
+                "dice": 1,
+                "die": "d4"
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.BattleForm.Attack.Claw",
+            "slug": "claw",
+            "traits": ["agile", "finesse", "unarmed", "versatile-b"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "upgrade": true
+            },
+            "predicate": ["digging-wedge-active"],
+            "selector": "claw-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "heritage:elytron-surki",
+      "foundry": "Compendium.pf2e.heritages.Item.0Anj61DzUimJ1uMS",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.GlowingWings",
+              "predicate": [
+                {
+                  "not": "evolution:glowing-wings"
+                }
+              ],
+              "value": "glowing-wings"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.ResonatingMembranes",
+              "predicate": [
+                {
+                  "not": "evolution:resonating-membranes"
+                }
+              ],
+              "value": "resonating-membranes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "heritage:hardshell-surki",
+      "foundry": "Compendium.pf2e.heritages.Item.qKn9k3TQt0gsOLn7",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.StrengthenedCarapace",
+              "predicate": [
+                {
+                  "not": "evolution:strengthened-carapace"
+                }
+              ],
+              "value": "strengthened-carapace"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.DampeningField",
+              "predicate": [
+                {
+                  "not": "evolution:dampening-field"
+                }
+              ],
+              "value": "dampening-field"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "heritage:lantern-surki",
+      "foundry": "Compendium.pf2e.heritages.Item.Wyw1tkO0e199Wm8o",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.LanternBeam",
+              "predicate": [
+                {
+                  "not": "evolution:lantern-beam"
+                }
+              ],
+              "value": "lantern-beam"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.surki.evolutions",
+            "value": {
+              "label": "PF2E.SpecificRule.Surki.Evolutions.LanternStrobe",
+              "predicate": [
+                {
+                  "not": "evolution:lantern-strobe"
+                }
+              ],
+              "value": "lantern-strobe"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Surki.LanternSurki.ToggleLabel",
+            "option": "lantern-surki-lit",
+            "suboptions": [
+              {
+                "label": "PF2E.Color.Blue",
+                "value": "#0000FF"
+              },
+              {
+                "label": "PF2E.Color.Cyan",
+                "value": "#43D6D6"
+              },
+              {
+                "label": "PF2E.Color.Green",
+                "value": "#00FF00"
+              },
+              {
+                "label": "PF2E.Color.Indigo",
+                "value": "#4B0082"
+              },
+              {
+                "label": "PF2E.Color.Magenta",
+                "value": "#FF00FF"
+              },
+              {
+                "label": "PF2E.Color.Orange",
+                "value": "#FFA400"
+              },
+              {
+                "label": "PF2E.Color.Red",
+                "value": "#FF0000"
+              },
+              {
+                "label": "PF2E.Color.Violet",
+                "value": "#9400D3"
+              },
+              {
+                "label": "PF2E.Color.White",
+                "value": "#AAAAAA"
+              },
+              {
+                "label": "PF2E.Color.Yellow",
+                "value": "#FAFA00"
+              }
+            ],
+            "toggleable": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "heritage:littlehorn-minotaur",
+      "foundry": "Compendium.pf2e.heritages.Item.23MEmXuyw75jiGKq",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "dieSize": "d6"
+            },
+            "selector": "horns-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "heritage:stoutheart-centaur",
+      "foundry": "Compendium.pf2e.heritages.Item.raDHBXYpc2MvWWgh",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.attributes.ancestryhp",
+            "priority": 51,
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "heritage:swimming-animal",
+      "foundry": "Compendium.pf2e.heritages.Item.nlhVoQDfLKYM3j1l",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "override",
+            "predicate": ["swimming-animal:aquatic"],
+            "selector": "strike-attack-roll",
+            "slug": "aquatic-combat",
+            "suppress": true
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "flags.system.remainingAir.rounds",
+            "predicate": ["swimming-animal:water-dwelling"],
+            "value": "100"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "spell:blood-in-the-water",
+      "foundry": "Compendium.pf2e.spells-srd.Item.CXpOlv2ZZq2jVbRX",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature that can bleed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "spell:primal-chorus",
+      "foundry": "Compendium.pf2e.spells-srd.Item.TPN3Z6VGau6Od9rG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "1-mile burst"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "spell:pulverizing-wake",
+      "foundry": "Compendium.pf2e.spells-srd.Item.EiE1A8TCeJGVzzV2",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature within reach"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "spell:summon-warden-of-the-wild",
+      "foundry": "Compendium.pf2e.spells-srd.Item.l2YoqVPoFE7jpTLe",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[howl-of-the-wild-bestiary]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:alicorn-trigger",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Pu16joZ15pPJS4Bn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:ankhrav-duster",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nymtBfivudt7t75q",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "acid",
+            "key": "FlatModifier",
+            "selector": "{item|id}-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:catoblepas-maul",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.DlvJ0PgEGTGfEgUi",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "runes.property",
+          "raw": "greaterCrushing"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:chimera-flail",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.OaZG6jQcDQ5uCRqZ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.TraitForce",
+                "value": "force"
+              },
+              {
+                "label": "PF2E.TraitSpirit",
+                "value": "spirit"
+              },
+              {
+                "label": "PF2E.TraitMental",
+                "value": "mental"
+              },
+              {
+                "label": "PF2E.TraitAcid",
+                "value": "acid"
+              },
+              {
+                "label": "PF2E.TraitCold",
+                "value": "cold"
+              },
+              {
+                "label": "PF2E.TraitElectricity",
+                "value": "electricity"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              },
+              {
+                "label": "PF2E.TraitSonic",
+                "value": "sonic"
+              },
+              {
+                "label": "PF2E.TraitPoison",
+                "value": "poison"
+              }
+            ],
+            "flag": "dragonHeadDamage",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Equipment.ChimeraFlail.DragonHeadDamagePrompt"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "{item|flags.system.rulesSelections.dragonHeadDamage}",
+            "key": "FlatModifier",
+            "predicate": [
+              "chimera-flail:head:dragon",
+              {
+                "not": "chimera-flail:bursting-breath-used"
+              }
+            ],
+            "selector": "{item|id}-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "precision",
+            "key": "FlatModifier",
+            "predicate": [
+              "chimera-flail:head:lion",
+              "target:condition:off-guard",
+              {
+                "nor": ["chimera-flail:pouncing-whirl", "chimera-flail:pouncing-whirl-used"]
+              }
+            ],
+            "selector": "{item|id}-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "requiresEquipped": false,
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "{item|flags.system.rulesSelections.dragonHeadDamage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:fulmination-fang",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ja4phrX3anThH7hx",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "meleeUsage",
+          "raw": {
+            "damage": {
+              "die": "d4",
+              "type": "piercing"
+            },
+            "group": "knife"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:giant-squid-lash",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5IXLQVFWf2PEUHOJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:nightmares-lament",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ASjNBiQfQfWppPJc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "meleeUsage",
+          "raw": {
+            "damage": {
+              "die": "d4",
+              "type": "piercing"
+            },
+            "group": "knife"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:splithead-bow",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oHVCB96LOYobSQ0I",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "runes.property",
+          "raw": "hauling"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:storm-herald",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.WdxabLnY4c5epMql",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:tidal-crossbow",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oKq9ClcnLQZi1EPF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "howl-of-the-wild",
+      "slug": "weapon:whip-tongue-sling",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XiL6CSyO43vjXxEf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "description.frequency",
+          "raw": "once per day;"
+        }
+      ]
+    }
+  ]
+}

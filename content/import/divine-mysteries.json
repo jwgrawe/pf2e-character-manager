@@ -1,0 +1,2728 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "action:enter-spirit-trance",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.djULKW76BbSoN3zb",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "action:familiar-of-enticing-negotiation",
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.xXMPZXcwQgKRAu38",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "action:familiar-of-obscuring-snowfall",
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.Fouq5RMNS8P1CDzx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:ashes",
+      "foundry": "Compendium.pf2e.classfeatures.Item.g3HTg0z3doXZZzAV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:battle-creed",
+      "foundry": "Compendium.pf2e.classfeatures.Item.49CkgA3kj7Im6gZ5",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "feat",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:divine-font"],
+            "property": "name",
+            "value": "PF2E.SpecificRule.Cleric.BattleHarbinger.BattleFont.Label"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "subfeatures.suppressedFeatures",
+          "raw": [
+            "Compendium.pf2e.classfeatures.Item.Resolute Faith",
+            "Compendium.pf2e.classfeatures.Item.Miraculous Spell",
+            "Compendium.pf2e.classfeatures.Item.First Doctrine",
+            "Compendium.pf2e.classfeatures.Item.Second Doctrine",
+            "Compendium.pf2e.classfeatures.Item.Third Doctrine",
+            "Compendium.pf2e.classfeatures.Item.Fourth Doctrine",
+            "Compendium.pf2e.classfeatures.Item.Fifth Doctrine",
+            "Compendium.pf2e.classfeatures.Item.Final Doctrine"
+          ]
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[classfeatures]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:blight",
+      "foundry": "Compendium.pf2e.classfeatures.Item.1PHDn7WJFtR3NgTr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        },
+        {
+          "type": "link",
+          "entry": "divine-mysteries/spell:purging-toxins",
+          "element": {
+            "type": "ref",
+            "id": "7ae0a4d5-d3fb-5b6e-9772-d34b97b9f775"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:choir-politic",
+      "foundry": "Compendium.pf2e.classfeatures.Item.v2JQB6j3VIKWqPpQ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "divine"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.BolsteringAid.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.BolsteringAid.Title"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:curse-of-creeping-ashes",
+      "foundry": "Compendium.pf2e.classfeatures.Item.2VclK5CWR1Vz1vqL",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Weakness",
+          "raw": {
+            "key": "Weakness",
+            "predicate": ["self:condition:cursebound"],
+            "type": "fire",
+            "value": "ternary(gte(@actor.conditions.cursebound.value,3),(5 + @actor.level),2)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:curse-of-inevitable-rot",
+      "foundry": "Compendium.pf2e.classfeatures.Item.5QVUaQGT1FSkFOYP",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Weakness",
+          "raw": {
+            "key": "Weakness",
+            "predicate": ["self:condition:cursebound"],
+            "type": ["acid", "poison"],
+            "value": "ternary(gte(@actor.conditions.cursebound.value,3),(2*@actor.level),2)"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "or": ["item:trait:poison", "item:trait:disease"]
+              },
+              {
+                "gte": ["self:condition:cursebound", 2]
+              }
+            ],
+            "selector": "saving-throw",
+            "type": "status",
+            "value": "ternary(gte(@actor.conditions.cursebound.value,4),-2,-1)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:initial-creed",
+      "foundry": "Compendium.pf2e.classfeatures.Item.BoZ3nSssFYcwuLIT",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[classfeatures]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:moderate-creed",
+      "foundry": "Compendium.pf2e.classfeatures.Item.cs9SDe93GHTHlzTz",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "add",
+                "property": "traits",
+                "value": "cleric"
+              }
+            ],
+            "key": "GrantItem",
+            "uuid": "Compendium.pf2e.feats-srd.Item.Reactive Strike"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:mosquito-witch",
+      "foundry": "Compendium.pf2e.classfeatures.Item.zy0toWeGIeQstbT4",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "primal"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.SwarmsHeart.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.SwarmsHeart.Title"
+              }
+            ]
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:palatine-detective",
+      "foundry": "Compendium.pf2e.classfeatures.Item.ppGGpc3Iv2NpAhys",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:paradox-of-opposites",
+      "foundry": "Compendium.pf2e.classfeatures.Item.RdOzBNPKLTMUWrJs",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "divine"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.PairedPerplexity.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.PairedPerplexity.Title"
+              }
+            ]
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "class-feature:the-unseen-broker",
+      "foundry": "Compendium.pf2e.classfeatures.Item.ydI39ViUy22nBRn6",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "occult"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.EnticingNegotiation.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.EnticingNegotiation.Title"
+              }
+            ]
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "deity:cormigus",
+      "foundry": "Compendium.pf2e.deities.Item.YLftgCdyOyF22Gt6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "deity:desna",
+      "foundry": "Compendium.pf2e.deities.Item.JgqH3BhuEuA4Zyqs",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "deity:hshurha",
+      "foundry": "Compendium.pf2e.deities.Item.A37XqON6QRPzQhp7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "deity:inna",
+      "foundry": "Compendium.pf2e.deities.Item.pEm6tEGOhUbnwX4p",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "deity:ketephys",
+      "foundry": "Compendium.pf2e.deities.Item.wjXNXFWBLbJaeZQR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "deity:sturovenen",
+      "foundry": "Compendium.pf2e.deities.Item.97Qe42wJN5EVUS14",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spells.3",
+          "raw": "Compendium.pf2e.spells-srd.Item.Wall of Radiance"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-consult-the-spirits",
+      "foundry": "Compendium.pf2e.feat-effects.Item.sEv8H8PrMd0C3wJ7",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "config": "skills"
+            },
+            "flag": "skill",
+            "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "{item|flags.system.rulesSelections.skill}",
+            "type": "status",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-curse-of-inevitable-rot",
+      "foundry": "Compendium.pf2e.feat-effects.Item.8YjmPizeglw83W9E",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "or": ["action:treat-disease", "action:treat-poison", "action:treat-wounds"]
+              }
+            ],
+            "selector": "skill-check",
+            "type": "status",
+            "value": "ternary(gte(@item.origin.conditions.cursebound.value,4),-2,-1)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-empowered-onslaught",
+      "foundry": "Compendium.pf2e.feat-effects.Item.ik5QuOpF0IO275Nm",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "filter": [
+                {
+                  "or": [
+                    "item:slug:bane",
+                    "item:slug:bless",
+                    {
+                      "and": [
+                        {
+                          "or": ["item:slug:benediction", "item:slug:malediction"]
+                        },
+                        "parent:origin:item:tag:aura-enhancement"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "itemType": "spell",
+              "slugsAsValues": true
+            },
+            "flag": "spell",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Spell",
+            "rollOption": "empowered-onslaught"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "add",
+            "predicate": [
+              "bonus:slug:{item|flags.system.rulesSelections.spell}",
+              {
+                "or": ["empowered-onslaught:benediction", "empowered-onslaught:bless"]
+              }
+            ],
+            "selectors": ["attack-roll", "ac"],
+            "value": "@item.badge.value"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "remove",
+            "predicate": [
+              "penalty:slug:{item|flags.system.rulesSelections.spell}",
+              {
+                "or": ["empowered-onslaught:bane", "empowered-onslaught:malediction"]
+              }
+            ],
+            "selectors": ["attack-roll", "ac"],
+            "value": "@item.badge.value"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-familiar-of-bolstering-aid",
+      "foundry": "Compendium.pf2e.feat-effects.Item.IgLMAwovQ9roTsRN",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "not": "item:trait:attack"
+              }
+            ],
+            "removeAfterRoll": "if-enabled",
+            "selector": "skill-check",
+            "type": "status",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-harbingers-armament",
+      "foundry": "Compendium.pf2e.feat-effects.Item.WqjTa5mnBnBFRxqu",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "weapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-heralds-weapon",
+      "foundry": "Compendium.pf2e.feat-effects.Item.qcmJGJEKHhqOhQh4",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "attacks": true
+            },
+            "flag": "weapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "selectors": ["{item|flags.system.rulesSelections.weapon}-damage"],
+            "slug": "base",
+            "value": "spirit"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "spirit",
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:{item|flags.system.rulesSelections.weapon}"],
+            "property": "traits",
+            "value": "sanctified"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:slug:{item|flags.system.rulesSelections.weapon}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["sanctification:holy"],
+            "property": "traits",
+            "value": "holy"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:slug:{item|flags.system.rulesSelections.weapon}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["sanctification:unholy"],
+            "property": "traits",
+            "value": "unholy"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-invoke-movement",
+      "foundry": "Compendium.pf2e.feat-effects.Item.iN7j0d5LE7OwZlAo",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "BaseSpeed",
+          "raw": {
+            "key": "BaseSpeed",
+            "predicate": [
+              {
+                "not": "invoke-movement:burrow"
+              },
+              "self:effect:enter-spirit-trance"
+            ],
+            "selector": "{item|flags.system.rulesSelections.speed}",
+            "value": "@actor.system.movement.speeds.land.value"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-invoke-offense",
+      "foundry": "Compendium.pf2e.feat-effects.Item.0h6dhuMU0fOr1OS5",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": [
+              "item:id:{item|id}",
+              {
+                "gte": ["self:level", 5]
+              }
+            ],
+            "property": "runes-striking",
+            "value": "ternary(gte(@actor.level,20),3,ternary(gte(@actor.level,12),2,1))"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-oath-of-the-defender",
+      "foundry": "Compendium.pf2e.feat-effects.Item.nBQZdTtwNLJ70J6C",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["origin:trait:{item|origin.flags.system.oathOfTheDefender}"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.DamageFromSwornCreatures",
+            "predicate": [
+              {
+                "not": "self:effect:champions-resistance"
+              }
+            ],
+            "type": "custom",
+            "value": "2 + floor((@item.origin.level - 2)/5)"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["origin:trait:{item|origin.flags.system.oathOfTheDefender}"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.DamageFromSwornCreatures",
+            "predicate": ["self:effect:champions-resistance"],
+            "type": "custom",
+            "value": "7 + @item.origin.level"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-one-with-the-spirits",
+      "foundry": "Compendium.pf2e.feat-effects.Item.WUvjLX4ieyISdNbr",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "property-runes",
+            "selectors": ["strike-attack-roll", "strike-damage"],
+            "value": "ghost-touch"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:effect-shield-the-faithful",
+      "foundry": "Compendium.pf2e.feat-effects.Item.JMkGtyRU4bTSL2sB",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "includesSelf": false,
+                "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Shield the Faithful"
+              }
+            ],
+            "key": "Aura",
+            "predicate": ["self:signature:{item|origin.signature}"],
+            "radius": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-anticipate-peril",
+      "foundry": "Compendium.pf2e.spell-effects.Item.4ag0OHKfjROmR4Pm",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "removeAfterRoll": ["check:type:initiative"],
+            "selector": "initiative",
+            "type": "status",
+            "value": "clamp(ceil(@item.level / 2), 1, 4)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-ash-form",
+      "foundry": "Compendium.pf2e.spell-effects.Item.zPPZz6lcp87ALUde",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Immunity",
+          "raw": {
+            "definition": ["fall-damage"],
+            "key": "Immunity",
+            "label": "PF2E.IWR.Custom.FallDamage",
+            "type": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-benediction",
+      "foundry": "Compendium.pf2e.spell-effects.Item.GogALNdgQ7Fn5oMG",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "includesSelf": false,
+                "uuid": "Compendium.pf2e.spell-effects.Item.Spell Effect: Benediction"
+              }
+            ],
+            "key": "Aura",
+            "predicate": ["self:signature:{item|origin.signature}"],
+            "radius": "5 + @item.badge.value * 10"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-charged-javelin",
+      "foundry": "Compendium.pf2e.spell-effects.Item.QrigfqVwBCGPylth",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "EphemeralEffect",
+          "raw": {
+            "affects": "origin",
+            "key": "EphemeralEffect",
+            "selectors": ["attack-roll"],
+            "uuid": "Compendium.pf2e.spell-effects.Item.Spell Effect: Charged Javelin (Attacker)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-draconic-barrage",
+      "foundry": "Compendium.pf2e.spell-effects.Item.iXQCXCMiiJ8WV6K7",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "{item|flags.system.rulesSelections.draconicBarrage}",
+            "key": "FlatModifier",
+            "selector": "strike-damage",
+            "value": "@item.level"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:draconic-barrage"],
+            "property": "damage-type",
+            "selectors": ["spell-damage"],
+            "value": "{item|flags.system.rulesSelections.draconicBarrage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-object-memory-weapon",
+      "foundry": "Compendium.pf2e.spell-effects.Item.uDOxq24S7IT2EcXv",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "weapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "MartialProficiency",
+          "raw": {
+            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
+            "key": "MartialProficiency",
+            "label": "PF2E.SpecificRule.ObjectMemory",
+            "slug": "object-memory",
+            "value": "ternary(lt(@item.level, 6), 1, 2)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-pact-broker",
+      "foundry": "Compendium.pf2e.spell-effects.Item.vFZ7hG2j2DIQGkXg",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": [
+              {
+                "label": "PF2E.Check.Result.Degree.Check.failure",
+                "value": -1
+              },
+              {
+                "label": "PF2E.Check.Result.Degree.Check.criticalFailure",
+                "value": -2
+              }
+            ],
+            "flag": "pactBroker",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.DegreeOfSuccess"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": ["attack-roll", "damage"],
+            "slug": "pact-broker-penalty",
+            "type": "status",
+            "value": "@item.flags.system.rulesSelections.pactBroker"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "effect:spell-effect-swear-oath",
+      "foundry": "Compendium.pf2e.spell-effects.Item.GcEFca6I8f5Y06z7",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["swear-oath"],
+            "removeAfterRoll": "if-enabled",
+            "selector": ["attack-roll", "skill-check"],
+            "type": "status",
+            "value": "ternary(gte(@item.level,9),3,ternary(gte(@item.level,5),2,1))"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "equipment:razmiri-mask",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.UaOrOGrjcXgSeBvr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "equipment:razmiri-mask-gold",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.HHxX5hA2RK7yI483",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "equipment:razmiri-mask-porcelain",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Im9gFhIGtTxRJkS2",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "equipment:razmiri-mask-silver",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.eAEZWwzLf6Qr1l0Q",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:basic-rivethun-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.vqSLlUdEvkAPJIQM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:battle-harbinger-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.K7YK5ESDoreohCe8",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "location",
+          "raw": "class-2"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:creed-magic",
+      "foundry": "Compendium.pf2e.feats-srd.Item.hqasqwjrTzOFkDY3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:declare-anathema",
+      "foundry": "Compendium.pf2e.feats-srd.Item.7P5aKtFoPVJJPPEV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:defy-sorrow",
+      "foundry": "Compendium.pf2e.feats-srd.Item.L9i3zTvw9htpyK6r",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:divine-presence",
+      "foundry": "Compendium.pf2e.feats-srd.Item.2uYigDgvlfCZVg9e",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:ease-the-burden",
+      "foundry": "Compendium.pf2e.feats-srd.Item.bDVx7hVyxjwRAxxG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:emissary-familiar",
+      "foundry": "Compendium.pf2e.feats-srd.Item.GIMHF8VV1KKjuQRE",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.attributes.familiarAbilities.value",
+            "value": 2
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:enforce-oath",
+      "foundry": "Compendium.pf2e.feats-srd.Item.g0C3tqGjgShoDyif",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:enter-divine-realm",
+      "foundry": "Compendium.pf2e.feats-srd.Item.4KxG9QC6jPn2CJeZ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:exalted-greatness",
+      "foundry": "Compendium.pf2e.feats-srd.Item.sJtsgS6lUBgvN02R",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:expanded-domain-initiate",
+      "foundry": "Compendium.pf2e.feats-srd.Item.vQ4DNfpktmaqdgdM",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.soulWarden.featCount",
+            "predicate": ["feat:soul-warden-dedication"],
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:expert-rivethun-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Px476getOIltCeg7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:eyes-of-god",
+      "foundry": "Compendium.pf2e.feats-srd.Item.EfIh3sGokwzAwYpQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:fear-of-god",
+      "foundry": "Compendium.pf2e.feats-srd.Item.9OVRsU45zCOvRQ9q",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:following-smite",
+      "foundry": "Compendium.pf2e.feats-srd.Item.uyZ3gY7gtKCLiywR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:free-from-bonds",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YIzADuxb5AV1kUvK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:glory-on-high",
+      "foundry": "Compendium.pf2e.feats-srd.Item.mgbCNt7MgEVbMlJ7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:greater-armament",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Z91dIlVcJXoicbHj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:harbingers-armament",
+      "foundry": "Compendium.pf2e.feats-srd.Item.KuLH3nG3chToIffB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:harbingers-protection",
+      "foundry": "Compendium.pf2e.feats-srd.Item.vIoZmlIzO7gkKEWY",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.proficiencies.defenses.heavy.rank",
+            "value": "max(@actor.system.proficiencies.defenses.unarmored.rank,@actor.system.proficiencies.defenses.light.rank,@actor.system.proficiencies.defenses.medium.rank)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:heraldic-proclamation",
+      "foundry": "Compendium.pf2e.feats-srd.Item.5uzu5u5UFSfRRBSs",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              {
+                "not": "item:trait:cantrip"
+              },
+              "spellshape:heraldic-proclamation"
+            ],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Spellshape.HeraldicProclamation"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:heralds-strike",
+      "foundry": "Compendium.pf2e.feats-srd.Item.P07YFQCp3hT3OgJE",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:invisible-hand",
+      "foundry": "Compendium.pf2e.feats-srd.Item.BxMMITENS6tncpCk",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:kaleidoscopic-entreaty",
+      "foundry": "Compendium.pf2e.feats-srd.Item.3zcjIjJ7ujldN3zr",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "placement": "spellcasting",
+            "predicate": ["spellshape:kaleidoscopic-entreaty", "item:slug:entreat-spirit"],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Spellshape.KaleidoscopicEntreaty.Description"
+              },
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Spellshape.KaleidoscopicEntreaty.CriticalSuccess",
+                "title": "PF2E.Check.Result.Degree.Check.criticalSuccess"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshape.KaleidoscopicEntreaty.Success",
+                "title": "PF2E.Check.Result.Degree.Check.success"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshape.KaleidoscopicEntreaty.Failure",
+                "title": "PF2E.Check.Result.Degree.Check.failure"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshape.KaleidoscopicEntreaty.CriticalFailure",
+                "title": "PF2E.Check.Result.Degree.Check.criticalFailure"
+              }
+            ]
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:living-god",
+      "foundry": "Compendium.pf2e.feats-srd.Item.1eXHDDOLZATKpWjL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:marked-for-rebuke",
+      "foundry": "Compendium.pf2e.feats-srd.Item.k8c0E7YyeIQJjRzB",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["damaging-effect", "spellshape:marked-for-rebuke"],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "{item|description}"
+              },
+              {
+                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Marked for Rebuke]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:mask-of-the-12th-step",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ADoFKzCh5z4dXg3f",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:mask-of-the-15th-step",
+      "foundry": "Compendium.pf2e.feats-srd.Item.JIjoGVnieAhE3a5f",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:master-rivethun-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.WqAgDITfHmh1uGSm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:moment-of-apotheosis",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Ju03TtaUBaaJ0Yq7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:mortal-herald-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.XmvIQ4iJ2euOgLYb",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "filter": ["item:category:deity"],
+              "itemType": "deity"
+            },
+            "flag": "deity",
+            "key": "ChoiceSet",
+            "predicate": [
+              {
+                "not": "deity"
+              }
+            ],
+            "prompt": "PF2E.SpecificRule.Prompt.Deity"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "allowDuplicate": false,
+            "key": "GrantItem",
+            "predicate": [
+              {
+                "not": "deity"
+              }
+            ],
+            "uuid": "{item|flags.system.rulesSelections.deity}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.TraitHoly",
+                "predicate": [
+                  {
+                    "or": ["deity:primary:sanctification:can:holy", "deity:primary:sanctification:must:holy"]
+                  }
+                ],
+                "value": "holy"
+              },
+              {
+                "label": "PF2E.TraitUnholy",
+                "predicate": [
+                  {
+                    "or": ["deity:primary:sanctification:can:unholy", "deity:primary:sanctification:must:unholy"]
+                  }
+                ],
+                "value": "unholy"
+              }
+            ],
+            "key": "ChoiceSet",
+            "predicate": [
+              {
+                "nor": ["deity:primary:sanctification:none", "sanctification:holy", "sanctification:unholy"]
+              }
+            ],
+            "prompt": "PF2E.SpecificRule.Prompt.Sanctification",
+            "rollOption": "sanctification",
+            "slug": "sanctification"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:oath-of-the-avenger",
+      "foundry": "Compendium.pf2e.feats-srd.Item.483yvMrNZFV3fiSo",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:oath-of-the-defender",
+      "foundry": "Compendium.pf2e.feats-srd.Item.imBsp1Tg7KMut4Lf",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.oathOfTheDefender",
+            "phase": "beforeDerived",
+            "priority": 51,
+            "value": "{item|flags.system.rulesSelections.oathOfTheDefender}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "includesSelf": false,
+                "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Oath of the Defender"
+              }
+            ],
+            "key": "Aura",
+            "predicate": [
+              "champions-aura",
+              {
+                "not": "self:condition:unconscious"
+              }
+            ],
+            "radius": "@actor.flags.system.champion.aura"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:oath-of-the-slayer",
+      "foundry": "Compendium.pf2e.feats-srd.Item.vUBMjoOiZiMzdc18",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "spirit",
+            "key": "FlatModifier",
+            "predicate": [
+              "target:trait:{item|flags.system.rulesSelections.oathOfTheSlayer}",
+              {
+                "or": [
+                  "action:strike",
+                  {
+                    "and": ["item:type:spell", "item:trait:champion", "item:trait:focus"]
+                  }
+                ]
+              }
+            ],
+            "selector": ["strike-damage", "spell-damage"],
+            "slug": "oath-of-the-slayer",
+            "value": "ternary(gte(@actor.level,14),3,ternary(gte(@actor.level,7),2,1))"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:one-with-the-spirits",
+      "foundry": "Compendium.pf2e.feats-srd.Item.OxdlGZ1rndxalf6X",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:open-the-blazing-eye",
+      "foundry": "Compendium.pf2e.feats-srd.Item.lFc7HTNUCUemzSiV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:palatine-detective-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.LlTIbv1py77nACkI",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "location",
+          "raw": "class-2"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:palatine-enchantment",
+      "foundry": "Compendium.pf2e.feats-srd.Item.UVgRZf3zHV8aXa5L",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["palatine-enchantment"],
+            "property": "property-runes",
+            "value": "{item|flags.system.rulesSelections.palatineEnchantment}"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:palatine-strike",
+      "foundry": "Compendium.pf2e.feats-srd.Item.OfKfYPrlxo8jdqmp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[classfeatures]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:pale-horse",
+      "foundry": "Compendium.pf2e.feats-srd.Item.qPlv8HwtoO2fAjkj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:perfect-truths",
+      "foundry": "Compendium.pf2e.feats-srd.Item.8oyO7lQ1KvNMEYSR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:razmiran-priest-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.uyWVFB0mHDhajYeT",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:rivethun-adept",
+      "foundry": "Compendium.pf2e.feats-srd.Item.PVx3D9ndoytRAPca",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:rivethun-devotion",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ESSdufyTeO6h4H5W",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:rivethun-emissary-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.H8w717IWBRyg8ugO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:rivethun-invoker-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.U3W2T3kOWPdMt3Rv",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:rivethun-involutionist-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.uiX2xS6vTBRBjxdA",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:spark-of-immortality",
+      "foundry": "Compendium.pf2e.feats-srd.Item.R4GhrpXtcRIo6Cxx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "feat:text-decoder",
+      "foundry": "Compendium.pf2e.feats-srd.Item.CR23F2O59fc70RXM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:arms-of-nature",
+      "foundry": "Compendium.pf2e.spells-srd.Item.aHu20NHj7YIqxr80",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 wooden object or plant of at least 4 Bulk"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:ash-form",
+      "foundry": "Compendium.pf2e.spells-srd.Item.2B0C22OuX9YrIJ5y",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:befuddle",
+      "foundry": "Compendium.pf2e.spells-srd.Item.pBevG6bSQOiyflev",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:bottle-the-storm",
+      "foundry": "Compendium.pf2e.spells-srd.Item.VUwpDY4Z91s9QCg0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spell-effects] Pathfinder Lost Omens Gods & Magic"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:chastising-retort",
+      "foundry": "Compendium.pf2e.spells-srd.Item.JkyUu62rLxcNT4K9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:cup-of-dust",
+      "foundry": "Compendium.pf2e.spells-srd.Item.10siFBMF4pIDhVmf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:draconic-barrage",
+      "foundry": "Compendium.pf2e.spells-srd.Item.S6Kkk15MWGqzC00a",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "damage.0.type",
+          "raw": "untyped"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:dust-storm",
+      "foundry": "Compendium.pf2e.spells-srd.Item.K1wmI4qPmRhFczmy",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:eject-soul",
+      "foundry": "Compendium.pf2e.spells-srd.Item.rVhHaWqUsVUO4GuY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 living creature that has a soul"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:entreat-the-many",
+      "foundry": "Compendium.pf2e.spells-srd.Item.Vg4K3dTDswNQf4Bx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:expeditious-excavation",
+      "foundry": "Compendium.pf2e.spells-srd.Item.aXoh6OQAL57lgh0a",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:fear-the-sun",
+      "foundry": "Compendium.pf2e.spells-srd.Item.vctIUOOgSmxAF0KG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[bestiary-ability-glossary-srd]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:fearful-feast",
+      "foundry": "Compendium.pf2e.spells-srd.Item.0qA4MfMkFklOz2Lk",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:feast-of-ashes",
+      "foundry": "Compendium.pf2e.spells-srd.Item.siU9xRlqWXeKT0mH",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:foul-miasma",
+      "foundry": "Compendium.pf2e.spells-srd.Item.6nTBr5XNuKOuPM5m",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature affected by a disease"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:glamorize",
+      "foundry": "Compendium.pf2e.spells-srd.Item.UK349cSOljQVYpcu",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:guided-introspection",
+      "foundry": "Compendium.pf2e.spells-srd.Item.R569jdqpNry8m0TJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:lament",
+      "foundry": "Compendium.pf2e.spells-srd.Item.T90ij2uu6ZaBaSXV",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "30-foot cone"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:liberating-command",
+      "foundry": "Compendium.pf2e.spells-srd.Item.0Dcd4iEXqCrkm4Jn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:message-rune",
+      "foundry": "Compendium.pf2e.spells-srd.Item.Z7N5IxJCwrAdIgSg",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 flat unattended surface or non-magical object of light Bulk"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:moonburst",
+      "foundry": "Compendium.pf2e.spells-srd.Item.Shiuhdb2nO6Qgk3k",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:moonlight-ray",
+      "foundry": "Compendium.pf2e.spells-srd.Item.mtlyAyf30JnIvxVn",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "spirit",
+            "diceNumber": "(@spell.level*2)-1",
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": ["target:trait:unholy"],
+            "selector": "{item|id}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:object-memory",
+      "foundry": "Compendium.pf2e.spells-srd.Item.RztmhJrLLQWoGVdB",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 weapon or tool"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:parch",
+      "foundry": "Compendium.pf2e.spells-srd.Item.7CUgqHunmHfW2lC5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:penumbral-disguise",
+      "foundry": "Compendium.pf2e.spells-srd.Item.QZ7OHptO1xnwaruq",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:practice-makes-perfect",
+      "foundry": "Compendium.pf2e.spells-srd.Item.HOj2YsTpkoMpYJH9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spell-effects] Pathfinder #148: Fires of the Haunted City"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:radiant-field",
+      "foundry": "Compendium.pf2e.spells-srd.Item.v3vFzGazNSFEDdRB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[bestiary-ability-glossary-srd]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:redact",
+      "foundry": "Compendium.pf2e.spells-srd.Item.ifXNOhtmU4fKL68v",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "unattended written materials of up to 1 Bulk or less"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:repel-metal",
+      "foundry": "Compendium.pf2e.spells-srd.Item.pZBovpzdBNLQQQmE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "the creature targeted by the triggering Strike"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:roar-of-the-dragon",
+      "foundry": "Compendium.pf2e.spells-srd.Item.FSu6ZKxr3xdS75wq",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:serrate",
+      "foundry": "Compendium.pf2e.spells-srd.Item.YKexU7BkwNq4ESCc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 metal weapon"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:share-vision",
+      "foundry": "Compendium.pf2e.spells-srd.Item.TRlI5zAbNW2hDiH9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:shifting-sand",
+      "foundry": "Compendium.pf2e.spells-srd.Item.HcIAQZjNXHemoXSU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:shockwave",
+      "foundry": "Compendium.pf2e.spells-srd.Item.dgCH2E0gMLMUgyFl",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:slough-skin",
+      "foundry": "Compendium.pf2e.spells-srd.Item.X3dYByf3YmkcdwG0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:spirit-object",
+      "foundry": "Compendium.pf2e.spells-srd.Item.yp4w9SG4RuqRM8KD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays",
+          "raw": {
+            "NpIVrCHatLgsVZoR": {
+              "name": "Spirit Object (Piercing)",
+              "overlayType": "override",
+              "sort": 2,
+              "system": {
+                "damage": {
+                  "t4PnP1mLQnxt0Vu0": {
+                    "applyMod": false,
+                    "category": null,
+                    "formula": "2d4",
+                    "kinds": ["damage"],
+                    "materials": [],
+                    "type": "piercing"
+                  }
+                },
+                "defense": {
+                  "save": null
+                },
+                "heightening": {
+                  "damage": {
+                    "t4PnP1mLQnxt0Vu0": "2d4"
+                  },
+                  "interval": 1,
+                  "type": "interval"
+                }
+              }
+            },
+            "Q9TwuY4EmdxnJF1I": {
+              "name": "Spirit Object (Slashing)",
+              "overlayType": "override",
+              "sort": 3,
+              "system": {
+                "damage": {
+                  "8dOIX3NNAKkHeHVH": {
+                    "applyMod": false,
+                    "category": null,
+                    "formula": "2d4",
+                    "kinds": ["damage"],
+                    "materials": [],
+                    "type": "slashing"
+                  }
+                },
+                "defense": {
+                  "save": null
+                },
+                "heightening": {
+                  "damage": {
+                    "8dOIX3NNAKkHeHVH": "2d4"
+                  },
+                  "interval": 1,
+                  "type": "interval"
+                }
+              }
+            },
+            "WkWzYf33w2Z6JuF5": {
+              "name": "Spirit Object (Bludgeoning)",
+              "overlayType": "override",
+              "sort": 1,
+              "system": {
+                "damage": {
+                  "nMMXarqRmT50OrII": {
+                    "applyMod": false,
+                    "category": null,
+                    "formula": "2d4",
+                    "kinds": ["damage"],
+                    "materials": [],
+                    "type": "bludgeoning"
+                  }
+                },
+                "defense": {
+                  "save": null
+                },
+                "heightening": {
+                  "damage": {
+                    "nMMXarqRmT50OrII": "2d4"
+                  },
+                  "interval": 1,
+                  "type": "interval"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 unattended object up to 1 bulk"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:stasis",
+      "foundry": "Compendium.pf2e.spells-srd.Item.cOwSsSXRsBaXUvlr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature or up to 1 Bulk of objects"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:swarm-form",
+      "foundry": "Compendium.pf2e.spells-srd.Item.Pd2M1XY8EXrSfWgJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spell-effects] Pathfinder Lost Omens Gods & Magic"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:tether",
+      "foundry": "Compendium.pf2e.spells-srd.Item.MVrxZarUTnJxAUN8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:tireless-worker",
+      "foundry": "Compendium.pf2e.spells-srd.Item.gzvRDpM6EvcfYHeu",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:wall-of-shadow",
+      "foundry": "Compendium.pf2e.spells-srd.Item.DeF63UTmr7rchF60",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:whirling-scarves",
+      "foundry": "Compendium.pf2e.spells-srd.Item.k9x6bXXpIgAXMDsx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "divine-mysteries",
+      "slug": "spell:zenith-star",
+      "foundry": "Compendium.pf2e.spells-srd.Item.Yrek2Yd4k3DPC2zV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[conditionitems]"
+        }
+      ]
+    }
+  ]
+}

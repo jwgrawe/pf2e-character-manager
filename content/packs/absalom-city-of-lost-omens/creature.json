@@ -1,0 +1,285 @@
+[
+  {
+    "id": "ac26f3e6-7dad-5f0c-b5e9-0325b1549c38",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "creature",
+    "slug": "creature:azarketi-sailor",
+    "name": "Azarketi Sailor",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["amphibious", "azarketi", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Azarketis, also known as Low Azlanti or gillmen, can be found all over Golarion, with a particularly high concentration around Absalom and the Inner Sea. Descendants of the ancient Azlanti, the azarketis survived the cataclysm of Earthfall by fleeing into the sea, where they were warped into amphibious forms by the alghollthu, the alien architects of Absalom's terrible demise. Generally found on the coast, azarketis favor life near a major body of water, as keeping their skin hydrated is a biological requirement. Though most azarketis live relatively peaceful lives of fishing or farming, they sometimes need to defend their homes against hostile forces, and some leave their communities to become adventurers. The following statistics may be used to represent commonly encountered azarketis."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Azarketis with more adventurous spirits often learn the art of sailing and join the crew of a ship. Such sailors get to enjoy their time above deck while also having near-constant access to large bodies of water. Ship captains also appreciate having azarketis on board, as they're able to easily scrape barnacles off the hull, check the rudder, and help patch any leaks. Though they have a talent for swimming more than sailing, they've earned a reputation as lucky to have on board."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.5Rqh2dBxGU8Jwf56"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 8,
+      "attributes": {
+        "str": 3,
+        "dex": 4,
+        "con": 2,
+        "int": 0,
+        "wis": 1,
+        "cha": 1
+      },
+      "armorClass": 18,
+      "saves": {
+        "fortitude": 8,
+        "reflex": 11,
+        "will": 5
+      },
+      "hitPoints": 30,
+      "immunities": [],
+      "weaknesses": [],
+      "resistances": [],
+      "speed": 25,
+      "skills": [
+        {
+          "skill": "acrobatics",
+          "modifier": 8
+        },
+        {
+          "skill": "athletics",
+          "modifier": 7
+        },
+        {
+          "skill": "nature",
+          "modifier": 5
+        },
+        {
+          "skill": "stealth",
+          "modifier": 8
+        },
+        {
+          "skill": "survival",
+          "modifier": 7
+        },
+        {
+          "skill": "sailing-lore",
+          "modifier": 6
+        }
+      ],
+      "languages": ["common"],
+      "speeds": [
+        {
+          "movement": "swim",
+          "speed": 25
+        }
+      ],
+      "strikes": [
+        {
+          "name": "Scimitar",
+          "range": "melee",
+          "bonus": 9,
+          "damage": [
+            {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "slashing",
+              "bonus": 5
+            }
+          ],
+          "traits": ["forceful", "sweep"]
+        },
+        {
+          "name": "Composite Longbow",
+          "range": "melee",
+          "bonus": 10,
+          "damage": [
+            {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing",
+              "bonus": 1
+            }
+          ],
+          "traits": ["deadly-d10", "volley-30"]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Hydration",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Azarketi must regularly submerge themselves in water to rehydrate their water-acclimated skin. After the first 24 hours outside of water, they gain a -1 status penalty to Fortitude saves as their skin cracks and their gills become painful. After 48 hours, they struggle to breathe air and begin to suffocate until returned to water."
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "key": "FlatModifier",
+              "selectors": ["save:fortitude"],
+              "type": "status",
+              "value": -1,
+              "predicate": {
+                "nodes": ["option:day-out-of-water"],
+                "roots": [0]
+              }
+            },
+            {
+              "key": "RollOption",
+              "option": "option:day-out-of-water",
+              "toggleable": true,
+              "display": {
+                "label": "Spent 24 Hours Out of the Water"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sea Legs",
+          "traits": ["fortune"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "An azarketi sailor gains a +1 circumstance bonus to Acrobatics checks to Balance and can roll twice and take the better result on checks to Balance while aboard a ship."
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "key": "FlatModifier",
+              "selectors": ["skill:acrobatics"],
+              "type": "circumstance",
+              "value": 1,
+              "predicate": {
+                "nodes": ["action:balance"],
+                "roots": [0]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submerged Stealth",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "While submerged in water, an azarketi sailor gains a +2 circumstance bonus on their Stealth check, indicated above."
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "key": "FlatModifier",
+              "selectors": ["skill:stealth"],
+              "type": "circumstance",
+              "value": 2,
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Swinging Strike",
+          "cost": "two",
+          "requirements": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The azarketi sailor is hanging from a rope or vine"
+                }
+              ]
+            }
+          ],
+          "traits": ["move"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Requirements",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The azarketi sailor is hanging from a rope or vine"
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The azarketi sailor swings a distance equal to up to twice their Speed, moving in a straight line, and makes a single Strike at any point during the movement."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "items": [
+        {
+          "item": "000dfd64-0938-5f24-9b14-181a40f509d7"
+        },
+        {
+          "item": "faeabdec-b29b-5a8b-93cf-5c4ad3164340"
+        },
+        {
+          "item": "9c0cddad-828e-5f8c-8723-92893a6086b6"
+        },
+        {
+          "item": "a281f8a7-40ba-5555-9267-ec1d8b012961",
+          "quantity": 20
+        }
+      ]
+    }
+  }
+]

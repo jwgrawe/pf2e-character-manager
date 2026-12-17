@@ -1,0 +1,200 @@
+[
+  {
+    "id": "6f7d88c4-634a-5086-ba0e-c00fc75b736c",
+    "pack": "core-rulebook",
+    "kind": "ancestry-feature",
+    "slug": "ancestry-feature:clan-dagger",
+    "name": "Clan Dagger",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["dwarf"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=13"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You get one "
+          },
+          {
+            "type": "ref",
+            "id": "a303cd49-4675-5408-920e-00889455fb25",
+            "label": "clan dagger"
+          },
+          {
+            "type": "text",
+            "text": " of your clan for free, as it was given to you at birth. Selling this dagger is a terrible taboo and earns you the disdain of other dwarves."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.Eyuqu6eIaoGCjnMv"
+    },
+    "data": {}
+  },
+  {
+    "id": "293605be-ace3-5649-8997-7084a48aa9b7",
+    "pack": "core-rulebook",
+    "kind": "ancestry-feature",
+    "slug": "ancestry-feature:darkvision",
+    "name": "Darkvision",
+    "level": 0,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=60"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can see in darkness and dim light just as well as you can see in bright light, though your vision in darkness is in black and white."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.HHVQDp61ehcpdiU8"
+    },
+    "data": {}
+  },
+  {
+    "id": "11fae428-d21b-5a86-a179-97ca543df8dd",
+    "pack": "core-rulebook",
+    "kind": "ancestry-feature",
+    "slug": "ancestry-feature:keen-eyes",
+    "name": "Keen Eyes",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["halfling"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your eyes are sharp, allowing you to make out small details about concealed or even invisible creatures that others might miss. You gain a +2 circumstance bonus when using the "
+          },
+          {
+            "type": "ref",
+            "id": "d51ff12e-69d6-59b3-bed4-848d4ba1f140"
+          },
+          {
+            "type": "text",
+            "text": " action to find "
+          },
+          {
+            "type": "ref",
+            "id": "661234d9-5af3-5d42-8d85-34c082ee4a14"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "1aefc7ed-7227-50f5-9412-ff8a7d4e0375"
+          },
+          {
+            "type": "text",
+            "text": " creatures within 30 feet of you. When you target an opponent that is "
+          },
+          {
+            "type": "ref",
+            "id": "894b8479-5ffe-522d-8014-7bf8c90bc0e7"
+          },
+          {
+            "type": "text",
+            "text": " from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": {
+          "nodes": [
+            "action:seek",
+            "target:within-30-feet",
+            "target:hidden",
+            "target:undetected",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.y1EmCv2cEb5hXBwx"
+    },
+    "data": {}
+  },
+  {
+    "id": "d142ed07-b766-5708-b916-535a7227f684",
+    "pack": "core-rulebook",
+    "kind": "ancestry-feature",
+    "slug": "ancestry-feature:low-light-vision",
+    "name": "Low-Light Vision",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["elf", "gnome", "half-elf", "half-orc", "leshy", "shoony"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "core-rulebook"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A creature with low-light vision can see in dim light as though it were bright light, so it ignores the "
+          },
+          {
+            "type": "ref",
+            "id": "894b8479-5ffe-522d-8014-7bf8c90bc0e7"
+          },
+          {
+            "type": "text",
+            "text": " condition due to dim light."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.DRtaqOHXTRtGRIUT"
+    },
+    "data": {}
+  }
+]

@@ -16,6 +16,8 @@ A free, offline desktop app for building and managing **Pathfinder Second Editio
 ## Planned stack
 
 - TypeScript throughout: a pure rules engine, a content pipeline and a React UI.
+- Rules engine and content pipeline forked from [Pioneer](https://github.com/DavidDudson/pioneer) (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Bun workspaces. `bun install --ignore-scripts`, then `bun run check`.
 - [Tauri 2](https://v2.tauri.app/) desktop shell. Windows is the primary target, with macOS and Linux supported where it is cheap to do so.
 - Official content converted from the open data of the [Foundry VTT pf2e system](https://github.com/foundryvtt/pf2e).
 

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "4341967e-601a-5bd0-b842-298f783e9370",
+    "pack": "troubles-in-grayce",
+    "kind": "effect",
+    "slug": "effect:effect-gluttons-feast-aezar",
+    "name": "Effect: Glutton's Feast (Aezar)",
+    "level": 5,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "troubles-in-grayce"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain temporary Hit Points."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "@item.value"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.LWFDNwi3iJuf476A"
+    },
+    "data": {
+      "category": "other",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      },
+      "badge": {
+        "type": "formula",
+        "formula": "(@flag.gluttonsFeast)d6"
+      }
+    }
+  },
+  {
+    "id": "bf410f84-a08a-5c9e-a4ef-15490c9ddf6c",
+    "pack": "troubles-in-grayce",
+    "kind": "effect",
+    "slug": "effect:effect-phantom-hands",
+    "name": "Effect: Phantom Hands",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "troubles-in-grayce"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a –2 status penalty to your initiative"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-phantom-hands",
+        "choices": [
+          {
+            "value": "critical-failure",
+            "label": "Critical Failure"
+          },
+          {
+            "value": "failure",
+            "label": "Failure"
+          },
+          {
+            "value": "success",
+            "label": "Success"
+          }
+        ],
+        "prompt": "Select the degree of success.",
+        "rollOption": "phantom-hands"
+      },
+      {
+        "key": "GrantItem",
+        "item": "64278392-4910-5a32-b819-56f6e54952dd",
+        "predicate": {
+          "nodes": [
+            "phantom-hands:critical-failure",
+            "phantom-hands:failure",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      },
+      {
+        "key": "RollTwice",
+        "selectors": ["skill-check", "unarmed-attack-roll"],
+        "keep": "lower",
+        "predicate": {
+          "nodes": ["phantom-hands:critical-failure", "action:escape"],
+          "roots": [0, 1]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.aBtlxHM9ChGywyrH"
+    },
+    "data": {
+      "category": "other",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  }
+]

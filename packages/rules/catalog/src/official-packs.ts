@@ -1,0 +1,148 @@
+import type { ContentPackLoader, PackContentsLoader } from '@pioneer/rules/rule-elements';
+
+import { checkedLoader, packLoader } from './checked-loader';
+import { coreRulesLoader } from './core-rules-loader';
+import { evergreenPack } from './homebrew-packs';
+import {
+  darkArchiveRemasteredPack,
+  divineMysteriesPack,
+  gmCorePack,
+  howlOfTheWildPack,
+  monsterCore2Pack,
+  monsterCorePack,
+  mwangiExpansePack,
+  npcCorePack,
+  playerCore2Pack,
+  playerCorePack,
+  rageOfElementsPack,
+  secretsOfMagicPack,
+  tianXiaCharacterGuidePack,
+  treasureVaultPack,
+  warOfImmortalsPack,
+} from './json-packs';
+import {
+  clawsOfTheTyrantPack,
+  clockworkMysteryPack,
+  curtainCallPack,
+  foolishHousekeepingPack,
+  preyForDeathPack,
+  shadesOfBloodPack,
+  sporeWarPack,
+  theDeadGodsHandPack,
+  tianXiaWorldGuidePack,
+  triumphOfTheTuskPack,
+  wardensOfWildwoodPack,
+} from './more-orc-packs';
+import {
+  absalomCityOfLostOmensPack,
+  advancedPlayersGuidePack,
+  ancestryGuidePack,
+  bestiary1Pack,
+  bestiary2Pack,
+  bestiary3Pack,
+  bookOfTheDeadPack,
+  characterGuidePack,
+  coreRulebookPack,
+  darkArchivePack,
+  gamemasteryGuidePack,
+  impossibleLandsPack,
+  knightsOfLastwallPack,
+  theGrandBazaarPack,
+  theShowMustGoOnPack,
+} from './ogl-packs';
+import {
+  bastionOfBlasphemiesPack,
+  battlecryPack,
+  chelaxInfernalInheritancePack,
+  draconicCodexPack,
+  gatewalkersPack,
+  gunsAndGearsPack,
+  hellbreakersPack,
+  hellfireDispatchesPack,
+  hellsDestinyPack,
+  highSeasPack,
+  impossibleMagicPack,
+  mythSpeakersPack,
+  revengeOfTheRunelordsPack,
+  rivalAcademiesPack,
+  seasonOfGhostsPack,
+  secretsOfTheUnlitStarPack,
+  shiningKingdomsPack,
+  troublesInGraycePack,
+} from './orc-packs';
+
+export { checkedLoader } from './checked-loader';
+
+/**
+ * Every official pack's files under `content/packs` (ADR-0003), as lazy loaders. The content seed upserts them into
+ * Postgres; a new pack is one directory there plus one line here.
+ */
+export const officialPacks: ReadonlyArray<PackContentsLoader> = [
+  coreRulesLoader,
+  checkedLoader('player-core', playerCorePack),
+  checkedLoader('player-core-2', playerCore2Pack),
+  checkedLoader('monster-core', monsterCorePack),
+  checkedLoader('monster-core-2', monsterCore2Pack),
+  checkedLoader('npc-core', npcCorePack),
+  checkedLoader('divine-mysteries', divineMysteriesPack),
+  checkedLoader('treasure-vault', treasureVaultPack),
+  checkedLoader('howl-of-the-wild', howlOfTheWildPack),
+  checkedLoader('war-of-immortals', warOfImmortalsPack),
+  checkedLoader('mwangi-expanse', mwangiExpansePack),
+  checkedLoader('secrets-of-magic', secretsOfMagicPack),
+  checkedLoader('rage-of-elements', rageOfElementsPack),
+  checkedLoader('impossible-lands', impossibleLandsPack),
+  checkedLoader('ancestry-guide', ancestryGuidePack),
+  checkedLoader('character-guide', characterGuidePack),
+  checkedLoader('core-rulebook', coreRulebookPack),
+  checkedLoader('advanced-players-guide', advancedPlayersGuidePack),
+  checkedLoader('book-of-the-dead', bookOfTheDeadPack),
+  checkedLoader('knights-of-lastwall', knightsOfLastwallPack),
+  checkedLoader('absalom-city-of-lost-omens', absalomCityOfLostOmensPack),
+  checkedLoader('the-grand-bazaar', theGrandBazaarPack),
+  checkedLoader('gamemastery-guide', gamemasteryGuidePack),
+  checkedLoader('dark-archive', darkArchivePack),
+  checkedLoader('bestiary-1', bestiary1Pack),
+  checkedLoader('bestiary-2', bestiary2Pack),
+  checkedLoader('bestiary-3', bestiary3Pack),
+  checkedLoader('the-show-must-go-on', theShowMustGoOnPack),
+  checkedLoader('dark-archive-remastered', darkArchiveRemasteredPack),
+  checkedLoader('tian-xia-character-guide', tianXiaCharacterGuidePack),
+  checkedLoader('impossible-magic', impossibleMagicPack),
+  checkedLoader('guns-and-gears', gunsAndGearsPack),
+  checkedLoader('battlecry', battlecryPack),
+  checkedLoader('cheliax-infernal-inheritance', chelaxInfernalInheritancePack),
+  checkedLoader('rival-academies', rivalAcademiesPack),
+  checkedLoader('shining-kingdoms', shiningKingdomsPack),
+  checkedLoader('draconic-codex', draconicCodexPack),
+  checkedLoader('hellfire-dispatches', hellfireDispatchesPack),
+  checkedLoader('high-seas', highSeasPack),
+  checkedLoader('season-of-ghosts', seasonOfGhostsPack),
+  checkedLoader('hellbreakers', hellbreakersPack),
+  checkedLoader('gatewalkers', gatewalkersPack),
+  checkedLoader('myth-speakers', mythSpeakersPack),
+  checkedLoader('revenge-of-the-runelords', revengeOfTheRunelordsPack),
+  checkedLoader('secrets-of-the-unlit-star', secretsOfTheUnlitStarPack),
+  checkedLoader('troubles-in-grayce', troublesInGraycePack),
+  checkedLoader('hells-destiny', hellsDestinyPack),
+  checkedLoader('bastion-of-blasphemies', bastionOfBlasphemiesPack),
+  checkedLoader('the-dead-gods-hand', theDeadGodsHandPack),
+  checkedLoader('wardens-of-wildwood', wardensOfWildwoodPack),
+  checkedLoader('curtain-call', curtainCallPack),
+  checkedLoader('triumph-of-the-tusk', triumphOfTheTuskPack),
+  checkedLoader('spore-war', sporeWarPack),
+  checkedLoader('shades-of-blood', shadesOfBloodPack),
+  checkedLoader('prey-for-death', preyForDeathPack),
+  checkedLoader('claws-of-the-tyrant', clawsOfTheTyrantPack),
+  checkedLoader('clockwork-mystery', clockworkMysteryPack),
+  checkedLoader('tian-xia-world-guide', tianXiaWorldGuidePack),
+  checkedLoader('foolish-housekeeping', foolishHousekeepingPack),
+  checkedLoader('gm-core', gmCorePack),
+  checkedLoader('evergreen', evergreenPack),
+];
+
+/**
+ * Every installable content pack, as lazy loaders over the official packs' JSON. Packs are only fetched (browser) or
+ * read (server) when `ContentRegistry.load` is called.
+ */
+export const contentCatalog: ReadonlyArray<ContentPackLoader> = officialPacks.map((loader) => packLoader(loader));

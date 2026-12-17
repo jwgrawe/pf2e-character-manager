@@ -1,0 +1,1885 @@
+[
+  {
+    "id": "e6d808d9-95b9-5477-8322-791194226314",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:dwarf",
+    "name": "Dwarf",
+    "rarity": "common",
+    "traits": ["dwarf", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=59"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dwarves have a well-earned reputation as a stoic and stern people, ensconced within citadels and cities carved from solid rock. While some see them as dour and humorless crafters of stone and metal, dwarves and those who have spent time among them understand their unbridled zeal for their work, caring far more about quality than quantity. To a stranger, they can seem untrusting and clannish, but to their friends and family, they are warm and caring, their halls filled with the sounds of laughter and hammers hitting anvils.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Dwarf feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Dwarf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Dwarf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Dwarf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Dwarf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.BYj5ZvlXZdpaEgA6"
+    },
+    "data": {
+      "hitPoints": 10,
+      "size": "medium",
+      "speed": 20,
+      "boosts": [["con"], ["wis"], ["str", "dex", "con", "int", "wis", "cha"]],
+      "flaws": ["cha"],
+      "languages": ["444a2133-3e11-55b6-b57a-1f11ebe8e12b", "c49a86a0-8e49-56c1-86f9-eaa50a3297e3"],
+      "additionalLanguages": {
+        "count": 0,
+        "options": [
+          "d2200e11-b3e5-5878-be67-4f4492c1f76d",
+          "cc56a173-7e20-50ca-b027-1a5aca98fe4b",
+          "315eced7-9fa5-595b-bdab-002877559cff",
+          "4d4fb5fa-160d-553f-b657-24105dc56050",
+          "ff9d8655-df77-52bc-852f-ee4669509e08",
+          "da0478dc-3e4f-5abb-9b5f-79be74bf143e"
+        ]
+      },
+      "vision": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+      "reach": 5
+    },
+    "supersedes": ["8a19f450-39c9-5194-9aa8-0576908e53df"]
+  },
+  {
+    "id": "85929532-15d1-52c2-8500-d3b27f174266",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:elf",
+    "name": "Elf",
+    "rarity": "common",
+    "traits": ["elf", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=60"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "As an ancient people, elves have seen great change and have the perspective that can come only from watching the arc of history. After leaving the world in ancient times, they returned to a changed land, and they still struggle to reclaim their ancestral homes, most notably from terrible demons that have invaded parts of their lands. To some, the elves are objects of awe—graceful and beautiful, with immense talent and knowledge. Among themselves, however, the elves place far more importance on personal freedom than on living up to these ideals.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Elf feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Elf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Elf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Elf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Elf feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.PgKmsA2aKdbLU6O0"
+    },
+    "data": {
+      "hitPoints": 6,
+      "size": "medium",
+      "speed": 30,
+      "boosts": [["dex"], ["int"], ["str", "dex", "con", "int", "wis", "cha"]],
+      "flaws": ["con"],
+      "languages": ["444a2133-3e11-55b6-b57a-1f11ebe8e12b", "3128d8af-f464-563e-ac8d-ac86a7e9408b"],
+      "additionalLanguages": {
+        "count": 0,
+        "options": [
+          "17635451-e596-5045-8af5-47f581cd1a40",
+          "c60a69f8-1fae-5452-9c94-4cf2bd4662b1",
+          "30b3a33b-b3f0-5ba1-9e46-aed5301bb2ce",
+          "d2200e11-b3e5-5878-be67-4f4492c1f76d",
+          "cc56a173-7e20-50ca-b027-1a5aca98fe4b",
+          "1fb509e8-a33a-5a44-85ab-733764797c61",
+          "4d4fb5fa-160d-553f-b657-24105dc56050"
+        ]
+      },
+      "vision": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
+      "reach": 5
+    },
+    "supersedes": ["7512c9e2-c3e8-59a8-baa6-9d575e1b25fc"]
+  },
+  {
+    "id": "be1b027a-40cb-5267-ac66-7cdc1c0d7813",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:gnome",
+    "name": "Gnome",
+    "rarity": "common",
+    "traits": ["gnome", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=61"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Long ago, early gnome ancestors emigrated from the First World, realm of the fey. While it's unclear why the first gnomes wandered to Golarion, this lineage manifests in modern gnomes as bizarre reasoning, eccentricity, obsessive tendencies, and what some see as naivete. These qualities are further reflected in their physical characteristics, such as spindly limbs, brightly colored hair, and childlike and extremely expressive facial features that further reflect their otherworldly origins.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Gnome feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Gnome feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Gnome feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Gnome feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Gnome feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.CYlfsYLJcBOgqKtD"
+    },
+    "data": {
+      "hitPoints": 8,
+      "size": "small",
+      "speed": 25,
+      "boosts": [["cha"], ["con"], ["str", "dex", "con", "int", "wis", "cha"]],
+      "flaws": ["str"],
+      "languages": [
+        "444a2133-3e11-55b6-b57a-1f11ebe8e12b",
+        "30b3a33b-b3f0-5ba1-9e46-aed5301bb2ce",
+        "d2200e11-b3e5-5878-be67-4f4492c1f76d"
+      ],
+      "additionalLanguages": {
+        "count": 0,
+        "options": [
+          "17635451-e596-5045-8af5-47f581cd1a40",
+          "c49a86a0-8e49-56c1-86f9-eaa50a3297e3",
+          "3128d8af-f464-563e-ac8d-ac86a7e9408b",
+          "cc56a173-7e20-50ca-b027-1a5aca98fe4b",
+          "315eced7-9fa5-595b-bdab-002877559cff",
+          "4d4fb5fa-160d-553f-b657-24105dc56050"
+        ]
+      },
+      "vision": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
+      "reach": 5
+    },
+    "supersedes": ["04bb0400-663d-56c3-880b-e89bde7cc971"]
+  },
+  {
+    "id": "054f4768-e40c-50b9-bf71-cebc5bd9064e",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:goblin",
+    "name": "Goblin",
+    "rarity": "common",
+    "traits": ["goblin", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=62"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The convoluted histories other people cling to don't interest goblins. These small folk live in the moment, and they prefer tall tales over factual records. The wars of a few decades ago might as well be from the ancient past. Misunderstood by other people, goblins are happy how they are. Goblin virtues are about being present, creative, and honest. They strive to lead fulfilled lives, rather than worrying about how their journeys will end. To tell stories, not nitpick the facts. To be small, but dream big.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Goblin feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Goblin feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Goblin feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Goblin feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Goblin feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.sQfjTMDaZbT9DThq"
+    },
+    "data": {
+      "hitPoints": 6,
+      "size": "small",
+      "speed": 25,
+      "boosts": [["cha"], ["dex"], ["str", "dex", "con", "int", "wis", "cha"]],
+      "flaws": ["wis"],
+      "languages": ["444a2133-3e11-55b6-b57a-1f11ebe8e12b", "cc56a173-7e20-50ca-b027-1a5aca98fe4b"],
+      "additionalLanguages": {
+        "count": 0,
+        "options": [
+          "17635451-e596-5045-8af5-47f581cd1a40",
+          "c49a86a0-8e49-56c1-86f9-eaa50a3297e3",
+          "d2200e11-b3e5-5878-be67-4f4492c1f76d",
+          "6901cc04-49bb-5344-bcaa-a4a99712d566",
+          "1fb509e8-a33a-5a44-85ab-733764797c61",
+          "4d4fb5fa-160d-553f-b657-24105dc56050"
+        ]
+      },
+      "vision": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+      "reach": 5
+    }
+  },
+  {
+    "id": "abf704ef-d31d-527c-b030-3bd58a49b0bd",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:halfling",
+    "name": "Halfling",
+    "rarity": "common",
+    "traits": ["halfling", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=63"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Claiming no place as their own, halflings control few settlements larger than villages. Instead, they frequently live among humans within the walls of larger cities, carving out small communities alongside taller folk. Many halflings lead perfectly fulfilling lives in the shadows of their larger neighbors, while others prefer a nomadic existence, traveling the world and taking advantage of opportunities and adventures as they come.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "db4b07da-dded-5264-b468-ad3c684dba6d"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Halfling feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Halfling feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Halfling feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Halfling feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Halfling feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.GgZAHbrjnzWOZy2v"
+    },
+    "data": {
+      "hitPoints": 6,
+      "size": "small",
+      "speed": 25,
+      "boosts": [["dex"], ["wis"], ["str", "dex", "con", "int", "wis", "cha"]],
+      "flaws": ["str"],
+      "languages": ["444a2133-3e11-55b6-b57a-1f11ebe8e12b", "6901cc04-49bb-5344-bcaa-a4a99712d566"],
+      "additionalLanguages": {
+        "count": 0,
+        "options": [
+          "c49a86a0-8e49-56c1-86f9-eaa50a3297e3",
+          "3128d8af-f464-563e-ac8d-ac86a7e9408b",
+          "d2200e11-b3e5-5878-be67-4f4492c1f76d",
+          "cc56a173-7e20-50ca-b027-1a5aca98fe4b"
+        ]
+      },
+      "reach": 5
+    }
+  },
+  {
+    "id": "58312ecf-5705-5e7d-b695-248d34618288",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:human",
+    "name": "Human",
+    "rarity": "common",
+    "traits": ["human", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=64"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "As unpredictable and varied as any of Golarion's peoples, humans have exceptional drive and the capacity to endure and expand. Though many civilizations thrived before humanity rose to prominence, humans have built some of the greatest and the most terrible societies throughout the course of history, and today they are the most populous people in the realms around the Inner Sea.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Human feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Human feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Human feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Human feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Human feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.IiG7DgeLWYrSNXuX"
+    },
+    "data": {
+      "hitPoints": 8,
+      "size": "medium",
+      "speed": 25,
+      "boosts": [
+        ["cha", "con", "dex", "int", "str", "wis"],
+        ["str", "dex", "con", "int", "wis", "cha"]
+      ],
+      "flaws": [],
+      "languages": ["444a2133-3e11-55b6-b57a-1f11ebe8e12b"],
+      "additionalLanguages": {
+        "count": 1,
+        "options": []
+      },
+      "reach": 5
+    },
+    "supersedes": ["3ed91536-ea46-54b8-9950-424eefbbab44"]
+  },
+  {
+    "id": "54baa0f3-c686-58a5-91b3-4ccfa6b8d011",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:leshy",
+    "name": "Leshy",
+    "rarity": "common",
+    "traits": ["leshy", "plant"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=65"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Guardians and emissaries of the environment, leshies are immortal spirits of nature temporarily granted a physical form.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "b3e4df23-ef73-5717-b2fd-01c4764f4a75"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Leshy feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Leshy feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Leshy feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Leshy feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Leshy feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.cdhgByGG1WtuaK73"
+    },
+    "data": {
+      "hitPoints": 8,
+      "size": "small",
+      "speed": 25,
+      "boosts": [["con"], ["wis"], ["str", "dex", "con", "int", "wis", "cha"]],
+      "flaws": ["int"],
+      "languages": ["444a2133-3e11-55b6-b57a-1f11ebe8e12b", "30b3a33b-b3f0-5ba1-9e46-aed5301bb2ce"],
+      "additionalLanguages": {
+        "count": 0,
+        "options": [
+          "17635451-e596-5045-8af5-47f581cd1a40",
+          "3128d8af-f464-563e-ac8d-ac86a7e9408b",
+          "d2200e11-b3e5-5878-be67-4f4492c1f76d",
+          "cc56a173-7e20-50ca-b027-1a5aca98fe4b",
+          "6901cc04-49bb-5344-bcaa-a4a99712d566",
+          "da0478dc-3e4f-5abb-9b5f-79be74bf143e"
+        ]
+      },
+      "vision": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
+      "reach": 5
+    }
+  },
+  {
+    "id": "27e47483-e581-53af-992f-7b19ac052ab4",
+    "pack": "player-core",
+    "kind": "ancestry",
+    "slug": "ancestry:orc",
+    "name": "Orc",
+    "rarity": "common",
+    "traits": ["humanoid", "orc"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=66"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Orcs are forged in the fires of violence and conflict, often from the moment they are born. As they live lives that are frequently cut brutally short, orcs revel in testing their strength against worthy foes, whether by challenging a higher-ranking member of their community for dominance or raiding a neighboring settlement. Many orcs seek glory as soon as they can walk and carry a blade or club, taming wild beasts or hunting deadly monsters.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-1",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Orc feat"
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-1"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-5",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Orc feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-5"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-9",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Orc feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-9"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-13",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Orc feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-13"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-feat-17",
+        "choices": {
+          "kind": "feat",
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
+          "ownTrait": "ancestry"
+        },
+        "prompt": "Orc feat",
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-feat-17"
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestries.Item.lSGWXjcbOa6O5fTx"
+    },
+    "data": {
+      "hitPoints": 10,
+      "size": "medium",
+      "speed": 25,
+      "boosts": [
+        ["cha", "con", "dex", "int", "str", "wis"],
+        ["cha", "con", "dex", "int", "str", "wis"]
+      ],
+      "flaws": [],
+      "languages": ["444a2133-3e11-55b6-b57a-1f11ebe8e12b", "4d4fb5fa-160d-553f-b657-24105dc56050"],
+      "additionalLanguages": {
+        "count": 0,
+        "options": [
+          "cc56a173-7e20-50ca-b027-1a5aca98fe4b",
+          "315eced7-9fa5-595b-bdab-002877559cff",
+          "ff9d8655-df77-52bc-852f-ee4669509e08",
+          "da0478dc-3e4f-5abb-9b5f-79be74bf143e"
+        ]
+      },
+      "vision": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+      "reach": 5
+    },
+    "supersedes": ["4802dadc-3f1f-5961-bf99-ec7f53dd1c22"]
+  }
+]

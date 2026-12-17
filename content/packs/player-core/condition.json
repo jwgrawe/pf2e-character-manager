@@ -1,0 +1,4602 @@
+[
+  {
+    "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:blinded",
+    "name": "Blinded",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 442,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=59"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can't see. All normal terrain is difficult terrain to you. You can't detect anything using vision. You automatically critically fail Perception checks that require you to be able to see, and if vision is your only precise sense, you take a –4 status penalty to Perception checks. You are immune to visual effects. Blinded overrides "
+          },
+          {
+            "type": "ref",
+            "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "status",
+        "value": -4,
+        "slug": "blinded"
+      },
+      {
+        "key": "Immunity",
+        "type": ["visual"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2"
+    },
+    "data": {
+      "valued": false,
+      "group": "senses",
+      "overrides": ["943dfd55-ad09-5abf-9138-95a6149d3302"],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Blinded lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": ["674398f3-e121-59fe-a086-423c20002dd1", "d113c3cb-68cd-5514-8a7a-bc14b7be6021"],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A spell or ability that restores sight, such as a restoration or healing spell, ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["037445a5-fbd7-5df2-934d-551f86b3b079"]
+  },
+  {
+    "id": "c945a9c5-1053-552c-8cc3-ac4832741d0f",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:broken",
+    "name": "Broken",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 442,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=60"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Broken is a condition that affects only objects. An object is broken when damage has reduced its Hit Points to equal or less than its Broken Threshold. A broken object can't be used for its normal function, nor does it grant bonuses—with the exception of armor. Broken armor still grants its item bonus to AC, but it also imparts a status penalty to AC depending on its category: –1 for broken light armor, –2 for broken medium armor, or –3 for broken heavy armor."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A broken item still imposes penalties and limitations normally incurred by carrying, holding, or wearing it. For example, broken armor would still impose its Dexterity modifier cap, check penalty, and so forth. If an effect makes an item broken automatically and the item has more HP than its Broken Threshold, that effect also reduces the item's current HP to the Broken Threshold."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.6dNUvdb1dhToNDj3"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "action",
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Repairing the item removes the broken condition."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["90346eb8-bb06-54e2-a56e-ceaffb66c23b"]
+  },
+  {
+    "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:clumsy",
+    "name": "Clumsy",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 442,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=61"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your movements become clumsy and inexact. Clumsy always includes a value. You take a status penalty equal to the condition value to Dexterity-based rolls and DCs, including AC, Reflex saves, ranged attack rolls, and skill checks using Acrobatics, Stealth, and Thievery."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["dex-based"],
+        "type": "status",
+        "value": "-@item.value",
+        "slug": "clumsy"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm"
+    },
+    "data": {
+      "valued": true,
+      "group": "abilities",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Clumsy lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": [
+            "a8c49cfe-ddcf-5319-9db1-3140799f7182",
+            "137ae770-e154-5091-b7b8-4913761c2c96",
+            "b8a1bd25-9503-51af-b844-0c8efe3907e5",
+            "7744b446-5b84-5550-beeb-4691cf2d29ac",
+            "4e95c086-8fef-5a7e-a736-799e580398bd",
+            "508003d5-4869-5346-90de-d918aaf60b3d",
+            "3adcf630-6914-52ff-904d-e2f583f5469e",
+            "68cfed3a-1c78-5669-9b4d-f507dd4b9a0d",
+            "8565f9e6-8b77-59da-8d84-602b662ce41a",
+            "f8886e3f-404d-5ae0-991f-41ae174650ff"
+          ],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A restoration spell or similar ability can lower or remove it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "formula",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You take a status penalty equal to the value to Dexterity-based rolls and DCs, including AC, Reflex saves, ranged attack rolls, and skill checks using Acrobatics, Stealth, and Thievery."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["1035effd-dbca-5969-aa8e-446133a84d24"]
+  },
+  {
+    "id": "f410da96-b56a-5c7c-857b-7096defec0a1",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:concealed",
+    "name": "Concealed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 442,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=62"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are difficult for one or more creatures to see due to thick fog or some other obscuring feature. You can be concealed to some creatures but not others. While concealed, you can still be "
+          },
+          {
+            "type": "ref",
+            "id": "a861c051-d5ee-5a52-9334-b7289778180f"
+          },
+          {
+            "type": "text",
+            "text": ", but you're tougher to target. A creature that you're concealed from must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 5
+          },
+          {
+            "type": "text",
+            "text": " when targeting you with an attack, spell, or other effect. If the check fails, you aren't affected. Area effects aren't subject to this flat check."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W"
+    },
+    "data": {
+      "valued": false,
+      "group": "senses",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Concealed lasts while the mist, darkness or other source of concealment does. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["894b8479-5ffe-522d-8014-7bf8c90bc0e7"]
+  },
+  {
+    "id": "6f53a234-670f-5b02-a986-7cce57585fc8",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:confused",
+    "name": "Confused",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 442,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=63"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You don't have your wits about you, and you attack wildly. You are "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": ", you don't treat anyone as your ally (though they might still treat you as theirs), and you can't Delay, Ready, or use reactions."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You use all your actions to Strike or cast offensive cantrips, though the GM can have you use other actions to facilitate attack, such as draw a weapon, move so target is in reach, and so forth. Your targets are determined randomly by the GM. If you have no other viable targets, you target yourself, automatically hitting but not scoring a critical hit. If it's impossible for you to attack or cast spells, you babble incoherently, wasting your actions."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each time you take damage from an attack or spell, you can attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 11
+          },
+          {
+            "type": "text",
+            "text": " to recover from your confusion and end the condition."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "target:ally",
+        "value": false
+      },
+      {
+        "key": "RollOption",
+        "option": "origin:ally",
+        "value": false
+      },
+      {
+        "key": "GrantItem",
+        "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+      },
+      {
+        "key": "Note",
+        "selectors": ["damage-received"],
+        "title": "Confused",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Each time you take damage from an attack or spell, you can attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 11
+              },
+              {
+                "type": "text",
+                "text": " to recover from your confusion and end the condition."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": [
+            "item:type:spell",
+            "origin:action:trait:attack",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": ["071324e5-bb4c-5ed2-9e2f-28185b65ded7"],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Confused lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["03d06fde-7485-5006-8ff3-b8a60145a529"]
+  },
+  {
+    "id": "3f5dc8b4-dcc0-5a99-8501-aff382e8d341",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:controlled",
+    "name": "Controlled",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 442,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=64"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have been commanded, magically dominated, or otherwise had your will subverted. The controller dictates how you act and can make you use any of your actions, including attacks, reactions, or even "
+          },
+          {
+            "type": "ref",
+            "id": "2f6fd775-86ac-5588-a1d8-f87644035144"
+          },
+          {
+            "type": "text",
+            "text": ". The controller usually doesn't have to spend their own actions when controlling you."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.9qGBRpbX9NEwtAAr"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You stay controlled until the effect or creature controlling you ends it, or its duration runs out."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["3ecb2311-88e4-59eb-a707-cf2f3c2660c8"]
+  },
+  {
+    "id": "943dfd55-ad09-5abf-9138-95a6149d3302",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:dazzled",
+    "name": "Dazzled",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 442,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=65"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your eyes are overstimulated or your vision is swimming. If vision is your only precise sense, all creatures and objects are "
+          },
+          {
+            "type": "ref",
+            "id": "f410da96-b56a-5c7c-857b-7096defec0a1"
+          },
+          {
+            "type": "text",
+            "text": " from you."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh"
+    },
+    "data": {
+      "valued": false,
+      "group": "senses",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Dazzled lasts while the bright light, glare or other source does. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["07090688-1817-5725-b59a-ad939959f5dd"]
+  },
+  {
+    "id": "4271da2e-7225-5aa7-9807-c499d8af6a5a",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:deafened",
+    "name": "Deafened",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 443,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=66"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can't hear. You automatically critically fail Perception checks that require you to be able to hear. You take a –2 status penalty to Perception checks for initiative and checks that involve sound but also rely on other senses. If you perform an action that has the auditory trait, you must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 5
+          },
+          {
+            "type": "text",
+            "text": " or the action is lost; attempt the check after spending the action but before any effects are applied. You are immune to auditory effects while deafened."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception", "skill-check"],
+        "type": "status",
+        "value": -2,
+        "slug": "deafened",
+        "predicate": {
+          "nodes": [
+            "check:type:skill",
+            "item:trait:auditory",
+            {
+              "and": [0, 1]
+            },
+            "check:statistic:base:perception",
+            "check:statistic:initiative",
+            {
+              "and": [3, 4]
+            },
+            {
+              "or": [2, 5]
+            }
+          ],
+          "roots": [6]
+        }
+      },
+      {
+        "key": "Immunity",
+        "type": ["auditory"]
+      },
+      {
+        "key": "AdjustDegreeOfSuccess",
+        "selectors": ["perception"],
+        "adjustment": {
+          "all": "to-critical-failure"
+        },
+        "predicate": {
+          "nodes": ["item:trait:auditory"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:action", "item:trait:auditory"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you perform an action that has the auditory trait, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:auditory"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you perform an action that has the auditory trait, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:trait:subtle",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you perform an action that has the auditory trait, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR"
+    },
+    "data": {
+      "valued": false,
+      "group": "senses",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Deafened lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": ["674398f3-e121-59fe-a086-423c20002dd1", "d113c3cb-68cd-5514-8a7a-bc14b7be6021"],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A spell or ability that restores hearing ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["fefe3772-076b-5b29-b544-1d30420cc545"]
+  },
+  {
+    "id": "cd164d22-2d8e-5fd2-b8b2-03e1360df1e7",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:doomed",
+    "name": "Doomed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 443,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=67"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your soul has been gripped by a powerful force that calls you closer to death. Doomed always includes a value. The "
+          },
+          {
+            "type": "ref",
+            "id": "c0cd649a-7029-5174-a5b4-678f51598dec"
+          },
+          {
+            "type": "text",
+            "text": " value at which you die is reduced by your doomed value. If your maximum dying value is reduced to 0, you instantly die. When you die, you're no longer doomed."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your doomed value decreases by 1 each time you get a full night's rest."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv"
+    },
+    "data": {
+      "valued": true,
+      "group": "death",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "automatic",
+          "trigger": "rest",
+          "change": {
+            "effect": "lower"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A full night's rest lowers your doomed value by 1."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "staged",
+        "stages": [
+          {
+            "value": 1,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You die at dying 3."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 2,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You die at dying 2."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 3,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You die at dying 1."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["0aab9e01-e4d8-5762-bb56-3d7aed41f370"]
+  },
+  {
+    "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:drained",
+    "name": "Drained",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 443,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=68"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your health and vitality have been depleted as you've lost blood, life force, or some other essence. Drained always includes a value. You take a status penalty equal to your drained value on Constitution-based rolls and DCs, such as Fortitude saves. You also lose a number of Hit Points equal to your level (minimum 1) times the drained value, and your maximum Hit Points are reduced by the same amount. For example, if you become drained 3 and you're a 3rd-level character, you lose 9 Hit Points and reduce your maximum Hit Points by 9. Losing these Hit Points doesn't count as taking damage."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each time you get a full night's rest, your drained value decreases by 1. This increases your maximum Hit Points, but you don't immediately recover the lost Hit Points."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["con-based"],
+        "type": "status",
+        "value": "-1 * @item.value",
+        "slug": "drained"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["hp"],
+        "type": "status",
+        "value": "min(-1 * @level, -1) * @item.value",
+        "slug": "drained"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR"
+    },
+    "data": {
+      "valued": true,
+      "group": "abilities",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "automatic",
+          "trigger": "rest",
+          "change": {
+            "effect": "lower"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A full night's rest lowers your drained value by 1."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": [
+            "674398f3-e121-59fe-a086-423c20002dd1",
+            "d113c3cb-68cd-5514-8a7a-bc14b7be6021",
+            "7744b446-5b84-5550-beeb-4691cf2d29ac",
+            "4e95c086-8fef-5a7e-a736-799e580398bd"
+          ],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A restoration spell or similar ability can lower or remove it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "formula",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You take a status penalty equal to the value to Constitution-based rolls and DCs, such as Fortitude saves. You also lose Hit Points equal to your level times the value, and your maximum Hit Points are reduced by the same amount."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["f9f54b58-be85-5727-b8f9-6243cfc7aff0"]
+  },
+  {
+    "id": "c0cd649a-7029-5174-a5b4-678f51598dec",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:dying",
+    "name": "Dying",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 443,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=69"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are bleeding out or otherwise at death's door. While you have this condition, you are "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": ". Dying always includes a value, and if it ever reaches dying 4, you die. When you're dying, you must attempt a recovery check at the start of your turn each round to determine whether you get better or worse. Your dying condition increases by 1 if you take damage while dying, or by 2 if you take damage from an enemy's critical hit or a critical failure on your save."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you lose the dying condition by succeeding at a recovery check and are still at 0 Hit Points, you remain unconscious, but you can wake up as described in that condition. You lose the dying condition automatically and wake up if you ever have 1 Hit Point or more. Any time you lose the dying condition, you gain the "
+          },
+          {
+            "type": "ref",
+            "id": "6c4e09a7-469d-5668-8c1b-92f87de94d27",
+            "label": "Wounded 1"
+          },
+          {
+            "type": "text",
+            "text": " condition, or increase your wounded condition value by 1 if you already have that condition."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1"
+    },
+    "data": {
+      "valued": true,
+      "group": "death",
+      "overrides": [],
+      "implies": ["e1a78dad-4887-518e-9120-e58b7009ebfd"],
+      "recovery": [
+        {
+          "kind": "check",
+          "check": {
+            "against": [],
+            "dc": "10 + @value"
+          },
+          "change": {
+            "effect": "lower"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "At the start of each of your turns you attempt a recovery flat check against DC 10 plus your dying value; success lowers dying by 1."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "action",
+          "action": "e03baa02-2fea-552f-9996-c41bfa074713",
+          "check": {
+            "against": ["skill:medicine"],
+            "dc": "15"
+          },
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Someone can stabilize you with Administer First Aid, a DC 15 Medicine check, which removes dying."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Any healing that restores Hit Points ends dying; you remain unconscious and gain or raise wounded."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "staged",
+        "stages": [
+          {
+            "value": 1,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You are unconscious at 0 Hit Points, and make a recovery check at the start of each of your turns."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 2,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You are unconscious and make recovery checks against a DC of 10 plus the value."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 3,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You are unconscious and make recovery checks against a DC of 10 plus the value."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 4,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You die."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["7406d8f6-92a0-5f0e-acf8-ec63c2670838"]
+  },
+  {
+    "id": "c7876f7b-3d87-55d8-af48-a396b2676415",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:encumbered",
+    "name": "Encumbered",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 443,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=70"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are carrying more weight than you can manage. While you're encumbered, you're "
+          },
+          {
+            "type": "ref",
+            "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " and take a 10-foot penalty to all your Speeds. As with all penalties to your Speed, this can't reduce your Speed below 5 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["all-speeds"],
+        "type": "untyped",
+        "value": -10,
+        "slug": "encumbered"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.D5mg6Tc7Jzrj6ro7"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": ["69f88e3c-d871-5fb9-82c6-120348a7c0e8"],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Encumbered lasts while you carry more Bulk than your limit. Dropping or stowing enough gear ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["01a6cdba-38f5-561b-a318-4f3728062aea"]
+  },
+  {
+    "id": "5aa15fa8-99a7-56a4-8237-f605177275dd",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:enfeebled",
+    "name": "Enfeebled",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 443,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=71"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're physically weakened. Enfeebled always includes a value. When you are enfeebled, you take a status penalty equal to the condition value to Strength-based rolls and DCs, including Strength-based melee attack rolls, Strength-based damage rolls, and Athletics checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["str-based", "str-damage"],
+        "type": "status",
+        "value": "-@item.value",
+        "slug": "enfeebled"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7"
+    },
+    "data": {
+      "valued": true,
+      "group": "abilities",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Enfeebled lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": [
+            "674398f3-e121-59fe-a086-423c20002dd1",
+            "137ae770-e154-5091-b7b8-4913761c2c96",
+            "b8a1bd25-9503-51af-b844-0c8efe3907e5",
+            "7744b446-5b84-5550-beeb-4691cf2d29ac",
+            "4e95c086-8fef-5a7e-a736-799e580398bd",
+            "daeae213-f4f1-5dd7-b374-e298740659b0",
+            "508003d5-4869-5346-90de-d918aaf60b3d",
+            "3adcf630-6914-52ff-904d-e2f583f5469e",
+            "68cfed3a-1c78-5669-9b4d-f507dd4b9a0d",
+            "8565f9e6-8b77-59da-8d84-602b662ce41a",
+            "f8886e3f-404d-5ae0-991f-41ae174650ff"
+          ],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A restoration spell or similar ability can lower or remove it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "formula",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You take a status penalty equal to the value to Strength-based rolls and DCs, including Strength-based melee attack rolls, Strength-based damage rolls, and skill checks using Athletics."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["8f13575c-3508-5be9-8e56-00bb18bd8931"]
+  },
+  {
+    "id": "88ca1b7b-d5de-5978-9ff4-258c9aadef1a",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:fascinated",
+    "name": "Fascinated",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 443,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=72"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're compelled to focus your attention on something, distracting you from whatever else is going on around you. You take a –2 status penalty to Perception and skill checks, and you can't use concentrate actions unless they (or their intended consequences) are related to the subject of your fascination, as determined by the GM. For instance, you might be able to "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "3c873e49-a1c4-53b5-9694-66b860d94d43"
+          },
+          {
+            "type": "text",
+            "text": " about the subject, but you likely couldn't cast a spell targeting a different creature. This condition ends if a creature uses hostile actions against you or any of your allies."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception", "skill-check"],
+        "type": "status",
+        "value": -2,
+        "slug": "fascinated"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fascinated ends when the effect that caused it ends, or when you or an ally are subject to a hostile act."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["572706d2-a571-5aef-b3bd-38b2f86f1a28"]
+  },
+  {
+    "id": "5e3582c3-701c-5169-9c69-4221096722c2",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:fatigued",
+    "name": "Fatigued",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=73"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're tired and can't summon much energy. You take a –1 status penalty to AC and saving throws. You can't use exploration activities performed while traveling."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You recover from fatigue after a full night's rest."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac", "saving-throw"],
+        "type": "status",
+        "value": -1,
+        "slug": "fatigued"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "automatic",
+          "trigger": "rest",
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A full night's rest removes the fatigued condition."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A restoration spell or similar ability can remove it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["e9fbd77b-e923-5da9-b709-6ed630af27f8"]
+  },
+  {
+    "id": "f7fea8f9-c457-5b9f-9283-f567fa557184",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:fleeing",
+    "name": "Fleeing",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=74"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're forced to run away due to fear or some other compulsion. On your turn, you must spend each of your actions trying to escape the source of the fleeing condition as expediently as possible (such as by using move actions to flee, or opening doors barring your escape). The source is usually the effect or creature that gave you the condition, though some effects might define something else as the source. You can't "
+          },
+          {
+            "type": "ref",
+            "id": "2f6fd775-86ac-5588-a1d8-f87644035144"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "aecdd3d6-3593-554c-940c-34a4beadea87"
+          },
+          {
+            "type": "text",
+            "text": " while fleeing."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You flee until the effect that caused it ends, or its duration runs out."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["a6ea4cda-ccc8-56a3-b1a5-1487e8969c3c"]
+  },
+  {
+    "id": "ef3f130c-50e8-51b3-be54-5d0d0ecbc970",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:friendly",
+    "name": "Friendly",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=75"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This condition reflects a creature's disposition toward a particular character, and only supernatural effects (like a spell) can impose this condition on a PC. A creature that is friendly to a character likes that character. It is likely to agree to "
+          },
+          {
+            "type": "ref",
+            "id": "bd7385d5-c754-542c-9518-060942de3701",
+            "label": "Requests"
+          },
+          {
+            "type": "text",
+            "text": " from that character as long as they are simple, safe, and don't cost too much to fulfill. If the character (or one of their allies) uses hostile actions against the creature, the creature gains a worse attitude condition depending on the severity of the hostile action, as determined by the GM."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.v66R7FdOf11l94im"
+    },
+    "data": {
+      "valued": false,
+      "group": "attitudes",
+      "overrides": [
+        "3f0ec457-8edb-5a4d-b6b9-bafc0ee9311f",
+        "44d39747-aad3-5b73-a493-af78cda98eef",
+        "f71f2666-3e15-5d4b-9bc5-7047a68e1018",
+        "2546bdb8-3708-5414-ada6-f17e73d81768"
+      ],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Attitudes change over time and with what the character does; the condition ends when the creature's attitude changes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["3e18d042-170f-5718-a7e8-29fb8dee7d26"]
+  },
+  {
+    "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:frightened",
+    "name": "Frightened",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=76"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're gripped by fear and struggle to control your nerves. The frightened condition always includes a value. You take a status penalty equal to this value to all your checks and DCs. Unless specified otherwise, at the end of each of your turns, the value of your frightened condition decreases by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["all"],
+        "type": "status",
+        "value": "-@item.value",
+        "slug": "frightened"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL"
+    },
+    "data": {
+      "valued": true,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "automatic",
+          "trigger": "turn-end",
+          "change": {
+            "effect": "lower"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "At the end of each of your turns, the value of your frightened condition drops by 1."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": [
+            "c441df15-0219-514f-a5f5-00da93a3e391",
+            "86a57df8-744c-52ca-b4a3-a66542dfce68",
+            "4f4e17a7-325f-5137-8618-81f0c8563146",
+            "9ca16d6f-5a13-52b9-9459-963c6eb8b3b0",
+            "d12dfef6-6383-5a37-a8ad-8d6dd1d9ef0f",
+            "0167eff5-4abf-5d0a-838b-f9cdb0e221ea"
+          ],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A spell or ability that bolsters courage can lower or remove it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "formula",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You take a status penalty equal to the value to all your checks and DCs."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["7fddab1b-1f28-5874-94ce-69b88c1e536e"]
+  },
+  {
+    "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:grabbed",
+    "name": "Grabbed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=77"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're held in place by another creature, giving you the "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "64278392-4910-5a32-b819-56f6e54952dd"
+          },
+          {
+            "type": "text",
+            "text": " conditions. If you attempt a manipulate action while grabbed, you must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 5
+          },
+          {
+            "type": "text",
+            "text": " or it is lost; roll the check after spending the action, but before any effects are applied."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+      },
+      {
+        "key": "GrantItem",
+        "item": "64278392-4910-5a32-b819-56f6e54952dd"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:action", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a manipulate action while grabbed, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or it is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a manipulate action while grabbed, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or it is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a manipulate action while grabbed, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or it is lost."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": ["071324e5-bb4c-5ed2-9e2f-28185b65ded7", "64278392-4910-5a32-b819-56f6e54952dd"],
+      "recovery": [
+        {
+          "kind": "action",
+          "action": "2ae74030-e87a-55ee-955c-fb9870392d44",
+          "check": {
+            "against": ["skill:athletics", "skill:acrobatics"]
+          },
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can Escape against the DC of the effect or creature holding you, with Athletics, Acrobatics or an unarmed attack modifier; success removes grabbed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Grabbed also ends if the creature holding you lets go, moves away or is incapacitated."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["cc1bf044-e975-5a64-8b45-a7082c885833"]
+  },
+  {
+    "id": "3f0ec457-8edb-5a4d-b6b9-bafc0ee9311f",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:helpful",
+    "name": "Helpful",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=78"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This condition reflects a creature's disposition toward a particular character, and only supernatural effects (like a spell) can impose this condition on a PC. A creature that is helpful to a character wishes to actively aid that character. It will accept reasonable "
+          },
+          {
+            "type": "ref",
+            "id": "bd7385d5-c754-542c-9518-060942de3701",
+            "label": "Requests"
+          },
+          {
+            "type": "text",
+            "text": " from that character, as long as such requests aren't at the expense of the helpful creature's goals or quality of life. If the character (or one of their allies) uses a hostile action against the creature, the creature gains a worse attitude condition depending on the severity of the hostile action, as determined by the GM."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.v44P3WUcU1j0115l"
+    },
+    "data": {
+      "valued": false,
+      "group": "attitudes",
+      "overrides": [
+        "ef3f130c-50e8-51b3-be54-5d0d0ecbc970",
+        "44d39747-aad3-5b73-a493-af78cda98eef",
+        "f71f2666-3e15-5d4b-9bc5-7047a68e1018",
+        "2546bdb8-3708-5414-ada6-f17e73d81768"
+      ],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Attitudes change over time and with what the character does; the condition ends when the creature's attitude changes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["e648608d-a217-5a67-a490-7c5389f8029e"]
+  },
+  {
+    "id": "d851e3ca-be0d-55a7-a4d1-d7ed8b7ecafa",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:hidden",
+    "name": "Hidden",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=79"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "While you're hidden from a creature, that creature knows the space you're in but can't tell precisely where you are. You typically become hidden by using Stealth to "
+          },
+          {
+            "type": "ref",
+            "id": "5a86b7d0-fc0e-52a6-9b0d-fb58ed15233d"
+          },
+          {
+            "type": "text",
+            "text": ". When "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076",
+            "label": "Seeking"
+          },
+          {
+            "type": "text",
+            "text": " a creature using only imprecise senses, it remains hidden, rather than "
+          },
+          {
+            "type": "ref",
+            "id": "a861c051-d5ee-5a52-9334-b7289778180f"
+          },
+          {
+            "type": "text",
+            "text": ". A creature you're hidden from is "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " to you, and it must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 11
+          },
+          {
+            "type": "text",
+            "text": " when targeting you with an attack, spell, or other effect or it fails to affect you. Area effects aren't subject to this flat check."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A creature might be able to use the seek action to try to observe you."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.iU0fEDdBp3rXpTMC"
+    },
+    "data": {
+      "valued": false,
+      "group": "detection",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "action",
+          "action": "d45207be-e539-50ce-9463-f4edc3671076",
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature that Seeks and finds you makes you observed to it instead of hidden."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Hidden also ends if you act in a way that reveals your position."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["661234d9-5af3-5d42-8d85-34c082ee4a14"]
+  },
+  {
+    "id": "2546bdb8-3708-5414-ada6-f17e73d81768",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:hostile",
+    "name": "Hostile",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=80"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This condition reflects a creature's disposition toward a particular character, and only supernatural effects (like a spell) can impose on a PC. A creature hostile to a character actively seeks to harm that character. It doesn't necessarily attack, but it won't accept "
+          },
+          {
+            "type": "ref",
+            "id": "bd7385d5-c754-542c-9518-060942de3701",
+            "label": "Requests"
+          },
+          {
+            "type": "text",
+            "text": " from the character."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.ud7gTLwPeklzYSXG"
+    },
+    "data": {
+      "valued": false,
+      "group": "attitudes",
+      "overrides": [
+        "3f0ec457-8edb-5a4d-b6b9-bafc0ee9311f",
+        "ef3f130c-50e8-51b3-be54-5d0d0ecbc970",
+        "44d39747-aad3-5b73-a493-af78cda98eef",
+        "f71f2666-3e15-5d4b-9bc5-7047a68e1018"
+      ],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Attitudes change over time and with what the character does; the condition ends when the creature's attitude changes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["253e9714-6ab7-5ce9-bc9c-878935d6d418"]
+  },
+  {
+    "id": "64278392-4910-5a32-b819-56f6e54952dd",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:immobilized",
+    "name": "Immobilized",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=81"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are incapable of movement. You can't use any actions that have the move trait. If you're immobilized by something holding you in place and an external force would move you out of your space, the force must succeed at a check against either the DC of the effect holding you in place or the relevant defense (usually Fortitude DC) of the monster holding you in place."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:burrow",
+        "mode": "override",
+        "value": 0
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "action",
+          "action": "2ae74030-e87a-55ee-955c-fb9870392d44",
+          "check": {
+            "against": ["skill:athletics", "skill:acrobatics"]
+          },
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "When something holds you in place you can Escape against its DC; success removes immobilized."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Immobilized ends when the effect holding you ends. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["62d037fb-652a-550e-8abe-0ca7193d27df"]
+  },
+  {
+    "id": "44d39747-aad3-5b73-a493-af78cda98eef",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:indifferent",
+    "name": "Indifferent",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=82"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This condition reflects a creature's disposition toward a particular character, and only supernatural effects (like a spell) can impose this condition on a PC. A creature that is indifferent to a character doesn't really care one way or the other about that character. Assume a creature's attitude to a given character is indifferent unless specified otherwise."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.fuG8dgthlDWfWjIA"
+    },
+    "data": {
+      "valued": false,
+      "group": "attitudes",
+      "overrides": [
+        "3f0ec457-8edb-5a4d-b6b9-bafc0ee9311f",
+        "ef3f130c-50e8-51b3-be54-5d0d0ecbc970",
+        "f71f2666-3e15-5d4b-9bc5-7047a68e1018",
+        "2546bdb8-3708-5414-ada6-f17e73d81768"
+      ],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Attitudes change over time and with what the character does; the condition ends when the creature's attitude changes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["e1481080-fcff-595f-a973-56bd0383d317"]
+  },
+  {
+    "id": "53cf375b-c3fa-5d92-afde-135a3c001674",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:invisible",
+    "name": "Invisible",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=83"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can't be seen. You're "
+          },
+          {
+            "type": "ref",
+            "id": "61f1fec4-1bb4-585d-9c12-6059d15dd74b"
+          },
+          {
+            "type": "text",
+            "text": " to everyone. Creatures can "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076"
+          },
+          {
+            "type": "text",
+            "text": " to detect you; if a creature succeeds at its Perception check against your Stealth DC, you become "
+          },
+          {
+            "type": "ref",
+            "id": "d851e3ca-be0d-55a7-a4d1-d7ed8b7ecafa"
+          },
+          {
+            "type": "text",
+            "text": " to that creature until you "
+          },
+          {
+            "type": "ref",
+            "id": "7e4e48de-b626-5513-9518-73261c58b5f4"
+          },
+          {
+            "type": "text",
+            "text": " to become undetected again. If you become invisible while someone can already see you, you start out hidden to them (instead of undetected) until you successfully Sneak. You can't become "
+          },
+          {
+            "type": "ref",
+            "id": "a861c051-d5ee-5a52-9334-b7289778180f"
+          },
+          {
+            "type": "text",
+            "text": " while invisible except via special abilities or magic."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML"
+    },
+    "data": {
+      "valued": false,
+      "group": "senses",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invisible lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["8afee03d-19b9-5a2a-91de-376a67b7d974"]
+  },
+  {
+    "id": "a861c051-d5ee-5a52-9334-b7289778180f",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:observed",
+    "name": "Observed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 444,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=84"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anything in plain view is observed by you. If a creature takes measures to avoid detection, such as by using Stealth to "
+          },
+          {
+            "type": "ref",
+            "id": "5a86b7d0-fc0e-52a6-9b0d-fb58ed15233d"
+          },
+          {
+            "type": "text",
+            "text": ", it can become "
+          },
+          {
+            "type": "ref",
+            "id": "d851e3ca-be0d-55a7-a4d1-d7ed8b7ecafa"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "61f1fec4-1bb4-585d-9c12-6059d15dd74b"
+          },
+          {
+            "type": "text",
+            "text": " instead of observed. If you have another precise sense besides sight, you might be able to observe a creature or object using that sense instead. You can observe a creature with only your precise senses. When "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076",
+            "label": "Seeking"
+          },
+          {
+            "type": "text",
+            "text": " a creature using only imprecise senses, it remains hidden, rather than observed."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.1wQY3JYyhMYeeV2G"
+    },
+    "data": {
+      "valued": false,
+      "group": "detection",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Observed is what creatures are by default; it changes when you become hidden, undetected or unnoticed."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["fec4c7da-d623-5dca-bd65-12ea31687659"]
+  },
+  {
+    "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:off-guard",
+    "name": "Off-Guard",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 445,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=58"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're distracted or otherwise unable to focus your full attention on defense. You take a –2 circumstance penalty to AC. Some effects give you the off-guard condition only to certain creatures or against certain attacks. Others—especially conditions—can make you off-guard against everything. If a rule doesn't specify that the condition applies only to certain circumstances, it applies to all of them, such as \"The target is off-guard.\""
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": -2,
+        "slug": "off-guard"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Off-guard lasts while the circumstance that caused it does. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:paralyzed",
+    "name": "Paralyzed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 445,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=85"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're frozen in place. You have the "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " condition and can't act except to "
+          },
+          {
+            "type": "ref",
+            "id": "3c873e49-a1c4-53b5-9694-66b860d94d43"
+          },
+          {
+            "type": "text",
+            "text": " and use actions that require only your mind (as determined by the GM). Your senses still function, but only in the areas you can perceive without moving, so you can't "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+      },
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:burrow",
+        "mode": "override",
+        "value": 0
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": ["071324e5-bb4c-5ed2-9e2f-28185b65ded7"],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Paralyzed lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": [
+            "a8c49cfe-ddcf-5319-9db1-3140799f7182",
+            "3ff1c06b-e145-5302-a0e7-e66107acab3e",
+            "0167eff5-4abf-5d0a-838b-f9cdb0e221ea"
+          ],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A spell or ability that frees you from paralysis ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["705ebe0f-7ea7-5e37-8413-ab933e3fb731"]
+  },
+  {
+    "id": "03f09f32-a6d0-56f8-995b-b80986c1e1dc",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:persistent-damage",
+    "name": "Persistent Damage",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 445,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=86"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are taking damage from an ongoing effect, such as from being lit on fire. This appears as \"X persistent [type] damage,\" where \"X\" is the amount of damage dealt and \"[type]\" is the damage type. Like normal damage, it can be doubled or halved based on the results of an attack roll or saving throw. Instead of taking persistent damage immediately, you take it at the end of each of your turns as long as you have the condition, rolling any damage dice anew each time. After you take persistent damage, roll a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 15
+          },
+          {
+            "type": "text",
+            "text": " to see if you recover from the persistent damage. If you succeed, the condition ends."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.lDVqvLKA6eF3Df60"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "check",
+          "check": {
+            "against": [],
+            "dc": "15",
+            "assistedDc": "10"
+          },
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "At the end of each of your turns after taking the damage, you attempt a DC 15 flat check; success ends the persistent damage."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Healing and effects that counteract the source end persistent damage without a check."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["6a17f050-39db-595c-9cb3-477eefaa4391"]
+  },
+  {
+    "id": "3d9defdb-7a92-5ba7-817e-e95b3811cf7f",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:petrified",
+    "name": "Petrified",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 445,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=87"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have been turned to stone. You can't act, nor can you sense anything. You become an object with a Bulk double your normal Bulk (typically 12 for a petrified Medium creature or 6 for a petrified Small creature), AC 9, Hardness 8, and the same current Hit Points you had when alive. You don't have a Broken Threshold. When the petrified condition ends, you have the same number of Hit Points you had as a statue. If the statue is destroyed, you immediately die. While petrified, your mind and body are in stasis, so you don't age or notice the passing of time."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:burrow",
+        "mode": "override",
+        "value": 0
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.dTwPJuKgBQCMxixg"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Petrified lasts until the effect that caused it is undone. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": ["d351ac53-d43a-518c-8157-e5356e21fdd8"],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A spell or ability that reverses petrification, such as one that turns stone to flesh, ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["c645221e-d96b-522a-995a-d423b07f0902"]
+  },
+  {
+    "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:prone",
+    "name": "Prone",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 445,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=88"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're lying on the ground. You are "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " and take a –2 circumstance penalty to attack rolls. The only move actions you can use while you're prone are "
+          },
+          {
+            "type": "ref",
+            "id": "fe112db5-30e6-5a96-94a1-2356a4820452"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "667bebee-bb47-5bf2-b54e-7955517106a6"
+          },
+          {
+            "type": "text",
+            "text": ". Standing up ends the prone condition. You can "
+          },
+          {
+            "type": "ref",
+            "id": "ef51d835-6ab6-513d-b582-80753efde13b"
+          },
+          {
+            "type": "text",
+            "text": " while prone to hunker down and gain greater cover against ranged attacks, even if you don't have an object to get behind, which grants you a +4 circumstance bonus to AC against ranged attacks (but you remain off-guard)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you would be knocked prone while you're "
+          },
+          {
+            "type": "ref",
+            "id": "d26ec2df-83bd-5f2f-988e-e922681de6ba",
+            "label": "Climbing"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "825ea55f-742d-5046-af5a-8a5ae80f2e79",
+            "label": "Flying"
+          },
+          {
+            "type": "text",
+            "text": ", you fall. You can't be knocked prone when "
+          },
+          {
+            "type": "ref",
+            "id": "890ca16b-87be-53af-b93c-ffddb037a2f8",
+            "label": "Swimming"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack-roll"],
+        "type": "circumstance",
+        "value": -2,
+        "slug": "prone"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": ["071324e5-bb4c-5ed2-9e2f-28185b65ded7"],
+      "recovery": [
+        {
+          "kind": "action",
+          "action": "667bebee-bb47-5bf2-b54e-7955517106a6",
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can Stand, which takes an action, to stop being prone."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["efb345ac-5a42-5803-8f39-4b6cc1beb364"]
+  },
+  {
+    "id": "6517bbf2-8085-534b-be6a-187d52739fa0",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:quickened",
+    "name": "Quickened",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 446,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=89"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're able to act more quickly. You gain 1 additional action at the start of your turn each round. Many effects that make you quickened require you use this extra action only in certain ways. If you become quickened from multiple sources, you can use the extra action you've been granted for any single action allowed by any of the effects that made you quickened. Because quickened has its effect at the start of your turn, you don't immediately gain actions if you become quickened during your turn."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl"
+    },
+    "data": {
+      "valued": false,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Quickened lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["b0c28974-9bdd-516d-b879-650f96f4a3b9"]
+  },
+  {
+    "id": "b374c4c9-d230-5167-8878-38e08932a071",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:restrained",
+    "name": "Restrained",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 446,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=90"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're tied up and can barely move, or a creature has you pinned. You have the "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "64278392-4910-5a32-b819-56f6e54952dd"
+          },
+          {
+            "type": "text",
+            "text": " conditions, and you can't use any attack or manipulate actions except to attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "2ae74030-e87a-55ee-955c-fb9870392d44"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "26c3977f-44da-54f1-aaac-9dde108ba609"
+          },
+          {
+            "type": "text",
+            "text": " your bonds. Restrained overrides "
+          },
+          {
+            "type": "ref",
+            "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+      },
+      {
+        "key": "GrantItem",
+        "item": "64278392-4910-5a32-b819-56f6e54952dd"
+      },
+      {
+        "key": "Note",
+        "selectors": ["attack", "skill-check"],
+        "title": "Restrained",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:force-open",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:action", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM"
+    },
+    "data": {
+      "valued": false,
+      "overrides": ["cab530ff-ca20-5f0a-8a5e-b9fdb322b146"],
+      "implies": ["071324e5-bb4c-5ed2-9e2f-28185b65ded7", "64278392-4910-5a32-b819-56f6e54952dd"],
+      "recovery": [
+        {
+          "kind": "action",
+          "action": "2ae74030-e87a-55ee-955c-fb9870392d44",
+          "check": {
+            "against": ["skill:athletics", "skill:acrobatics"]
+          },
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can Escape against the DC of the effect or creature restraining you; success removes restrained."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Restrained also ends if the effect that restrains you ends or its duration runs out."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["80896c4d-121f-5f37-8c96-ec32d12add37"]
+  },
+  {
+    "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:sickened",
+    "name": "Sickened",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 446,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=91"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You feel ill. Sickened always includes a value. You take a status penalty equal to this value on all your checks and DCs. You can't willingly ingest anything-including elixirs and potions-while sickened."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can spend a single action retching in an attempt to recover, which lets you immediately attempt a Fortitude save against the DC of the effect that made you sickened. On a success, you reduce your sickened value by 1 (or by 2 on a critical success)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["all"],
+        "type": "status",
+        "value": "-@item.value",
+        "slug": "sickened"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": [
+            "item:type:consumable",
+            "item:tag:alchemical-food",
+            "item:trait:elixir",
+            "item:trait:ingested",
+            "item:trait:potion",
+            "item:trait:serum",
+            {
+              "or": [1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [0, 6]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't willingly ingest anything—including elixirs and potions—while sickened."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Sickened"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18"
+    },
+    "data": {
+      "valued": true,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "action",
+          "check": {
+            "against": ["save:fortitude"]
+          },
+          "change": {
+            "effect": "lower"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can spend an action to retch, attempting a Fortitude save against the DC of the source; success lowers sickened by 1, a critical success by 2."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": [
+            "674398f3-e121-59fe-a086-423c20002dd1",
+            "137ae770-e154-5091-b7b8-4913761c2c96",
+            "b8a1bd25-9503-51af-b844-0c8efe3907e5",
+            "4f4e17a7-325f-5137-8618-81f0c8563146",
+            "9ca16d6f-5a13-52b9-9459-963c6eb8b3b0"
+          ],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A spell or ability that cures sickness or poison can lower or remove it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "formula",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You take a status penalty equal to the value to all your checks and DCs. You can't willingly ingest anything, including elixirs and potions."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["998c7f37-4184-5a2d-b0de-d83d4656a80d"]
+  },
+  {
+    "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:slowed",
+    "name": "Slowed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 446,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=92"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have fewer actions. Slowed always includes a value. When you regain your actions, reduce the number of actions regained by your slowed value. Because you regain actions at the start of your turn, you don't immediately lose actions if you become slowed during your turn."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3"
+    },
+    "data": {
+      "valued": true,
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "automatic",
+          "trigger": "duration-end",
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Slowed ends when the duration of the effect that caused it runs out."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "staged",
+        "stages": [
+          {
+            "value": 1,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You have 1 fewer action at the start of each of your turns."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 2,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You have 2 fewer actions at the start of each of your turns."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 3,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You have 3 fewer actions at the start of each of your turns, so you can't act."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e"]
+  },
+  {
+    "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:stunned",
+    "name": "Stunned",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 446,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=93"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've become senseless. You can't act. Stunned usually includes a value, which indicates how many total actions you lose, possibly over multiple turns, from being stunned. Each time you regain actions, reduce the number you regain by your stunned value, then reduce your stunned value by the number of actions you lost. For example, if you were stunned 4, you would lose all 3 of your actions on your turn, reducing you to stunned 1; on your next turn, you would lose 1 more action, and then be able to use your remaining 2 actions normally. Stunned might also have a duration instead, such as \"stunned for 1 minute,\" causing you to lose all your actions for the duration."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Stunned overrides "
+          },
+          {
+            "type": "ref",
+            "id": "13584c6a-a624-511c-a5de-0c36a9136b9e"
+          },
+          {
+            "type": "text",
+            "text": ". If the duration of your stunned condition ends while you are slowed, you count the actions lost to the stunned condition toward those lost to being slowed. So, if you were stunned 1 and slowed 2 at the beginning of your turn, you would lose 1 action from stunned, and then lose only 1 additional action by being slowed, so you would still have 1 action remaining to use that turn."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix"
+    },
+    "data": {
+      "valued": true,
+      "overrides": ["13584c6a-a624-511c-a5de-0c36a9136b9e"],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "automatic",
+          "trigger": "turn-start",
+          "change": {
+            "effect": "lower"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If stunned has no duration, you lose actions at the start of your turn equal to its value, and its value drops by the number of actions lost."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "automatic",
+          "trigger": "duration-end",
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If stunned has a duration, it ends when the duration runs out."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "staged",
+        "stages": [
+          {
+            "value": 1,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You lose 1 action, then the value drops to nothing."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 2,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You lose 2 actions, then the value drops to nothing."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 3,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You lose all 3 of your actions on your turn."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 4,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You lose all 3 of your actions on your turn, leaving you stunned 1; the next turn you lose 1 more."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["4aa53545-b550-5306-95f2-e2bc1c0c9198"]
+  },
+  {
+    "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:stupefied",
+    "name": "Stupefied",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 446,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=94"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your thoughts and instincts are clouded. Stupefied always includes a value. You take a status penalty equal to this value on Intelligence-, Wisdom-, and Charisma-based rolls and DCs, including Will saving throws, spell attack modifiers, spell DCs, and skill checks that use these attribute modifiers. Any time you attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "5e7b32f6-95d4-5b66-9956-03c679d22fa2"
+          },
+          {
+            "type": "text",
+            "text": " while stupefied, the spell is disrupted unless you succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat"
+          },
+          {
+            "type": "text",
+            "text": " with a DC equal to 5 + your stupefied value."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["cha-based", "int-based", "wis-based"],
+        "type": "status",
+        "value": "-@item.value",
+        "slug": "stupefied"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Any time you attempt to Cast a Spell while stupefied, the spell is disrupted unless you succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg"
+    },
+    "data": {
+      "valued": true,
+      "group": "abilities",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Stupefied lasts for the duration of the effect that caused it. It lasts until the effect, creature or hazard that imposed it ends it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "by": [
+            "c441df15-0219-514f-a5f5-00da93a3e391",
+            "137ae770-e154-5091-b7b8-4913761c2c96",
+            "7744b446-5b84-5550-beeb-4691cf2d29ac",
+            "4e95c086-8fef-5a7e-a736-799e580398bd",
+            "d7d303db-764a-5a1c-9512-855fd577e776",
+            "34ce94e3-2d8a-5841-a6f0-c84dcf55caf9",
+            "5716a9c1-23ff-5974-b78d-1338179e4698",
+            "96958ad8-dacf-5927-ae18-6eda9a5e8e18",
+            "ed0f116e-7dfc-5bf7-bbe3-4239d2d15609"
+          ],
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A restoration spell or similar ability can lower or remove it."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "formula",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You take a status penalty equal to the value to Intelligence-, Wisdom-, and Charisma-based rolls and DCs, including Will saves, spell attack rolls, spell DCs, and skill checks using those attributes. Whenever you Cast a Spell, it is disrupted unless you succeed at a flat check with a DC equal to 5 plus the value."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["14aaa098-5656-558e-831d-9755aaaaa01c"]
+  },
+  {
+    "id": "e1a78dad-4887-518e-9120-e58b7009ebfd",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:unconscious",
+    "name": "Unconscious",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 446,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=95"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're sleeping or have been knocked out. You can't act. You take a –4 status penalty to AC, Perception, and Reflex saves, and you have the "
+          },
+          {
+            "type": "ref",
+            "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " conditions. When you gain this condition, you fall "
+          },
+          {
+            "type": "ref",
+            "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+          },
+          {
+            "type": "text",
+            "text": " and drop items you're holding unless the effect states otherwise or the GM determines you're positioned so you wouldn't."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you're unconscious because you're "
+          },
+          {
+            "type": "ref",
+            "id": "c0cd649a-7029-5174-a5b4-678f51598dec"
+          },
+          {
+            "type": "text",
+            "text": ", you can't wake up while you have 0 Hit Points. If you are restored to 1 Hit Point or more, you lose the dying and unconscious conditions and can act normally on your next turn."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you are unconscious and at 0 Hit Points, but not dying, you return to 1 Hit Point and awaken after sufficient time passes. The GM determines how long you remain unconscious, from a minimum of 10 minutes to several hours. If you are healed, you lose the unconscious condition and can act normally on your next turn."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you're unconscious and have more than 1 Hit Point (typically because you are asleep or unconscious due to an effect), you wake up in one of the following ways."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You take damage, though if the damage reduces you to 0 Hit Points, you remain unconscious and gain the dying condition as normal."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You receive healing, other than the natural healing you get from resting."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Someone shakes you awake with an "
+                },
+                {
+                  "type": "ref",
+                  "id": "f87b0582-e87a-5335-b480-28482fa849b1"
+                },
+                {
+                  "type": "text",
+                  "text": " action."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Loud noise around you might wake you. At the start of your turn, you automatically attempt a Perception check against the noise's DC (or the lowest DC if there is more than one noise), waking up if you succeed. If creatures are attempting to stay quiet around you, this Perception check uses their Stealth DCs. Some effects make you sleep so deeply that they don't allow you this Perception check."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If you are simply asleep, the GM decides you wake up either because you have had a restful night's sleep or something disrupted that rest."
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+      },
+      {
+        "key": "GrantItem",
+        "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac", "perception", "save:reflex"],
+        "type": "status",
+        "value": -4,
+        "slug": "unconscious"
+      },
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "Change",
+        "selector": "speed:burrow",
+        "mode": "override",
+        "value": 0
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf"
+    },
+    "data": {
+      "valued": false,
+      "group": "death",
+      "overrides": [],
+      "implies": ["5d63458a-cde5-5d64-8fea-b920f04f36b7", "071324e5-bb4c-5ed2-9e2f-28185b65ded7"],
+      "recovery": [
+        {
+          "kind": "others",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Healing that restores Hit Points to a creature at 0 wakes it; so does being shaken or hurt, depending on how you fell unconscious."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If you fell asleep or were knocked out by an effect, you wake when that effect or its duration ends."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["19fc2ec1-7ea3-5a66-8a4d-4094e16f35b8"]
+  },
+  {
+    "id": "61f1fec4-1bb4-585d-9c12-6059d15dd74b",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:undetected",
+    "name": "Undetected",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 447,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=96"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you are undetected by a creature, that creature can't see you at all, has no idea what space you occupy, and can't target you, though you still can be affected by abilities that target an area. When you're undetected by a creature, that creature is "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " to you."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A creature you're undetected by can guess which square you're in to try targeting you. It must pick a square and attempt an attack. This works like targeting a "
+          },
+          {
+            "type": "ref",
+            "id": "d851e3ca-be0d-55a7-a4d1-d7ed8b7ecafa"
+          },
+          {
+            "type": "text",
+            "text": " creature (requiring a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 11
+          },
+          {
+            "type": "text",
+            "text": "), but the flat check and attack roll are rolled in secret by the GM, who doesn't reveal whether the attack missed due to failing the flat check, failing the attack roll, or choosing the wrong square. They can "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076"
+          },
+          {
+            "type": "text",
+            "text": " to try to find you."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf"
+    },
+    "data": {
+      "valued": false,
+      "group": "detection",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "action",
+          "action": "d45207be-e539-50ce-9463-f4edc3671076",
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature that Seeks and pinpoints you ends undetected for it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Undetected also ends if you act in a way that reveals your position."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["1aefc7ed-7227-50f5-9412-ff8a7d4e0375"]
+  },
+  {
+    "id": "f71f2666-3e15-5d4b-9bc5-7047a68e1018",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:unfriendly",
+    "name": "Unfriendly",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 447,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=97"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This condition reflects a creature's disposition toward a particular character, and only supernatural effects (like a spell) can impose this condition on a PC. A creature that is unfriendly to a character dislikes and distrusts that character. The unfriendly creature won't accept "
+          },
+          {
+            "type": "ref",
+            "id": "bd7385d5-c754-542c-9518-060942de3701",
+            "label": "Requests"
+          },
+          {
+            "type": "text",
+            "text": " from the character."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.I1ffBVISxLr2gC4u"
+    },
+    "data": {
+      "valued": false,
+      "group": "attitudes",
+      "overrides": [
+        "3f0ec457-8edb-5a4d-b6b9-bafc0ee9311f",
+        "ef3f130c-50e8-51b3-be54-5d0d0ecbc970",
+        "44d39747-aad3-5b73-a493-af78cda98eef",
+        "2546bdb8-3708-5414-ada6-f17e73d81768"
+      ],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Attitudes change over time and with what the character does; the condition ends when the creature's attitude changes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["7c7fa8e7-c166-50d5-9fbe-e5b00002209c"]
+  },
+  {
+    "id": "fb2f276b-359e-5305-94d6-45249b045a75",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:unnoticed",
+    "name": "Unnoticed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 447,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=98"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you're unnoticed by a creature, that creature has no idea you're present. When you're unnoticed, you're also "
+          },
+          {
+            "type": "ref",
+            "id": "61f1fec4-1bb4-585d-9c12-6059d15dd74b"
+          },
+          {
+            "type": "text",
+            "text": ". This matters for abilities that can be used only against targets totally unaware of your presence."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.9evPzg9E6muFcoSk"
+    },
+    "data": {
+      "valued": false,
+      "group": "detection",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "source",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Unnoticed ends when a creature notices you, usually because you act in a way that reveals you."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["af1b47a3-e150-5ee6-b81c-1ccad91e2874"]
+  },
+  {
+    "id": "6c4e09a7-469d-5668-8c1b-92f87de94d27",
+    "pack": "player-core",
+    "kind": "condition",
+    "slug": "condition:wounded",
+    "name": "Wounded",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 447,
+        "aon": "https://2e.aonprd.com/Conditions.aspx?ID=99"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have been seriously injured. If you lose the "
+          },
+          {
+            "type": "ref",
+            "id": "c0cd649a-7029-5174-a5b4-678f51598dec"
+          },
+          {
+            "type": "text",
+            "text": " condition and do not already have the wounded condition, you become wounded 1. If you already have the wounded condition when you lose the dying condition, your wounded condition value increases by 1. If you gain the dying condition while wounded, increase your dying condition value by your wounded value."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The wounded condition ends if someone successfully restores Hit Points to you using "
+          },
+          {
+            "type": "ref",
+            "id": "18c1b923-595b-5203-a0be-010205e51c44"
+          },
+          {
+            "type": "text",
+            "text": ", or if you are restored to full Hit Points by any means and rest for 10 minutes."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2"
+    },
+    "data": {
+      "valued": true,
+      "group": "death",
+      "overrides": [],
+      "implies": [],
+      "recovery": [
+        {
+          "kind": "action",
+          "action": "18c1b923-595b-5203-a0be-010205e51c44",
+          "check": {
+            "against": ["skill:medicine"]
+          },
+          "change": {
+            "effect": "remove"
+          },
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Successfully restoring Hit Points to you with Treat Wounds removes the wounded condition."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "others",
+          "text": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If you are restored to full Hit Points by any means and then rest for 10 minutes, wounded ends."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": {
+        "kind": "staged",
+        "stages": [
+          {
+            "value": 1,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "When you next become dying, its value is 1 higher."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 2,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "When you next become dying, its value is 2 higher."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": 3,
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "When you next become dying, its value is 3 higher, so you die at once if it would reach 4."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supersedes": ["75a13368-4247-5b0b-9fad-e611ec1900fe"]
+  }
+]

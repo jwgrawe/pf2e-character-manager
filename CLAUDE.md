@@ -24,6 +24,18 @@ A desktop Pathfinder 2e (Remastered) character builder and manager with homebrew
   - The homebrew test cases in [docs/homebrew-test-cases.md](docs/homebrew-test-cases.md) must stay green.
 - **Records:** record significant decisions as a new file in `docs/decisions/`.
 
+## Repository layout and commands
+
+- **Layout:** described in `docs/decisions/0006-workspace-and-tooling.md`.
+  - The engine and content come from Pioneer (vendored, then forked); see `THIRD_PARTY_NOTICES.md`.
+  - Known issues are tracked in `docs/engine-backlog.md`.
+- **Commands:** use Bun.
+  - `bun install --ignore-scripts`
+  - `bun run typecheck`
+  - `bun run test` (about 2.5 min)
+  - `bun run check` runs both.
+- **Content packs** in `content/packs/` contain hand fixes. Never regenerate them wholesale; diff and merge upstream Foundry changes.
+
 ## Git
 
 - Commit directly to `main` while the project is pre-alpha (owner's instruction). No pull requests unless asked.

@@ -1,0 +1,243 @@
+[
+  {
+    "id": "8b4f3b68-9041-5712-b9f5-21761305565f",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "heritage",
+    "slug": "heritage:ancient-scale-azarketi",
+    "name": "Ancient Scale Azarketi",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your lineage stems from azarketis who remain dedicated to their deep-sea roots. Divorced from land society, you're a foreigner to any world above a thousand fathoms deep. You gain darkvision."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your body is dotted with phosphorescent spots that emit a guiding light and help you communicate. The spots - located primarily on your face, arms, and hands - illuminate a 10-foot radius around you with dim light. You can activate, deactivate, or change the arrangement of lights as an action, which has the concentration trait."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:phosphorescent-spots",
+        "toggleable": true,
+        "value": true,
+        "display": {
+          "label": "Phosphorescent Spots"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.zPhArF36ZVgLeVUU"
+    },
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
+  },
+  {
+    "id": "0fbced17-f7e8-5aac-897d-07e73639480b",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "heritage",
+    "slug": "heritage:benthic-azarketi",
+    "name": "Benthic Azarketi",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your heritage traces to azarketis living deep beneath the sea, and you can handle the chilling depths more easily than most. You gain resistance to cold equal to half your level, and you don't treat environmental cold as one degree more severe when you are wet. You adapt to pressure changes from being deep underwater automatically without ill effect."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "floor(@level / 2)"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.HFHSh2RWuxa4GhhQ"
+    },
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
+  },
+  {
+    "id": "03772b62-f833-595c-b4c4-6caefe6ba80a",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "heritage",
+    "slug": "heritage:mistbreath-azarketi",
+    "name": "Mistbreath Azarketi",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You descend from azarketis who migrated to land environments that could support their need for water. Over time, your people adapted to life on land culturally and physically, even resulting in azarketis born with human hair like their Azlanti ancestors. You no longer need to be immersed in water every 24 hours to maintain your skin and can instead mist or wipe your skin with water to live comfortably. Your land Speed is 25 feet, but your swim Speed is only 15 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["swim-speed"],
+        "type": "untyped",
+        "value": -15
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["land-speed"],
+        "type": "untyped",
+        "value": 5
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.7wdeVadvchdM0aPK"
+    },
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
+  },
+  {
+    "id": "b01dd0d7-7680-51c0-a898-383b8c379897",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "heritage",
+    "slug": "heritage:river-azarketi",
+    "name": "River Azarketi",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You come from azarketis who abandoned the oceans for the fresh water of inland life. The varied geography of rivers required you to develop advanced physical skills to swim against rapids, leap through cascading waters, and deftly navigate shallow and narrow channels."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you succeed at an Athletics check to Swim, you get a critical success instead."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "AdjustDegreeOfSuccess",
+        "selectors": ["skill:athletics"],
+        "adjustment": {
+          "success": "to-critical-success"
+        },
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.GlejQr3rBh3sn8sL"
+    },
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
+  },
+  {
+    "id": "1038f19f-3aa6-52f9-823d-854702aed5de",
+    "pack": "absalom-city-of-lost-omens",
+    "kind": "heritage",
+    "slug": "heritage:thalassic-azarketi",
+    "name": "Thalassic Azarketi",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "absalom-city-of-lost-omens"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You trace your lineage from azarketis who lived their lives among the great oceans and seas of the world. You know how to use the currents and the primal magic of water to guide your attacks. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "9e43b311-db55-5e49-939a-33963727b14a"
+          },
+          {
+            "type": "text",
+            "text": " skill feat, and your piercing ranged attacks don't have their range increments halved when fighting underwater targets."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "9e43b311-db55-5e49-939a-33963727b14a"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.qbWaybAX1LK7kUyY"
+    },
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
+  }
+]

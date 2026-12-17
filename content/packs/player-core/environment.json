@@ -1,0 +1,448 @@
+[
+  {
+    "id": "366c8651-0bf8-5cf8-b3e2-9bdbc43cdb16",
+    "pack": "player-core",
+    "kind": "environment",
+    "slug": "environment:underwater",
+    "name": "Underwater",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 437,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2438"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Use these rules for battles in water or underwater:"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You're off-guard unless you have a swim Speed."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You gain resistance 5 to acid and fire."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You take a –2 circumstance penalty to your attack roll for bludgeoning or slashing attacks that pass through water."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ranged attacks made by an underwater creature or against an underwater target have their range increments halved."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can't cast fire spells or use actions with the fire trait underwater. As normal for how traits work, any part of the effect that's unrelated to fire still works. For example, an attack with a "
+                },
+                {
+                  "type": "text",
+                  "text": "flaming battleaxe",
+                  "marks": ["emphasis"]
+                },
+                {
+                  "type": "text",
+                  "text": " could still deal its physical damage, just not its fire damage."
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["acid", "fire"],
+        "value": 5
+      },
+      {
+        "key": "GrantItem",
+        "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7",
+        "allowDuplicate": false,
+        "predicate": {
+          "nodes": [
+            "aquatic-combat:not-off-guard",
+            "speed:swim",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack-roll"],
+        "type": "circumstance",
+        "value": -2,
+        "predicate": {
+          "nodes": [
+            "item:damage:type:slashing",
+            "item:damage:type:bludgeoning",
+            {
+              "or": [0, 1]
+            },
+            "self:trait:amphibious",
+            "self:trait:aquatic",
+            {
+              "or": [3, 4]
+            },
+            "self:type:npc",
+            {
+              "nand": [5, 6]
+            },
+            "item:rune:property:underwater",
+            {
+              "not": 8
+            }
+          ],
+          "roots": [2, 7, 9]
+        }
+      },
+      {
+        "key": "DamageAlteration",
+        "selectors": ["inline-damage", "attack-damage", "spell-damage"],
+        "property": "dice-number",
+        "mode": "override",
+        "value": 0,
+        "predicate": {
+          "nodes": [
+            "item:damage:persistent:fire",
+            "item:damage:fire",
+            {
+              "or": [0, 1]
+            },
+            "item:trait:impulse",
+            {
+              "not": 3
+            }
+          ],
+          "roots": [2, 4]
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["ranged-attack-roll"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ranged attacks made by an underwater creature or against an underwater target have their range increments halved."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": [
+            "item:rune:property:underwater",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "terrain:underwater"
+      },
+      {
+        "key": "RollOption",
+        "option": "terrain:water"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.other-effects.Item.TPbr1kErAAJKBi3V"
+    },
+    "data": {
+      "restrictions": [
+        {
+          "id": "fire-effects",
+          "reason": "You can't cast fire spells or use actions with the fire trait underwater.",
+          "blocks": ["fire"]
+        },
+        {
+          "id": "speech",
+          "reason": "If you speak (including casting a spell), you lose all remaining air."
+        }
+      ],
+      "consequences": []
+    }
+  },
+  {
+    "id": "83886ad1-d363-5c69-ad22-369297c5c830",
+    "pack": "player-core",
+    "kind": "environment",
+    "slug": "environment:dim-light",
+    "name": "Dim Light",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 432,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2401"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Areas in shadow or lit by weak light sources are in dim light. Creatures and objects in dim light have the concealed condition, unless the seeker has darkvision or low-light vision, or a precise sense other than vision."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["attack-roll", "perception"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Creatures and objects in dim light are concealed to a seeker without darkvision, low-light vision or a precise sense other than vision."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "data": {
+      "restrictions": [],
+      "consequences": []
+    }
+  },
+  {
+    "id": "ad9b228c-9699-55fb-ace6-639d41c279aa",
+    "pack": "player-core",
+    "kind": "environment",
+    "slug": "environment:darkness",
+    "name": "Darkness",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 432,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2401"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A creature or object within darkness is hidden or undetected unless the seeker has darkvision or a precise sense other than vision. A creature without darkvision or another means of perceiving in darkness has the blinded condition while in darkness, though it might be able to see illuminated areas beyond the darkness. If a creature can see into an illuminated area, it can observe creatures within that illuminated area normally. After being in darkness, sudden exposure to bright light might make you dazzled for a short time, as determined by the GM."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["attack-roll", "perception"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Creatures and objects in darkness are hidden or undetected to a seeker without darkvision or a precise sense other than vision. Without darkvision or another means of perceiving in darkness, you are blinded while in darkness."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "data": {
+      "restrictions": [],
+      "consequences": []
+    }
+  },
+  {
+    "id": "ef483f26-66e3-57cd-97af-5aa867e0397b",
+    "pack": "player-core",
+    "kind": "environment",
+    "slug": "environment:difficult-terrain",
+    "name": "Difficult Terrain",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 423,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2365"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Moving into a square of difficult terrain costs an extra 5 feet of movement."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "MovementCost",
+        "extra": 5,
+        "predicate": {
+          "nodes": [
+            "self:immunity:difficult-terrain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
+      }
+    ],
+    "data": {
+      "group": "terrain-difficulty",
+      "restrictions": [],
+      "consequences": []
+    }
+  },
+  {
+    "id": "d64df53f-16b4-5b25-bb32-8ff58895753c",
+    "pack": "player-core",
+    "kind": "environment",
+    "slug": "environment:greater-difficult-terrain",
+    "name": "Greater Difficult Terrain",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 423,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2365"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Moving into a square of greater difficult terrain costs 10 additional feet of movement."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "MovementCost",
+        "extra": 10,
+        "predicate": {
+          "nodes": [
+            "self:immunity:greater-difficult-terrain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
+      }
+    ],
+    "data": {
+      "group": "terrain-difficulty",
+      "restrictions": [],
+      "consequences": []
+    }
+  },
+  {
+    "id": "956a306c-a167-5c2f-be37-049d68a3a89f",
+    "pack": "player-core",
+    "kind": "environment",
+    "slug": "environment:hazardous-terrain",
+    "name": "Hazardous Terrain",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 423,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2365"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hazardous terrain damages you whenever you move through it. An acid pool and a pit of burning embers are both examples of hazardous terrain."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "restrictions": [],
+      "consequences": []
+    }
+  }
+]

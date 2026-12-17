@@ -1,0 +1,128 @@
+[
+  {
+    "id": "be42ec38-c245-557b-95c2-4e52f1547089",
+    "pack": "the-grand-bazaar",
+    "kind": "ancestry-feature",
+    "slug": "ancestry-feature:constructed-poppet",
+    "name": "Constructed (Poppet)",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The materials of your body resist ailments that assail the flesh. You gain a +1 circumstance bonus to saving throws against death effects, disease, and poison as well as to saving throws against effects that would give you the "
+          },
+          {
+            "type": "ref",
+            "id": "f9f54b58-be85-5727-b8f9-6243cfc7aff0"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "705ebe0f-7ea7-5e37-8413-ab933e3fb731"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d"
+          },
+          {
+            "type": "text",
+            "text": " conditions. Your spark of life means that you're a living creature, and you can be healed by vitality energy and harmed by void energy as normal."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            "inflicts:drained",
+            "inflicts:paralyzed",
+            "inflicts:sickened",
+            "item:trait:death",
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.BHPDeqQHqi7ukCUW"
+    },
+    "data": {}
+  },
+  {
+    "id": "5f69532f-eb0f-5fb4-84e2-4d39e87a4a51",
+    "pack": "the-grand-bazaar",
+    "kind": "ancestry-feature",
+    "slug": "ancestry-feature:flammable",
+    "name": "Flammable",
+    "level": 0,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have weakness to fire damage equal to one-third your level (minimum 1)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": "max(1, floor(@level / 3))",
+        "predicate": {
+          "nodes": [
+            "feat:sealed-poppet",
+            "tsukumogami-poppet:electricity",
+            "tsukumogami-poppet:cold",
+            {
+              "nor": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.ancestryfeatures.Item.qKh6MxgE0cwde6mC"
+    },
+    "data": {}
+  }
+]

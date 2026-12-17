@@ -1,0 +1,2876 @@
+[
+  {
+    "id": "b8c8ac2c-7499-5842-ab54-1fea5d0efad6",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:antelope",
+    "name": "Antelope",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=84"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is an antelope or other similar animal, such as a dik-dik, gazelle, or wildebeest."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: The antelope impales your distracted foes. Until the start of your next turn, while riding your antelope, your Strikes that damage a creature in your antelope's reach also deal 1d6 persistent bleed damage. If your antelope is nimble or savage, the persistent bleed damage increases to 2d6."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Bounding Retreat"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=84"
+    },
+    "data": {
+      "block": {
+        "size": "medium",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "survival",
+        "speed": 40,
+        "attacks": [
+          {
+            "slug": "horns",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "piercing"
+            },
+            "traits": ["finesse"]
+          },
+          {
+            "slug": "hoof",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["agile", "finesse"]
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": ["mount"],
+        "support": "The antelope impales your distracted foes. Until the start of your next turn, while riding your antelope, your Strikes that damage a creature in your antelope's reach also deal 1d6 persistent bleed damage. If your antelope is nimble or savage, the persistent bleed damage increases to 2d6.",
+        "maneuver": "Bounding Retreat",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                },
+                "self:companion:mounted"
+              ],
+              "roots": [0, 4, 5]
+            },
+            "category": "persistent"
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                "self:companion:mounted"
+              ],
+              "roots": [0, 3, 4]
+            },
+            "category": "persistent"
+          }
+        ],
+        "maneuverAction": "action:bounding-retreat"
+      }
+    }
+  },
+  {
+    "id": "268db7ef-d20f-5d2e-abab-345e3b20d807",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:antelope-large",
+    "name": "Antelope (Large)",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=84"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is an antelope or other similar animal, such as a dik-dik, gazelle, or wildebeest."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: The antelope impales your distracted foes. Until the start of your next turn, while riding your antelope, your Strikes that damage a creature in your antelope's reach also deal 1d6 persistent bleed damage. If your antelope is nimble or savage, the persistent bleed damage increases to 2d6."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Bounding Retreat"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=84"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "survival",
+        "speed": 40,
+        "attacks": [
+          {
+            "slug": "horns",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "piercing"
+            },
+            "traits": ["finesse"]
+          },
+          {
+            "slug": "hoof",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["agile", "finesse"]
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": ["mount"],
+        "support": "The antelope impales your distracted foes. Until the start of your next turn, while riding your antelope, your Strikes that damage a creature in your antelope's reach also deal 1d6 persistent bleed damage. If your antelope is nimble or savage, the persistent bleed damage increases to 2d6.",
+        "maneuver": "Bounding Retreat",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                },
+                "self:companion:mounted"
+              ],
+              "roots": [0, 4, 5]
+            },
+            "category": "persistent"
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                "self:companion:mounted"
+              ],
+              "roots": [0, 3, 4]
+            },
+            "category": "persistent"
+          }
+        ],
+        "maneuverAction": "action:bounding-retreat"
+      }
+    }
+  },
+  {
+    "id": "429bbe95-c298-5554-921f-174b2f859c16",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:elk",
+    "name": "Elk",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=85"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is an elk, or other similar cervids, such as a caribou, large deer, or moose."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your elk makes a threatening display by waving its antlers. Until the start of your next turn, if you hit and deal damage to a creature within your elk's reach, the creature is frightened 1."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Antler Catapult"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=85"
+    },
+    "data": {
+      "block": {
+        "size": "medium",
+        "attributes": {
+          "str": 3,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "intimidation",
+        "speed": 30,
+        "attacks": [
+          {
+            "slug": "antlers",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          },
+          {
+            "slug": "hoof",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": ["mount"],
+        "support": "Your elk makes a threatening display by waving its antlers. Until the start of your next turn, if you hit and deal damage to a creature within your elk's reach, the creature is frightened 1.",
+        "maneuver": "Antler Catapult",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "condition",
+              "condition": "frightened",
+              "value": 1
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:antler-catapult"
+      }
+    }
+  },
+  {
+    "id": "d9cc1779-6827-573e-b6df-1760498119d5",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:elk-large",
+    "name": "Elk (Large)",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=85"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is an elk, or other similar cervids, such as a caribou, large deer, or moose."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your elk makes a threatening display by waving its antlers. Until the start of your next turn, if you hit and deal damage to a creature within your elk's reach, the creature is frightened 1."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Antler Catapult"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=85"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 3,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "intimidation",
+        "speed": 30,
+        "attacks": [
+          {
+            "slug": "antlers",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          },
+          {
+            "slug": "hoof",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": ["mount"],
+        "support": "Your elk makes a threatening display by waving its antlers. Until the start of your next turn, if you hit and deal damage to a creature within your elk's reach, the creature is frightened 1.",
+        "maneuver": "Antler Catapult",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "condition",
+              "condition": "frightened",
+              "value": 1
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:antler-catapult"
+      }
+    }
+  },
+  {
+    "id": "edf3562a-b76c-51fc-8b3a-413dd7898b69",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:flying-squirrel",
+    "name": "Flying Squirrel",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=86"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a giant flying squirrel or sugar glider."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: When your flying squirrel falls, it can glide, falling only 5 feet at the beginning of your turn and moving up to 25 feet horizontally. It cannot glide if it's unable to act."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your flying squirrel wraps your foes in its skin flaps, hampering their movement. Until the end of your next turn, if your Strike damages a creature in your giant flying squirrel's reach, that creature takes a –10-foot circumstance penalty to its Speeds for 1 round."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Death From Above"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=86"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 1,
+          "int": -4,
+          "wis": 2,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "stealth",
+        "speed": 25,
+        "movement": {
+          "climb": 25
+        },
+        "attacks": [
+          {
+            "slug": "jaws",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "piercing"
+            },
+            "traits": ["finesse"]
+          },
+          {
+            "slug": "claw",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "slashing"
+            },
+            "traits": ["agile", "finesse"]
+          }
+        ],
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "special": [
+          "When your flying squirrel falls, it can glide, falling only 5 feet at the beginning of your turn and moving up to 25 feet horizontally. It cannot glide if it's unable to act."
+        ],
+        "support": "Your flying squirrel wraps your foes in its skin flaps, hampering their movement. Until the end of your next turn, if your Strike damages a creature in your giant flying squirrel's reach, that creature takes a –10-foot circumstance penalty to its Speeds for 1 round.",
+        "maneuver": "Death From Above",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "speed-penalty",
+              "feet": 10
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            },
+            "duration": {
+              "type": "time",
+              "count": 1,
+              "unit": "round"
+            }
+          }
+        ],
+        "maneuverAction": "action:death-from-above"
+      }
+    }
+  },
+  {
+    "id": "45e2fad1-dc57-5364-8aec-fc54b1498f7a",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:giant-eel",
+    "name": "Giant Eel",
+    "rarity": "uncommon",
+    "traits": ["animal", "aquatic", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=93"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a long ribbon-like fish with jagged teeth."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your giant eel swims in confounding bursts. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 10 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Swimming Snap"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=93"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 3,
+          "dex": 1,
+          "con": 2,
+          "int": -4,
+          "wis": 2,
+          "cha": 0
+        },
+        "ancestryHp": 4,
+        "extraSkill": "stealth",
+        "speed": 10,
+        "movement": {
+          "swim": 40
+        },
+        "attacks": [
+          {
+            "slug": "jaws",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "special": ["mount"],
+        "support": "Your giant eel swims in confounding bursts. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 10 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks.",
+        "maneuver": "Swimming Snap",
+        "supportRules": [
+          {
+            "key": "FlankingOverride",
+            "feet": 10
+          }
+        ],
+        "maneuverAction": "action:swimming-snap"
+      }
+    }
+  },
+  {
+    "id": "47ed00c1-2cbf-5e7b-8464-96fa651bf3f9",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:giant-frog",
+    "name": "Giant Frog",
+    "rarity": "common",
+    "traits": ["amphibious", "animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=94"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a massive frog or toad."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount; tongue reach 15 feet"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your giant frog's tongue darts into openings you create and sticks to opponents to disrupt their movements. Until the start of your next turn, whenever you successfully Strike a creature your giant frog threatens, that creature can't use reactions triggered by your actions unless its level is higher than yours."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Tongue Grab"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=94"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 2,
+          "dex": 2,
+          "con": 3,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "survival",
+        "speed": 20,
+        "movement": {
+          "climb": 20,
+          "swim": 25
+        },
+        "attacks": [
+          {
+            "slug": "jaws",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          },
+          {
+            "slug": "tongue",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["reach"]
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": ["mount", "tongue reach 15 feet"],
+        "support": "Your giant frog's tongue darts into openings you create and sticks to opponents to disrupt their movements. Until the start of your next turn, whenever you successfully Strike a creature your giant frog threatens, that creature can't use reactions triggered by your actions unless its level is higher than yours.",
+        "maneuver": "Tongue Grab",
+        "supportRules": [
+          {
+            "key": "ReactionBlock",
+            "unlessLevelHigher": true,
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:tongue-grab"
+      }
+    }
+  },
+  {
+    "id": "c599ddd4-8718-5c10-b86d-d234df8a28c9",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:giant-wasp",
+    "name": "Giant Wasp",
+    "rarity": "uncommon",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=95"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a large wasp, hornet, or other stinging hymenopteran."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount; stinger: 1d6 piercing plus poison"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your wasp drones its wings, unnerving your enemies. Until the start of your next turn, if you hit and deal damage to a creature in your giant wasp's reach, the creature becomes frightened 1."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Darting Stab"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=95"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 4,
+        "extraSkill": "survival",
+        "speed": 20,
+        "movement": {
+          "fly": 40
+        },
+        "attacks": [
+          {
+            "slug": "stinger",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "piercing"
+            },
+            "traits": ["finesse"]
+          }
+        ],
+        "senses": ["darkvision"],
+        "special": ["mount", "stinger: 1d6 piercing plus poison"],
+        "support": "Your wasp drones its wings, unnerving your enemies. Until the start of your next turn, if you hit and deal damage to a creature in your giant wasp's reach, the creature becomes frightened 1.",
+        "maneuver": "Darting Stab",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "condition",
+              "condition": "frightened",
+              "value": 1
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:darting-stab"
+      }
+    }
+  },
+  {
+    "id": "b600e14a-a7c4-5bde-a12e-c45baa2b0b32",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:giraffe",
+    "name": "Giraffe",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=87"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a giraffe."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount; neck reach 10 feet"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your giraffe pushes against opponents with its long neck. While riding on your giraffe this turn, you do not need a hand free to Shove and any foe you successfully Shove moves 10 feet (15 feet on a critical success)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Long Stomp"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=87"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 3,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "intimidation",
+        "speed": 35,
+        "attacks": [
+          {
+            "slug": "hoof",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["agile"]
+          },
+          {
+            "slug": "neck",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["nonlethal", "reach"]
+          }
+        ],
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "special": ["mount", "neck reach 10 feet"],
+        "support": "Your giraffe pushes against opponents with its long neck. While riding on your giraffe this turn, you do not need a hand free to Shove and any foe you successfully Shove moves 10 feet (15 feet on a critical success).",
+        "maneuver": "Long Stomp",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["skill-check"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You do not need a hand free to Shove, and a creature you successfully Shove moves 10 feet (15 feet on a critical success)."
+                  }
+                ]
+              }
+            ],
+            "predicate": {
+              "nodes": ["self:companion:mounted"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:long-stomp"
+      }
+    }
+  },
+  {
+    "id": "a6a1ce55-d16d-5394-8f59-12e5b5665f9b",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:griffon",
+    "name": "Griffon",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=96"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a majestic beast combining the features of a raptor and a lion."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your griffon adopts a noble pose, inspiring you to defy the horrors before you. Until the start of your next turn, you and your griffon gain a +2 circumstance bonus to saves against emotion effects."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Flying Strafe"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=96"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 3,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "survival",
+        "speed": 25,
+        "movement": {
+          "fly": 60
+        },
+        "attacks": [
+          {
+            "slug": "beak",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          },
+          {
+            "slug": "talon",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "slashing"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["darkvision", "scent (imprecise, 30 feet)"],
+        "special": ["mount"],
+        "support": "Your griffon adopts a noble pose, inspiring you to defy the horrors before you. Until the start of your next turn, you and your griffon gain a +2 circumstance bonus to saves against emotion effects.",
+        "maneuver": "Flying Strafe",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["saving-throw"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You and your griffon gain a +2 circumstance bonus to saves against emotion effects."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": "action:flying-strafe"
+      }
+    }
+  },
+  {
+    "id": "0fb6f537-1f47-51fb-a29b-1a59af0d2164",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:hippocampus",
+    "name": "Hippocampus",
+    "rarity": "common",
+    "traits": ["animal", "aquatic", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=97"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a strange beast combining aspects of a horse and a fish."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Until the start of your next turn, if you're mounted on your hippocampus and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Sudden Retreat"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=97"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 3,
+          "dex": 1,
+          "con": 3,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "survival",
+        "speed": 5,
+        "movement": {
+          "swim": 40
+        },
+        "attacks": [
+          {
+            "slug": "tail",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "bludgeoning"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["darkvision", "scent (imprecise, 30 feet)"],
+        "special": ["mount"],
+        "support": "Until the start of your next turn, if you're mounted on your hippocampus and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead.",
+        "maneuver": "Sudden Retreat",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to that Strike's damage equal to twice its number of weapon damage dice. A jousting weapon's damage bonus per die increases by 2 instead."
+                  }
+                ]
+              }
+            ],
+            "predicate": {
+              "nodes": ["self:companion:mounted"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:sudden-retreat"
+      }
+    }
+  },
+  {
+    "id": "ab410cd2-64dd-55d6-b90f-af611c338d7e",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:hippogriff",
+    "name": "Hippogriff",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=98"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion combines the features of a hawk and a horse."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Until the start of your next turn, if you're mounted on your hippogriff and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Aerial Retreat"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=98"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 2,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 2,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "survival",
+        "speed": 30,
+        "movement": {
+          "fly": 60
+        },
+        "attacks": [
+          {
+            "slug": "beak",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "piercing"
+            },
+            "traits": []
+          },
+          {
+            "slug": "talon",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "slashing"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["darkvision", "scent (imprecise, 30 feet)"],
+        "special": ["mount"],
+        "support": "Until the start of your next turn, if you're mounted on your hippogriff and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead.",
+        "maneuver": "Aerial Retreat",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to that Strike's damage equal to twice its number of weapon damage dice. A jousting weapon's damage bonus per die increases by 2 instead."
+                  }
+                ]
+              }
+            ],
+            "predicate": {
+              "nodes": ["self:companion:mounted"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:aerial-retreat"
+      }
+    }
+  },
+  {
+    "id": "120292db-5191-536b-b3da-83dd3ae928f7",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:kangaroo",
+    "name": "Kangaroo",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=88"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a kangaroo or wallaby."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: When the kangaroo Leaps horizontally, it travels up to 25 feet."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your kangaroo bounces and shifts back and forth. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 5 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Spring Kick"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=88"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 3,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "survival",
+        "speed": 30,
+        "attacks": [
+          {
+            "slug": "foot",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "bludgeoning"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": ["When the kangaroo Leaps horizontally, it travels up to 25 feet."],
+        "support": "Your kangaroo bounces and shifts back and forth. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 5 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks.",
+        "maneuver": "Spring Kick",
+        "supportRules": [
+          {
+            "key": "FlankingOverride",
+            "feet": 5
+          }
+        ],
+        "maneuverAction": "action:spring-kick"
+      }
+    }
+  },
+  {
+    "id": "5450bf6e-cb10-5ca6-af4f-67724a045149",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:mole",
+    "name": "Mole",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=89"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a giant mole, gopher, or prairie dog."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your mole leaps into the ground and burrows beneath your foes, disturbing their footing. Until the end of your next turn, if you hit and damage a creature adjacent to your mole, that creature is clumsy 1 until it moves from its current position."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Burrowing Ambush"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=89"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 3,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "stealth",
+        "speed": 25,
+        "movement": {
+          "burrow": 20
+        },
+        "attacks": [
+          {
+            "slug": "jaws",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          },
+          {
+            "slug": "claw",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "slashing"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "Your mole leaps into the ground and burrows beneath your foes, disturbing their footing. Until the end of your next turn, if you hit and damage a creature adjacent to your mole, that creature is clumsy 1 until it moves from its current position.",
+        "maneuver": "Burrowing Ambush",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "condition",
+              "condition": "clumsy",
+              "value": 1
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:burrowing-ambush"
+      }
+    }
+  },
+  {
+    "id": "53aa5640-05e9-599d-a39b-df8b51b8b175",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:mongoose",
+    "name": "Mongoose",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=90"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a mongoose or meerkat."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: The mongoose bounds to your side, alert and at the ready. Until the end of your next turn, creatures adjacent to the mongoose cannot flank you."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Liberating Bite"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=90"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 1,
+          "int": -4,
+          "wis": 1,
+          "cha": 1
+        },
+        "ancestryHp": 4,
+        "extraSkill": "survival",
+        "speed": 25,
+        "movement": {
+          "burrow": 10
+        },
+        "attacks": [
+          {
+            "slug": "jaws",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "piercing"
+            },
+            "traits": ["finesse"]
+          },
+          {
+            "slug": "claw",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "slashing"
+            },
+            "traits": ["agile", "finesse"]
+          }
+        ],
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "The mongoose bounds to your side, alert and at the ready. Until the end of your next turn, creatures adjacent to the mongoose cannot flank you.",
+        "maneuver": "Liberating Bite",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["ac"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Creatures adjacent to the mongoose cannot flank you."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": "action:liberating-bite"
+      }
+    }
+  },
+  {
+    "id": "096f5556-3843-5370-93c0-b3a5d6286568",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:orca",
+    "name": "Orca",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=99"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a killer whale."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: echolocation 30 feet (the orca can use hearing as a precise sense within this range while underwater)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount; the orca can hold its breath for 20 minutes."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your orca attempts to drag down unwary swimmers. Until the start of your next turn, each time you hit a swimming creature in the orca's reach, the target is pulled 5 feet down into the water. This is forced movement."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Breach"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=99"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 3,
+          "dex": 2,
+          "con": 3,
+          "int": -4,
+          "wis": 0,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "survival",
+        "speed": 5,
+        "movement": {
+          "swim": 40
+        },
+        "attacks": [
+          {
+            "slug": "jaws",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing"
+            },
+            "traits": []
+          }
+        ],
+        "senses": [
+          "echolocation 30 feet (the orca can use hearing as a precise sense within this range while underwater)"
+        ],
+        "special": ["mount", "the orca can hold its breath for 20 minutes."],
+        "support": "Your orca attempts to drag down unwary swimmers. Until the start of your next turn, each time you hit a swimming creature in the orca's reach, the target is pulled 5 feet down into the water. This is forced movement.",
+        "maneuver": "Breach",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Each time you hit a swimming creature in the orca's reach, the target is pulled 5 feet down into the water. This is forced movement."
+                  }
+                ]
+              }
+            ],
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:breach"
+      }
+    }
+  },
+  {
+    "id": "c471fec2-ee71-50a2-bc14-223e227259a2",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:riding-tarantula",
+    "name": "Riding Tarantula",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=100"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a massive hairy spider."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount at 8th level; your riding tarantula's fangs attack deals an additional 1d4 poison damage or 2d4 poison damage if the riding tarantula is a specialized companion; fangs: 1d6 piercing plus poison"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your riding tarantula flicks urticating hairs at your foe, disrupting their focus. Until the start of your next turn, if you hit and deal damage to a creature your riding tarantula threatens, the target must succeed at a DC 5 flat check whenever it takes a concentrate action or that action is lost."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Hair Barrage"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=100"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 1,
+          "int": -4,
+          "wis": 2,
+          "cha": 0
+        },
+        "ancestryHp": 4,
+        "extraSkill": "stealth",
+        "speed": 30,
+        "movement": {
+          "climb": 30
+        },
+        "attacks": [
+          {
+            "slug": "fangs",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "piercing"
+            },
+            "traits": ["finesse"]
+          },
+          {
+            "slug": "leg",
+            "attribute": "dex",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "piercing"
+            },
+            "traits": ["agile", "finesse"]
+          }
+        ],
+        "senses": ["darkvision"],
+        "special": [
+          "mount at 8th level",
+          "your riding tarantula's fangs attack deals an additional 1d4 poison damage or 2d4 poison damage if the riding tarantula is a specialized companion",
+          "fangs: 1d6 piercing plus poison"
+        ],
+        "support": "Your riding tarantula flicks urticating hairs at your foe, disrupting their focus. Until the start of your next turn, if you hit and deal damage to a creature your riding tarantula threatens, the target must succeed at a DC 5 flat check whenever it takes a concentrate action or that action is lost.",
+        "maneuver": "Hair Barrage",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you hit and deal damage to a creature your riding tarantula threatens, the target must succeed at a DC 5 flat check whenever it takes a concentrate action or that action is lost."
+                  }
+                ]
+              }
+            ],
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:hair-barrage"
+      }
+    }
+  },
+  {
+    "id": "09beb62f-f266-5e71-b802-24bcfccc97db",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:roc",
+    "name": "Roc",
+    "rarity": "uncommon",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=101"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a younger example of the legendary bird of prey."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount; talon: 1d8 slashing plus Grab"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your roc beats its wings, creating a powerful downdraft. Until the start of your next turn, your Strikes that damage a creature that your roc threatens push the target 5 feet away from your roc."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Snatch"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=101"
+    },
+    "data": {
+      "block": {
+        "size": "huge",
+        "attributes": {
+          "str": 3,
+          "dex": 1,
+          "con": 3,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 8,
+        "extraSkill": "intimidation",
+        "speed": 15,
+        "movement": {
+          "fly": 60
+        },
+        "attacks": [
+          {
+            "slug": "beak",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d10",
+              "damageType": "piercing"
+            },
+            "traits": []
+          },
+          {
+            "slug": "talon",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "slashing"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": ["mount", "talon: 1d8 slashing plus Grab"],
+        "support": "Your roc beats its wings, creating a powerful downdraft. Until the start of your next turn, your Strikes that damage a creature that your roc threatens push the target 5 feet away from your roc.",
+        "maneuver": "Snatch",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your Strikes that damage a creature that your roc threatens push the target 5 feet away from your roc."
+                  }
+                ]
+              }
+            ],
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            }
+          }
+        ],
+        "maneuverAction": "action:snatch"
+      }
+    }
+  },
+  {
+    "id": "8f82611b-4333-53de-a7af-5b18859173b0",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:salamander",
+    "name": "Salamander",
+    "rarity": "common",
+    "traits": ["animal", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=91"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a salamander, newt, axolotl, or similar amphibian."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your salamander secretes a poisonous, viscous fluid from its skin. Until the start of your next turn, if you or your salamander are hit by a creature adjacent to the salamander, that creature takes 1d6 poison damage. This damage increases to 2d6 if the salamander is nimble or savage."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Poisonous Sweep"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=91"
+    },
+    "data": {
+      "block": {
+        "size": "small",
+        "attributes": {
+          "str": 2,
+          "dex": 2,
+          "con": 2,
+          "int": -4,
+          "wis": 1,
+          "cha": 1
+        },
+        "ancestryHp": 6,
+        "extraSkill": "survival",
+        "speed": 20,
+        "movement": {
+          "swim": 10
+        },
+        "attacks": [
+          {
+            "slug": "tail",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "bludgeoning"
+            },
+            "traits": []
+          },
+          {
+            "slug": "jaws",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "piercing"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["darkvision"],
+        "support": "Your salamander secretes a poisonous, viscous fluid from its skin. Until the start of your next turn, if you or your salamander are hit by a creature adjacent to the salamander, that creature takes 1d6 poison damage. This damage increases to 2d6 if the salamander is nimble or savage.",
+        "maneuver": "Poisonous Sweep",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["ac"],
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you or your salamander are hit by a creature adjacent to the salamander, that creature takes 1d6 poison damage (2d6 if the salamander is nimble or savage)."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": "action:poisonous-sweep"
+      }
+    }
+  },
+  {
+    "id": "d0862180-551b-526f-87ad-b10e494984c7",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:shotalashu",
+    "name": "Shotalashu",
+    "rarity": "uncommon",
+    "traits": ["beast", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=92"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a shotalashu, a telepathic creature originally from the planet of Castrovel but now introduced in small numbers to Golarion. Acquiring a shotalashu typically requires that the prospective rider bond with it first by spending a week of time with it and succeeding on a DC 21 Occultism check to establish a telepathic link. A rider who fails the check can attempt it again after another week with the shotalashu for each attempt. Any creature with telepathic capabilities, such as telepathy, touch telepathy, empathic sense, or the ability to cast spells such as _telepathy_, gains a +4 circumstance bonus to this check. The GM is the final arbiter of whether a given ability counts as telepathy for the purposes of forming a link. This link remains, and neither can form a new link until one member dies. The shock of a bonded partner dying leaves the survivor stupefied 2 for 24 hours and prevents them from forming a new link for at least a month."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A shotalashu has the beast trait instead of the animal trait but otherwise functions normally as an animal companion."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: The shotalashu telepathically assails your enemies when you create an opening. Until the start of your next turn, each time you hit a creature in the shotalashu's reach with a Strike, the creature takes 1d6 mental damage from the shotalashu. If your shotalashu is nimble or savage, the mental damage increases to 2d6."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Telepathic Pounce"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=92"
+    },
+    "data": {
+      "block": {
+        "size": "medium",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 2,
+          "int": -3,
+          "wis": 1,
+          "cha": 2
+        },
+        "ancestryHp": 8,
+        "extraSkill": "survival",
+        "speed": 40,
+        "attacks": [
+          {
+            "slug": "claw",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "slashing"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["darkvision"],
+        "special": ["mount"],
+        "support": "The shotalashu telepathically assails your enemies when you create an opening. Until the start of your next turn, each time you hit a creature in the shotalashu's reach with a Strike, the creature takes 1d6 mental damage from the shotalashu. If your shotalashu is nimble or savage, the mental damage increases to 2d6.",
+        "maneuver": "Telepathic Pounce",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "mental",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                }
+              ],
+              "roots": [0, 4]
+            }
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "mental",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            }
+          }
+        ],
+        "maneuverAction": "action:telepathic-pounce"
+      }
+    }
+  },
+  {
+    "id": "3f464b8a-7c5b-5245-bfc2-f551ad8be8a7",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:shotalashu-large",
+    "name": "Shotalashu (Large)",
+    "rarity": "uncommon",
+    "traits": ["beast", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=92"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a shotalashu, a telepathic creature originally from the planet of Castrovel but now introduced in small numbers to Golarion. Acquiring a shotalashu typically requires that the prospective rider bond with it first by spending a week of time with it and succeeding on a DC 21 Occultism check to establish a telepathic link. A rider who fails the check can attempt it again after another week with the shotalashu for each attempt. Any creature with telepathic capabilities, such as telepathy, touch telepathy, empathic sense, or the ability to cast spells such as _telepathy_, gains a +4 circumstance bonus to this check. The GM is the final arbiter of whether a given ability counts as telepathy for the purposes of forming a link. This link remains, and neither can form a new link until one member dies. The shock of a bonded partner dying leaves the survivor stupefied 2 for 24 hours and prevents them from forming a new link for at least a month."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A shotalashu has the beast trait instead of the animal trait but otherwise functions normally as an animal companion."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: darkvision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: The shotalashu telepathically assails your enemies when you create an opening. Until the start of your next turn, each time you hit a creature in the shotalashu's reach with a Strike, the creature takes 1d6 mental damage from the shotalashu. If your shotalashu is nimble or savage, the mental damage increases to 2d6."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Telepathic Pounce"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=92"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 2,
+          "dex": 3,
+          "con": 2,
+          "int": -3,
+          "wis": 1,
+          "cha": 2
+        },
+        "ancestryHp": 8,
+        "extraSkill": "survival",
+        "speed": 40,
+        "attacks": [
+          {
+            "slug": "claw",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "slashing"
+            },
+            "traits": ["agile"]
+          }
+        ],
+        "senses": ["darkvision"],
+        "special": ["mount"],
+        "support": "The shotalashu telepathically assails your enemies when you create an opening. Until the start of your next turn, each time you hit a creature in the shotalashu's reach with a Strike, the creature takes 1d6 mental damage from the shotalashu. If your shotalashu is nimble or savage, the mental damage increases to 2d6.",
+        "maneuver": "Telepathic Pounce",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "mental",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                }
+              ],
+              "roots": [0, 4]
+            }
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "mental",
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            }
+          }
+        ],
+        "maneuverAction": "action:telepathic-pounce"
+      }
+    }
+  },
+  {
+    "id": "b0b095b2-d6c4-5118-8b86-e13a83cc9b5a",
+    "pack": "howl-of-the-wild",
+    "kind": "companion-species",
+    "slug": "companion-species:umbrella-mushroom",
+    "name": "Umbrella Mushroom",
+    "rarity": "uncommon",
+    "traits": ["fungus", "minion"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=102"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion is a wide-capped mushroom capable of floating on air currents. A loop at the base of the stem acts as a stirrup for riding. An umbrella mushroom has the fungus trait instead of the animal trait, but it otherwise functions normally as an animal companion."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Senses: low-light vision"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special: mount; when you use Command an Animal to command your umbrella mushroom, it gains a reaction it can only use for its Float advanced maneuver"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Support Benefit: Your umbrella mushroom exudes sense dulling spores when you create an opening. Until the start of your next turn, your Strikes that damage a creature within your umbrella mushroom's reach becomes stupefied 1 for 1 round. This effect has the poison trait."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Advanced Maneuver: Float"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=102"
+    },
+    "data": {
+      "block": {
+        "size": "large",
+        "attributes": {
+          "str": 2,
+          "dex": 2,
+          "con": 3,
+          "int": -4,
+          "wis": 1,
+          "cha": 0
+        },
+        "ancestryHp": 6,
+        "extraSkill": "stealth",
+        "speed": 15,
+        "movement": {
+          "fly": 30
+        },
+        "attacks": [
+          {
+            "slug": "stalk",
+            "attribute": "str",
+            "damage": {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "bludgeoning"
+            },
+            "traits": []
+          }
+        ],
+        "senses": ["low-light vision"],
+        "special": [
+          "mount",
+          "when you use Command an Animal to command your umbrella mushroom, it gains a reaction it can only use for its Float advanced maneuver"
+        ],
+        "support": "Your umbrella mushroom exudes sense dulling spores when you create an opening. Until the start of your next turn, your Strikes that damage a creature within your umbrella mushroom's reach becomes stupefied 1 for 1 round. This effect has the poison trait.",
+        "maneuver": "Float",
+        "supportRules": [
+          {
+            "key": "HitEffect",
+            "selectors": ["strike-damage"],
+            "effect": {
+              "kind": "condition",
+              "condition": "stupefied",
+              "value": 1
+            },
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            },
+            "duration": {
+              "type": "time",
+              "count": 1,
+              "unit": "round"
+            }
+          }
+        ],
+        "maneuverAction": "action:float"
+      }
+    }
+  }
+]

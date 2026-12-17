@@ -1,0 +1,483 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "effect:effect-blood-wake",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.oORIapm28xioxPDp",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "badge-value",
+                "value": 2
+              }
+            ],
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "granter": "detach"
+            },
+            "predicate": ["blood-wake:failure"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Frightened"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "badge-value",
+                "value": 4
+              }
+            ],
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "granter": "detach"
+            },
+            "predicate": ["blood-wake:critical-failure"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Frightened"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "granter": "detach"
+            },
+            "uuid": "Compendium.pf2e.conditionitems.Item.Stunned"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "effect:effect-tumultuous-stomach",
+      "foundry": "Compendium.pf2e.bestiary-effects.Item.5AJNGTSiz4FzE04K",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "grantee": "cascade"
+            },
+            "uuid": "Compendium.pf2e.bestiary-effects.Item.Effect: Engulf and Swallow Whole"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "effect:spell-effect-anchoring-air",
+      "foundry": "Compendium.pf2e.spell-effects.Item.dIk087Q4V9pS4eMe",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["anchoring-air:success"],
+            "removeAfterRoll": "if-enabled",
+            "selector": "melee-strike-attack-roll",
+            "slug": "anchoring-air-success",
+            "type": "circumstance",
+            "value": -2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:gaze-of-the-mantis",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.H51pp5uZGykILFyw",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.offGuardable",
+            "value": "@actor.level"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:gloves-of-precision",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Pa7wOKJfdSgMCtMg",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:gloves-of-precision-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.hXcKRAMkiaZSUvEh",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:golden-wings",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.KeKtKdzvfLfPW5PK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:golden-wings-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.JhBdNkBQMF1QTVt2",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:golden-wings-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EJ0KX0DV1BnnuNYv",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:golden-wings-true",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QOD35361DkDqAXaR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:helm-of-the-tides",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.MK61BZnXHkazlu5W",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:kinetic-wraps-of-strength",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.KQxSa2AihDXJewBG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:kinetic-wraps-of-strength-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.aiYkIeEfbuO8bvXx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "equipment:whispering-veil",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.cXXclq5ejIieBONp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:bounce-boost",
+      "foundry": "Compendium.pf2e.feats-srd.Item.rR4uViPbbKRzf9TE",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:decisive-swimmer",
+      "foundry": "Compendium.pf2e.feats-srd.Item.QyZ1cheU54Gag800",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:inner-sea-privateer",
+      "foundry": "Compendium.pf2e.feats-srd.Item.HWEtnPFdlQ6iumAd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:marine-marauder-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.3tddWriePr7etTOt",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:reactive-tangle",
+      "foundry": "Compendium.pf2e.feats-srd.Item.t9SlriJulwgxDPwX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:reel-em-in",
+      "foundry": "Compendium.pf2e.feats-srd.Item.wUBodqhXq3n4XbvK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:rock-the-boat",
+      "foundry": "Compendium.pf2e.feats-srd.Item.hrmQgRygMTHlMyKL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:sawtooth-grapple",
+      "foundry": "Compendium.pf2e.feats-srd.Item.cISZPoI675He4aNh",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:sharkskin-grip",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YhnzFJpIxcYb3Va3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:stay-here",
+      "foundry": "Compendium.pf2e.feats-srd.Item.joNCgjhaGlThqWni",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:steal-for-the-depths",
+      "foundry": "Compendium.pf2e.feats-srd.Item.MADUYJxUdhkCvI1B",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:swan-dive",
+      "foundry": "Compendium.pf2e.feats-srd.Item.UwsQi1YLzU66Txy9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "feat:take-in-the-catch",
+      "foundry": "Compendium.pf2e.feats-srd.Item.6f05ORvbFKeLVRBM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "heritage:camouflage-tripkee",
+      "foundry": "Compendium.pf2e.heritages.Item.5GdtQsVHy3cvK6fC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "spell:shipwreck",
+      "foundry": "Compendium.pf2e.spells-srd.Item.5uWwusDkfmOOlZjK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 vehicle"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "spell:undertow",
+      "foundry": "Compendium.pf2e.spells-srd.Item.4VsCGrIz07NrMaZA",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "weapon:bloodstride-blade",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.i85kL5rLaZ2KvKuA",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "runes.property",
+          "raw": "cunning"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "high-seas",
+      "slug": "weapon:sawtooth-reaper",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.6sjpO4ls3qMZcy2V",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    }
+  ]
+}

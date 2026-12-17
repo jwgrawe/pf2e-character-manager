@@ -1,0 +1,1731 @@
+[
+  {
+    "id": "5a153b0c-0d66-54c9-b398-7048f767cd6e",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:aasimar",
+    "name": "Aasimar",
+    "rarity": "uncommon",
+    "traits": ["aasimar"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=24"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You descend from celestials or were touched by the celestial realms, gaining an air of awe and grace, as well as features distinctive to your celestial forebears. You gain the aasimar trait, in addition to the traits from your ancestry. You also gain "
+          },
+          {
+            "type": "ref",
+            "id": "d142ed07-b766-5708-b916-535a7227f684"
+          },
+          {
+            "type": "text",
+            "text": ", or you gain "
+          },
+          {
+            "type": "ref",
+            "id": "293605be-ace3-5649-8997-7084a48aa9b7"
+          },
+          {
+            "type": "text",
+            "text": " if your ancestry already has low-light vision. You can choose from aasimar feats and feats from your ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.1oLMOmLpurfWTTff"
+    },
+    "data": {}
+  },
+  {
+    "id": "0ace1b06-59b6-5d75-8de1-5317350ae3df",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:badlands-orc",
+    "name": "Badlands Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=68"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You come from sun-scorched badlands, where long legs and an ability to withstand the elements helped you thrive. You can "
+          },
+          {
+            "type": "ref",
+            "id": "8feb0055-c96d-5837-9975-f74c8ae6861d"
+          },
+          {
+            "type": "text",
+            "text": " twice as long while exploring before you have to stop, and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.8Gsa8KFsHizEwSHU"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
+    }
+  },
+  {
+    "id": "20aa64ee-126c-5181-9e48-a4d9c7cbd36f",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:cavern-kobold",
+    "name": "Cavern Kobold",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=63"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You hatched into a warren among narrow tunnels and countless kin. Your body is flexible."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When "
+          },
+          {
+            "type": "ref",
+            "id": "d26ec2df-83bd-5f2f-988e-e922681de6ba",
+            "label": "Climbing"
+          },
+          {
+            "type": "text",
+            "text": " rock walls, stalactites, and other natural stone features, you move at half your Speed on a success and at full Speed on a critical success (and you move at full Speed on a success if you have "
+          },
+          {
+            "type": "ref",
+            "id": "a1f321de-e696-5d28-ad54-980c6372750b"
+          },
+          {
+            "type": "text",
+            "text": "). This doesn't affect you if you're using a climb Speed."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you roll a success on an Acrobatics check to "
+          },
+          {
+            "type": "ref",
+            "id": "c677e3a9-1109-541c-8888-d97a6129acda"
+          },
+          {
+            "type": "text",
+            "text": ", you get a critical success instead."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["skill:athletics"],
+        "title": "Cavern Kobold",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you climb natural stone, you move at half your Speed on a success, and full speed on a critical success."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["action:climb", "option:natural-stone"],
+          "roots": [0, 1]
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["skill:acrobatics"],
+        "title": "Cavern Kobold",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you roll a success to Squeeze, you get a critical success instead."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "AdjustDegreeOfSuccess",
+        "selectors": ["skill:acrobatics"],
+        "adjustment": {
+          "success": "one-degree-better"
+        },
+        "checkType": "skill",
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.35k2aujXYvqUCSS1"
+    },
+    "data": {
+      "ancestry": "53a710a6-46e4-55e6-b148-e4583e1f4209"
+    }
+  },
+  {
+    "id": "50e11d13-19ed-5eaf-9890-df063b9bdec0",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:changeling",
+    "name": "Changeling",
+    "rarity": "uncommon",
+    "traits": ["changeling"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your mother was a hag. Your heterochromatic eyes are the most obvious signifier of this parentage, but you likely also have a slighter build, paler skin, and darker hair than most members of your other parent's ancestry. You gain the changeling trait. You also gain "
+          },
+          {
+            "type": "ref",
+            "id": "d142ed07-b766-5708-b916-535a7227f684"
+          },
+          {
+            "type": "text",
+            "text": ", or you gain "
+          },
+          {
+            "type": "ref",
+            "id": "293605be-ace3-5649-8997-7084a48aa9b7"
+          },
+          {
+            "type": "text",
+            "text": " if your ancestry already has low-light vision. You can select from changeling feats and feats from your other parent's ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ActorTraits",
+        "add": ["changeling"]
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.EKY9v7SF1hVsUdbH"
+    },
+    "data": {}
+  },
+  {
+    "id": "a67b7fca-d9f5-5045-85f5-8f575554f034",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:clawed-catfolk",
+    "name": "Clawed Catfolk",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=58"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your family has particularly long, sharp claws capable of delivering bleeding wounds with a wicked swipe. You gain a claw unarmed attack that deals 1d6 slashing damage. Your claws are in the brawling group and have the agile, finesse and unarmed traits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "claw",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["finesse", "unarmed", "agile"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Claw"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.bLhIBwqdjTiVJ5qm"
+    },
+    "data": {
+      "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  },
+  {
+    "id": "aa302746-7acf-5d2b-8b46-6ae95fdf1085",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:deep-orc",
+    "name": "Deep Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=69"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your calloused hands and red eyes speak to a life spent in the deep darkness of mountain caverns, where you learned to battle on rocky cliffs and survive with minimal resources. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "f45eddfb-8a29-53e5-be59-32404dd54968",
+            "label": "Terrain Expertise (Underground)"
+          },
+          {
+            "type": "text",
+            "text": " skill feat and the "
+          },
+          {
+            "type": "ref",
+            "id": "f9d4eb12-d26a-55b9-9c18-d65a1203f2ff"
+          },
+          {
+            "type": "text",
+            "text": " skill feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "f45eddfb-8a29-53e5-be59-32404dd54968",
+        "choices": {
+          "terrain": "underground"
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": "f9d4eb12-d26a-55b9-9c18-d65a1203f2ff"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.wn4EbYk1QN3tyFhh"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
+    }
+  },
+  {
+    "id": "8115d931-456e-59c7-86b1-942f15c3b039",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:deep-rat",
+    "name": "Deep Rat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=72"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your ancestors lived deeper underground than other ratfolk, granting you the ability to see in the dark. You gain darkvision."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.7p9HtLzWBHc18JDW"
+    },
+    "data": {
+      "ancestry": "88eedef6-608e-5ecb-8765-710fc0670c41"
+    }
+  },
+  {
+    "id": "176433c4-1fb0-545a-9bb8-d8933c06e0e0",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:desert-rat",
+    "name": "Desert Rat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=73"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are native to arid plains and likely grew up traveling the roads. You have a leaner build than other ratfolk, with longer limbs and short fur. If you have both hands free, you can increase your Speed to 30 feet as you run on all fours. In addition, environmental heat effects are one step less extreme for you, and you can go 10 times as long as normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["land-speed"],
+        "type": "untyped",
+        "value": 5,
+        "predicate": {
+          "nodes": ["hands-free:2"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.twayjFuXbsvyHUwy"
+    },
+    "data": {
+      "ancestry": "88eedef6-608e-5ecb-8765-710fc0670c41"
+    }
+  },
+  {
+    "id": "0fd60c99-aa2d-5b26-80dd-0f23daa3928c",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:dhampir",
+    "name": "Dhampir",
+    "rarity": "uncommon",
+    "traits": ["dhampir"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are the scion of a vampire, half living and half undead, gifted with uncanny charm and grace, a bloodless pallor, and elongated incisors. You gain the dhampir trait, in addition to the traits from your ancestry. You have the void healing ability, which means you are harmed by vitality damage and healed by void effects as if you were undead. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. You can choose from dhampir feats and feats from your ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ActorTraits",
+        "add": ["dhampir"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.UaD5VDoFlILEmbyz"
+    },
+    "data": {}
+  },
+  {
+    "id": "00d9b402-9163-5285-b49a-cf9c7874bc2e",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:dragonscaled-kobold",
+    "name": "Dragonscaled Kobold",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=64"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your scales are especially colorful, possessing some of the same resistance a dragon possesses. You gain resistance equal to half your level (minimum 1) to the damage type associated with your draconic exemplar. Double this resistance against dragons' Breath Weapons."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.P8BP1un5BTrwXoBy"
+    },
+    "data": {
+      "ancestry": "53a710a6-46e4-55e6-b148-e4583e1f4209"
+    }
+  },
+  {
+    "id": "1a2daaf4-8794-5c5b-ae0b-d0993728bbaf",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:duskwalker",
+    "name": "Duskwalker",
+    "rarity": "uncommon",
+    "traits": ["duskwalker"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Thanks to an ancient bargain, your soul has been reborn as a duskwalker, a planar scion with a connection to psychopomps and the Boneyard. You gain the duskwalker trait in addition to the traits from your ancestry. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. Neither your body nor your spirit can ever become undead. You can choose from duskwalker feats and feats from your ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ActorTraits",
+        "add": ["duskwalker"]
+      },
+      {
+        "key": "Sense",
+        "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.ZZKZkeSP5TuT62IA"
+    },
+    "data": {}
+  },
+  {
+    "id": "6f438b8b-fa7f-593c-9b65-336faa0631a1",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:hold-scarred-orc",
+    "name": "Hold-Scarred Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=70"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are part of an orc community that participates in ritual scarification or tattooing. The marks on your skin show your exceptional hardiness and vitality. You gain 12 Hit Points from your ancestry instead of 10. You also gain the "
+          },
+          {
+            "type": "ref",
+            "id": "511d3396-3e84-58bc-aff4-7e47e1fe6c25"
+          },
+          {
+            "type": "text",
+            "text": " feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "511d3396-3e84-58bc-aff4-7e47e1fe6c25"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.MTTU2t7x6TjvUDnE"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
+    }
+  },
+  {
+    "id": "6f6d2b4e-9f42-5877-91d3-cc36efd5a412",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:hunting-catfolk",
+    "name": "Hunting Catfolk",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=59"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You come from a long line of skilled hunters and trackers and have a particularly keen sense of smell."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In addition, you gain a +2 circumstance bonus to "
+          },
+          {
+            "type": "ref",
+            "id": "b81cfd58-ce40-526a-b3da-f3c218b5c566"
+          },
+          {
+            "type": "text",
+            "text": " a creature or object if you've smelled it before."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:survival"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": {
+          "nodes": ["action:track", "target:previously-smelled"],
+          "roots": [0, 1]
+        },
+        "display": {
+          "label": "Hunting Catfolk (Track smelled creatures)"
+        }
+      },
+      {
+        "key": "Sense",
+        "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
+        "acuity": "imprecise",
+        "range": 30
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.1lv7RMp7t5iqeUFT"
+    },
+    "data": {
+      "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  },
+  {
+    "id": "840ea575-1532-5470-b4bf-e45b19c41c74",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:jinxed-halfling",
+    "name": "Jinxed Halfling",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=87"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You were born with a strange blessing: bereft of the typical halfling luck, you can instead manipulate the fortunes of others. You can never take the "
+          },
+          {
+            "type": "ref",
+            "id": "fbf4729d-2759-5ae9-94d7-90e010d82a56"
+          },
+          {
+            "type": "text",
+            "text": " feat, and you gain the "
+          },
+          {
+            "type": "ref",
+            "id": "886ce397-e5ff-5e9f-9db5-4a0aaca65efc"
+          },
+          {
+            "type": "text",
+            "text": " action."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "886ce397-e5ff-5e9f-9db5-4a0aaca65efc"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.G9Gwfi8ZIva52uGp"
+    },
+    "data": {
+      "ancestry": "ac5eef3f-3bd0-5ead-910b-4aec27c337f8"
+    }
+  },
+  {
+    "id": "2f4066ee-1d49-5273-bf78-bc89e8667b6b",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:jinxed-tengu",
+    "name": "Jinxed Tengu",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=77"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your lineage has been exposed to curse after curse, and now, they slide off your feathers like rain. If you succeed at a saving throw against a curse or misfortune effect, you get a critical success instead."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you would gain the "
+          },
+          {
+            "type": "ref",
+            "id": "cd164d22-2d8e-5fd2-b8b2-03e1360df1e7"
+          },
+          {
+            "type": "text",
+            "text": " condition, attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 17
+          },
+          {
+            "type": "text",
+            "text": " check. On a success, reduce the value of the doomed condition you would gain by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "AdjustDegreeOfSuccess",
+        "selectors": ["saving-throw"],
+        "adjustment": {
+          "success": "one-degree-better"
+        },
+        "checkType": "save",
+        "predicate": {
+          "nodes": [
+            "option:curse",
+            "option:misfortune",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["saving-throw"],
+        "title": "Jinxed Tengu",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you succeed at a saving throw against a curse or misfortune effect, you get a critical success instead."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.g4FRxyuHndZu4KTo"
+    },
+    "data": {
+      "ancestry": "95c47a3a-e3b7-5d7a-b3da-9eff402f9b2a"
+    }
+  },
+  {
+    "id": "46253e06-c945-57f8-8c29-a0bd7dc1be66",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:jungle-catfolk",
+    "name": "Jungle Catfolk",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=60"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're descended from jungle stalkers and can move swiftly through scrub and underbrush. You ignore difficult terrain from undergrowth, and greater difficult terrain from undergrowth is only difficult terrain for you."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.HpqQ5VQ0w4HqYgVC"
+    },
+    "data": {
+      "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  },
+  {
+    "id": "0b246cdc-ec80-5f48-9784-2de2c11576ba",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:longsnout-rat",
+    "name": "Longsnout Rat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=74"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The long snouts that run in your family give you a keener sense of smell than most ratfolk. You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In addition, you gain a +2 circumstance bonus to Perception checks to "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076"
+          },
+          {
+            "type": "text",
+            "text": " a creature or object within the range of your scent."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
+        "acuity": "imprecise",
+        "range": 30
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": {
+          "nodes": ["action:seek", "target:within-30-feet"],
+          "roots": [0, 1]
+        },
+        "display": {
+          "label": "Longsnout Rat (Seek within scent range)"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.fROPRHGyUn4PgcER"
+    },
+    "data": {
+      "ancestry": "88eedef6-608e-5ecb-8765-710fc0670c41"
+    }
+  },
+  {
+    "id": "6461fdfe-1ad2-524b-b8ba-41331b02b3a1",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:mountainkeeper-tengu",
+    "name": "Mountainkeeper Tengu",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=78"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You come from a line of tengu ascetics, leaving you with a link to the spirits of the world and the Great Beyond. You can cast the "
+          },
+          {
+            "type": "ref",
+            "id": "ad3bed02-6064-56d1-949c-7f5b8355cee7"
+          },
+          {
+            "type": "text",
+            "text": " cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each time you cast a spell from a tengu heritage or ancestry feat, you can decide whether it's a divine or primal spell."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.ptpK6H1rM4Bu3ry4"
+    },
+    "data": {
+      "ancestry": "95c47a3a-e3b7-5d7a-b3da-9eff402f9b2a"
+    }
+  },
+  {
+    "id": "3fe83653-972a-5041-828f-90a17574deba",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:nine-lives-catfolk",
+    "name": "Nine Lives Catfolk",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=61"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your family has always seemed to bound back from disaster, not through physical hardiness or specialized skill, but from sheer luck. Other catfolk whisper that you have nine lives."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you are reduced to 0 Hit Points by a critical hit on an attack roll, you become "
+          },
+          {
+            "type": "ref",
+            "id": "c0cd649a-7029-5174-a5b4-678f51598dec",
+            "label": "Dying 1"
+          },
+          {
+            "type": "text",
+            "text": " instead of dying 2."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.hOPOyyt7qZXYYCOU"
+    },
+    "data": {
+      "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  },
+  {
+    "id": "31532321-cc4b-54ed-9c92-8a9685c255e4",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:rainfall-orc",
+    "name": "Rainfall Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=71"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You were born in a rain forest with only tangles of trees providing protection from torrential rainstorms and flash floods. You've learned to move adeptly through jungle terrain and resist the various ailments common in humid environs."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +2 circumstance bonus to Athletics checks to "
+          },
+          {
+            "type": "ref",
+            "id": "61bf6e5e-8e6e-54cb-b6e2-1d09a622d49b"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "1e4cbbd0-fa36-5261-9a6f-5543718b4769"
+          },
+          {
+            "type": "text",
+            "text": " and a +1 circumstance bonus to saving throws against diseases."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
+        "display": {
+          "label": "Rainfall Orc (Climb or Swim)"
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Rainfall Orc (vs. disease)"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.dwKCwwtWetvPmJks"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
+    }
+  },
+  {
+    "id": "0593e89f-ecc5-5efa-a022-ece00ceb5348",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:sewer-rat",
+    "name": "Sewer Rat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=75"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You come from a long line of ysoki from a community based in the sewers beneath a large settlement. You are immune to the disease filth fever. Each of your successful saving throws against a disease or poison reduces its stage by 2, or by 1 for a virulent disease or poison. Each critical success against an ongoing disease or poison reduces its stage by 3, or by 2 for a virulent disease or poison."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["saving-throw"],
+        "title": "Sewer Rat",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Your successful saving throws against a disease or poison reduce its stage by 2 (or 1 for a virulent disease or poison). Each critical success reduces its stage by 3 (or 2 for a virulent disease or poison)."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.eFsD7W6hnK33jlDQ"
+    },
+    "data": {
+      "ancestry": "88eedef6-608e-5ecb-8765-710fc0670c41"
+    }
+  },
+  {
+    "id": "144b2c41-c4ef-5912-8214-b325e5c73392",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:shadow-rat",
+    "name": "Shadow Rat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=76"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your ancestors lived in dark spaces underground, granting you dark fur and a vaguely unnatural mien that unnerves sapient creatures and frightens animals. You gain the trained proficiency rank in Intimidation and can use Intimidation to "
+          },
+          {
+            "type": "ref",
+            "id": "ed0f3425-17f0-51f3-bb5d-1ca7475499a5"
+          },
+          {
+            "type": "text",
+            "text": " animals. When you "
+          },
+          {
+            "type": "ref",
+            "id": "2a3671d0-7d0b-53db-8648-861d457f0175"
+          },
+          {
+            "type": "text",
+            "text": " an animal, you don't take a penalty for not sharing a language with it. If you would automatically become trained in Intimidation (from your background or class, for example), you become trained in another skill of your choice."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Animals' attitudes toward you begin one degree worse than normal, usually starting at unfriendly instead of indifferent for domesticated animals, and hostile instead of unfriendly for wild animals."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["skill:intimidation"],
+        "title": "Shadow Rat",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you Demoralize an animal, you don't take a penalty for not sharing a language with it."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["action:demoralize", "target:trait:animal"],
+          "roots": [0, 1]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.tarfuEXmi0E0Enfy"
+    },
+    "data": {
+      "ancestry": "88eedef6-608e-5ecb-8765-710fc0670c41"
+    }
+  },
+  {
+    "id": "94c27703-4abf-57d5-8b0d-1575199d9330",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:skyborn-tengu",
+    "name": "Skyborn Tengu",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=79"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your bones may be especially light, you may be a rare tengu with wings, or your connection to the spirits of wind and sky might be stronger than most, slowing your descent through the air. You take no damage from falling, regardless of the distance you fall."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.rKV11HWREwjjMIum"
+    },
+    "data": {
+      "ancestry": "95c47a3a-e3b7-5d7a-b3da-9eff402f9b2a"
+    }
+  },
+  {
+    "id": "d24410b7-fae8-509d-a2c5-a2d526e22c4e",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:spellscale-kobold",
+    "name": "Spellscale Kobold",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=65"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A trace of draconic magic flows through your veins. Choose one cantrip from the arcane spell list. You can Cast this Spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. You gain the trained proficiency rank in arcane spell attack rolls and spell DCs, and your key spellcasting ability is Charisma."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.VRyX00OuPGsJSurM"
+    },
+    "data": {
+      "ancestry": "53a710a6-46e4-55e6-b148-e4583e1f4209"
+    }
+  },
+  {
+    "id": "98dd0a4e-b168-5aa0-a925-fb434f02c309",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:stormtossed-tengu",
+    "name": "Stormtossed Tengu",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=80"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Whether due to a blessing from Hei Feng or hatching from your egg during a squall, you are resistant to storms. You gain electricity resistance equal to half your level (minimum 1)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You automatically succeed at the flat check to target a "
+          },
+          {
+            "type": "ref",
+            "id": "f410da96-b56a-5c7c-857b-7096defec0a1"
+          },
+          {
+            "type": "text",
+            "text": " creature if that creature is concealed only by rain or fog."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": "max(1, floor(@level / 2))"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.7vHLPleFpSqKAjWG"
+    },
+    "data": {
+      "ancestry": "95c47a3a-e3b7-5d7a-b3da-9eff402f9b2a"
+    }
+  },
+  {
+    "id": "7dc2aa5c-4ed4-5971-9c17-41b1edc3b341",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:strongjaw-kobold",
+    "name": "Strongjaw Kobold",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=66"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your bloodline is noted for their powerful jaws and sharp teeth. You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "jaws",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["finesse", "unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "piercing"
+        },
+        "display": {
+          "label": "Jaws"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.WaCn0mcivFv1omNK"
+    },
+    "data": {
+      "ancestry": "53a710a6-46e4-55e6-b148-e4583e1f4209"
+    }
+  },
+  {
+    "id": "b593870a-dcf1-570c-91bd-5c178ab6c440",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:taloned-tengu",
+    "name": "Taloned Tengu",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=81"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your talons are every bit as sharp and strong as your beak. You gain a talon unarmed attack that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d4",
+                "damageType": "slashing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage. Your talons are in the brawling group, and have the agile, finesse, unarmed and versatile piercing traits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "talon",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "finesse", "unarmed", "versatile-p"],
+        "damage": {
+          "dice": 1,
+          "die": "d4",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Talon"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.qM566kCXljkOpocA"
+    },
+    "data": {
+      "ancestry": "95c47a3a-e3b7-5d7a-b3da-9eff402f9b2a"
+    }
+  },
+  {
+    "id": "67b12076-7731-5296-a8df-44ae94122074",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:tiefling",
+    "name": "Tiefling",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=26"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You descend from fiends or bear the mark of the fiendish realms, manifesting as some unusual feature that belies your heritage, such as horns or a tail. You gain the tiefling trait, in addition to the traits from your ancestry. You also gain "
+          },
+          {
+            "type": "ref",
+            "id": "d142ed07-b766-5708-b916-535a7227f684"
+          },
+          {
+            "type": "text",
+            "text": ", or you gain "
+          },
+          {
+            "type": "ref",
+            "id": "293605be-ace3-5649-8997-7084a48aa9b7"
+          },
+          {
+            "type": "text",
+            "text": " if your ancestry already has low-light vision. You can choose from tiefling feats and feats from your ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ActorTraits",
+        "add": ["tiefling"]
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.wGMVflH4t1UXrNn5"
+    },
+    "data": {}
+  },
+  {
+    "id": "68630776-2b77-5289-8fbc-04ef24268828",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:venomtail-kobold",
+    "name": "Venomtail Kobold",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=67"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A vestigial spur in your tail secretes one dose of deadly"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "venom each day. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "a6278516-eae1-58fe-b671-3f44c279a45b"
+          },
+          {
+            "type": "text",
+            "text": " action."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "a6278516-eae1-58fe-b671-3f44c279a45b"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.m9rrlchS10xHFA2G"
+    },
+    "data": {
+      "ancestry": "53a710a6-46e4-55e6-b148-e4583e1f4209"
+    }
+  },
+  {
+    "id": "446a9b66-9c4d-5812-b366-696f8f852620",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:winter-catfolk",
+    "name": "Winter Catfolk",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=62"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have a thick coat of fur that protects you from the cold. You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "max(1, floor(@level / 2))"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.6dMd4JG0ndrObEUj"
+    },
+    "data": {
+      "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  }
+]

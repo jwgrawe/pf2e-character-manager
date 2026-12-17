@@ -8,4 +8,5 @@ Short records of significant decisions: context, decision, consequences. A recor
 | [0002](0002-licensing.md) | MIT for code; game content licensed separately | Accepted |
 | [0003](0003-content-from-foundry-pf2e.md) | Official content converted from Foundry VTT pf2e data | Accepted |
 | [0004](0004-build-our-own-not-fork-wanderers-guide.md) | Build our own app rather than fork Wanderer's Guide | Accepted |
-| [0005](0005-engine-foundation.md) | Rules engine foundation: Pioneer, OCF, or from scratch | Proposed (spike running) |
+| [0005](0005-engine-foundation.md) | Rules engine foundation: vendor Pioneer | Accepted |
+| [0006](0006-workspace-and-tooling.md) | Bun workspaces, layout and tooling | Accepted |

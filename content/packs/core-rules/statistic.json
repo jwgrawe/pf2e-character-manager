@@ -1,0 +1,1784 @@
+[
+  {
+    "id": "7737d8ba-61d5-58d1-9215-46987c2bb483",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:armor-class",
+    "name": "Armor Class",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 404,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2295"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "ac",
+      "domains": ["dex-based"],
+      "base": "10 + @attr.dex.capped + @prof.ac",
+      "kind": "dc",
+      "keyAttribute": "dex"
+    }
+  },
+  {
+    "id": "c16299b7-d064-540c-8c4b-659ef89d4cc0",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:fortitude",
+    "name": "Fortitude",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 404,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "save:fortitude",
+      "domains": ["check", "saving-throw", "con-based"],
+      "base": "@attr.con + @prof.save.fortitude",
+      "kind": "check",
+      "keyAttribute": "con"
+    }
+  },
+  {
+    "id": "1e0faae5-d668-5df4-ae46-9612aa44a84d",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:reflex",
+    "name": "Reflex",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 404,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "save:reflex",
+      "domains": ["check", "saving-throw", "dex-based"],
+      "base": "@attr.dex + @prof.save.reflex",
+      "kind": "check",
+      "keyAttribute": "dex"
+    }
+  },
+  {
+    "id": "6982b489-c23e-5712-8d46-634dfc9b45ad",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:will",
+    "name": "Will",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 404,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "save:will",
+      "domains": ["check", "saving-throw", "wis-based"],
+      "base": "@attr.wis + @prof.save.will",
+      "kind": "check",
+      "keyAttribute": "wis"
+    }
+  },
+  {
+    "id": "d7d3a54b-f54a-5756-8341-4ad40b1444ba",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:perception",
+    "name": "Perception",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 404,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2298"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Perception measures your ability to notice what is around you: hidden creatures, hazards, clues and the intent of others. It is a statistic of its own rather than a skill, but it is rolled and trained like one."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Wisdom."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Seek, Sense Motive, and the check that sets your initiative when you roll for it."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "perception",
+      "domains": ["check", "wis-based"],
+      "base": "@attr.wis + @prof.perception",
+      "kind": "check",
+      "keyAttribute": "wis"
+    }
+  },
+  {
+    "id": "0517252b-998f-5592-979f-94762a803160",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:hit-points",
+    "name": "Hit Points",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 410,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2320"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "hp:max",
+      "domains": ["hp"],
+      "base": "@ancestry.hp + (@class.hp + @attr.con) * @level",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "5aa7bd1a-accb-536c-9f5f-8f3b5ebe4399",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:land-speed",
+    "name": "Speed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 420,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2347"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "speed:land",
+      "domains": ["speed", "all-speeds", "land-speed"],
+      "base": "@ancestry.speed",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "e60b51a4-7c54-53ea-8f0a-878c3baff996",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:fly-speed",
+    "name": "Fly Speed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 420,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2347"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "speed:fly",
+      "domains": ["speed", "all-speeds", "fly-speed"],
+      "base": "0",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "05787cf6-3b05-5762-9ab8-d3776b824fbb",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:swim-speed",
+    "name": "Swim Speed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 420,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2347"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "speed:swim",
+      "domains": ["speed", "all-speeds", "swim-speed"],
+      "base": "0",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "f1e2f803-858f-5077-808e-82ab2744d6be",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:climb-speed",
+    "name": "Climb Speed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 420,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2347"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "speed:climb",
+      "domains": ["speed", "all-speeds", "climb-speed"],
+      "base": "0",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "9b0c66a4-0d9d-5b21-bc2b-57ed5001cc1b",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:burrow-speed",
+    "name": "Burrow Speed",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 420,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2347"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "speed:burrow",
+      "domains": ["speed", "all-speeds", "burrow-speed"],
+      "base": "0",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "e329ba71-6879-5ab9-be72-cb8f4324b343",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:class-dc",
+    "name": "Class DC",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2051"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "class-dc",
+      "domains": ["class"],
+      "base": "10 + @attr.key + @prof.class-dc",
+      "kind": "dc"
+    }
+  },
+  {
+    "id": "79a9d81a-c8ba-50fc-bbf9-130cf4df414e",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:strike",
+    "name": "Strike",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 402,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2288"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "strike",
+      "domains": ["check", "attack-roll", "strike-attack-roll"],
+      "base": "@weapon.attr + @weapon.prof",
+      "kind": "check",
+      "per": "weapon"
+    }
+  },
+  {
+    "id": "f99728ac-3e12-563a-812a-84d82f7f6195",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:strike-damage",
+    "name": "Strike Damage",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 402,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2288"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "strike-damage",
+      "domains": ["damage", "strike-damage"],
+      "base": "@weapon.damage",
+      "kind": "value",
+      "per": "weapon"
+    }
+  },
+  {
+    "id": "56a8469b-a0d0-5f3b-96c2-f17e379832a4",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:spell-attack",
+    "name": "Spell Attack Modifier",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 403,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2292"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "spell-attack",
+      "domains": ["check", "attack-roll", "spell-attack-roll"],
+      "base": "@spellcasting.attr + @spellcasting.prof",
+      "kind": "check",
+      "per": "spellcasting"
+    }
+  },
+  {
+    "id": "bdeec3fd-87ef-5283-99e0-72f53a2da847",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:spell-dc",
+    "name": "Spell DC",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 403,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2293"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "spell-dc",
+      "domains": ["spell-dc"],
+      "base": "10 + @stat.spell-attack",
+      "kind": "dc",
+      "per": "spellcasting"
+    }
+  },
+  {
+    "id": "a6e7e63b-84e0-54eb-90db-dad5349cc11a",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:acrobatics",
+    "name": "Acrobatics",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 233,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=34"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Acrobatics covers balance, agility and body control: keeping your footing on narrow or unstable ground, tumbling past enemies, slipping through tight spaces and escaping bonds."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Dexterity."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Balance, Tumble Through, Maneuver in Flight, Squeeze, Escape."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:acrobatics",
+      "domains": ["check", "skill-check", "dex-based"],
+      "base": "@attr.dex + @prof.skill.acrobatics",
+      "kind": "check",
+      "keyAttribute": "dex"
+    }
+  },
+  {
+    "id": "a696ec98-9f99-54e7-b01f-8492aeda31e3",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:arcana",
+    "name": "Arcana",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 234,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=35"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Arcana is your knowledge of arcane magic, the creatures bound to it and the planes it draws on, and your skill at working with arcane spells and writing."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Intelligence."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Recall Knowledge, Identify Magic, Learn a Spell, Borrow an Arcane Spell, Decipher Writing."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:arcana",
+      "domains": ["check", "skill-check", "int-based"],
+      "base": "@attr.int + @prof.skill.arcana",
+      "kind": "check",
+      "keyAttribute": "int"
+    }
+  },
+  {
+    "id": "5856029a-f484-558f-84b4-9ffe6321007c",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:athletics",
+    "name": "Athletics",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 234,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=36"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Athletics is raw physical prowess: climbing, swimming, jumping, and forcing creatures and objects to move, fall or break."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Strength."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Climb, Swim, High Jump, Long Jump, Force Open, Grapple, Shove, Trip, Disarm, Escape."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:athletics",
+      "domains": ["check", "skill-check", "str-based"],
+      "base": "@attr.str + @prof.skill.athletics",
+      "kind": "check",
+      "keyAttribute": "str"
+    }
+  },
+  {
+    "id": "c4f4a157-362d-5947-81a1-984b542635a3",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:crafting",
+    "name": "Crafting",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=37"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Crafting is making and mending things: gear, tools and alchemical items, and knowing how they are built and what they are made of."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Intelligence."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Craft, Repair, Earn Income, Identify Alchemy, Recall Knowledge."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:crafting",
+      "domains": ["check", "skill-check", "int-based"],
+      "base": "@attr.int + @prof.skill.crafting",
+      "kind": "check",
+      "keyAttribute": "int"
+    }
+  },
+  {
+    "id": "cdd83def-a954-58f5-8134-be7d9765bc30",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:deception",
+    "name": "Deception",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=38"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Deception is misleading others: lying, disguising yourself, forging a convincing distraction or feigning an attack."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Charisma."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Lie, Impersonate, Create a Diversion, Feint."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:deception",
+      "domains": ["check", "skill-check", "cha-based"],
+      "base": "@attr.cha + @prof.skill.deception",
+      "kind": "check",
+      "keyAttribute": "cha"
+    }
+  },
+  {
+    "id": "82aaf7e3-8e0b-5f5e-872f-28840a7f07ff",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:diplomacy",
+    "name": "Diplomacy",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 239,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=39"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Diplomacy is persuading others through goodwill and tact: making a good impression, learning what a community knows and asking for help."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Charisma."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Make an Impression, Gather Information, Request."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:diplomacy",
+      "domains": ["check", "skill-check", "cha-based"],
+      "base": "@attr.cha + @prof.skill.diplomacy",
+      "kind": "check",
+      "keyAttribute": "cha"
+    }
+  },
+  {
+    "id": "1a984615-e95d-57e1-91d3-58caa6bf17df",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:intimidation",
+    "name": "Intimidation",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 240,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=40"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Intimidation is bending others to your will through threats and menace, whether to get an answer or to shake an opponent's nerve."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Charisma."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Coerce, Demoralize."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:intimidation",
+      "domains": ["check", "skill-check", "cha-based"],
+      "base": "@attr.cha + @prof.skill.intimidation",
+      "kind": "check",
+      "keyAttribute": "cha"
+    }
+  },
+  {
+    "id": "9516eda9-9dcf-59ea-99d9-78b20b64d734",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:medicine",
+    "name": "Medicine",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 241,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=42"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Medicine is treating the injured and the sick: patching wounds, tending diseases and poisons, and knowing how bodies fail."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Wisdom."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Administer First Aid, Treat Disease, Treat Poison, Treat Wounds, Recall Knowledge."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:medicine",
+      "domains": ["check", "skill-check", "wis-based"],
+      "base": "@attr.wis + @prof.skill.medicine",
+      "kind": "check",
+      "keyAttribute": "wis"
+    }
+  },
+  {
+    "id": "392a2f87-4c11-5824-b927-07254c8ef7e3",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:nature",
+    "name": "Nature",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 242,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=43"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Nature is knowledge of the wilderness, its animals, plants and weather, and of primal magic, together with the skill to handle animals."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Wisdom."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Command an Animal, Recall Knowledge, Identify Magic, Learn a Spell."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:nature",
+      "domains": ["check", "skill-check", "wis-based"],
+      "base": "@attr.wis + @prof.skill.nature",
+      "kind": "check",
+      "keyAttribute": "wis"
+    }
+  },
+  {
+    "id": "be4749d6-c4e0-5f2d-8282-5966cc2cbc94",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:occultism",
+    "name": "Occultism",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 243,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=44"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Occultism is knowledge of occult lore and the strange creatures and planes behind it, and skill at occult spells and writing."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Intelligence."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Recall Knowledge, Identify Magic, Learn a Spell, Decipher Writing."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:occultism",
+      "domains": ["check", "skill-check", "int-based"],
+      "base": "@attr.int + @prof.skill.occultism",
+      "kind": "check",
+      "keyAttribute": "int"
+    }
+  },
+  {
+    "id": "23d62123-d33e-5440-be8b-c957a6f06f37",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:performance",
+    "name": "Performance",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 243,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=45"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Performance is entertaining an audience with song, dance, speech, music or acting, whether for a crowd or for coin."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Charisma."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Perform, Earn Income."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:performance",
+      "domains": ["check", "skill-check", "cha-based"],
+      "base": "@attr.cha + @prof.skill.performance",
+      "kind": "check",
+      "keyAttribute": "cha"
+    }
+  },
+  {
+    "id": "958254ce-39e2-5550-93b4-751248304054",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:religion",
+    "name": "Religion",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 244,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=46"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Religion is knowledge of deities, faiths, the afterlife and the creatures tied to them, and skill at divine spells and holy writings."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Wisdom."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Recall Knowledge, Identify Magic, Learn a Spell, Decipher Writing."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:religion",
+      "domains": ["check", "skill-check", "wis-based"],
+      "base": "@attr.wis + @prof.skill.religion",
+      "kind": "check",
+      "keyAttribute": "wis"
+    }
+  },
+  {
+    "id": "e130f966-439e-5be5-a430-fa6eb0127c8c",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:society",
+    "name": "Society",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 244,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=47"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Society is understanding people and the places they live: civilisations, laws, history and customs, and how to get by among them."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Intelligence."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Recall Knowledge, Subsist, Create Forgery, Decipher Writing."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:society",
+      "domains": ["check", "skill-check", "int-based"],
+      "base": "@attr.int + @prof.skill.society",
+      "kind": "check",
+      "keyAttribute": "int"
+    }
+  },
+  {
+    "id": "a93683a0-b551-5be9-8374-1824003f6c94",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:stealth",
+    "name": "Stealth",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 244,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=48"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Stealth is staying unseen and unheard: slipping past guards, hiding in cover and keeping something out of sight."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Dexterity."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Hide, Sneak, Conceal an Object."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:stealth",
+      "domains": ["check", "skill-check", "dex-based"],
+      "base": "@attr.dex + @prof.skill.stealth",
+      "kind": "check",
+      "keyAttribute": "dex"
+    }
+  },
+  {
+    "id": "72ad4eab-fe31-5eaa-aec1-d936eab77ac2",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:survival",
+    "name": "Survival",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 246,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=49"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Survival is living off the land: finding your way, getting food and shelter, and following or hiding a trail."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Wisdom."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Sense Direction, Subsist, Track, Cover Tracks."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:survival",
+      "domains": ["check", "skill-check", "wis-based"],
+      "base": "@attr.wis + @prof.skill.survival",
+      "kind": "check",
+      "keyAttribute": "wis"
+    }
+  },
+  {
+    "id": "d0b8f701-f8a4-5ef3-9ae5-392b2cb24415",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:thievery",
+    "name": "Thievery",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 246,
+        "aon": "https://2e.aonprd.com/Skills.aspx?ID=50"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Thievery is the light-fingered trades: picking pockets and locks, disabling devices and stealing small objects unnoticed."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Dexterity."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Palm an Object, Steal, Disable a Device, Pick a Lock."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:thievery",
+      "domains": ["check", "skill-check", "dex-based"],
+      "base": "@attr.dex + @prof.skill.thievery",
+      "kind": "check",
+      "keyAttribute": "dex"
+    }
+  },
+  {
+    "id": "26cfd199-0464-5832-9a1e-ed1a795f8da1",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:reach",
+    "name": "Reach",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "reach",
+      "domains": ["reach"],
+      "base": "5",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "430b749a-1a47-5d72-b47a-f9c964b20df4",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:step-distance",
+    "name": "Step",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "step-distance",
+      "domains": ["step-distance"],
+      "base": "5",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "29d3f45e-d34e-5f11-9fc1-d7cf0b383dee",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:max-dying",
+    "name": "Dying Limit",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "selector": "dying-max",
+      "domains": ["dying"],
+      "base": "4",
+      "kind": "value"
+    }
+  },
+  {
+    "id": "3385aede-145e-5f1a-b288-f082b231716a",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:strength",
+    "name": "Strength",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Strength measures your character's physical power. Strength is important if your character plans to engage in hand-to-hand combat. Your Strength modifier gets added to melee damage rolls and determines how much your character can carry."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "attribute:str",
+      "domains": ["check", "attribute-check", "str-based"],
+      "base": "@attr.str",
+      "kind": "check",
+      "keyAttribute": "str"
+    }
+  },
+  {
+    "id": "8b205465-7a72-55c3-a43a-1a4199d7a75d",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:dexterity",
+    "name": "Dexterity",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dexterity measures your character's agility, balance, and reflexes. Dexterity is important if your character plans to make attacks with ranged weapons or use stealth to surprise foes. Your Dexterity modifier is also added to your character's AC and Reflex saving throws."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "attribute:dex",
+      "domains": ["check", "attribute-check", "dex-based"],
+      "base": "@attr.dex",
+      "kind": "check",
+      "keyAttribute": "dex"
+    }
+  },
+  {
+    "id": "a413c878-282d-5983-b1ea-22fd32504f92",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:constitution",
+    "name": "Constitution",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Constitution measures your character's health and stamina. Constitution is important for all characters, especially those who fight in close range. Your Constitution modifier is added to your Hit Points and Fortitude saving throws."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "attribute:con",
+      "domains": ["check", "attribute-check", "con-based"],
+      "base": "@attr.con",
+      "kind": "check",
+      "keyAttribute": "con"
+    }
+  },
+  {
+    "id": "89a443d1-be5e-5d34-912d-c1b5876428f4",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:intelligence",
+    "name": "Intelligence",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Intelligence measures how well your character can learn and reason. A high Intelligence allows your character to analyze situations and understand patterns, and it means they can become trained in additional skills and might be able to master additional languages."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "attribute:int",
+      "domains": ["check", "attribute-check", "int-based"],
+      "base": "@attr.int",
+      "kind": "check",
+      "keyAttribute": "int"
+    }
+  },
+  {
+    "id": "285f8bf1-ac63-5fee-9e5c-a63f75828c97",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:wisdom",
+    "name": "Wisdom",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wisdom measures your character's common sense, awareness, and intuition. High Wisdom helps your character detect hidden things and resist mental effects. Your Wisdom modifier is added to your Perception and Will saving throws."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "attribute:wis",
+      "domains": ["check", "attribute-check", "wis-based"],
+      "base": "@attr.wis",
+      "kind": "check",
+      "keyAttribute": "wis"
+    }
+  },
+  {
+    "id": "dad5a1ba-d088-59dd-bdcc-a6845f884696",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:charisma",
+    "name": "Charisma",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Charisma measures your character's personal magnetism and strength of personality. A high Charisma modifier helps you build relationships and influence the thoughts and moods of others with social skills."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "attribute:cha",
+      "domains": ["check", "attribute-check", "cha-based"],
+      "base": "@attr.cha",
+      "kind": "check",
+      "keyAttribute": "cha"
+    }
+  },
+  {
+    "id": "cc47d2bc-4065-5124-9f1b-2ddf9db00d10",
+    "pack": "core-rules",
+    "kind": "statistic",
+    "slug": "statistic:lore",
+    "name": "Lore",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A Lore is knowledge of one narrow subject, such as a trade, a place or a kind of creature. You choose the subject when you gain the skill, and it applies to checks about that subject only, so a character may hold many Lores. Each is trained and increased like any other skill."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Key attribute: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Intelligence."
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Actions: ",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": "Recall Knowledge, Earn Income, and any other check the Game Master judges the subject to cover."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "selector": "skill:lore",
+      "domains": ["check", "skill-check", "int-based", "lore"],
+      "base": "@attr.int + @prof.skill.lore",
+      "kind": "check",
+      "keyAttribute": "int"
+    }
+  }
+]

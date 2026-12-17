@@ -1,0 +1,37 @@
+{
+  "name": "pf2e-character-manager",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "content",
+    "tools/*"
+  ],
+  "scripts": {
+    "test": "bun test packages tools",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check": "bun run typecheck && bun run test"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "uuid": "14.0.3",
+    "temporal-polyfill": "1.0.6",
+    "htmlparser2": "12.0.0",
+    "domhandler": "6.0.1"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "10.6.0",
+    "@types/bun": "1.4.4",
+    "fast-check": "4.10.2",
+    "tslib": "2.8.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.2",
+    "zod-schema-faker": "3.0.1"
+  },
+  "description": "Desktop Pathfinder 2e (Remastered) character builder and manager with homebrew support",
+  "engines": {
+    "bun": ">=1.4"
+  },
+  "packageManager": "bun@1.4.4"
+}

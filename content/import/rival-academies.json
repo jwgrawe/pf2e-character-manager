@@ -1,0 +1,896 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "class-feature:baba-yaga",
+      "foundry": "Compendium.pf2e.classfeatures.Item.VVMMJdIWL7fAsQf3",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "occult"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.ObscuringSnowfall.Description",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.ObscuringSnowfall.Title"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "class-feature:cobyslarni",
+      "foundry": "Compendium.pf2e.classfeatures.Item.CxvLFkrV5LlADQkx",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.proficiencies.aliases.witch",
+            "priority": 39,
+            "value": "occult"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["class:witch", "item:trait:hex"],
+            "property": "description",
+            "value": [
+              {
+                "text": "@Embed[Compendium.pf2e.familiar-abilities.Item.YptMhsztTS9dYGAY inline]",
+                "title": "PF2E.SpecificRule.Witch.Patron.FamiliarAbility.InsightfulObservation.Title"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "class-feature:runelord",
+      "foundry": "Compendium.pf2e.classfeatures.Item.HYTaibaCGE85rhbZ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "subfeatures.suppressedFeatures",
+          "raw": ["Compendium.pf2e.classfeatures.Item.Arcane Thesis"]
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "consumable:perfections-first-step",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.00p14e3pfEMBB1Xq",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Lost Omens World Guide"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:effect-drop-of-convergent-waters",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.YjcV6eW4u9OpSNC2",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "attacks": true,
+              "predicate": ["item:category:unarmed"]
+            },
+            "flag": "attack",
+            "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:{item|flags.system.rulesSelections.attack}"],
+            "property": "traits",
+            "value": "magical"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:{item|flags.system.rulesSelections.attack}"],
+            "property": "traits",
+            "value": "reach"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:{item|flags.system.rulesSelections.attack}"],
+            "property": "traits",
+            "value": "water"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "selector": "{item|flags.system.rulesSelections.attack}-attack-roll",
+            "slug": "aquatic-combat",
+            "suppress": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:effect-offer-story",
+      "foundry": "Compendium.pf2e.feat-effects.Item.dzYnksinvWvfgBVt",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["offer-story:illuminating-stories"],
+            "selector": "skill-check",
+            "slug": "offer-story-illuminating-stories",
+            "type": "status",
+            "value": "ternary(gte(@item.origin.system.skills.religion.rank,4),3,ternary(gte(@item.origin.system.skills.religion.rank,3),2,1))"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "fire",
+            "hideIfDisabled": true,
+            "key": "FlatModifier",
+            "predicate": ["offer-story:raging-stories"],
+            "selector": ["melee-strike-damage"],
+            "slug": "offer-story-raging-stories",
+            "value": "ternary(gte(@item.origin.system.skills.religion.rank,4),6,ternary(gte(@item.origin.system.skills.religion.rank,3),4,2))"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:effect-rod-of-rule",
+      "foundry": "Compendium.pf2e.feat-effects.Item.ixAmr0VkB6q6LpGq",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["origin:signature:{item|origin.signature}", "item:tag:runelord-curriculum-spell"],
+            "selector": "saving-throw",
+            "type": "circumstance",
+            "value": -2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:effect-ruthless-orator",
+      "foundry": "Compendium.pf2e.feat-effects.Item.lWi5NjGv16mGpncU",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "EphemeralEffect",
+          "raw": {
+            "affects": "origin",
+            "key": "EphemeralEffect",
+            "selectors": ["attack-roll"],
+            "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Ruthless Orator (Enemy)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:spell-effect-beseech-the-sphinx",
+      "foundry": "Compendium.pf2e.spell-effects.Item.3CzDP9Bamc1aVLyh",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "config": "skills"
+            },
+            "flag": "skill",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Skill"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "config": "saves"
+            },
+            "flag": "save",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.SavingThrow"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": ["{item|flags.system.rulesSelections.save}", "{item|flags.system.rulesSelections.skill}"],
+            "type": "status",
+            "value": "ternary(gte(@item.level,7),3,ternary(gte(@item.level,4),2,1))"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:spell-effect-personal-runewell",
+      "foundry": "Compendium.pf2e.spell-effects.Item.ZwTwuNuvHuQhIjcu",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "spell-damage",
+            "type": "status",
+            "value": "@spell.rank"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:spell-effect-pocket-library",
+      "foundry": "Compendium.pf2e.spell-effects.Item.9ZIP6gWSp9OTEu8i",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              "action:recall-knowledge",
+              "pocket-library",
+              {
+                "gte": ["hands-free", 1]
+              }
+            ],
+            "selector": "{item|flags.system.rulesSelections.skill}",
+            "type": "status",
+            "value": "1+floor(@item.level/3)"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustDegreeOfSuccess",
+          "raw": {
+            "adjustment": {
+              "criticalFailure": "one-degree-better"
+            },
+            "key": "AdjustDegreeOfSuccess",
+            "predicate": [
+              "action:recall-knowledge",
+              "pocket-library",
+              {
+                "gte": ["hands-free", 1]
+              }
+            ],
+            "selector": "{item|flags.system.rulesSelections.skill}",
+            "type": "skill"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:spell-effect-precious-gleam",
+      "foundry": "Compendium.pf2e.spell-effects.Item.ojC0jckNHOEIFFtB",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "weapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "precision",
+            "diceNumber": "@item.level",
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "materials",
+            "value": "{item|flags.system.rulesSelections.preciousMaterial}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "effect:stance-flood-stance",
+      "foundry": "Compendium.pf2e.feat-effects.Item.yBJPNp0mKjMkKe1w",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "category": "unarmed",
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 1,
+                "die": "d8"
+              }
+            },
+            "group": "brawling",
+            "key": "Strike",
+            "label": "PF2E.SpecificRule.Stance.Attack.FloodedRiver",
+            "range": null,
+            "replaceAll": true,
+            "slug": "flooded-river",
+            "traits": ["nonlethal", "trip", "unarmed", "water"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "equipment:uzunjati-storytelling-amulet",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.IIG33n6yrNjz07Ir",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "equipment:zarothrasks-contract",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vKzbNBm01hlp3jiO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:animal-actor",
+      "foundry": "Compendium.pf2e.feats-srd.Item.pShjDoTqAdX1m3DK",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.UI.RuleElements.ChoiceSet.YesLabel",
+                "predicate": ["skill:nature:rank:1"],
+                "value": 2
+              },
+              {
+                "label": "PF2E.UI.RuleElements.ChoiceSet.NoLabel",
+                "predicate": [
+                  {
+                    "not": "skill:nature:rank:1"
+                  }
+                ],
+                "value": 1
+              }
+            ],
+            "flag": "rank",
+            "key": "ChoiceSet"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.skills.nature.rank",
+            "value": "@item.flags.system.rulesSelections.rank"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:artery-map",
+      "foundry": "Compendium.pf2e.feats-srd.Item.PFcg6OHheNy2dnoo",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "bleed",
+            "diceNumber": 1,
+            "dieSize": "match(when(lte(@actor.system.skills.medicine.rank, 3), \"d6\"), when(gte(@actor.system.skills.medicine.rank, 4), \"d10\"))",
+            "key": "DamageDice",
+            "predicate": ["target:condition:off-guard", "item:group:knife"],
+            "selector": "strike-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:beautiful-knifework",
+      "foundry": "Compendium.pf2e.feats-srd.Item.iUCz2engECjvbSeB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:campfire-chronicler-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.MFsCCVgU0z4N9bmY",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:kitharodian-actor-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Xiv87UvRqfLPqvin",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:lepidstadt-surgeon-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.8KxcNpQhmUOj3vuV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:performers-treatment",
+      "foundry": "Compendium.pf2e.feats-srd.Item.nxq9hFyIPR2jRi6G",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:runelord-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.mz2x4HFrWT8usbEL",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "location",
+          "raw": "class-2"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:ruthless-orator",
+      "foundry": "Compendium.pf2e.feats-srd.Item.7HZaOlJ43QxkDrmO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "feat:the-dead-tell-tales",
+      "foundry": "Compendium.pf2e.feats-srd.Item.6WsUotDsr7TUVDkE",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": [
+              {
+                "or": ["origin:trait:haunt", "origin:trait:spirit", "origin:trait:undead"]
+              },
+              {
+                "or": ["damage:type:void", "damage:type:spirit"]
+              }
+            ],
+            "key": "Resistance",
+            "type": "custom",
+            "value": "@actor.level"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:beseech-the-sphinx",
+      "foundry": "Compendium.pf2e.spells-srd.Item.7GZVTtzN7H4Jujc1",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature other than yourself"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:buzzing-servants",
+      "foundry": "Compendium.pf2e.spells-srd.Item.U7415tttUO8JLvpf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "one unoccupied 5-foot square"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:call-the-ten",
+      "foundry": "Compendium.pf2e.spells-srd.Item.REBo9wSxDDx7Qdcc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "up to 10 creatures, including yourself"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:disruptive-transfer",
+      "foundry": "Compendium.pf2e.spells-srd.Item.jSJz4vx0fXPHa3d6",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "your Speed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:grasping-vine",
+      "foundry": "Compendium.pf2e.spells-srd.Item.cQgPIohUja0DUiRL",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 unattended object of up to 8 Bulk, or Medium or smaller creature that is currently on the ground"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:hearts-hook",
+      "foundry": "Compendium.pf2e.spells-srd.Item.1B8BLEQBQn9aEMoY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "two creatures"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:ibexs-harvest",
+      "foundry": "Compendium.pf2e.spells-srd.Item.P7AToTm0ulueRk63",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "varies"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:precious-gleam",
+      "foundry": "Compendium.pf2e.spells-srd.Item.v14zLiiSc4sl9RrK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 weapon that is unattended or wielded by a willing creature."
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:recall-legacy",
+      "foundry": "Compendium.pf2e.spells-srd.Item.onvFdBWAsQp0CsAy",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "duration",
+          "raw": {
+            "value": "Until the target's next daily preparations",
+            "sustained": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:reclined-apport",
+      "foundry": "Compendium.pf2e.spells-srd.Item.lsR3RLEdBG4rcSzd",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 unattended object of light Bulk or less"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.3.target.value",
+          "raw": "an unattended object with a Bulk of 1 or less"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.5.target.value",
+          "raw": "an unattended object with a Bulk of 1 or less"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.7.target.value",
+          "raw": "an unattended object with a Bulk of 2 or less"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:the-four-hunters",
+      "foundry": "Compendium.pf2e.spells-srd.Item.EdRYr7HmLm9wr71X",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "varies"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:thief-of-fortune",
+      "foundry": "Compendium.pf2e.spells-srd.Item.uGi6t3cypb93mgyV",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "one beneficial spell effect currently affecting a creature, with a duration of 10 minutes or less"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:threefold-limb",
+      "foundry": "Compendium.pf2e.spells-srd.Item.3DY4vbXj0BYSWA7z",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.BOVbZOmZ6WE9VOXC.traits",
+          "raw": {
+            "value": ["attack", "cold", "concentrate", "manipulate", "morph", "water"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.iLSVxhnKWj7DHGmf.traits",
+          "raw": {
+            "value": ["attack", "concentrate", "fire", "manipulate", "morph", "water"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:unbroken-panoply",
+      "foundry": "Compendium.pf2e.spells-srd.Item.19V9aVrn8OAHsn4Q",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 broken weapon that is unattended or held by a willing creature"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rival-academies",
+      "slug": "spell:vengeful-glare",
+      "foundry": "Compendium.pf2e.spells-srd.Item.8uVMoiYDzhzWJEZ2",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "one creature you can see"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.ci80ouAhMWhvH5hc.traits",
+          "raw": {
+            "traditions": [],
+            "value": ["cold", "concentrate", "focus", "wizard"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.Xbeg9SUkGfiqGXzU.traits",
+          "raw": {
+            "traditions": [],
+            "value": ["concentrate", "fire", "focus", "wizard"]
+          }
+        }
+      ]
+    }
+  ]
+}

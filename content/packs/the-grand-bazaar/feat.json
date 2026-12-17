@@ -1,0 +1,3950 @@
+[
+  {
+    "id": "46e26164-c8da-5b09-82cd-704f82a97def",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:agile-hand",
+    "name": "Agile Hand",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "d4cea589-6319-5d13-9109-319b4bbcc6e1"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its target to be a "
+          },
+          {
+            "type": "ref",
+            "id": "7fc444db-f115-588e-9ba8-5035e9f5c84e"
+          },
+          {
+            "type": "text",
+            "text": ". When you Cast the Spell in this way, the tools move up to 20 feet towards a device or lock. After you Sustain the spell on future turns, you can use the tools to attempt Thievery checks to "
+          },
+          {
+            "type": "ref",
+            "id": "510e02bf-8f15-5c55-bc45-84c8527260c0"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "0f9465d8-06f2-521b-bc64-155ca6e5de70"
+          },
+          {
+            "type": "text",
+            "text": " within the spell's range, but you take a -2 penalty to your Thievery check. If you critically fail, the spell ends and you can't use this modification again for 24 hours."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "agile-hand",
+            "label": "Agile Hand"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:telekinetic-hand"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _telekinetic hand_, you can modify its target to be a set of thieves' tools. When you Cast the Spell in this way, the tools move up to 20 feet towards a device or lock. After you Sustain the spell on future turns, you can use the tools to attempt Thievery checks to Disable a Device or Pick a Lock within the spell's range, but you take a -2 penalty to your Thievery check. If you critically fail, the spell ends and you can't use this modification again for 24 hours."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:agile-hand"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:agile-hand-penalty",
+        "toggleable": true,
+        "predicate": {
+          "nodes": ["option:spell-trickster:agile-hand"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Thievery with Agile Hand"
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:thievery"],
+        "type": "untyped",
+        "value": -2,
+        "predicate": {
+          "nodes": [
+            "option:agile-hand-penalty",
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
+      },
+      {
+        "key": "Note",
+        "selectors": ["skill:thievery"],
+        "title": "Agile Hand",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you critically fail, the spell ends and you can't use this modification again for 24 hours."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalFailure"],
+        "predicate": {
+          "nodes": [
+            "option:agile-hand-penalty",
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.jZbhRBR2yawntSmd"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast mage hand"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "b31ea5b8-9a6f-56f7-ae07-0d751174c8d6",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:animate-net",
+    "name": "Animate Net",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "38ae89c8-3815-5b3e-bf80-38a28ec1853d"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its target to be 1 "
+          },
+          {
+            "type": "ref",
+            "id": "43fb30de-ec9f-5e7f-a43d-b6238c02a0f0"
+          },
+          {
+            "type": "text",
+            "text": ". If you do, replace the spell's standard effects with the following: You cause a net to animate and throw itself at a Medium or smaller creature within 20 feet of the net. Attempt a spell attack roll against the target's Reflex DC. On a success, the target is "
+          },
+          {
+            "type": "ref",
+            "id": "6dc8321e-3c83-57fe-8768-d1b80d7c9b3c"
+          },
+          {
+            "type": "text",
+            "text": " and takes a –10-foot circumstance penalty to its Speeds until it Escapes; on a critical success, it's also "
+          },
+          {
+            "type": "ref",
+            "id": "62d037fb-652a-550e-8abe-0ca7193d27df"
+          },
+          {
+            "type": "text",
+            "text": " until it Escapes. The Escape DC is equal to your spell DC as long as the spell lasts. Once the spell ends, the Escape DC returns to the normal DC for a net (usually 16), and a creature adjacent to the target can Interact to remove the net."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "animate-net",
+            "label": "Animate Net"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:animate-rope"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _animate rope_, you can modify its target to be 1 Net. If you do, replace the spell's standard effects with the following: You cause a net to animate and throw itself at a Medium or smaller creature within 20 feet of the net. Attempt a spell attack roll against the target's Reflex DC. On a success, the target is Off-Guard and takes a -10-foot circumstance penalty to its Speeds until it Escapes; on a critical success, it's also Immobilized until it Escapes. The Escape DC is equal to your spell DC as long as the spell lasts. Once the spell ends, the Escape DC returns to the normal DC for a net (usually 16), and a creature adjacent to the target can Interact to remove the net."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Animate Net"
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:animate-net"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.bi9w4Z9MQY8VWLZF"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast animate rope"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "4d61effb-40b6-55f5-978e-f80a6de91e9d",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:barrier-shield",
+    "name": "Barrier Shield",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "6dee4f5d-f584-5402-af2a-d3738ec685b3"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify the spell to create a solid barrier you can use for "
+          },
+          {
+            "type": "ref",
+            "id": "1641de44-6f7c-5d91-a244-e75af5f60d64",
+            "label": "Cover"
+          },
+          {
+            "type": "text",
+            "text": ", but not for blocking. You can't use the "
+          },
+          {
+            "type": "ref",
+            "id": "02fc2f78-259a-5dec-ad04-2cb0d254c428"
+          },
+          {
+            "type": "text",
+            "text": " reaction when the spell is modified in this way, but you (and only you) can spend an action to "
+          },
+          {
+            "type": "ref",
+            "id": "805624de-9049-57cc-84eb-0d90bdf09604"
+          },
+          {
+            "type": "text",
+            "text": " to gain standard cover from it."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:shield"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _shield_, you can modify the spell to create a solid barrier you can use for Cover, but not for blocking. You can't use the Shield Block reaction when the spell is modified in this way, but you (and only you) can spend an action to Take Cover to gain standard cover from it."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:barrier-shield"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "barrier-shield",
+            "label": "Barrier Shield"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.Xjn4iYzJ6rLIpLV3"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast shield"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "f8c847b2-9beb-548a-b379-f04d95bedd6c",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:beacon-mark",
+    "name": "Beacon Mark",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "161eed43-e585-5c4f-a01f-3a11431b5e75"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify the spell to add the following heightened entry."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (4th)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You attune yourself to the marked target. While the spell lasts, you can spend a single action, which has the concentrate, detection, and divination traits, to attempt to locate the target, learning the direction to the target as long as you are within 1 mile of it. If the target is a creature or a creature is in possession of the target object, the creature can attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:will"
+          },
+          {
+            "type": "text",
+            "text": " saving throw against your spell DC. If it succeeds, your attempt to locate the target fails and you can't attempt this again for 1 day. You can only have a single target marked with a sigil modified in this way. If you Cast this Spell again on a second target, the sigil spell on the first target ends, and your mark fades."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "beacon-mark",
+            "label": "Beacon Mark"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.YYPjndZ7tqRQLtAH"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Tracing Sigil"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "f14ce67d-822f-5a6b-9c10-d2ab1d2f5525",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:choking-smoke",
+    "name": "Choking Smoke",
+    "level": 12,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "989ec875-261d-5d4f-a181-fedf889f9d4b"
+          },
+          {
+            "type": "text",
+            "text": " heightened to at least 6th level, you can modify the spell's standard effects as follows: Reduce the spell's damage by 6d6. Your fireball leaves behind a lingering cloud of toxic smoke in its area. While it's smoke instead of mist, this cloud otherwise has the effects of "
+          },
+          {
+            "type": "ref",
+            "id": "bfd0ed8b-3232-5aad-bbbe-22abb981cf96"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "choking-smoke",
+            "label": "Choking Smoke"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:fireball",
+            {
+              "gte": ["item:level", 6]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _fireball_ heightened to at least 6th rank, you can modify the spell's standard effects as follows: Reduce the spell's damage by 6d6. Your _fireball_ leaves behind a lingering cloud of toxic smoke in its area. While it's smoke instead of mist, this cloud otherwise has the effects of Stinking Cloud."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:choking-smoke"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.XWmlGnFNfxyJWw9V"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Smoldering Explosion"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "3942aa95-c910-557e-94df-63ad318c53e6",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:confounding-image",
+    "name": "Confounding Image",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "7ee9239e-ca22-5b93-aa67-67004a7367f7"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its duration to be sustained up to 1 minute and modify its range to 30 feet. If you do, replace the spell's standard effects with the following: You create an illusory duplicate of yourself that appears in an unoccupied square within range. The image takes up space and has a reach of 5 feet, and your allies can flank with the image. It doesn't have any other attributes a creature would normally have other than an AC equal to your spell DC and saving throw modifiers equal to your spell DC - 10. If the image is hit by an attack or fails a save, or if you ever move more than 30 feet from it, the spell ends. Creatures can move through its space without hindrance. When you Sustain the Spell, you can move the image to an unoccupied square within range."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "confounding-image",
+            "label": "Confounding Image"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mirror-image"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _mirror image_, you can modify its duration to be sustained up to 1 minute and modify its range to 30 feet. If you do, replace the spell's standard effects with the following: You create an illusory duplicate of yourself that appears in an unoccupied square within range. The image takes up space and has a reach of 5 feet, and your allies can flank with the image. It doesn't have any other attributes a creature would normally have other than an AC equal to your spell DC and saving throw modifiers equal to your spell DC – 10. If the image is hit by an attack or fails a save, or if you ever move more than 30 feet from it, the spell ends. Creatures can move through its space without hindrance. When you Sustain the Spell, you can move the image to an unoccupied square within range."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:confounding-image"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.V3lFDAQr3PfnAxMC"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast mirror image"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "6093ccc4-e3f8-59ec-8376-b155871ecaab",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:cunning-tinker",
+    "name": "Cunning Tinker",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Time spent tending to your own form has unlocked your ability to fix other things. You can cast 1st-rank "
+          },
+          {
+            "type": "ref",
+            "id": "d79a21f4-82c0-53b7-a473-84069eb69636"
+          },
+          {
+            "type": "text",
+            "text": " once per day as an arcane innate spell. At 7th level, the spell is heightened to 2nd rank, and every 3 levels thereafter, the spell is heightened an additional spell rank. Even though you're alive and not an object, and you can't normally recover Hit Points from effects that repair objects (like the Repair skill), you can target yourself with this innate spell and use it to recover Hit Points."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mending"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mending"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:poppet",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.m64PtRsaiOkylVVk"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "ce3f0c90-28ea-50a5-a9f2-8ffcbb70fa6c",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:directed-poison",
+    "name": "Directed Poison",
+    "level": 12,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "f3141756-1e05-510a-b997-772d9ada7ecd"
+          },
+          {
+            "type": "text",
+            "text": ", modify its duration to be sustained up to 1 minute, and modify its standard effect to include the following: The cloud doesn't move away from you each round. Once per round when you Sustain the Spell, you can move the cloud 10 feet in the direction of your choice."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "directed-poison",
+            "label": "Directed Poison"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:toxic-cloud"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _toxic cloud_, modify its duration to be sustained up to 1 minute, and modify its standard effect to include the following: The cloud doesn't move away from you each round. Once per round when you Sustain the Spell, you can move the cloud 10 feet in the direction of your choice."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:directed-poison"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.07YYaQBknzDTcbFz"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast cloudkill"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "d50bb79f-d61d-546c-875c-a626493ddf25",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:disk-rider",
+    "name": "Disk Rider",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "21556dd4-8b94-55e3-80d7-7ed0e61f36d5",
+            "label": "Floating Disk"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its duration to be sustained, up to 10 minutes. If you do, add the following heightened entry to its effects."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (3rd)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The disk can hold up to 10 Bulk. The spell no longer ends if you ride atop the disk (though it does if any other creature rides atop it, including if the creature is riding on you). If you are riding the disk, it changes its capacity to hold you, plus additional Bulk equal to the maximum you could carry without being encumbered. If you ride atop the disk, you can direct it to move along the ground up to 30 feet or your Speed, whichever is slower, each time you Sustain the Spell. While you ride atop it, the disk can move over liquids as long as it ends its movement on solid ground. If it ends its movement on a surface that can't support it, the spell ends."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "disk-rider",
+            "label": "Disk Rider"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.UEbBOljjXvKsGKFu"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast floating disk"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "f91c8eef-7df5-5a72-b572-66452813ebeb",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:drenching-mist",
+    "name": "Drenching Mist",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "1871511d-f694-5e6b-b49d-1e7388909900"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify it to add the following heightened entry to its effects."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (3rd)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your mist is particularly laden with moisture. Non-magical fires within the area are automatically extinguished. Choose one magical fire or fire spell in the area and attempt to counteract it."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "drenching-mist",
+            "label": "Drenching Mist"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.6vpgAMj87J6cWN0j"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast obscuring mist"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "f8c29d92-2ae3-53a4-8670-90763ebac140",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:forceful-push",
+    "name": "Forceful Push",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype", "attack"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "d4cea589-6319-5d13-9109-319b4bbcc6e1"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its target to be 1 creature. If you do, replace its standard effects with the following: You push your foe telekinetically. Make a spell attack roll against the target's Fortitude DC. On a success, you push the target 5 feet away from you. On a critical success, you push the target 10 feet away from you."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "forceful-push",
+            "label": "Forceful Push"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:telekinetic-hand"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _telekinetic hand_, you can modify its target to be 1 creature. If you do, replace its standard effects with the following: You push your foe telekinetically. Make a spell attack roll against the target's Fortitude DC. On a success, you push the target 5 feet away from you. On a critical success, you push the target 10 feet away from you."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:forceful-push"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.SASOvOG2Nqs2ekdA"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast mage hand"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "b4edc9d4-6f8f-5f08-98a1-c645f78b73cd",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:harmless-doll",
+    "name": "Harmless Doll",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You look like nothing more than an ordinary toy, doll, or statuette, and you can fool others with your innocuous appearance. You gain the trained proficiency rank in Deception (or another skill if you're already trained in Deception), and you can Impersonate an inanimate toy or a mindless poppet. You can "
+          },
+          {
+            "type": "ref",
+            "id": "84ff583c-a0af-5629-bddd-0adf16101003"
+          },
+          {
+            "type": "text",
+            "text": " without any cover or concealment from creatures that don't realize you're alive, so long as you're in a location where a toy of your shape wouldn't be out of place, like a carnival booth, city street, or toy shop (at the GM's discretion). If you succeed, onlookers still see you, but they mistake you for an inanimate toy. After being fooled once, they realize you're alive, and you can't Hide from them in that way again."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:deception",
+        "rank": "trained"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.IAXWdFXwjFChojeb"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "10e52612-e819-5553-9525-ae1ee1953f3c",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:helpful-poppet",
+    "name": "Helpful Poppet",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're particularly skilled at helping others with a task. You gain a +2 circumstance bonus on checks to "
+          },
+          {
+            "type": "ref",
+            "id": "88163b02-8ca0-5635-892f-26d8c3eb4c31"
+          },
+          {
+            "type": "text",
+            "text": ", and you don't give your ally a -1 circumstance penalty to their check if you critically fail your attempt to Aid."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack", "skill-check"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.ARBIhYAREcytOIaL"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "8e0012e4-704a-5794-93bb-db75c27383e2",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:histrionic-injury",
+    "name": "Histrionic Injury",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["mental", "poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per hour"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A creature you can see damages you with a melee Strike."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You respond with a startled look, dramatic pratfall, or theatrical arm-flailing that stymies your attacker. The attacker must succeed at a Will saving throw against your class DC or spell DC, whichever is higher, or become "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round ("
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.47ZB8mYBtBt1C7zh"
+    },
+    "data": {
+      "category": "ancestry",
+      "action": {
+        "cost": "reaction",
+        "trigger": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A creature you can see damages you with a melee Strike."
+              }
+            ]
+          }
+        ],
+        "frequency": {
+          "max": 1,
+          "per": "hour"
+        }
+      }
+    }
+  },
+  {
+    "id": "594da30a-3cf6-5f2d-9635-2b3a585ab167",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:impossible-gossip",
+    "name": "Impossible Gossip",
+    "level": 13,
+    "rarity": "uncommon",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can speak to inanimate objects, finding a magical spark within them similar to the one that animated you. You can cast "
+          },
+          {
+            "type": "ref",
+            "id": "2166561b-1296-5459-b2d9-8809ddd998db"
+          },
+          {
+            "type": "text",
+            "text": " once per day as an arcane innate spell, but instead of speaking with natural or worked stone, you speak with toys, statues, or other three-dimensional inanimate objects crafted to mimic a creature's appearance, regardless of their composition. The GM has discretion over which objects you can speak with and what they know, although objects generally have a good opinion of those who have cared for them and a poor opinion of those who have neglected or ignored them."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-stones"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-stones"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:poppet",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.5BEY7VzDVuiAg4PX"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "2c041bd3-3d8f-5215-9ded-a3df4768e2f8",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:larcenous-hand",
+    "name": "Larcenous Hand",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "d4cea589-6319-5d13-9109-319b4bbcc6e1"
+          },
+          {
+            "type": "text",
+            "text": ", you can remove its duration, modify its range to 20 feet, and modify its target to be an attended object within the spell's Bulk limit that wouldn't be time-consuming to remove. Add the following to the spell's standard effects: If the creature attending the object is willing to have you take the item, "
+          },
+          {
+            "type": "text",
+            "text": "Telekinetic Hand",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " carries the item to you. If the creature is unwilling, you must attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "893060e1-dbac-576e-be52-aa02878063c7"
+          },
+          {
+            "type": "text",
+            "text": " the target object with a "
+          },
+          {
+            "type": "ref",
+            "id": "893060e1-dbac-576e-be52-aa02878063c7",
+            "label": "Thievery"
+          },
+          {
+            "type": "text",
+            "text": " check. The usual restrictions on attempts to Steal an object apply, including the restrictions that you can't steal objects that would be extremely noticeable or time-consuming to remove (like worn shoes or armor or actively wielded objects) and you can't Steal from a creature in combat or otherwise on guard. On a successful Steal check, the "
+          },
+          {
+            "type": "text",
+            "text": "Telekinetic Hand",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " carries the item to you, and on a critical failure, you can't use this modification again for 1 hour. If you're a master in Thievery, you can attempt to Steal from a creature in combat or otherwise on guard, though if you do so, the spell's casting time increases by 1 action."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "larcenous-hand",
+            "label": "Larcenous Hand"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:telekinetic-hand"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _telekinetic hand_, you can remove its duration, modify its range to 20 feet, and modify its target to be an attended object within the spell's Bulk limit that wouldn't be time-consuming to remove. Add the following to the spell's standard effects: If the creature attending the object is willing to have you take the item, Telekinetic Hand carries the item to you. If the creature is unwilling, you must attempt to steal the target object with a Thievery check. The usual restrictions on attempts to Steal an object apply, including the restrictions that you can't steal objects that would be extremely noticeable or time-consuming to remove (like worn shoes or armor or actively wielded objects) and you can't Steal from a creature in combat or otherwise on guard. On a successful Steal check, the Telekinetic Hand carries the item to you, and on a critical failure, you can't use this modification again for 1 hour. If you're a master in Thievery, you can attempt to Steal from a creature in combat or otherwise on guard, though if you do so, the spell's casting time increases by 1 action."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:larcenous-hand"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.dCoX0TfsasMfwYnz"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Agile Hand; Pickpocket skill feat"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "9705fc62-7eac-5aa4-b1ab-d93705cef5fa",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:lingering-flames",
+    "name": "Lingering Flames",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "989ec875-261d-5d4f-a181-fedf889f9d4b"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its effects, decreasing the base damage to 5d6 and causing it to deal 2 persistent fire damage to creatures that fail their save, doubled as normal on a critical failure. If you do, replace its heightened entry with the following."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+1)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The damage is increased by 1d6 and the persistent fire damage is increased by 2."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "lingering-flames",
+            "label": "Lingering Flames"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.505CCsBRft1P53gP"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast fireball"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "f6dc1bf1-4c07-5d4a-b914-e0ba6a59228a",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:nothing-but-fluff",
+    "name": "Nothing but Fluff",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your fluffy interior lacks specific organs and struts, with few weak spots to injure. You gain resistance to precision damage equal to half your level."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["precision"],
+        "value": "max(1, floor(@level / 2))"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.a5H6dJSQgWfviUHU"
+    },
+    "data": {
+      "category": "ancestry",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Stuffed poppet heritage"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "1443556c-4489-5b9a-ba19-4ca4c663e033",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:obscured-terrain",
+    "name": "Obscured Terrain",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "1871511d-f694-5e6b-b49d-1e7388909900"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify the spell to replace its standard effects with the following: You cause a cloud of thick fog to blanket the area, making it difficult to see the ground. The area within the fog is difficult terrain for creatures that can't see through fog or mist. You can "
+          },
+          {
+            "type": "ref",
+            "id": "d1c965f3-68ac-509d-a840-0f03a6f494ac"
+          },
+          {
+            "type": "text",
+            "text": " the cloud."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "obscured-terrain",
+            "label": "Obscured Terrain"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mist"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _mist_, you can modify the spell to replace its standard effects with the following: You cause a cloud of thick fog to blanket the area, making it difficult to see the ground. The area within the fog is difficult terrain for creatures that can't see through fog or mist. You can Dismiss the cloud."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:obscured-terrain"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.wHwjoK3E1Ot9kkV0"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast obscuring mist"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "6971599a-97ed-5c96-a81f-ba483f63b799",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:quadruped",
+    "name": "Quadruped",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You were crafted in a form with four legs rather than two. Your Speed is 30 feet."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You can take this feat only at 1st level, and you can't retrain into or out of this feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "upgrade",
+        "value": 30
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.ZDO7foRCMd9niGsK"
+    },
+    "data": {
+      "category": "ancestry",
+      "onlyLevel1": true
+    }
+  },
+  {
+    "id": "f5a88a40-d942-5e1a-b684-61c04d50490e",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:reanimating-spark",
+    "name": "Reanimating Spark",
+    "level": 13,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You have the dying condition and are about to attempt a recovery check."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The magic that animates you strains to keep you alive. You're restored to 1 Hit Point, lose the dying and "
+          },
+          {
+            "type": "ref",
+            "id": "19fc2ec1-7ea3-5a66-8a4d-4094e16f35b8"
+          },
+          {
+            "type": "text",
+            "text": " conditions, and can act normally on this turn. You gain or increase the wounded condition as normal when losing the dying condition in this way."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.2jy4uh04yz0ezz6Q"
+    },
+    "data": {
+      "category": "ancestry",
+      "action": {
+        "trigger": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You have the dying condition and are about to attempt a recovery check."
+              }
+            ]
+          }
+        ],
+        "frequency": {
+          "max": 1,
+          "per": "day"
+        }
+      }
+    }
+  },
+  {
+    "id": "c6c69983-0066-55fa-9867-5d973a96b3f4",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:restitch",
+    "name": "Restitch",
+    "level": 17,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've learned how to sew even the most terrible tears and wounds together. You can cast "
+          },
+          {
+            "type": "ref",
+            "id": "21dc4e33-5894-59e4-8d54-29e69dbc4ae3"
+          },
+          {
+            "type": "text",
+            "text": " as a 7th-rank arcane innate spell once per day."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:regenerate"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:regenerate"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:poppet",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.dftzUTOrj9dQyN3q"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "b1681cdd-ef9d-5173-9cf9-b082911542df",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:scaling-poppet",
+    "name": "Scaling Poppet",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your construction integrates ropes, hooks, or other tools to help you move across steep surfaces. You gain a climb Speed of 15 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "upgrade",
+        "value": 15
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.tEzwhF3uFIi825xj"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "703e4745-988a-5b10-8fa9-79496871d76a",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:scattered-fire",
+    "name": "Scattered Fire",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "989ec875-261d-5d4f-a181-fedf889f9d4b"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its area to be two non-overlapping "
+          },
+          {
+            "type": "template",
+            "shape": "burst",
+            "size": 10
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "scattered-fire",
+            "label": "Scattered Fire"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fireball"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _fireball_, you can modify its area to be two non-overlapping "
+              },
+              {
+                "type": "template",
+                "shape": "burst",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:scattered-fire"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.cDNxHLIgvyD7yBfM"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast fireball"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "18b7559e-49d3-5d2b-9972-b776c58044f5",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:sealed-poppet",
+    "name": "Sealed Poppet",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've reinforced your interior parts with sealant or other flame-retardant materials, protecting you from fire. You no longer have the weakness to fire from the flammable ability."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You can't take this feat if you're a stuffed poppet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.1LFbIRhb3Fgk4203"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "043b482f-00f4-5da3-a803-166d0cd20db2",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:shining-arms",
+    "name": "Shining Arms",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "b0b84836-b7a0-59ca-9379-6efdfb022f9e"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its target to be 1 melee weapon, either unattended or possessed by you or a willing ally, and modify its duration to be 1 minute. If you do, add the following to its effects: When a creature wielding the weapon critically hits a foe, you can "
+          },
+          {
+            "type": "ref",
+            "id": "d1c965f3-68ac-509d-a840-0f03a6f494ac"
+          },
+          {
+            "type": "text",
+            "text": " the Spell as a reaction, causing the foe to be "
+          },
+          {
+            "type": "ref",
+            "id": "07090688-1817-5725-b59a-ad939959f5dd"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round. After you use this reaction, you can't use this modification again for 10 minutes."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "shining-arms",
+            "label": "Shining Arms"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:light"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _light_, you can modify its target to be 1 melee weapon, either unattended or possessed by you or a willing ally, and modify its duration to be 1 minute. If you do, add the following to its effects: When a creature wielding the weapon critically hits a foe, you can Dismiss the Spell as a reaction, causing the foe to be Dazzled for 1 round. After you use this reaction, you can't use this modification again for 10 minutes."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Shining Arms"
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:shining-arms"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.iAziUKdxgy4k4ypY"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast light"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "3facc662-c5b9-5663-87b2-bfb4af12ee87",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:shiny-button-eyes",
+    "name": "Shiny Button Eyes",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've polished your eyes to reflect the smallest details in dimmest light. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "d7ebc161-7264-5176-b597-906ccbbe733c"
+          },
+          {
+            "type": "text",
+            "text": " skill feat as a bonus feat, but you must choose Perception. Additionally, you gain a +1 circumstance bonus to Perception checks against visual illusions."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": {
+          "nodes": ["option:illusion", "option:visual"],
+          "roots": [0, 1]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": "d7ebc161-7264-5176-b597-906ccbbe733c"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.eZsMl6rx8Bv6Ccnp"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "6a25230e-7c82-52cc-9421-9da75c1a8630",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:siphoning-touch",
+    "name": "Siphoning Touch",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "2a6f1cc9-99b9-5354-a4d0-56e69c15ff17"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its standard effects as follows: Instead of gaining the temporary Hit Points yourself, you can grant the temporary Hit Points to an ally within 30 feet. After 1 minute, the ally loses any of these temporary Hit Points that remain."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "siphoning-touch",
+            "label": "Siphoning Touch"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:vampiric-feast"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _vampiric feast_, you can modify its standard effects as follows: Instead of gaining the temporary Hit Points yourself, you can grant the temporary Hit Points to an ally within 30 feet. After 1 minute, the ally loses any of these temporary Hit Points that remain."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:siphoning-touch"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.Yj0IKXM49Ver5Smc"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast vampiric touch"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "ad09b079-14e6-5d6f-8e0a-820c7cc06405",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:smoldering-explosion",
+    "name": "Smoldering Explosion",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "989ec875-261d-5d4f-a181-fedf889f9d4b"
+          },
+          {
+            "type": "text",
+            "text": " heightened to at least 4th rank, you can modify the spell to add the following to its standard effects: Your fireball leaves behind a brief cloud of smoke in its area. While it's smoke instead of mist, this cloud otherwise has the effects of "
+          },
+          {
+            "type": "ref",
+            "id": "1871511d-f694-5e6b-b49d-1e7388909900"
+          },
+          {
+            "type": "text",
+            "text": ", except that it lasts only 1 round."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "smoldering-explosion",
+            "label": "Smoldering Explosion"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:fireball",
+            {
+              "gte": ["item:rank", 4]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _fireball_ heightened to at least 4th rank, you can modify the spell to add the following to its standard effects: Your _fireball_ leaves behind a brief cloud of smoke in its area. While it's smoke instead of mist, this cloud otherwise has the effects of Mist, except that it lasts only 1 round."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:smoldering-explosion"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.sCkzwTBLyE8FdzWI"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast fireball"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "9b59971f-5845-5df2-ae38-4e7bb033e8cd",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:soaring-poppet",
+    "name": "Soaring Poppet",
+    "level": 17,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your construction has flaps of cloth or wicker that can keep you aloft. You gain a fly Speed of 15 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 15
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.JrBqOxHZX20b8gTT"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "b237a770-dd45-567b-bc28-1b20fd06d81f",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:spark-of-independence",
+    "name": "Spark of Independence",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You touch a creature with the minion trait and share the heightened sense of autonomy you've discovered. The minion is "
+          },
+          {
+            "type": "ref",
+            "id": "b0c28974-9bdd-516d-b879-650f96f4a3b9"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round and is then temporarily immune for 10 minutes. It can use this extra action to Step, Stride, or Strike."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.FBtm9rZzk0tCQu9H"
+    },
+    "data": {
+      "category": "ancestry",
+      "action": {
+        "cost": "two"
+      }
+    }
+  },
+  {
+    "id": "85bcc499-8b62-5e78-9259-8be6fc11473b",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:spell-trickster-dedication",
+    "name": "Spell Trickster Dedication",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["archetype", "dedication"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your experience with magic and its traditions lets you specialize in the casting of certain spells, customizing familiar spells to create novel effects. Whenever you gain a feat from this archetype, you either learn to modify the effects of a single spell, or you change one of the modifications from a previous feat. Each time you Cast the Spell corresponding to the feat you chose, you decide whether to cast its normal or modified version. You can only apply one modification to a spell at a time, even if you know more than one modification for that spell. Besides modifications mentioned in the feat, the spell functions as normal."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose up to two 4th-level spell trickster archetype feats for which you meet the spell-casting prerequisite. You gain those feats, ignoring their level prerequisite."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You can't select another dedication feat until you have gained two other feats from the Spell Trickster archetype. The two feats you gain from taking the dedication don't count toward this total."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.CbqaiI0TKsyDywDr"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Able to cast spells; trained in Arcana, Nature, Occultism, or Religion"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "2a3eb825-4a7c-5821-8b08-e9ae22412d37",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:squirm-free",
+    "name": "Squirm Free",
+    "level": 13,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A creature grabs, immobilizes, or restrains you."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're used to slipping out of a bigger creature's grasp or escaping a child's overly enthusiastic hug. You attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "a816c3cc-9319-5c47-b7b9-6f78d3b0cc2b"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.SzkpazSZ0pi1WZsH"
+    },
+    "data": {
+      "category": "ancestry",
+      "action": {
+        "cost": "reaction",
+        "trigger": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A creature grabs, immobilizes, or restrains you."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "4821f00d-2928-510d-af6e-32204bcfc12a",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:steal-vitality",
+    "name": "Steal Vitality",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "2a6f1cc9-99b9-5354-a4d0-56e69c15ff17"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its standard effects as follows: Instead of gaining temporary Hit Points, if your target fails or critically fails its saving throw, you can attempt a counteract check to remove the "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": " conditions on yourself, using the source of that condition to determine the counteract rank and DC. If the condition was caused by an ongoing effect and you don't remove that effect, the condition returns at the end of your next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "steal-vitality",
+            "label": "Steal Vitality"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:vampiric-feast"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _vampiric feast_, you can modify its standard effects as follows: Instead of gaining temporary Hit Points, if your target fails or critically fails its saving throw, you can attempt a counteract check to remove the clumsy or enfeebled conditions on yourself, using the source of that condition to determine the counteract rank and DC. If the condition was caused by an ongoing effect and you don't remove that effect, the condition returns at the end of your next turn."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:steal-vitality"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.XoxawV3Fmn61VJcS"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast vampiric feast"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "78a3a7e0-9798-5d5e-a20b-95e1ce752cb4",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:summon-ensemble",
+    "name": "Summon Ensemble",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "51e8ae51-66a8-530c-8c80-1332c8626cec"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its duration to be sustained, up to 1 minute. When you do, you summon a number of instruments equal to your spellcasting ability modifier that hover around you and play of their own accord. Once per turn when you Sustain the Spell, choose an opponent within 30 feet who can hear your performance. The target must attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:will"
+          },
+          {
+            "type": "text",
+            "text": " save against the spell's DC; on a failure, it becomes distracted by your performance and becomes "
+          },
+          {
+            "type": "ref",
+            "id": "6dc8321e-3c83-57fe-8768-d1b80d7c9b3c"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round. The target is then temporarily immune for 24 hours."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "summon-ensemble",
+            "label": "Summon Ensemble"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-instrument"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _summon instrument_, you can modify its duration to be sustained, up to 1 minute. When you do, you summon a number of instruments equal to your spellcasting ability modifier that hover around you and play of their own accord. Once per turn when you Sustain the Spell, choose an opponent within 30 feet who can hear your performance. The target must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:will"
+              },
+              {
+                "type": "text",
+                "text": " save against the spell's DC; on a failure, it becomes distracted by your performance and becomes Off-Guard for 1 round. The target is then temporarily immune for 24 hours."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:summon-ensemble"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.CX4ISbBwndRWhP55"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast summon instrument"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "02cc2906-0887-5753-8e31-897328e06760",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:surrounding-flames",
+    "name": "Surrounding Flames",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "12b87fec-1e48-544a-8e02-78d8f5b1e78b"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its standard effects as follows: Instead of a 5-foot-thick, 10-foot-radius ring of flame, you can form the wall into a "
+          },
+          {
+            "type": "template",
+            "shape": "burst",
+            "size": 10
+          },
+          {
+            "type": "text",
+            "text": " hemisphere of fire."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "surrounding-flames",
+            "label": "Surrounding Flames"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:wall-of-fire"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _wall of fire_, you can modify its standard effects as follows: Instead of a 5-foot-thick, 10-foot-radius ring of flame, you can form the wall into a "
+              },
+              {
+                "type": "template",
+                "shape": "burst",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": " hemisphere of fire."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:surrounding-flames"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.PlRAfeNof3xgJttZ"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast wall of fire"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "4e7b145c-6fc4-5e6d-8357-a16bb2f6310b",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:swimming-poppet",
+    "name": "Swimming Poppet",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your fins, flippers, or other accessories assist with steering you through water. You gain a swim Speed of 15 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": 15
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.SYcTallEKEaJeNGw"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "e1b611d6-a50b-54f8-83a3-f54a759a5135",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:toppling-tentacles",
+    "name": "Toppling Tentacles",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "d6db4bbf-c383-5f24-90cc-1a12bc2e86a1"
+          },
+          {
+            "type": "text",
+            "text": ", replace the spell's standard effects with the following: Tentacles slither along the ground in the area, attempting to hinder anyone within. Sticky black tentacles attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "fd043120-a158-5d2a-9933-24a28b9ac50f"
+          },
+          {
+            "type": "text",
+            "text": " each creature in the area. Attempt spell attack rolls against the Reflex DCs of each affected creature. Any creature you succeed against is knocked "
+          },
+          {
+            "type": "ref",
+            "id": "efb345ac-5a42-5803-8f39-4b6cc1beb364"
+          },
+          {
+            "type": "text",
+            "text": " and takes "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "3d6",
+                "damageType": "bludgeoning"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage. Whenever a creature ends its turn in the area, the tentacles attempt to Trip that creature if it isn't already prone, and they deal "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "bludgeoning"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage to any creature already prone. Creatures treat the spell's area as difficult terrain."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "toppling-tentacles",
+            "label": "Toppling Tentacles"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:black-tentacles"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _black tentacles_, replace the spell's standard effects with the following: Tentacles slither along the ground in the area, attempting to hinder anyone within. Sticky black tentacles attempt to Trip each creature in the area. Attempt spell attack rolls against the Reflex DCs of each affected creature. Any creature you succeed against is knocked Prone and takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "3d6",
+                    "damageType": "bludgeoning"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage. Whenever a creature ends its turn in the area, the tentacles attempt to Trip that creature if it isn't already prone, and they deal "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "1d6",
+                    "damageType": "bludgeoning"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage to any creature already prone. Creatures treat the spell's area as difficult terrain."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:toppling-tentacles"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.s0P4JXagA3085wLW"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast black tentacles"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "16a824ba-5212-527f-8be1-d7b5b5507ae1",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:tracing-sigil",
+    "name": "Tracing Sigil",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "161eed43-e585-5c4f-a01f-3a11431b5e75"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify the spell to add the following to its standard effects: The target leaves a magical trail that you and others can try to follow. You and other creatures can attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "02c02ee3-efac-5271-9e07-38d93d4e7bbf"
+          },
+          {
+            "type": "text",
+            "text": " the target, substituting an Arcana, Nature, Occultism, or Religion check (whichever matches the magical tradition of your sigil spell) for the Survival check. Much like Tracking with Survival, this must take place somewhere the target has been and follow the trail; it doesn't allow anyone to find the target from a distance. You can only have a single target marked with a modified sigil in this way. If you use this ability again on a second target, the sigil spell on the first target ends, and your mark fades."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "tracing-sigil",
+            "label": "Tracing Sigil"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:sigil"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _sigil_, you can modify the spell to add the following to its standard effects: The target leaves a magical trail that you and others can try to follow. You and other creatures can attempt to Track the target, substituting an Arcana, Nature, Occultism, or Religion check (whichever matches the magical tradition of your _sigil_ spell) for the Survival check. Much like Tracking with Survival, this must take place somewhere the target has been and follow the trail; it doesn't allow anyone to find the target from a distance. You can only have a single target marked with a modified _sigil_ in this way. If you use this ability again on a second target, the _sigil_ spell on the first target ends, and your mark fades."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:tracing-sigil"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.dtt6xTOSF8PuoStg"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast sigil"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "2d85d562-b63e-5e0f-8923-aaee1a881270",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:uneasy-rest",
+    "name": "Uneasy Rest",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify the spell to add the following to its standard effects: Subjects of your spell experience troubled dreams. When a target that failed or critically failed its saving throw wakes up, it is "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "uneasy-rest",
+            "label": "Uneasy Rest"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:sleep"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _sleep_, you can modify the spell to add the following to its standard effects: Subjects of your spell experience troubled dreams. When a target that failed or critically failed its saving throw wakes up, it is Frightened 1."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:uneasy-rest"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.J06CgMzMDGOahXjf"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast sleep"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "a3074aea-14d0-56c1-9389-cecb270c5638",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:volatile-grease",
+    "name": "Volatile Grease",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "18394b0b-f757-59b4-8366-dfd2f7d4e033"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its target to be 1 creature. If you do, replace the spell's standard effects with the following: You splash the target with combustible grease. The target must attempt a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:reflex",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is splattered with grease and gains weakness 2 to fire until the end of your next turn. The target or an adjacent creature can rub off the combustible grease with an Interact action, ending the effect."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, except the weakness to fire lasts for 1 minute."
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "text": " save."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The target is unaffected."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The target is splattered with grease and gains weakness 2 to fire until the end of your next turn. The target or an adjacent creature can rub off the combustible grease with an Interact action, ending the effect."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " As success, except the weakness to fire lasts for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+2)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The weakness increases by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "volatile-grease",
+            "label": "Volatile Grease"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.vKFg7HMNu4cCDD8b"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast grease"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  },
+  {
+    "id": "279b0069-569f-5f2b-97f8-596289c93917",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:wash-out",
+    "name": "Wash Out",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Toxins seep out of your artificial body quickly. Each time you succeed at a Fortitude save against an ongoing poison, you reduce its stage by 2, or by 1 against a virulent poison. Each critical success you achieve against an ongoing poison reduces its stage by 3, or by 2 against a virulent poison."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["save:fortitude"],
+        "title": "Wash Out",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Each time you succeed at a Fortitude save against an ongoing poison, you reduce its stage by 2, or by 1 against a virulent poison. Each critical success you achieve against an ongoing poison reduces its stage by 3, or by 2 against a virulent poison."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.lwzspz4dktZLgqlY"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "c6817f51-4d3a-5dc5-928c-57cfa3854c63",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:wheedle-and-jig",
+    "name": "Wheedle and Jig",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["poppet"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You make capering motions and silly sounds to captivate onlookers. You can cast "
+          },
+          {
+            "type": "ref",
+            "id": "ed8ad89d-b5e6-5f93-9e80-1368a1e0b8dc"
+          },
+          {
+            "type": "text",
+            "text": " as a 3rd-rank arcane innate spell once per day."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:enthrall"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:enthrall"],
+          "roots": [0, 1]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:poppet",
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.3yLdRzh16sT8RgFV"
+    },
+    "data": {
+      "category": "ancestry"
+    }
+  },
+  {
+    "id": "186b1cfb-338b-5508-8714-02c55ff32f64",
+    "pack": "the-grand-bazaar",
+    "kind": "feat",
+    "slug": "feat:wild-lights",
+    "name": "Wild Lights",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you cast "
+          },
+          {
+            "type": "ref",
+            "id": "b0b84836-b7a0-59ca-9379-6efdfb022f9e"
+          },
+          {
+            "type": "text",
+            "text": ", you can modify its duration to be 1 minute and modify its standard effects to create a single floating light in the shape of a Tiny creature, instead of up to four floating lights. The creature hovers over your head unless you spend a single action that has the concentrate trait to direct the light to move up to 30 feet, in which case it remains there until you direct it again. If you direct it back to your head, it hovers there and follows you again until you direct it elsewhere. If the light ever moves beyond 120 feet of you, it winks out immediately."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-trickster",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "wild-lights",
+            "label": "Wild Lights"
+          }
+        ],
+        "display": {
+          "label": "Spell Trickster"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:light"],
+          "roots": [0, 1]
+        },
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _light_, you can modify its duration to be 1 minute and modify its standard effects to create a single floating light in the shape of a Tiny creature, instead of up to four floating lights. The creature hovers over your head unless you spend a single action that has the concentrate trait to direct the light to move up to 30 feet, in which case it remains there until you direct it again. If you direct it back to your head, it hovers there and follows you again until you direct it elsewhere. If the light ever moves beyond 120 feet of you, it winks out immediately."
+              }
+            ]
+          }
+        ],
+        "predicate": {
+          "nodes": ["option:spell-trickster:wild-lights"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.BQkqUrlUVNFp8BEq"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spell Trickster Dedication; ability to cast dancing lights"
+            }
+          ]
+        }
+      ],
+      "archetype": "502ff76e-a5e1-5e89-8dfb-56a7942a9d0f"
+    }
+  }
+]

@@ -1,0 +1,3161 @@
+[
+  {
+    "id": "04e52986-edf2-5db5-be93-2133b180d91c",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-animate-net",
+    "name": "Effect: Animate Net",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "b31ea5b8-9a6f-56f7-ae07-0d751174c8d6"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "On a success, the target is "
+          },
+          {
+            "type": "ref",
+            "id": "6dc8321e-3c83-57fe-8768-d1b80d7c9b3c"
+          },
+          {
+            "type": "text",
+            "text": " and takes a –10-foot circumstance penalty to its Speeds until it Escapes; on a critical success, it's also "
+          },
+          {
+            "type": "ref",
+            "id": "62d037fb-652a-550e-8abe-0ca7193d27df"
+          },
+          {
+            "type": "text",
+            "text": " until it Escapes."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-animate-net",
+        "choices": [
+          {
+            "value": "critical-success",
+            "label": "Critical Success"
+          },
+          {
+            "value": "success",
+            "label": "Success"
+          }
+        ],
+        "prompt": "Select the degree of success.",
+        "rollOption": "animate-net"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["all-speeds"],
+        "type": "circumstance",
+        "value": -10
+      },
+      {
+        "key": "GrantItem",
+        "item": "62d037fb-652a-550e-8abe-0ca7193d27df",
+        "predicate": {
+          "nodes": ["animate-net:critical-success"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.eaKB3rIkJyfsow5H"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "091a24d0-7008-5c03-a08b-e118df66c5fe",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-brewers-regret",
+    "name": "Effect: Brewer's Regret",
+    "level": 9,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "221da160-eba9-56d6-b179-05b0a3ebd7f4"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "ef6d1245-44a3-521c-a90e-b9bb2f062784"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain an item bonus to saves against death and void effects."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-brewer-s-regret",
+        "choices": [
+          {
+            "value": "221da160-eba9-56d6-b179-05b0a3ebd7f4",
+            "label": "Brewer's Regret",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:brewers-regret",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          },
+          {
+            "value": "ef6d1245-44a3-521c-a90e-b9bb2f062784",
+            "label": "Brewer's Regret (Greater)",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:brewers-regret-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "brewers-regret"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "item",
+        "value": 2,
+        "slug": "brewers-regret-bonus",
+        "predicate": {
+          "nodes": [
+            "item:trait:death",
+            "item:trait:void",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.9e6iVkPpGqJYwMyb"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "hour",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "131b925c-872a-53a6-a309-13723c68856b",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-crushing",
+    "name": "Effect: Crushing",
+    "level": 3,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "b694e67c-5c2d-50e8-a518-6edffc147b7e"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you critically hit a target with this weapon, your target becomes clumsy 1 and enfeebled 1 until the end of your next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "1035effd-dbca-5969-aa8e-446133a84d24",
+        "allowDuplicate": false
+      },
+      {
+        "key": "GrantItem",
+        "item": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+        "allowDuplicate": false
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.zNHvhwHsC8ckhKVp"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "12a7dc5b-e467-51a7-b929-09f3431176ef",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-crushing-greater",
+    "name": "Effect: Crushing (Greater)",
+    "level": 9,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "7a5fdd86-4146-5e38-a503-ca1877426fa7"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you critically hit a target with this weapon, your target becomes clumsy 2 and enfeebled 2 until the end of your next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "1035effd-dbca-5969-aa8e-446133a84d24",
+        "allowDuplicate": false,
+        "value": 2
+      },
+      {
+        "key": "GrantItem",
+        "item": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+        "allowDuplicate": false,
+        "value": 2
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.czdEHtLsrUcZxSDx"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "4dfc2bef-73e9-5eaf-a71d-c0887a766f64",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-dinosaur-boots",
+    "name": "Effect: Dinosaur Boots",
+    "level": 10,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "11da7974-cfb2-598b-932e-7670258d4b0a"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "8b1ffc75-50e6-561a-90c3-8132a1a18231"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the effects of "
+          },
+          {
+            "type": "text",
+            "text": "enlarge",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " (4th rank for "
+          },
+          {
+            "type": "text",
+            "text": "greater",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "). You gain a foot unarmed attack."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-dinosaur-boots",
+        "choices": [
+          {
+            "value": "11da7974-cfb2-598b-932e-7670258d4b0a",
+            "label": "Dinosaur Boots",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dinosaur-boots",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          },
+          {
+            "value": "8b1ffc75-50e6-561a-90c3-8132a1a18231",
+            "label": "Dinosaur Boots (Greater)",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dinosaur-boots-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "dinosaur-boots"
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        },
+        "predicate": {
+          "nodes": ["dinosaur-boots:dinosaur-boots"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "CreatureSize",
+        "value": "huge",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 15
+        },
+        "predicate": {
+          "nodes": ["dinosaur-boots:dinosaur-boots-greater"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["melee-damage"],
+        "type": "status",
+        "value": 2,
+        "slug": "dinosaur-boots-bonus"
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["melee-damage"],
+        "slug": "dinosaur-boots-bonus",
+        "mode": "upgrade",
+        "value": 4,
+        "predicate": {
+          "nodes": ["dinosaur-boots:dinosaur-boots-greater"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": "1035effd-dbca-5969-aa8e-446133a84d24"
+      },
+      {
+        "key": "Strike",
+        "slug": "dinosaur-boots-foot-attack",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "finesse", "unarmed", "nonlethal"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "bludgeoning"
+        },
+        "display": {
+          "label": "Foot"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.eAkGNoob2HWHXNP7"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "3f032824-ad3d-56b7-956d-622468e06aa7",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-dragonfly-potion",
+    "name": "Effect: Dragonfly Potion",
+    "level": 12,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "229c5472-cff0-583f-b10e-e0ea88788a8b"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a fly Speed equal to your land Speed, low-light vision and a +2 item bonus to visual Perception checks."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can't be flanked except by creatures higher level than you are (though lower-level creatures can still help their higher-level allies flank)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "item",
+        "value": 2,
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "Sense",
+        "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "@stat.speed.land"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.9j1uTGBGAc7GIhjm"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "a284bc7a-d9a5-5000-90dd-948e54f51280",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-dragons-blood-pudding",
+    "name": "Effect: Dragon's Blood Pudding",
+    "level": 5,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "5336e46d-8f28-5f99-ab44-d765f4ac8f9c"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "c1b7fa26-9e75-518f-a673-70345a811f4c"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are quickened. You can use the additional action to Step, Stride, Strike, or Demoralize. You gain an item bonus to Intimidation checks to Demoralize."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-dragon-s-blood-pudding",
+        "choices": [
+          {
+            "value": "5336e46d-8f28-5f99-ab44-d765f4ac8f9c",
+            "label": "Dragon's Blood Pudding (Moderate)",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dragons-blood-pudding-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          },
+          {
+            "value": "c1b7fa26-9e75-518f-a673-70345a811f4c",
+            "label": "Dragon's Blood Pudding (Greater)",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dragons-blood-pudding-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "dragons-blood-pudding"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:intimidation"],
+        "type": "item",
+        "value": 2,
+        "slug": "dragons-blood-pudding-bonus",
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["skill:intimidation"],
+        "slug": "dragons-blood-pudding-bonus",
+        "mode": "upgrade",
+        "value": 3,
+        "predicate": {
+          "nodes": ["dragons-blood-pudding:dragons-blood-pudding-greater"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": "b0c28974-9bdd-516d-b879-650f96f4a3b9"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.nbMEBxeqZIdOgysR"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "446d0246-99e7-58f4-98e2-ebe03ff23b4c",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-dragons-blood-pudding-major",
+    "name": "Effect: Dragon's Blood Pudding (Major)",
+    "level": 19,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "6e08665b-4873-5bed-90dd-32287b3d982c"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are quickened. You can use the additional action to Step, Stride, Strike, or Demoralize. You gain a +4 item bonus to Intimidation checks to Demoralize."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:intimidation"],
+        "type": "item",
+        "value": 4,
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": "b0c28974-9bdd-516d-b879-650f96f4a3b9"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.0YbNzbW0HSKtgStQ"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 2,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "4f2bf2c2-4c4a-5ca4-a4be-8ce1c3eabf5b",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-energizing-rune",
+    "name": "Effect: Energizing Rune",
+    "level": 6,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "681e10ce-019f-579b-819b-31bb9e7583a1"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The weapon becomes imbued with the triggering energy type. It deals an additional 1d8 damage of the triggering type until the end of your next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": {
+            "nodes": ["item:rune:property:energizing"],
+            "roots": [0]
+          }
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energy-type",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ],
+        "prompt": "Select an energy type.",
+        "rollOption": "effect-energizing-rune-energy-type"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "acid",
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:acid"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "cold",
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:cold"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "electricity",
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:electricity"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "fire",
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:fire"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "sonic",
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:sonic"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.R5ywXEYZFV1WBe8t"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "e386033e-c7af-5715-ab85-81b1418b9d4e",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-energy-robe-of-electricity",
+    "name": "Effect: Energy Robe of Electricity",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "faa87246-1bf6-521d-b0f7-00cd3b6860a5"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a fly Speed equal to your Speed for 1 minute."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "@stat.speed.land"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.c0URo81HpSmCkuQc"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "95cafbc3-8472-5cbd-a534-bff577731538",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-energy-robe-of-fire",
+    "name": "Effect: Energy Robe of Fire",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "146ccd4b-d678-5e4e-8ce2-ffb1c5f8311b"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +30-foot status bonus to Speed."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["land-speed"],
+        "type": "status",
+        "value": 30
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.6alqXfVq0qWQC359"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "ebbd32d1-5790-56ff-aa30-97efb156cc3f",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-enhanced-hearing-aids",
+    "name": "Effect: Enhanced Hearing Aids",
+    "level": 3,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "c6f39afb-89fd-59d1-9575-93020f756238"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +1 item bonus to all hearing-based Perception checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "item",
+        "value": 1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.T27uDXdMVc5ZFwKw"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "b06a574e-bc60-587e-86ac-e7ef92b69439",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-eye-of-the-unseen",
+    "name": "Effect: Eye of the Unseen",
+    "level": 8,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "fb301431-3d9b-507e-8c35-7915e6814175"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +1 item bonus to visual Perception checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "item",
+        "value": 1,
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.aXDtl9vMp1vIznya"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "c7fa39f9-d6a1-5379-9509-8e29baec8c91",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-eye-of-the-unseen-greater",
+    "name": "Effect: Eye of the Unseen (Greater)",
+    "level": 14,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "6c791162-6b38-5646-9904-2dd5059442cd"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +2 item bonus to visual Perception checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "item",
+        "value": 2,
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.1ihy7Jvw5PY4WYbP"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "6b79084e-b36b-5fcc-81d7-bf4f00545d6a",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-fanged-rune-animal-form",
+    "name": "Effect: Fanged Rune Animal Form",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "955ce1ef-6cfa-58d8-b889-d0e8f02c9ac8"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "240f6237-30e2-5761-9a3a-6e64b74ec522"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain low-light vision and item bonus to your speed. A "
+          },
+          {
+            "type": "text",
+            "text": "major",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " rune also grants imprecise scent to a range of 30 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-fanged-rune-animal-form",
+        "choices": [
+          {
+            "value": "955ce1ef-6cfa-58d8-b889-d0e8f02c9ac8",
+            "label": "Fanged (Greater)",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:fanged-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          },
+          {
+            "value": "240f6237-30e2-5761-9a3a-6e64b74ec522",
+            "label": "Fanged (Major)",
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:fanged-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "fanged"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["land-speed"],
+        "type": "item",
+        "value": 5,
+        "slug": "fanged-speed-bonus"
+      },
+      {
+        "key": "AdjustModifier",
+        "selectors": ["land-speed"],
+        "slug": "fanged-speed-bonus",
+        "mode": "upgrade",
+        "value": 10,
+        "predicate": {
+          "nodes": ["fanged:fanged-major"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "Sense",
+        "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+      },
+      {
+        "key": "Sense",
+        "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
+        "acuity": "imprecise",
+        "range": 30,
+        "predicate": {
+          "nodes": ["fanged:fanged-major"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.zDQmjp5YSwZtrgX9"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "88d10252-b9ae-5f7d-94e2-0efc74081383",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-fire-and-iceberg",
+    "name": "Effect: Fire and Iceberg",
+    "level": 7,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "33051ad6-49fa-53f3-8a22-da294f168a35"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain resistance 5 to fire and cold."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["cold", "fire"],
+        "value": 5
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.FOZXp7QQDnny1600"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "2ba41457-971a-52a9-895d-e7d3c3541a02",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-fire-and-iceberg-greater",
+    "name": "Effect: Fire and Iceberg (Greater)",
+    "level": 12,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "3517402d-d60a-5d8c-bb76-8452730b63f3"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain resistance 10 to fire and cold."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["cold", "fire"],
+        "value": 10
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.VsHhBBLApZsOCJRL"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 5,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "cf2aad1e-e36f-5be1-9043-0123f806e1b3",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-fire-and-iceberg-major",
+    "name": "Effect: Fire and Iceberg (Major)",
+    "level": 17,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "9c5ff2ff-cb55-5942-8357-949fbf9d1a67"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain resistance 15 to fire and cold."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["cold", "fire"],
+        "value": 15
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.yP45Rqu4jvCfXBkp"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "9e721c6d-4b96-58c0-a8ce-96301dbad76c",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-glittering-snare-critical-failure",
+    "name": "Effect: Glittering Snare (Critical Failure)",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "75cce032-370f-57dd-894d-8c425910bfde"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a -4 status penalty to Stealth checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "status",
+        "value": -4
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.GNFNDyx8nfNXrgV6"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 5,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "428467c0-5339-5646-bcae-d5c140f18cb6",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-glittering-snare-failure",
+    "name": "Effect: Glittering Snare (Failure)",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "75cce032-370f-57dd-894d-8c425910bfde"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a -2 status penalty to Stealth checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "status",
+        "value": -2
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.D7teqZ68L21aZCpd"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 2,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "650f92a4-e917-50e2-a0f0-dd859674c238",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-glittering-snare-success",
+    "name": "Effect: Glittering Snare (Success)",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "75cce032-370f-57dd-894d-8c425910bfde"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a -1 status penalty to Stealth checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "status",
+        "value": -1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.w0LUnfS2whVhDBUF"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "0791e831-aa12-5314-b75c-e8a1746e9b9e",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-impossible-cake",
+    "name": "Effect: Impossible Cake",
+    "level": 3,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "9e2c60a4-1fd6-5f2b-b5a8-e818b148a962"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +2 item bonus to your Deception checks to Impersonate, as well as to Lie to convince others that you possess knowledge about the type of item that the cake resembles."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "item",
+        "value": 2,
+        "predicate": {
+          "nodes": [
+            "action:impersonate",
+            "action:lie",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.H29JukjrSpHe5DXR"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "6d0363ca-c987-5efc-acd7-e07ef51b60dc",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-impossible-cake-greater",
+    "name": "Effect: Impossible Cake (Greater)",
+    "level": 9,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "c9fecd10-cefa-503c-be55-c7bebb3bb6b8"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +3 item bonus to your Deception checks to Impersonate, as well as to Lie to convince others that you possess knowledge about the type of item that the cake resembles."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "item",
+        "value": 3,
+        "predicate": {
+          "nodes": [
+            "action:impersonate",
+            "action:lie",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.KAEWiyE8TQwofNj9"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 30,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "56cb9c20-005a-5908-869f-e599cd8e6809",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-impossible-cake-major",
+    "name": "Effect: Impossible Cake (Major)",
+    "level": 17,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "c9fecd10-cefa-503c-be55-c7bebb3bb6b8"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +4 item bonus to your Deception checks to Impersonate, as well as to Lie to convince others that you possess knowledge about the type of item that the cake resembles."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "item",
+        "value": 4,
+        "predicate": {
+          "nodes": [
+            "action:impersonate",
+            "action:lie",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.ohMdE8BmQHuLs40b"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "hour",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "131055fc-f014-5e0f-bb41-6a35d9b8ff20",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-krakens-guard",
+    "name": "Effect: Kraken's Guard",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "17163ade-235b-5854-bcf1-293cfea539df"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you use the shield to Grapple, you gain a +3 item bonus to your Athletics check."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "item",
+        "value": 3,
+        "predicate": {
+          "nodes": ["action:grapple"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Kraken's Guard (Grapple)"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.wFP3SqPoO0bCPmyK"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "fb4cd597-1ff1-58e7-98ad-cc968f1c65fa",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-malleable-mixture-greater",
+    "name": "Effect: Malleable Mixture (Greater)",
+    "level": 14,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "06bde3b1-6987-54f1-9f0f-ad5afdf887ce"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +3 item bonus to your Fortitude and Reflex DCs against attempts to Grapple, Shove, or Trip you for 10 minutes."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:fortitude", "save:reflex"],
+        "type": "item",
+        "value": 3,
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.kMPPl4AqFb6GclOL"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "841303af-cd1d-53dc-a376-f04cddd9bc02",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-malleable-mixture-lesser",
+    "name": "Effect: Malleable Mixture (Lesser)",
+    "level": 8,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "d7de4edb-7561-5f42-9f61-abaee8df2696"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +2 item bonus to your Fortitude and Reflex DCs against attempts to Grapple, Shove, or Trip you for 1 minute."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:fortitude", "save:reflex"],
+        "type": "item",
+        "value": 2,
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.cozi2kUELY40Dcv3"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "72e60472-ecd1-52a3-acb2-e1fa4f0ebd25",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-private-workshop-using-for-crafting",
+    "name": "Effect: Private Workshop (Using for Crafting)",
+    "level": 6,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "5bcdf427-de68-5234-8da6-52f5e89e16f5"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +1 item bonus to Craft items."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:crafting"],
+        "type": "item",
+        "value": 1,
+        "display": {
+          "label": "Crafting an Item Appropriate to the Workshop"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.qOBdeZ4FXYc5qHsm"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "aa8d75f6-0f4e-563c-a61e-425a6750fd5d",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-rhino-shot",
+    "name": "Effect: Rhino Shot",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "8ee1b4d5-945c-5391-b754-1ae1ca309308"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "On a successful Strike, your attack deals an additional 2d6 force damage, and the target must succeed at a DC 19 Fortitude save or be knocked Prone. If the hit with the "
+          },
+          {
+            "type": "text",
+            "text": "rhino shot",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " was a critical success, the target is knocked prone unless it critically succeeds at its save."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "damageType": "force"
+      },
+      {
+        "key": "Note",
+        "selectors": ["strike-damage"],
+        "title": "Rhino Shot",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 19
+              },
+              {
+                "type": "text",
+                "text": " save or be knocked Prone."
+              }
+            ]
+          }
+        ],
+        "outcome": ["success"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["strike-damage"],
+        "title": "Rhino Shot",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": 19
+              },
+              {
+                "type": "text",
+                "text": " save or be knocked Prone."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.lgvjbbQiHBGKR3C6"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "60f62000-4b67-5170-9e77-9b419b443f1c",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-sarkorian-god-caller-garb",
+    "name": "Effect: Sarkorian God-Caller Garb",
+    "level": 6,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "60f62000-4b67-5170-9e77-9b419b443f1c"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +1 status bonus to AC."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "status",
+        "value": 1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.CIfqUEC0mITBjwmL"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "99979d27-7dd3-5ac8-bcea-c87a14d346f5",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-servers-stew",
+    "name": "Effect: Server's Stew",
+    "level": 7,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "5b93ce13-e130-5088-886b-2610e67a3c52"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are granted a +2 item bonus to Diplomacy checks made in the language granted by Server's Stew."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:diplomacy"],
+        "type": "item",
+        "value": 2,
+        "predicate": {
+          "nodes": ["option:servers-stew-language"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Using Server's Stew Language"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.ehYmO1rFBt35zoOw"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "hour",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "9f949d1a-9d1e-55c7-a102-efdf828a5ce2",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-shining-arms",
+    "name": "Effect: Shining Arms",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "043b482f-00f4-5da3-a803-166d0cd20db2"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When a creature wielding the weapon critically hits a foe, you can Dismiss the spell as a reaction, causing the foe to be dazzled for 1 round"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "shining-arms",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": {
+            "nodes": ["item:melee"],
+            "roots": [0]
+          }
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "Note",
+        "selectors": ["picked:shining-arms-attack"],
+        "title": "Shining Arms",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When a creature wielding the weapon critically hits a foe, you can Dismiss the spell as a reaction, causing the foe to be Dazzled for 1 round."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.s5OHkf1HkLwgvZT7"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "4a3faeb9-a3d8-5b52-89a2-4ede4746551e",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-silkspinners-shield-animated-strike",
+    "name": "Effect: Silkspinner's Shield (Animated Strike)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "f1fba5a6-f7b5-5e5d-ad5b-67d23d0430aa"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a –10-foot circumstance penalty to your Speeds."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["speed"],
+        "type": "circumstance",
+        "value": -10
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.dchlrZqQ2oEmgNlN"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "48832f6e-b310-5136-a9c5-2a584a2c1bc8",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-silkspinners-shield-climb",
+    "name": "Effect: Silkspinner's Shield (Climb)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "f1fba5a6-f7b5-5e5d-ad5b-67d23d0430aa"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a climb Speed of 25 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "upgrade",
+        "value": 25
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.SbYcOry1cxbndSve"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "13b1c9ed-bf4c-5aea-a1c2-4cafc0aca689",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-skyrider-sword",
+    "name": "Effect: Skyrider Sword",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "91927f1b-a57f-56ad-843e-a3d1ff1d7a50"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "92c3af45-3b63-5ef9-9ae0-6682c0752521"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a fly Speed of 25 feet or your land Speed, whichever is slower."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "min(25, @stat.speed.land)"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Nbgf8zvHimdQqIu6"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "6fdbb095-13b0-50fa-b582-14fc8037575d",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-static-snare",
+    "name": "Effect: Static Snare",
+    "level": 2,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "d1dc474d-588a-541d-99f1-36faca83a7ef"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a -1 circumstance penalty to saving throws against electricity effects."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": -1,
+        "predicate": {
+          "nodes": ["option:electricity"],
+          "roots": [0]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.2ytxPqhGyLtEjYxW"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "8ea457d0-8dd1-5806-8827-52000145d859",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-stonethroat-ammunition-success",
+    "name": "Effect: Stonethroat Ammunition (Success)",
+    "level": 12,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "131c5bab-3853-5454-928a-6c67d666f9a4"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a -2 status penalty to attack rolls with your jaws or fangs, and to Athletics checks."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics", "fangs-attack", "jaws-attack"],
+        "type": "status",
+        "value": -2
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.AJx8i8QX35vsG5Q4"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "03563fac-4a3e-538d-9904-0eafcb3caaad",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-sulfur-bomb",
+    "name": "Effect: Sulfur Bomb",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "0873ef92-94fd-5107-82e1-de05216346c3",
+            "label": "Sulfur Bomb"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The target takes a -1 status penalty to Perception checks and attack rolls until the end of its next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack", "perception"],
+        "type": "status",
+        "value": -1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.fuQVJiPPUsvL6fi5"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "9755390a-7714-5813-a5b1-f91c9b93fc3d",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-volatile-grease-failure",
+    "name": "Effect: Volatile Grease (Failure)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "a3074aea-14d0-56c1-9389-cecb270c5638"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The target gains weakness 2 to fire for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+2)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The weakness increases by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": "1 + ceil(@item.level / 2)"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.UMLqhBMT98flcmJi"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "2a4c656b-34d7-5822-953e-2f118378e488",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-volatile-grease-success",
+    "name": "Effect: Volatile Grease (Success)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "a3074aea-14d0-56c1-9389-cecb270c5638"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The target gains weakness 2 to fire until the end of your next turn."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+2)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The weakness increases by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": "1 + ceil(@item.level / 2)"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.jDlnvm9QjA7A2weD"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "6a0053b7-671c-5841-8ace-78290bedc7f8",
+    "pack": "the-grand-bazaar",
+    "kind": "effect",
+    "slug": "effect:effect-wand-of-fey-flames",
+    "name": "Effect: Wand of Fey Flames",
+    "level": 7,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "the-grand-bazaar"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "9784cbb7-002a-5846-bba3-9d07a85f5f57"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You take a -2 status penalty to your Will saves against enchantment and illusions spells."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:will"],
+        "type": "status",
+        "value": -2,
+        "predicate": {
+          "nodes": [
+            "option:enchantment",
+            "option:illusion",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.VIzeuA9tQEQ7V1Ib"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 5,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  }
+]

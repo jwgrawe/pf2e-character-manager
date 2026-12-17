@@ -1,0 +1,6689 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:dragon-breath-eidolon",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.Vr3w3t028ZKDg0mO",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "config": "damageTypes"
+            },
+            "flag": "dragonBreathDamage",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.DamageType",
+            "rollOption": "dragon-breath-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "config": "magicTraditions"
+            },
+            "flag": "dragonBreathTradition",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Tradition"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "property": "description",
+            "value": [
+              {
+                "predicate": ["dragon-breath-shape:cone"],
+                "text": "PF2E.SpecificRule.Summoner.Eidolon.Dragon.DragonBreath.Description.Cone.Base"
+              },
+              {
+                "predicate": ["dragon-breath-shape:line"],
+                "text": "PF2E.SpecificRule.Summoner.Eidolon.Dragon.DragonBreath.Description.Line.Base"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "slug": "base",
+            "value": "{item|flags.system.rulesSelections.dragonBreathDamage}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "{item|flags.system.rulesSelections.dragonBreathTradition}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              {
+                "nor": [
+                  "dragon-breath-damage:bludgeoning",
+                  "dragon-breath-damage:piercing",
+                  "dragon-breath-damage:slashing"
+                ]
+              }
+            ],
+            "property": "traits",
+            "value": "{item|flags.system.rulesSelections.dragonBreathDamage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:drain-life",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.JPHWzD2soqjffeSU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:empower-breath",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.OJ9cIvPukPT0rppR",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["empower-breath", "item:slug:dragon-breath-eidolon"],
+            "priority": 160,
+            "property": "description",
+            "value": [
+              {
+                "predicate": ["dragon-breath-shape:cone"],
+                "text": "PF2E.SpecificRule.Summoner.Eidolon.Dragon.DragonBreath.Description.Cone.Double"
+              },
+              {
+                "predicate": ["dragon-breath-shape:line"],
+                "text": "PF2E.SpecificRule.Summoner.Eidolon.Dragon.DragonBreath.Description.Line.Double"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "predicate": ["empower-breath"],
+            "property": "dice-number",
+            "selectors": ["dragon-breath-eidolon-inline-damage"],
+            "slug": "base",
+            "value": "ceil(@actor.level / 2)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:field-of-roots",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.tNrBIYct9l1lrW1I",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:manifest-eidolon",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.n5vwBnLSlIXL9ptp",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "{actor|flags.system.eidolon.tradition}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:part-the-veil",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.ms9UJc2HQ4pknGa7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:plaintive-plea",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.seNsB8Xe6zl9NZWz",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:primal-roar",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.kbUymGTjbesOKsV6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:share-senses",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.3ZzoI9MTtJFd1Kjl",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "{actor|flags.system.eidolon.tradition}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "action:thundering-roar",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.6SAdjml3OZw0BZnn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "armor:invisible-chain-shirt",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BK1AKKi1gDMn5uBs",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "armor:rebounding-breastplate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FKNgrFDIRBumr6P5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "armor:robe-of-beneficence",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ZVyP843XwfqGOzka",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:aberrant-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.Y50TjLhgQmfLBupj",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "occult"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:angel-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.hippAZGFRtFd26dd",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "divine"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:anger-phantom-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.IwkAP2FBiU63aUgb",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "occult"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:arcane-cascade",
+      "foundry": "Compendium.pf2e.classfeatures.Item.09iL38CZZEa0q0Mt",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.arcaneCascade.damageType",
+            "priority": -100,
+            "value": "untyped"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:beast-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.xeD5nNnQAlaowGwR",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "primal"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:demon-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.f2JzGk76CPjA2mcV",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "divine"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:devotion-phantom-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.XEaO0VrYNaQepXow",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "occult"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:double-spellstrike",
+      "foundry": "Compendium.pf2e.classfeatures.Item.VmPIJomEdmgGrCMS",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:dragon-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.JttI3raKFGG4C8up",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": [
+              {
+                "label": "PF2E.TraitArcane",
+                "value": {
+                  "skill": "arcana",
+                  "tradition": "arcane"
+                }
+              },
+              {
+                "label": "PF2E.TraitDivine",
+                "value": {
+                  "skill": "religion",
+                  "tradition": "divine"
+                }
+              },
+              {
+                "label": "PF2E.TraitOccult",
+                "value": {
+                  "skill": "occultism",
+                  "tradition": "occult"
+                }
+              },
+              {
+                "label": "PF2E.TraitPrimal",
+                "value": {
+                  "skill": "nature",
+                  "tradition": "primal"
+                }
+              }
+            ],
+            "flag": "eidolonTradition",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Tradition"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "{item|flags.system.rulesSelections.eidolonTradition.tradition}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.skills.{item|flags.system.rulesSelections.eidolonTradition.skill}.rank",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:fey-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.J2Oi9MxW2e2gjrKC",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "primal"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:laughing-shadow",
+      "foundry": "Compendium.pf2e.classfeatures.Item.3gVDqDPSz4fB5T9G",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:magus-spellcasting",
+      "foundry": "Compendium.pf2e.classfeatures.Item.wXaz41gwqNtTn6tf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:ooze-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.Xd7ckEkWTQ5h2jrV",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "occult"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:plant-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.lfwdsx5uJTNw6rF3",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "primal"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:runic-optimization",
+      "foundry": "Compendium.pf2e.classfeatures.Item.fEhjpcmxclOQVRYv",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": ["weapon-damage"],
+            "slug": "runic-optimization",
+            "value": "min(1+@weapon.system.runes.striking,4)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:simple-weapon-expertise",
+      "foundry": "Compendium.pf2e.classfeatures.Item.itTk4dBouzz89vs9",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.ClassFeatures.SimpleWeaponExpertise.{actor|class.slug}.Description"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "{actor|class.slug}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:sparkling-targe",
+      "foundry": "Compendium.pf2e.classfeatures.Item.maGzhKLmgubAdUlN",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "disabledIf": [
+              {
+                "not": "self:effect:arcane-cascade"
+              }
+            ],
+            "disabledValue": false,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Magus.SparklingTarge.DefendingLabel",
+            "option": "defend-against-magic",
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              "self:shield:raised",
+              "self:effect:arcane-cascade",
+              {
+                "or": ["item:magical", "defend-against-magic"]
+              }
+            ],
+            "selector": "saving-throw",
+            "type": "circumstance",
+            "value": "@actor.system.attributes.shield.ac"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:spellstrike",
+      "foundry": "Compendium.pf2e.classfeatures.Item.KVj5ofUwu3VJSrVw",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:twisting-tree",
+      "foundry": "Compendium.pf2e.classfeatures.Item.6YJ8KFl7THkVy6Gm",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": ["item:base:staff", "item:hands-held:1", "item:damage:die:faces:4"],
+            "property": "damage-dice-faces"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:undead-eidolon",
+      "foundry": "Compendium.pf2e.classfeatures.Item.wDSb9LGZhTa0FZB5",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.eidolon.tradition",
+            "value": "divine"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:undead-lore",
+      "foundry": "Compendium.pf2e.classfeatures.Item.kSSD172CQdHmfvoH",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.skills.undead-lore",
+            "value": {
+              "attribute": "int",
+              "label": "{item|name}",
+              "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+            }
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class-feature:volatile-spark",
+      "foundry": "Compendium.pf2e.classfeatures.Item.aRDNtB0mh6MMRSKf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class:magus",
+      "foundry": "Compendium.pf2e.classes.Item.HQBA9Yx2s8ycvz3C",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Compendium.pf2e.classfeatures.Item.Twofold Will"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class:necromancer",
+      "foundry": "Compendium.pf2e.classes.Item.x0vpqoK830wozKMH",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class:runesmith",
+      "foundry": "Compendium.pf2e.classes.Item.5RK0O6eiijmC7NmA",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Compendium.pf2e.classfeatures.Item.Assured Runic Crafter"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "class:summoner",
+      "foundry": "Compendium.pf2e.classes.Item.YtOm245r8GFSFYeD",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:beetle-gel",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.xBNg6XqMUM9jCuCN",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:beetle-gel-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.twoixuegpjAwbjld",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:binding-coil",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mBwtPr9SGyuq0vPW",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:binding-coil-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ah9jxSBerznPowW7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:bottled-melody",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Q9eMehKFlxMc9qoQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:daybreak-ammunition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Uq1mOFaOx9HamrRs",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.DaybreakAmmunition.Text",
+            "title": "PF2E.AmmunitionNotes.DaybreakAmmunition.Title"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] "
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:disruption-ammunition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.lVsxg17O9XIKEczc",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.DisruptionAmmunition.Normal.Text",
+            "title": "PF2E.AmmunitionNotes.DisruptionAmmunition.Normal.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:disruption-ammunition-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FcwaLx6YSJhwQEAs",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.DisruptionAmmunition.Greater.Text",
+            "title": "PF2E.AmmunitionNotes.DisruptionAmmunition.Greater.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:escalation-ammunition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ESoFQI0V3h0oLowQ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.EscalationAmmunition.Text",
+            "title": "PF2E.AmmunitionNotes.EscalationAmmunition.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:fulu-of-the-drunken-monkey",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.NJOOeJc7bpE7gkUn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Gamemastery Guide"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:gravebane-ammunition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.KvRuh3yhNiTRunnV",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "vitality",
+            "diceNumber": 1,
+            "dieSize": "d10",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.GravebaneAmmunition.Normal.Text",
+            "title": "PF2E.AmmunitionNotes.GravebaneAmmunition.Normal.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:gravebane-ammunition-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.f7swvmM1zeGNzO02",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "vitality",
+            "diceNumber": 2,
+            "dieSize": "d10",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.GravebaneAmmunition.Greater.Text",
+            "title": "PF2E.AmmunitionNotes.GravebaneAmmunition.Greater.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:look-me-not",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ZTXXhSGXHCgYr6cy",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:magekiller-bullet",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0Wu0vvURh6FefRyV",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.MagekillerBullet.Text",
+            "title": "PF2E.AmmunitionNotes.MagekillerBullet.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:possums-play",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Cmqao1h8JkpzS8o7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:possums-play-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nijFNyYKIUqgtzMi",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:possums-play-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5eKLWz5KgJioeWk4",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:runeveil-ammunition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.G411ErUAIfMMlOMz",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] "
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:shatterpoint-ammunition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QMJryxEtM9mWijDy",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.ShatterpointAmmunition.Normal.Text",
+            "title": "PF2E.AmmunitionNotes.ShatterpointAmmunition.Normal.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:shatterpoint-ammunition-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.aExm45aCAqzF1Tj2",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.ShatterpointAmmunition.Greater.Text",
+            "title": "PF2E.AmmunitionNotes.ShatterpointAmmunition.Greater.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "consumable:shatterpoint-ammunition-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.yoSK6PAtgv0DDkAP",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": ["{item|_id}-attack"],
+            "text": "PF2E.AmmunitionNotes.ShatterpointAmmunition.Major.Text",
+            "title": "PF2E.AmmunitionNotes.ShatterpointAmmunition.Major.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-cerebral-barbell-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.zXoezc8AxZkh0aFB",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectCerebralBarbellWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "force",
+            "key": "FlatModifier",
+            "selector": ["{item|flags.system.rulesSelections.effectCerebralBarbellWeapon}-damage"],
+            "slug": "cerebral-barbell-bonus",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "upgrade",
+            "predicate": ["cerebral-barbell:cerebral-barbell-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectCerebralBarbellWeapon}-damage",
+            "slug": "cerebral-barbell-bonus",
+            "value": 3
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "upgrade",
+            "predicate": ["cerebral-barbell:cerebral-barbell-major"],
+            "selector": "{item|flags.system.rulesSelections.effectCerebralBarbellWeapon}-damage",
+            "slug": "cerebral-barbell-bonus",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-cheery-chime-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Zlic4FK23xUjUR0i",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectCheeryChimeWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "mental",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "predicate": ["cheery-chime:cheery-chime"],
+            "selector": "{item|flags.system.rulesSelections.effectCheeryChimeWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "mental",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": ["cheery-chime:cheery-chime-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectCheeryChimeWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "mental",
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "key": "DamageDice",
+            "predicate": ["cheery-chime:cheery-chime-major"],
+            "selector": "{item|flags.system.rulesSelections.effectCheeryChimeWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-ectoplasmic-aura",
+      "foundry": "Compendium.pf2e.feat-effects.Item.VGcV7RCDgmZqrlKa",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "includesSelf": false,
+                "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Ectoplasmic Aura"
+              }
+            ],
+            "key": "Aura",
+            "predicate": ["self:signature:{item|origin.signature}"],
+            "radius": 30,
+            "traits": ["necromancer", "occult", "spirit"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-energizing-vial-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.UPeHUz2pBR3cd980",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectEnergizingVialWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "electricity",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "predicate": ["energizing-vial:energizing-vial"],
+            "selector": "{item|flags.system.rulesSelections.effectEnergizingVialWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "electricity",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": ["energizing-vial:energizing-vial-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectEnergizingVialWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "electricity",
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "key": "DamageDice",
+            "predicate": ["energizing-vial:energizing-vial-major"],
+            "selector": "{item|flags.system.rulesSelections.effectEnergizingVialWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-exploding-bullet",
+      "foundry": "Compendium.pf2e.feat-effects.Item.uJFqgFpVfopQbMhq",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "ownedItems": true,
+              "predicate": ["item:group:firearm"],
+              "types": ["weapon"]
+            },
+            "flag": "explodingBulletWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{item|flags.system.rulesSelections.explodingBulletWeapon}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "traits",
+            "value": "arcane"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:id:{item|flags.system.rulesSelections.explodingBulletWeapon}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "traits",
+            "value": "{item|flags.system.rulesSelections.explodingBullet}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:id:{item|flags.system.rulesSelections.explodingBulletWeapon}", "item:trait:scatter"],
+            "priority": 10,
+            "property": "other-tags",
+            "value": "exploding-bullet-native-scatter"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "item:id:{item|flags.system.rulesSelections.explodingBulletWeapon}",
+              {
+                "not": "item:trait:scatter"
+              }
+            ],
+            "priority": 20,
+            "property": "traits",
+            "value": "scatter-5"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "{item|flags.system.rulesSelections.explodingBullet}",
+            "key": "FlatModifier",
+            "predicate": ["item:tag:exploding-bullet-native-scatter"],
+            "selector": "{item|flags.system.rulesSelections.explodingBulletWeapon}-damage",
+            "slug": "exploding-bullet-scatter-bonus",
+            "type": "status",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:id:{item|flags.system.rulesSelections.explodingBulletWeapon}"],
+            "property": "damage-type",
+            "selectors": ["strike-damage"],
+            "slug": "scatter",
+            "value": "{item|flags.system.rulesSelections.explodingBullet}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-five-feather-wreath-armor",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.nQ6vM1CRLyvQdGLG",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["fall-damage"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.FallDamage",
+            "predicate": ["five-feather-wreath:five-feather-wreath"],
+            "type": "custom",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["fall-damage"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.FallDamage",
+            "predicate": ["five-feather-wreath:five-feather-wreath-greater"],
+            "type": "custom",
+            "value": 5
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["fall-damage"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.FallDamage",
+            "predicate": ["five-feather-wreath:five-feather-wreath-major"],
+            "type": "custom",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-flaming-star-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.OxCVZSvWVJsOGAZN",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectFlamingStarWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "fire",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["flaming-star:flaming-star"],
+            "selector": "{item|flags.system.rulesSelections.effectFlamingStarWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "fire",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["flaming-star:flaming-star-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectFlamingStarWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "fire",
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["flaming-star:flaming-star-major"],
+            "selector": "{item|flags.system.rulesSelections.effectFlamingStarWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-grim-sandglass-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.m4WpxepWRV1u1Kcw",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectGrimSandglassWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "void",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["grim-sandglass:grim-sandglass"],
+            "selector": "{item|flags.system.rulesSelections.effectGrimSandglassWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "void",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["grim-sandglass:grim-sandglass-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectGrimSandglassWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "void",
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["grim-sandglass:grim-sandglass-major"],
+            "selector": "{item|flags.system.rulesSelections.effectGrimSandglassWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-helping-hand-armor",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.mMjWrkt5usgrvik8",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.encumberedAfterAddend",
+            "predicate": ["helping-hand:helping-hand"],
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.maxAddend",
+            "predicate": ["helping-hand:helping-hand"],
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.encumberedAfterAddend",
+            "predicate": ["helping-hand:helping-hand-greater"],
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.maxAddend",
+            "predicate": ["helping-hand:helping-hand-greater"],
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.encumberedAfterAddend",
+            "predicate": ["helping-hand:helping-hand-major"],
+            "value": 3
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "inventory.bulk.maxAddend",
+            "predicate": ["helping-hand:helping-hand-major"],
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-hydrating-pinwheel-armor",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.GCobOAImsG2S5DUz",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["damage:type:fire", "damage:category:persistent"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.PersistentFire",
+            "type": "custom",
+            "value": 3
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["damage:type:acid", "damage:category:persistent"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.PersistentAcid",
+            "type": "custom",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-hydrating-pinwheel-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.0KAuznEIg2shAfgE",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectHydratingPinwheelWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "cold",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "predicate": ["hydrating-pinwheel:hydrating-pinwheel"],
+            "selector": "{item|flags.system.rulesSelections.effectHydratingPinwheelWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "cold",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": ["hydrating-pinwheel:hydrating-pinwheel-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectHydratingPinwheelWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "cold",
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "key": "DamageDice",
+            "predicate": ["hydrating-pinwheel:hydrating-pinwheel-major"],
+            "selector": "{item|flags.system.rulesSelections.effectHydratingPinwheelWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-osteo-armaments",
+      "foundry": "Compendium.pf2e.feat-effects.Item.hK9cM3wR7gBpXn2L",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": {
+              "filter": [
+                {
+                  "nor": ["item:category:unarmed", "item:magical", "item:trait:consumable"]
+                }
+              ],
+              "itemType": "weapon"
+            },
+            "flag": "weapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "grantee": "cascade",
+              "granter": "cascade"
+            },
+            "uuid": "{item|flags.system.rulesSelections.weapon}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "fromEquipment": false,
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": ["item:granter:id:{item|id}"],
+            "property": "runes-potency",
+            "value": "ternary(gte(@actor.level,16),3,ternary(gte(@actor.level,10),2,1))"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "fromEquipment": false,
+            "itemType": "weapon",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": ["item:granter:id:{item|id}"],
+            "property": "runes-striking",
+            "value": "ternary(gte(@actor.level,19),3,ternary(gte(@actor.level,12),2,1))"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:granter:id:{item|id}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": [
+              "osteo-armaments-decaying:yes",
+              {
+                "lt": ["self:level", 15]
+              }
+            ],
+            "property": "property-runes",
+            "value": "decaying"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": ["item:granter:id:{item|id}"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": [
+              "osteo-armaments-decaying:yes",
+              {
+                "gte": ["self:level", 15]
+              }
+            ],
+            "property": "property-runes",
+            "value": "greater-decaying"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-perfect-droplet-armor",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.VZCcjwsQX1wnYlTn",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["attack", "origin:creature", "origin:trait:water"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.AttacksWaterCreatures",
+            "predicate": ["perfect-droplet:perfect-droplet"],
+            "type": "custom",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["attack", "origin:creature", "origin:trait:water"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.AttacksWaterCreatures",
+            "predicate": ["perfect-droplet:perfect-droplet-greater"],
+            "type": "custom",
+            "value": 5
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["attack", "origin:creature", "origin:trait:water"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.AttacksWaterCreatures",
+            "predicate": ["perfect-droplet:perfect-droplet-major"],
+            "type": "custom",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-silver-tongue-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.HeyrCJm0jpsVHETF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-soul-thief",
+      "foundry": "Compendium.pf2e.feat-effects.Item.evFqVITRiK6AZd6d",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-thirsty-chalice-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.fUm1q1yCidJjoOxg",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectThirstyChaliceWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "void",
+            "key": "FlatModifier",
+            "selector": ["{item|flags.system.rulesSelections.effectThirstyChaliceWeapon}-damage"],
+            "slug": "thirsty-chalice-bonus",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "upgrade",
+            "predicate": ["thirsty-chalice:thirsty-chalice-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectThirstyChaliceWeapon}-damage",
+            "slug": "thirsty-chalice-bonus",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "upgrade",
+            "predicate": ["thirsty-chalice:thirsty-chalice-major"],
+            "selector": "{item|flags.system.rulesSelections.effectThirstyChaliceWeapon}-damage",
+            "slug": "thirsty-chalice-bonus",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:effect-trinity-geode-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.WRV0XjiEHdlBpduS",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectTrinityGeodeWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "bludgeoning",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["trinity-geode:trinity-geode"],
+            "selector": "{item|flags.system.rulesSelections.effectTrinityGeodeWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "bludgeoning",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["trinity-geode:trinity-geode-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectTrinityGeodeWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "bludgeoning",
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["trinity-geode:trinity-geode-major"],
+            "selector": "{item|flags.system.rulesSelections.effectTrinityGeodeWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-appeal-to-authority",
+      "foundry": "Compendium.pf2e.spell-effects.Item.s5RoGvVA3s0AqRc5",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": [
+              {
+                "label": "PF2E.Check.Result.Degree.Check.success",
+                "value": -1
+              },
+              {
+                "label": "PF2E.Check.Result.Degree.Check.failure",
+                "value": -1
+              },
+              {
+                "label": "PF2E.Check.Result.Degree.Check.criticalFailure",
+                "value": -2
+              }
+            ],
+            "flag": "penalty",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.DegreeOfSuccess"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["item:trait:emotion", "origin:signature:{item|origin.signature}"],
+            "selector": "saving-throw",
+            "type": "status",
+            "value": "@item.flags.system.rulesSelections.penalty"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-blessing-of-defiance",
+      "foundry": "Compendium.pf2e.spell-effects.Item.FD9Ce5pqcZYstcMI",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "{item|flags.system.rulesSelections.blessingOfDefianceSave}",
+            "type": "status",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-blink-charge",
+      "foundry": "Compendium.pf2e.spell-effects.Item.lUL4nvIVYqFOwxAZ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.blinkCharge",
+            "value": "@item.level"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-blood-infusion",
+      "foundry": "Compendium.pf2e.spell-effects.Item.45PrZ9h5nrll0zr9",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Immunity",
+          "raw": {
+            "key": "Immunity",
+            "mode": "remove",
+            "type": "bleed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-boost-eidolon",
+      "foundry": "Compendium.pf2e.spell-effects.Item.h0CKGrgjGNSg21BW",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["self:trait:eidolon", "item:category:unarmed"],
+            "selector": "strike-damage",
+            "type": "status",
+            "value": "@weapon.system.damage.dice * 2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-calcification-failure",
+      "foundry": "Compendium.pf2e.spell-effects.Item.UoZv5TXHJNU3QBzy",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "grantee": "cascade"
+            },
+            "predicate": ["calcification:failure"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Slowed"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "badge-value",
+                "value": 2
+              }
+            ],
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "grantee": "cascade"
+            },
+            "predicate": ["calcification:critical-failure"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Slowed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-draw-the-lightning",
+      "foundry": "Compendium.pf2e.spell-effects.Item.fCIT9YgGUwIc3Z9G",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "weapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "electricity",
+            "diceNumber": "ternary(gte(@item.level,8),2,1)",
+            "dieSize": "d12",
+            "key": "DamageDice",
+            "predicate": ["draw-the-lightning"],
+            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-elemental-absorption",
+      "foundry": "Compendium.pf2e.spell-effects.Item.LldX5hnNhKzGtOS0",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "key": "Resistance",
+            "type": "{item|flags.system.rulesSelections.elementalAbsorption}",
+            "value": "5*floor(@item.level/3)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-envenom-companion",
+      "foundry": "Compendium.pf2e.spell-effects.Item.zPGVOLz6xhsQN35C",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "poison",
+            "diceNumber": "match(when(btwn(@item.level, 3, 5), 1), when(btwn(@item.level, 6, 8), 2), when(gte(@item.level, 9), 3))",
+            "dieSize": "d8",
+            "key": "DamageDice",
+            "predicate": ["first-hit", "unarmed"],
+            "selector": "strike-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-garden-of-death-critical-success",
+      "foundry": "Compendium.pf2e.spell-effects.Item.5xCheSMgtQhQZm00",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["dealWithGardenOfDeath"],
+            "selector": ["crafting", "nature"],
+            "type": "circumstance",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-ghost-rush",
+      "foundry": "Compendium.pf2e.spell-effects.Item.1lPlwrQx2yt3PIco",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.movement.terrain.difficult.ignored",
+            "value": {
+              "environment": "all",
+              "feature": "all"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.movement.terrain.greater.ignored",
+            "value": {
+              "environment": "all",
+              "feature": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-thundering-dominance",
+      "foundry": "Compendium.pf2e.spell-effects.Item.81TfqzTfIqkQA4Dy",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "intimidation",
+            "type": "status",
+            "value": "match(when(btwn(@item.level, 2, 3), 1), when(btwn(@item.level, 4, 5), 2), when(btwn(@item.level, 6, 7), 3), when(gte(@item.level, 8), 4))"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-warshard-shot",
+      "foundry": "Compendium.pf2e.spell-effects.Item.4MERhKWB4iDKNPhy",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "persistent-damage",
+                "value": {
+                  "damageType": "spirit",
+                  "formula": "max(5,@item.level)"
+                }
+              }
+            ],
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "grantee": "cascade"
+            },
+            "uuid": "Compendium.pf2e.conditionitems.Item.Persistent Damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:spell-effect-wash-your-luck",
+      "foundry": "Compendium.pf2e.spell-effects.Item.npFFTAxN44WWrGnM",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "key": "RollOption",
+            "option": "fortune",
+            "removeAfterRoll": true,
+            "toggleable": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "effect:stance-arcane-cascade",
+      "foundry": "Compendium.pf2e.feat-effects.Item.fsjO5oTKttsbpaKl",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "actorFlag": true,
+            "choices": [
+              {
+                "label": "PF2E.SpecificRule.Magus.ArcaneCascade.WeaponDamage",
+                "value": "weapon-damage"
+              },
+              {
+                "label": "PF2E.TraitBludgeoning",
+                "value": "bludgeoning"
+              },
+              {
+                "label": "PF2E.TraitPiercing",
+                "value": "piercing"
+              },
+              {
+                "label": "PF2E.TraitSlashing",
+                "value": "slashing"
+              },
+              {
+                "label": "PF2E.TraitAcid",
+                "value": "acid"
+              },
+              {
+                "label": "PF2E.TraitCold",
+                "value": "cold"
+              },
+              {
+                "label": "PF2E.TraitElectricity",
+                "value": "electricity"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              },
+              {
+                "label": "PF2E.TraitForce",
+                "value": "force"
+              },
+              {
+                "label": "PF2E.TraitMental",
+                "value": "mental"
+              },
+              {
+                "label": "PF2E.TraitPoison",
+                "value": "poison"
+              },
+              {
+                "label": "PF2E.TraitSonic",
+                "value": "sonic"
+              },
+              {
+                "label": "PF2E.TraitSpirit",
+                "value": "spirit"
+              },
+              {
+                "label": "PF2E.TraitVitality",
+                "value": "vitality"
+              },
+              {
+                "label": "PF2E.TraitVoid",
+                "value": "void"
+              }
+            ],
+            "flag": "stanceArcaneCascade",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.DamageType",
+            "rollOption": "arcane-cascade-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": [
+              {
+                "not": "arcane-cascade-damage:weapon-damage"
+              }
+            ],
+            "property": "damage-type",
+            "selectors": ["melee-strike-damage"],
+            "slug": "arcane-cascade-extra-damage",
+            "value": "{item|flags.system.rulesSelections.stanceArcaneCascade}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.arcaneCascade.damageType",
+            "value": "{item|flags.system.rulesSelections.stanceArcaneCascade}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:all-seeing-eye-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oMVgH2B0z5jrmg4Q",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:backfire-mantle",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Uc88bGfysDAeaAD8",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              "item:type:spell",
+              {
+                "or": ["origin:signature:{actor|signature}", "origin:ally"]
+              }
+            ],
+            "selector": "reflex",
+            "type": "circumstance",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:backfire-mantle-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LD2cFdr3IntL71oP",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              "item:type:spell",
+              {
+                "or": ["origin:signature:{actor|signature}", "origin:ally"]
+              }
+            ],
+            "selector": "reflex",
+            "type": "circumstance",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:bloodstained-treatise",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Em3oz8qQuh8gs0Ru",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:codex-of-unimpeded-sight",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.qO1swPrA14AnuyBD",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:deathbane-crescent",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.3w97KyfZlni8UZAt",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] "
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:deathbane-crescent-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.x3CwKJRvualWEtYd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] "
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:deathbane-crescent-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.s1XvmIDgzCS9buol",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] "
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:flask-of-fellowship",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VpoBYfVUEA8wtQAb",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:keymaking-tools",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.spqcRLBsMOC9WTcd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:silver-tongue",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.HKnsPxrmgSPdHXAQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:silver-tongue-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.JeDblE7P3ITCsjcV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:stampede-medallion",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.fUzFWIPK4mdZSGyH",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:stampede-medallion-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vp2q2h2KoVjRs8nL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:stampede-medallion-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.aR4rXlJnDg61SUBL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:thirsty-chalice-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.GulGtcZpkKlr2VgB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:thirsty-chalice-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.kAGxPZdxDxBOi2dO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:thousand-blade-thesis",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.G4luLo1IEtDben39",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "stowing",
+          "raw": false
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "bulk.capacity",
+          "raw": 0
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "equipment:titans-grasp",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.erP57YMboay9Ns4L",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:advanced-martial-magic",
+      "foundry": "Compendium.pf2e.feats-srd.Item.fSNgVtt8y5uTCYvf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:analyze-magic",
+      "foundry": "Compendium.pf2e.feats-srd.Item.7DRL9Rd0lrCpNUbw",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:analyze-magic"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.AnalyzeMagic.Text"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.AnalyzeMagic.CriticalSuccess",
+                "title": "PF2E.Check.Result.Degree.Check.criticalSuccess"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.AnalyzeMagic.Success",
+                "title": "PF2E.Check.Result.Degree.Check.success"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:analyze-magic"],
+            "property": "name",
+            "value": "PF2E.SpecificRule.Spellshifter.AnalyzeMagic.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:arcane-fists",
+      "foundry": "Compendium.pf2e.feats-srd.Item.L5nSP8CkHWSLp2vV",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "xxxxxxFISTxxxxxx",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "property": "damage-dice-faces"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:basic-hedge-mage-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Ps2uQGJbRhAVu2Zx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:basic-magus-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.oIfCpkpH0Jb1mzj9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:basic-necromancer-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.EwXyc7vjIDpIDtc2",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:basic-summoner-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YY7wmYQ9ccAO8fut",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:become-as-spirit",
+      "foundry": "Compendium.pf2e.feats-srd.Item.JmDl4GXZEAomZYRO",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.movement.terrain.difficult.ignored",
+            "phase": "afterDerived",
+            "predicate": ["terrain:natural"],
+            "value": {
+              "environment": "all",
+              "feature": "all"
+            }
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:burning-cascade",
+      "foundry": "Compendium.pf2e.feats-srd.Item.WtZ5I3ZSERE3hiW0",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:arcane-cascade"],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "Each enemy in a @Template[type:emanation|distance:5] takes @Damage[(ternary(gte(@actor.level,15),3,ternary(gte(@actor.level,7),2,1)))[@actor.flags.system.arcaneCascade.damageType]|options:area-damage]. A creature that takes this damage is temporarily immune to Burning Cascade for 1 minute.",
+                "title": "{item|name}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:captivator-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.IrxtH1BFlUOS0DnQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:chain-of-words",
+      "foundry": "Compendium.pf2e.feats-srd.Item.AhrwKAPb1LyRxpG4",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:contingency-leap",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Bs5vvCSFAU7n2xtC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:death-speaker",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Olqa9St9mtKsRKN6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:desperate-surge",
+      "foundry": "Compendium.pf2e.feats-srd.Item.0yibAj2jEqErIRQO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][statistic]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:dimensional-pilfer",
+      "foundry": "Compendium.pf2e.feats-srd.Item.g3J3kSfnlYjq34Md",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:dismantle-spell",
+      "foundry": "Compendium.pf2e.feats-srd.Item.oJ7G4avFMtgSxcCd",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:dismantle-spell"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.DismantleSpell.Text"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.DismantleSpell.CriticalSuccess",
+                "title": "PF2E.Check.Result.Degree.Check.criticalSuccess"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.DismantleSpell.Success",
+                "title": "PF2E.Check.Result.Degree.Check.success"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:dismantle-spell"],
+            "property": "name",
+            "value": "PF2E.SpecificRule.Spellshifter.DismantleSpell.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:distracting-spellstrike",
+      "foundry": "Compendium.pf2e.feats-srd.Item.tIeVe9jOmxW7NgCK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:draining-strike",
+      "foundry": "Compendium.pf2e.feats-srd.Item.7dRLt7NO4AxziQ8T",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "spirit",
+            "diceNumber": "@item.flags.system.rulesSelections.drainingStrike",
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": ["draining-strike"],
+            "selector": "strike-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:elemental-substitution",
+      "foundry": "Compendium.pf2e.feats-srd.Item.545PMke3oAzwLvEl",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:elemental-substitution"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.ElementalSubstitution.Text"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.ElementalSubstitution.CriticalSuccess",
+                "title": "PF2E.Check.Result.Degree.Check.criticalSuccess"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.ElementalSubstitution.Success",
+                "title": "PF2E.Check.Result.Degree.Check.success"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:elemental-substitution"],
+            "property": "name",
+            "value": "PF2E.SpecificRule.Spellshifter.ElementalSubstitution.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:engraving-maneuver",
+      "foundry": "Compendium.pf2e.feats-srd.Item.eiEmU5Hy4sEYllJh",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:enhanced-glyph-familiar",
+      "foundry": "Compendium.pf2e.feats-srd.Item.5NqVe7QureZyf6Yq",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.attributes.familiarAbilities.value",
+            "priority": 19,
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:enhanced-undead-familiar",
+      "foundry": "Compendium.pf2e.feats-srd.Item.4aPFOrmMivmwyLUj",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.attributes.familiarAbilities.value",
+            "priority": 19,
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:eternal-boost",
+      "foundry": "Compendium.pf2e.feats-srd.Item.czdqBRpzpml23la9",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "condition",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:granter:id:{item|id}"],
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:expert-hedge-mage-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.kICMuqy8BckRyN6p",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:expert-magus-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.JmHHdGC1p53BBedu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:expert-necromancer-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.GoFebeHcKrYfLhRj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:expert-summoner-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.s6y6JzPW2K8k4m8k",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:expressive-face",
+      "foundry": "Compendium.pf2e.feats-srd.Item.EMHqmGu7ySkMrSoI",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ExpressiveFace",
+              "predicate": [
+                {
+                  "not": "enhancement:expressive-face"
+                }
+              ],
+              "value": "expressive-face"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ExpressiveFace",
+              "predicate": [
+                {
+                  "not": "enhancement:expressive-face"
+                }
+              ],
+              "value": "expressive-face"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ExpressiveFace"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ExpressiveFace"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:flexible-nexus",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ou5lyNx69hJrv81O",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": [
+              {
+                "or": ["dice:slug:overflowing-blade", "item:tag:living-nexus"]
+              }
+            ],
+            "property": "damage-type",
+            "selectors": ["damage"],
+            "value": "{item|flags.system.rulesSelections.flexibleNexus}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "feat",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["flexible-nexus", "item:tag:living-nexus"],
+            "property": "traits",
+            "value": "{item|flags.system.rulesSelections.flexibleNexus}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:generational-rune-singer",
+      "foundry": "Compendium.pf2e.feats-srd.Item.hRj9eogD5kRlEmJW",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:slug:trace-rune"],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Runesmith.GenerationalRuneSinger.Description"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:glyph-familiar",
+      "foundry": "Compendium.pf2e.feats-srd.Item.jabzOhd6ltoiQLpz",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.attributes.familiarAbilities.value",
+            "priority": 19,
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:guiding-retort",
+      "foundry": "Compendium.pf2e.feats-srd.Item.birGvU6VvEQgLeo6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:hardened-chassis",
+      "foundry": "Compendium.pf2e.feats-srd.Item.MKVwxBdeUicZ7daZ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.HardenedChassis",
+              "predicate": [
+                {
+                  "not": "enhancement:hardened-chassis"
+                }
+              ],
+              "value": "hardened-chassis"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.HardenedChassis",
+              "predicate": [
+                {
+                  "not": "enhancement:hardened-chassis"
+                }
+              ],
+              "value": "hardened-chassis"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.HardenedChassis"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.HardenedChassis"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:hedge-mage-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.R8yrfP6GDYT7gb0z",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:incriminating-spell",
+      "foundry": "Compendium.pf2e.feats-srd.Item.pBm5vej9divuL6dG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:infiltration-automaton",
+      "foundry": "Compendium.pf2e.feats-srd.Item.jVrTWydQgDxiGGGF",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InfiltrationAutomaton",
+              "predicate": [
+                {
+                  "not": "enhancement:infiltration-automaton"
+                }
+              ],
+              "value": "infiltration-automaton"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InfiltrationAutomaton",
+              "predicate": [
+                {
+                  "not": "enhancement:infiltration-automaton"
+                }
+              ],
+              "value": "infiltration-automaton"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InfiltrationAutomaton"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InfiltrationAutomaton"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:infuse-void",
+      "foundry": "Compendium.pf2e.feats-srd.Item.nUKEfj7fI91JwO3o",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "void",
+            "key": "FlatModifier",
+            "predicate": ["item:trait:focus", "item:trait:necromancer", "spellshape:infuse-void"],
+            "selector": "spell-damage",
+            "value": "@spell.rank"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:inscribed-blast",
+      "foundry": "Compendium.pf2e.feats-srd.Item.2NWPxJ23ncTmqP6A",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InscribedBlast",
+              "predicate": [
+                {
+                  "not": "enhancement:inscribed-blast"
+                }
+              ],
+              "value": "inscribed-blast"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InscribedBlast",
+              "predicate": [
+                {
+                  "not": "enhancement:inscribed-blast"
+                }
+              ],
+              "value": "inscribed-blast"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InscribedBlast"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.InscribedBlast"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:instinctual-creation",
+      "foundry": "Compendium.pf2e.feats-srd.Item.EEPefggvOCFHApGD",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": "initiative",
+            "text": "{item|description}",
+            "title": "{item|name}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:keepsake-of-power",
+      "foundry": "Compendium.pf2e.feats-srd.Item.K55m23rd9QlKEQsK",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.resources.investiture.max",
+            "predicate": [
+              {
+                "not": "feat:incredible-investiture"
+              }
+            ],
+            "value": 12
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.resources.investiture.max",
+            "predicate": ["feat:incredible-investiture"],
+            "value": 14
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:killshots-report",
+      "foundry": "Compendium.pf2e.feats-srd.Item.4l5SeMRn84HKslVA",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "invalid-data",
+          "field": "action.trigger",
+          "raw": {
+            "cost": "reaction",
+            "requirementsText": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your Spellstrike reduces an enemy to 0 HP."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:magic-sense-magus",
+      "foundry": "Compendium.pf2e.feats-srd.Item.JfLIWyqgEVggWaBL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:march-of-the-dead",
+      "foundry": "Compendium.pf2e.feats-srd.Item.awSvRVuAYKrYMDhy",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:master-hedge-mage-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.kaQToQHbAXuQOnlO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:master-magus-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.AJRWIcBGCIxXG0RS",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:master-necromancer-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.10W1pS3GeyBkie1o",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:master-summoner-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.kPsJIz19viZy8YjO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:maze-of-runes",
+      "foundry": "Compendium.pf2e.feats-srd.Item.dyapTyfHVQ4n8kRn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:messenger",
+      "foundry": "Compendium.pf2e.feats-srd.Item.5eghBjOwHjELDEG3",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.Messenger",
+              "predicate": [
+                {
+                  "not": "enhancement:messenger"
+                }
+              ],
+              "value": "messenger"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.Messenger",
+              "predicate": [
+                {
+                  "not": "enhancement:messenger"
+                }
+              ],
+              "value": "messenger"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.Messenger"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.Messenger"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:necromancer-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Tt6WVxyR4YjmvZLO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:ostentatious-arrival",
+      "foundry": "Compendium.pf2e.feats-srd.Item.E5ewlRE6Mh9ZqUMu",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.spellshape.arrivalDamage",
+            "value": "{item|flags.system.rulesSelections.arrivalDamage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:phase-out",
+      "foundry": "Compendium.pf2e.feats-srd.Item.axGS5bBJ9vl5AePc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:powerful-tail",
+      "foundry": "Compendium.pf2e.feats-srd.Item.0wuB3W7EeXrnhCmw",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.PowerfulTail",
+              "predicate": [
+                {
+                  "not": "enhancement:powerful-tail"
+                }
+              ],
+              "value": "powerful-tail"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.PowerfulTail",
+              "predicate": [
+                {
+                  "not": "enhancement:powerful-tail"
+                }
+              ],
+              "value": "powerful-tail"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.PowerfulTail"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.PowerfulTail"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:prodigal-rune-singer",
+      "foundry": "Compendium.pf2e.feats-srd.Item.R81Mg8dFAUPUY6HK",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "item:slug:trace-rune",
+              {
+                "not": "feat:generational-rune-singer"
+              }
+            ],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Runesmith.ProdigalRuneSinger.Description"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:ranged-combatant",
+      "foundry": "Compendium.pf2e.feats-srd.Item.oVSlTmdmho8ZQo2k",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": [
+              {
+                "label": "PF2E.TraitAcid",
+                "value": "acid"
+              },
+              {
+                "label": "PF2E.TraitBludgeoning",
+                "value": "bludgeoning"
+              },
+              {
+                "label": "PF2E.TraitCold",
+                "value": "cold"
+              },
+              {
+                "label": "PF2E.TraitElectricity",
+                "value": "electricity"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              },
+              {
+                "label": "PF2E.TraitPiercing",
+                "value": "piercing"
+              },
+              {
+                "label": "PF2E.TraitSlashing",
+                "value": "slashing"
+              },
+              {
+                "label": "PF2E.TraitSpirit",
+                "value": "spirit"
+              },
+              {
+                "label": "PF2E.TraitVitality",
+                "value": "vitality"
+              },
+              {
+                "label": "PF2E.TraitVoid",
+                "value": "void"
+              }
+            ],
+            "flag": "rangedCombatant",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.DamageType"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:redirect-spell",
+      "foundry": "Compendium.pf2e.feats-srd.Item.qH25Kn0CkSyOduO9",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:redirect-spell"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.RedirectMagic.Text"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.RedirectMagic.CriticalSuccess",
+                "title": "PF2E.Check.Result.Degree.Check.criticalSuccess"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.RedirectMagic.Success",
+                "title": "PF2E.Check.Result.Degree.Check.success"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:redirect-spell"],
+            "property": "name",
+            "value": "PF2E.SpecificRule.Spellshifter.RedirectMagic.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:resilient-chassis",
+      "foundry": "Compendium.pf2e.feats-srd.Item.0JIhsbC919xazONb",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ResilientChassis",
+              "predicate": [
+                {
+                  "not": "enhancement:resilient-chassis"
+                }
+              ],
+              "value": "resilient-chassis"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ResilientChassis",
+              "predicate": [
+                {
+                  "not": "enhancement:resilient-chassis"
+                }
+              ],
+              "value": "resilient-chassis"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ResilientChassis"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ResilientChassis"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:rune-singer",
+      "foundry": "Compendium.pf2e.feats-srd.Item.tuIvSHCAGGehBOtM",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "item:slug:trace-rune",
+              {
+                "not": "feat:prodigal-rune-singer"
+              }
+            ],
+            "property": "description",
+            "value": [
+              {
+                "divider": true,
+                "text": "PF2E.SpecificRule.Runesmith.RuneSinger.Description"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:runesmith-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.q80NDr8pDhyCyyAl",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "subfeatures.proficiencies.runesmith.attribute",
+          "raw": "int"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:runic-expertise",
+      "foundry": "Compendium.pf2e.feats-srd.Item.9uYVO7GkRJq4gZDb",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "subfeatures.proficiencies.runesmith.attribute",
+          "raw": "int"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:seek-the-hidden-glyphs",
+      "foundry": "Compendium.pf2e.feats-srd.Item.9PlSJSFVDP0RajZC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:soulforger-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.SoocjFrWNOpchTVb",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:spell-crash",
+      "foundry": "Compendium.pf2e.feats-srd.Item.l0VB9sqKxmkWvvaA",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:spellshifter-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.GTTSLRFfLWBlCIS4",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:shift-burden"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.ShiftBurden.Text"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.ShiftBurden.CriticalSuccess",
+                "title": "PF2E.Check.Result.Degree.Check.criticalSuccess"
+              },
+              {
+                "text": "PF2E.SpecificRule.Spellshifter.ShiftBurden.Success",
+                "title": "PF2E.Check.Result.Degree.Check.success"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:shift-spell", "spell-shift:shift-burden"],
+            "property": "name",
+            "value": "PF2E.SpecificRule.Spellshifter.ShiftBurden.Title"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:student-of-the-staff",
+      "foundry": "Compendium.pf2e.feats-srd.Item.3R9l2t1ycN8iwmdU",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": [
+              "item:base:staff",
+              "self:effect:arcane-cascade",
+              {
+                "not": "arcane-cascade-damage:weapon-damage"
+              }
+            ],
+            "property": "damage-type",
+            "selectors": ["melee-strike-damage"],
+            "slug": "deadly-d6",
+            "value": "{actor|flags.system.arcaneCascade.damageType}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:summoner-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.SwzPqEsLzZpNufvm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:supreme-spellstrike",
+      "foundry": "Compendium.pf2e.feats-srd.Item.zy7lx4SWkfDxqH6m",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "condition",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:granter:id:{item|id}"],
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:surging-smash",
+      "foundry": "Compendium.pf2e.feats-srd.Item.QXlyDP3lbW1GjmT5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:surprising-leap",
+      "foundry": "Compendium.pf2e.feats-srd.Item.tqbldgibtisKjfgf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:terrifying-invocation",
+      "foundry": "Compendium.pf2e.feats-srd.Item.HZE37GeNGeBeutZk",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:the-taste-of-magic",
+      "foundry": "Compendium.pf2e.feats-srd.Item.NL0vHffso5kMOuf2",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:the-world-devours",
+      "foundry": "Compendium.pf2e.feats-srd.Item.PKNL4jyUcSARtjyN",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:the-world-whispers",
+      "foundry": "Compendium.pf2e.feats-srd.Item.wSxlYgFu0tGW0tRp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:thick-skin",
+      "foundry": "Compendium.pf2e.feats-srd.Item.2fUO5XltBN7oV6m8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:undead-familiar",
+      "foundry": "Compendium.pf2e.feats-srd.Item.IrR9DjX72s5RVCBs",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "upgrade",
+            "path": "system.attributes.familiarAbilities.value",
+            "priority": 19,
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:undead-hunter",
+      "foundry": "Compendium.pf2e.feats-srd.Item.gYfUa0h1Xp9r1GmT",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.lesser",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.UndeadHunter",
+              "predicate": [
+                {
+                  "not": "enhancement:undead-hunter"
+                }
+              ],
+              "value": "undead-hunter"
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.automaton.enhancements.greater",
+            "value": {
+              "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.UndeadHunter",
+              "predicate": [
+                {
+                  "not": "enhancement:undead-hunter"
+                }
+              ],
+              "value": "undead-hunter"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.UndeadHunter"
+        },
+        {
+          "type": "text",
+          "reason": "missing-key",
+          "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.UndeadHunter"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:veil-dancer-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.gYr2hmM4fprfK8td",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "feat:world-rouser-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ozOyz3G6MRk8JWvq",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "heritage:defensive-automaton",
+      "foundry": "Compendium.pf2e.heritages.Item.QOm3CGFgvUyEi9Bs",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.ancestryhp",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "heritage:newly-minted-automaton",
+      "foundry": "Compendium.pf2e.heritages.Item.B3eATjjSusACHqBR",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.build.languages.max",
+            "value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:asmodean-wager",
+      "foundry": "Compendium.pf2e.spells-srd.Item.NeyyAPwa639WjYGG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "duration",
+          "raw": {
+            "value": "until the wager's completion",
+            "sustained": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:awaken-object",
+      "foundry": "Compendium.pf2e.spells-srd.Item.9lz67JCNCLDfIEy3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 non-magical inanimate object"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:bathe-in-blood",
+      "foundry": "Compendium.pf2e.spells-srd.Item.bRW61IbjaFea0wcv",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 living creature of a level no greater than double the bathe in blood ritual's rank"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:borrow-time",
+      "foundry": "Compendium.pf2e.spells-srd.Item.mlK8r1P2eszyfkGz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "you and all secondary casters"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:cloudborne-haven",
+      "foundry": "Compendium.pf2e.spells-srd.Item.LN7bFOw8PFs5Q5rD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 building up to 500 feet by 500 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:confound-the-eye-and-confuse-the-mind",
+      "foundry": "Compendium.pf2e.spells-srd.Item.dobuPIfpDHjIq8DP",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature of a level no greater than double the ritual's rank who can cast spells"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:dread-ambience",
+      "foundry": "Compendium.pf2e.spells-srd.Item.1QMjWGq1DPOQr4VL",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 square mile"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:glance-of-the-divine",
+      "foundry": "Compendium.pf2e.spells-srd.Item.ZWsZGtBfdW1Cj5C2",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "you and all secondary casters"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:ideal-mimicry",
+      "foundry": "Compendium.pf2e.spells-srd.Item.M6HsK7W6JMkJXeog",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "heightening",
+          "raw": {
+            "damage": {
+              "0": "1d6"
+            },
+            "interval": 2,
+            "type": "interval"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "see text"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 sentient living creature"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "duration",
+          "raw": {
+            "value": "until used 10 times or until the target's body parts are removed from the doll",
+            "sustained": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:loyaltys-ward",
+      "foundry": "Compendium.pf2e.spells-srd.Item.qBSyP5csMVmaOWCF",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "a single room no larger than 25 feet by 25 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:mind-swap",
+      "foundry": "Compendium.pf2e.spells-srd.Item.RWwiFnjxoJXn7H6D",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "2 creatures of the same ancestry, whose respective levels are no more than twice the rank of the ritual"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:mystic-carriage",
+      "foundry": "Compendium.pf2e.spells-srd.Item.jOWQ5wPd4xvSkjI5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "duration",
+          "raw": {
+            "value": "1 week or until the named destination is reached, whichever comes first",
+            "sustained": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:peer-into-the-past",
+      "foundry": "Compendium.pf2e.spells-srd.Item.7ymYZ89WNBqGxWuh",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "100 feet × 100 feet, up to 20 feet high"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:resolute-obliteration",
+      "foundry": "Compendium.pf2e.spells-srd.Item.RGmPRCBFcWVUoiZz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "up to 25 Bulk of non-magical items"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:separation",
+      "foundry": "Compendium.pf2e.spells-srd.Item.jh6d9n4VQTeOewEU",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "2 creatures who you know"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:shroud-of-the-provinces",
+      "foundry": "Compendium.pf2e.spells-srd.Item.7c3wzL3jj3E8zRsT",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1-mile emanation"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:still-life-storage",
+      "foundry": "Compendium.pf2e.spells-srd.Item.RqUpZmKtfnDEKkcf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "up to 15 Bulk of non-magical objects that can fit in a 20-foot cube"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "ritual:unsealing-of-secrets",
+      "foundry": "Compendium.pf2e.spells-srd.Item.M7leucozfgQXW0eV",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 blank sheet of parchment"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "rune:convincing",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ft3Iejj2UlqH4J3J",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "rune:convincing-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QyR2zHM3tChs6I6M",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "rune:convincing-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0IlAAtOLgJ4kA537",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "shield:burr-shield",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.MK3Fq0BV2uTspvXn",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "subitems",
+          "raw": [
+            {
+              "_id": "63PtQV7KtzRrG5kM",
+              "flags": {
+                "core": {
+                  "sourceId": "Compendium.pf2e.equipment-srd.Item.nSO0Z662LkkLfa2u"
+                }
+              },
+              "name": "Shield Spikes",
+              "sort": 100000,
+              "system": {
+                "ammo": null,
+                "baseItem": "shield-spikes",
+                "bonus": {
+                  "value": 0
+                },
+                "bonusDamage": {
+                  "value": 0
+                },
+                "bulk": {
+                  "value": 0
+                },
+                "category": "martial",
+                "containerId": null,
+                "damage": {
+                  "damageType": "piercing",
+                  "dice": 1,
+                  "die": "d6"
+                },
+                "description": {
+                  "value": "<p>These metal spikes are strategically placed on the defensive side of the shield to deal piercing damage with a shield bash.</p>"
+                },
+                "equipped": {
+                  "carryType": "attached",
+                  "handsHeld": 0
+                },
+                "expend": null,
+                "group": "shield",
+                "hardness": 0,
+                "hp": {
+                  "max": 0,
+                  "value": 0
+                },
+                "level": {
+                  "value": 0
+                },
+                "material": {
+                  "grade": null,
+                  "type": null
+                },
+                "price": {
+                  "value": {
+                    "sp": 5
+                  }
+                },
+                "publication": {
+                  "license": "ORC",
+                  "remaster": true,
+                  "title": "Pathfinder Player Core"
+                },
+                "quantity": 1,
+                "range": null,
+                "reload": {
+                  "value": null
+                },
+                "rules": [],
+                "runes": {
+                  "potency": 1,
+                  "property": {
+                    "0": ""
+                  },
+                  "striking": 1
+                },
+                "size": "med",
+                "slug": "shield-spikes",
+                "splashDamage": {
+                  "value": 0
+                },
+                "traits": {
+                  "rarity": "common",
+                  "value": ["attached-to-shield"]
+                },
+                "usage": {
+                  "value": "held-in-one-hand"
+                }
+              },
+              "type": "weapon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "shield:cowards-shield",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.CyziWjcM1NaAgTFa",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "shield:verdant-buckler",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.wp3siHKmzOt6fRpU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:befitting-attire",
+      "foundry": "Compendium.pf2e.spells-srd.Item.q5qmNn144ZJGxnvJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:begone",
+      "foundry": "Compendium.pf2e.spells-srd.Item.1INVZLR5tMzSPZVZ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:bind-heroic-spirit",
+      "foundry": "Compendium.pf2e.spells-srd.Item.NjSzfuDu5i4rUR3a",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:blessing-of-defiance",
+      "foundry": "Compendium.pf2e.spells-srd.Item.1b55SgYTV65JvmQd",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "varies"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.3yk7i1kixfa9prk4.traits",
+          "raw": {
+            "value": ["manipulate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "overlays.3yk7i1kixfa9prk4.target.value",
+          "raw": "you or one willing ally within range"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.7lz99ha8d7pnbnro.traits",
+          "raw": {
+            "value": ["concentrate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "overlays.7lz99ha8d7pnbnro.target.value",
+          "raw": "you or one willing ally within range"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.zyzgjes6kcerhhfz.traits",
+          "raw": {
+            "value": ["concentrate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "overlays.zyzgjes6kcerhhfz.target.value",
+          "raw": "you and all willing allies within range"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:blood-infusion",
+      "foundry": "Compendium.pf2e.spells-srd.Item.tFWa3ouvMC5Zz3P0",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:blossoming-gore",
+      "foundry": "Compendium.pf2e.spells-srd.Item.77Zvk75oywQ7MBVV",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:bone-moths-kiss",
+      "foundry": "Compendium.pf2e.spells-srd.Item.MavAJJo6jhQfdBXW",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature with bones or a natural exoskeleton"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:bone-spear",
+      "foundry": "Compendium.pf2e.spells-srd.Item.4JXxqBXigKECcpTm",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:bony-barrage",
+      "foundry": "Compendium.pf2e.spells-srd.Item.yfaTZv8nCsS4GtrA",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:calcification",
+      "foundry": "Compendium.pf2e.spells-srd.Item.L13n9NKvfGLApse1",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:cinder-scribe",
+      "foundry": "Compendium.pf2e.spells-srd.Item.I17urWNQYVTYTM1z",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "one object (see below)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:circle-of-weakness",
+      "foundry": "Compendium.pf2e.spells-srd.Item.fwPNYmpOyzRehEY4",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:claim-curse",
+      "foundry": "Compendium.pf2e.spells-srd.Item.5OcZ3HBkrRFhSWCz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature affected by a curse"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:cradle-aloft",
+      "foundry": "Compendium.pf2e.spells-srd.Item.nPb8DDs4rZpBLWIb",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 held object of 2 Bulk or less"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:dead-weight",
+      "foundry": "Compendium.pf2e.spells-srd.Item.4kQMFyRKj5Gv13zl",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:deathly-scream",
+      "foundry": "Compendium.pf2e.spells-srd.Item.aIPa7Yp4vGeKIKNG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:decompose",
+      "foundry": "Compendium.pf2e.spells-srd.Item.AvUDguV71UG7srSj",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 Large or smaller corpse"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:dimensional-assault",
+      "foundry": "Compendium.pf2e.spells-srd.Item.5p9Y4ACrtRM4gTpN",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "half your Speed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:dimensional-drop",
+      "foundry": "Compendium.pf2e.spells-srd.Item.PnZQsPSYFtTQFiU1",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature standing on the ground"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:draw-the-lightning",
+      "foundry": "Compendium.pf2e.spells-srd.Item.n7OgbKme4hNwxVwQ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature that is either taller than you or higher than you"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:elemental-gift",
+      "foundry": "Compendium.pf2e.spells-srd.Item.e36Z2t6tLdW3RUzZ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.8.target.value",
+          "raw": "up to five willing creatures with the same gift"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:explosive-dust",
+      "foundry": "Compendium.pf2e.spells-srd.Item.GBgPeMNGW4SnFxxo",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:familiars-call",
+      "foundry": "Compendium.pf2e.spells-srd.Item.JFGOsnTeYOhaOa8f",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.5.range.value",
+          "raw": "same planet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.7.range.value",
+          "raw": "any plane of existence"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:familiars-resurrection",
+      "foundry": "Compendium.pf2e.spells-srd.Item.ddYqkCoMWbuS3lgo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "your dead familiar of 4th level or lower"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:fishing-spot",
+      "foundry": "Compendium.pf2e.spells-srd.Item.qJ7GCq9su3DKHFtR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:flesh-tsunami",
+      "foundry": "Compendium.pf2e.spells-srd.Item.jtACJQc6n9ZaG9kA",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:force-fang",
+      "foundry": "Compendium.pf2e.spells-srd.Item.9mPEoOPN0AMuixIv",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "varies"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:force-rain",
+      "foundry": "Compendium.pf2e.spells-srd.Item.3zw2UJPEdRSLzigN",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "overlays.c7gGnHs8MI7UmhjE.defense",
+          "raw": null
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:gravitational-pull",
+      "foundry": "Compendium.pf2e.spells-srd.Item.F1fQC9SarAkjNxpP",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.s1pd6dwotaii79cd.traits",
+          "raw": {
+            "value": ["manipulate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.5lkl4b4xvy2j463q.traits",
+          "raw": {
+            "value": ["concentrate", "manipulate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.xo6fc5njtz8vowkk.traits",
+          "raw": {
+            "value": ["concentrate", "manipulate"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:guiding-star",
+      "foundry": "Compendium.pf2e.spells-srd.Item.L10q1ng6U3sega9S",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature you've met"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:haunting-spirit",
+      "foundry": "Compendium.pf2e.spells-srd.Item.EAkuu0qgr2Hi2xGk",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:horizon-thunder-sphere",
+      "foundry": "Compendium.pf2e.spells-srd.Item.8Uzc9WKqRr755S5d",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "varies"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:imprinting-hand",
+      "foundry": "Compendium.pf2e.spells-srd.Item.c6CXH7WTxtS4D1Fi",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 living or undead creature"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:incarnate-ancient-specter",
+      "foundry": "Compendium.pf2e.spells-srd.Item.fH7LQX5yaRf9zBOm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:incarnate-deific-herald",
+      "foundry": "Compendium.pf2e.spells-srd.Item.kIRWUBxocERjIBni",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:incarnate-kaiju",
+      "foundry": "Compendium.pf2e.spells-srd.Item.WRP8TDf36hqHyGv1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:incarnate-shadow-minuet",
+      "foundry": "Compendium.pf2e.spells-srd.Item.sDUOJoLUEvD5Xe8E",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:incarnate-tempest-of-shades",
+      "foundry": "Compendium.pf2e.spells-srd.Item.JLdbyGKhjwAAoRLs",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:incarnate-wild-rose",
+      "foundry": "Compendium.pf2e.spells-srd.Item.u8ve6wRt7VlHKP64",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:inertia-lock",
+      "foundry": "Compendium.pf2e.spells-srd.Item.94IYF1lHbki390VN",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 held object of 2 Bulk or less"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:inner-radiance-torrent",
+      "foundry": "Compendium.pf2e.spells-srd.Item.eSEmqOBuywoJ6tYd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:invent-code",
+      "foundry": "Compendium.pf2e.spells-srd.Item.lMf0bP8ziuzMAVb5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "yourself and up to 3 other willing creatures"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:life-tap",
+      "foundry": "Compendium.pf2e.spells-srd.Item.fgmxDC2PH2TEYGKG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:lightning-lasso",
+      "foundry": "Compendium.pf2e.spells-srd.Item.MUJe5G1zdR20Iq4y",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:living-terrain",
+      "foundry": "Compendium.pf2e.spells-srd.Item.ygZHabZRS1ypucaw",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:magic-mailbox",
+      "foundry": "Compendium.pf2e.spells-srd.Item.f9duI5d8xNYqxI8d",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "2 containers, each no larger than 5 feet in any dimension"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:metal-merged",
+      "foundry": "Compendium.pf2e.spells-srd.Item.wsTUiEOkYIrKSFBY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 metal weapon you are wielding"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:metal-reverberation",
+      "foundry": "Compendium.pf2e.spells-srd.Item.GNJ0rAeLwvl2sM8S",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 metal object"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:murderous-vine",
+      "foundry": "Compendium.pf2e.spells-srd.Item.kCgkreCT6g0dipMd",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature adjacent to a flat surface"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:muscle-barrier",
+      "foundry": "Compendium.pf2e.spells-srd.Item.lbQCmM0e89Y4ou7F",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:musical-accompaniment",
+      "foundry": "Compendium.pf2e.spells-srd.Item.mnhuvqTIELcpJOFX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spell-effects] Pathfinder Lost Omens Firebrands"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:necromancers-generosity",
+      "foundry": "Compendium.pf2e.spells-srd.Item.JUJYVbtNNFdvyrBS",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 undead minion you control"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:necrotic-bomb",
+      "foundry": "Compendium.pf2e.spells-srd.Item.cg1l2AxBenLU6JFE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:nullify",
+      "foundry": "Compendium.pf2e.spells-srd.Item.KRcccPeNZOZ5Nweh",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "the triggering spell"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:one-with-the-land",
+      "foundry": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:palm-held-sun",
+      "foundry": "Compendium.pf2e.spells-srd.Item.D7yI9WPr9ahkaXNf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:pernicious-poltergeist",
+      "foundry": "Compendium.pf2e.spells-srd.Item.PtX16vbWzDehj8qc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:persistent-servant",
+      "foundry": "Compendium.pf2e.spells-srd.Item.qCmihBL0G0G5ExPF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-bestiary]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:planar-collision",
+      "foundry": "Compendium.pf2e.spells-srd.Item.A125k5hYixepbzNb",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:trait:air"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "acid"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:trait:earth"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "bludgeoning"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:trait:fire"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "fire"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:trait:metal"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "slashing"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:trait:water"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "cold"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["item:trait:wood"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "piercing"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.WvASlqn5b8RNPb11.traits",
+          "raw": {
+            "value": ["air", "concentrate", "manipulate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.sfjo18zAc2bfEhdf.traits",
+          "raw": {
+            "value": ["concentrate", "earth", "manipulate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.tIwNlEchPtlK7qX1.traits",
+          "raw": {
+            "value": ["concentrate", "fire", "manipulate"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.jvsh2fLKHDIlQdy0.traits",
+          "raw": {
+            "value": ["concentrate", "manipulate", "metal"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.DDfGiAhjRZoouCAG.traits",
+          "raw": {
+            "value": ["concentrate", "manipulate", "water"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.ALg2RR5TnjGlt9Fc.traits",
+          "raw": {
+            "value": ["concentrate", "manipulate", "wood"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:protect-companion",
+      "foundry": "Compendium.pf2e.spells-srd.Item.AfOpnnwdZwHi2Tnc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "your eidolon, or a creature with the minion trait under your control"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:proximal-shift",
+      "foundry": "Compendium.pf2e.spells-srd.Item.KESXD0D8XNDGzHBM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:quick-sort",
+      "foundry": "Compendium.pf2e.spells-srd.Item.F23T5tHPo3WsFiHW",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "up to 200 unattended objects in range, each of light Bulk or less"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.3.target.value",
+          "raw": "up to 500 unattended objects in range, each of light Bulk or less"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:read-the-air",
+      "foundry": "Compendium.pf2e.spells-srd.Item.lg73SvJZno1ypPAj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:reanimate-foe",
+      "foundry": "Compendium.pf2e.spells-srd.Item.jtvMJEkiads8a4zj",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:restraining-chains",
+      "foundry": "Compendium.pf2e.spells-srd.Item.WjgDgSDng1MS8g17",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature touching or standing on a solid surface"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:restyle",
+      "foundry": "Compendium.pf2e.spells-srd.Item.buhP7vfetUxQJlIJ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 piece of clothing currently worn by you or an ally"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:retrieving-hook",
+      "foundry": "Compendium.pf2e.spells-srd.Item.lqxh1qgJG5ujSHXI",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature or an undattended object of 2 Bulk or less"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "heightening.levels.5.range.value",
+          "raw": "30"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:rip-the-spirit",
+      "foundry": "Compendium.pf2e.spells-srd.Item.1bw6XJMOERcbC5Iq",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.jq9loelhf38up0e1.traits",
+          "raw": {
+            "value": ["concentrate", "death", "manipulate", "void"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "overlays.7dx7zf6stp6umc4r.traits",
+          "raw": {
+            "value": ["concentrate", "death", "manipulate", "void"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "overlays.7dx7zf6stp6umc4r.target.value",
+          "raw": "All living creatures"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:runic-impression",
+      "foundry": "Compendium.pf2e.spells-srd.Item.oOaEfsdVpgTXRhrY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "you or one weapon you're wielding"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:sanguine-mist",
+      "foundry": "Compendium.pf2e.spells-srd.Item.5zeSxzDxMSr0wgSF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:sanguine-transference",
+      "foundry": "Compendium.pf2e.spells-srd.Item.IwwEHnmVbmZpXioJ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:shadow-army",
+      "foundry": "Compendium.pf2e.spells-srd.Item.hvKtmoHwekDZ5iOH",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:shadow-raid",
+      "foundry": "Compendium.pf2e.spells-srd.Item.VTb0yI6P1bLkzuRr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:song-of-the-soul",
+      "foundry": "Compendium.pf2e.spells-srd.Item.oRKmyZPwGafCaFT2",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:soul-cutter",
+      "foundry": "Compendium.pf2e.spells-srd.Item.IRCUS6oX4SaiSMqF",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "range.value",
+          "raw": "varies"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:stick-on",
+      "foundry": "Compendium.pf2e.spells-srd.Item.5px35eHXGxHeT3am",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:tame",
+      "foundry": "Compendium.pf2e.spells-srd.Item.s7ILzY2xh1tc9U1v",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 non-hostile domesticated animal"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:temporary-possession",
+      "foundry": "Compendium.pf2e.spells-srd.Item.yZpWaJzm7kUjKvlQ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:tentacular-innervation",
+      "foundry": "Compendium.pf2e.spells-srd.Item.ok26J262gEnrWKOO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:thicket-of-knives",
+      "foundry": "Compendium.pf2e.spells-srd.Item.X56VdA98VedAfGTU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:thrall-charge",
+      "foundry": "Compendium.pf2e.spells-srd.Item.NWDTNTpfPEc821pu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:tortoise-and-the-hare",
+      "foundry": "Compendium.pf2e.spells-srd.Item.1NLMPmyCB2MBoCuR",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 foe, and either yourself or 1 ally"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:uncover-device",
+      "foundry": "Compendium.pf2e.spells-srd.Item.IlA0Y9wNEeW3ya2O",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 metal trap or device"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:unexpected-transposition",
+      "foundry": "Compendium.pf2e.spells-srd.Item.OOMQ8Z6EIrGt5NJ6",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 creature other than the triggering enemy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:unfetter-eidolon",
+      "foundry": "Compendium.pf2e.spells-srd.Item.hW9pgce6vTme61g1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:unravel-existence",
+      "foundry": "Compendium.pf2e.spells-srd.Item.89kInqMRs63Cx8E3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:vanish-weapon",
+      "foundry": "Compendium.pf2e.spells-srd.Item.tvUfRH7q4NSvTFTx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "spell:zombie-horde",
+      "foundry": "Compendium.pf2e.spells-srd.Item.ziujByCygD3MO2CK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "target.value",
+          "raw": "1 of your thralls"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:arcing-hand-crossbow",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.syP1LQvUppCOO9ws",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["curved-bolt"],
+            "selector": ["{item|id}-attack"],
+            "type": "circumstance",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:birchstaff",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.4oOmIQQTJW88JfU3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:birchstaff-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.8qCrpn4pAjfSwRgm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:birchstaff-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.bnkQ7zSAmuW0azf1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:ouroboros-flail",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.N7cH1SS57NNaOtf5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:ouroboros-flail-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.sLuU3V5Hv9bYrl2a",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:ouroboros-flail-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.j9Z8TrUDHhdArJgi",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:pick-of-arcane-accuracy",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.fOPWvucD6pY0dTbQ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["mystic-strike"],
+            "selector": ["{item|id}-attack"],
+            "type": "status",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "impossible-magic",
+      "slug": "weapon:serpents-lash",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.6AM0iQwnNdmtc6v5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    }
+  ]
+}

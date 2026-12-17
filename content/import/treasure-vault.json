@@ -1,0 +1,4809 @@
+{
+  "pin": {
+    "tag": "pf2e-8.6.0",
+    "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
+  },
+  "legacyPin": {
+    "tag": "5.16.1",
+    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
+  },
+  "backlog": [
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "armor:black-hole-armor",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.DUTKrSu5iJMktfZI",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["damage:category:physical", "item:ranged"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.PhysicalRangedAttacks",
+            "type": "custom",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "armor:breastplate-of-the-mountain",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.JU6gJSmibl5Q3k6F",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "apex",
+          "raw": {
+            "attribute": "con"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "armor:cloister-robe-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XPIDpF7dP6VyGKOM",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.cloisterRobeResistance",
+            "value": "floor(@item.level/2)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "armor:cloister-robe-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.gawhJLVsVsUFAPd6",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.cloisterRobeResistance",
+            "value": "floor(@item.level/2)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "armor:cloister-robe-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mhCLoihjfhoqpiVp",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.cloisterRobeResistance",
+            "value": "floor(@item.level/2)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "armor:cloister-robe-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VMksM7bLAZW9LxH4",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.cloisterRobeResistance",
+            "value": "floor(@item.level/2)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:amnemonic-charm",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5jUIOETCI3QG69cS",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:dragon-breath-scale",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Kmf5F06GucKhY6hK",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": [
+              {
+                "label": "PF2E.Dragon.Adamantine",
+                "value": "adamantine"
+              },
+              {
+                "label": "PF2E.Dragon.Conspirator",
+                "value": "conspirator"
+              },
+              {
+                "label": "PF2E.Dragon.Diabolic",
+                "value": "diabolic"
+              },
+              {
+                "label": "PF2E.Dragon.Empyreal",
+                "value": "empyreal"
+              },
+              {
+                "label": "PF2E.Dragon.Fortune",
+                "value": "fortune"
+              },
+              {
+                "label": "PF2E.Dragon.Horned",
+                "value": "horned"
+              },
+              {
+                "label": "PF2E.Dragon.Mirage",
+                "value": "mirage"
+              },
+              {
+                "label": "PF2E.Dragon.Omen",
+                "value": "omen"
+              }
+            ],
+            "flag": "dragon",
+            "key": "ChoiceSet",
+            "requiresEquipped": false,
+            "rollOption": "dragon-breath-scale-dragon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "adamantine",
+            "predicate": ["dragon-breath-scale-dragon:adamantine"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "conspirator",
+            "predicate": ["dragon-breath-scale-dragon:conspirator"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "diabolic",
+            "predicate": ["dragon-breath-scale-dragon:diabolic"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "empyreal",
+            "predicate": ["dragon-breath-scale-dragon:empyreal"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "fortune",
+            "predicate": ["dragon-breath-scale-dragon:fortune"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "horned",
+            "predicate": ["dragon-breath-scale-dragon:horned"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "mirage",
+            "predicate": ["dragon-breath-scale-dragon:mirage"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "omen",
+            "predicate": ["dragon-breath-scale-dragon:omen"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "effect",
+          "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Dragon Breath Scale"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] "
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-greater-acid",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.q2TpCwdlLGdcasKD",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "acid",
+            "diceNumber": 3,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "acid",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-greater-cold",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.98t5XqMj2wRKjGsI",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "cold",
+            "diceNumber": 3,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "cold",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-greater-electricity",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.xsuxsWD8OT11adpI",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "electricity",
+            "diceNumber": 3,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "electricity",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-greater-fire",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mwT86aIYuKy9mWHY",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "fire",
+            "diceNumber": 3,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "fire",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-greater-poison",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oS43VwmYZlSLxx1G",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "poison",
+            "diceNumber": 3,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "poison",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-lesser-acid",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.zHzAZRDVtl2NFqyh",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "acid",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "acid",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-lesser-cold",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.WnNvHEYObRivN1wI",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "cold",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "cold",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-lesser-electricity",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.IhRPEmA2JlYNiCPK",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "electricity",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "electricity",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-lesser-fire",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.CGmJzsdRb5aJ4eFn",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "fire",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "fire",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-lesser-poison",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EVaMsTsWhdPkCtrg",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "poison",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "poison",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-moderate-acid",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.2pB7AsbE0c7HvoZZ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "acid",
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "acid",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-moderate-cold",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.zG5ErG09BZiVIGcP",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "cold",
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "cold",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-moderate-electricity",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.39kmT1vcfywtQtg9",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "electricity",
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "electricity",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-moderate-fire",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.xUMgX1vrP4EfLlw2",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "fire",
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "fire",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:elemental-ammunition-moderate-poison",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.xZ9fSlTKVpKOCOQm",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "poison",
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "poison",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:freeze-ammunition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.7fS4k3K3p6SFLxKe",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageCategory": "splash",
+            "damageType": "cold",
+            "key": "FlatModifier",
+            "selector": "{item|id}-ranged-damage",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:galvanic-chew",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.zg4aR2ndtTzO1osa",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:garrote-shot",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XQjGhnBWOIh1uB2w",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "category": "persistent",
+            "damageType": "slashing",
+            "diceNumber": 2,
+            "dieSize": "d12",
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:kraken-bottle",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.lu3kPHtKZTHPx4Fx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:magnetic-shot-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.JqKNiEJxSZX1sD06",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|_id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "deadly-d12"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "diceNumber": 4,
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["target:trait:metal"],
+            "selector": "{item|_id}-attack",
+            "type": "circumstance",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:magnetic-shot-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.A8Rv4EWEiQEaNSEX",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|_id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "deadly-d8"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "diceNumber": 2,
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["target:trait:metal"],
+            "selector": "{item|_id}-attack",
+            "type": "circumstance",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:magnetic-shot-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5RJivM5SShjbqFf0",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|_id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "deadly-d10"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "diceNumber": 3,
+            "key": "DamageDice",
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["target:trait:metal"],
+            "selector": "{item|_id}-attack",
+            "type": "circumstance",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Hh2qMYtJU4WTOUFC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.7VjM9vjBMxhukiTf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.iYOBu0hMYzqFYvZN",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-minor",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.wU8HH03cNxe6Pkfi",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LbgblC0CzbTWJTmC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:ooze-ammunition-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.SEToMRNTXAVVRwyd",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "damageType": "acid"
+            },
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.Greater.Text",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Greater.Title"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.CriticalHitText",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Greater.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:ooze-ammunition-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.fSO6mFltCGuSapsi",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "damageType": "acid"
+            },
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.Lesser.Text",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Lesser.Title"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.CriticalHitText",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Lesser.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:ooze-ammunition-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.qJaIfdtDrysjcy37",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "damageType": "acid"
+            },
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.Major.Text",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Major.Title"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.CriticalHitText",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Major.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:ooze-ammunition-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.SfqfTak3o0cuSqhL",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "damageType": "acid"
+            },
+            "selector": "{item|id}-ranged-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.Moderate.Text",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Moderate.Title"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "{item|id}-ranged-damage",
+            "text": "PF2E.AmmunitionNotes.OozeAmmunition.CriticalHitText",
+            "title": "PF2E.AmmunitionNotes.OozeAmmunition.Moderate.Title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:phoenix-cinder",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.po3Lhiccc0RQYikr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "usage",
+          "raw": "touched"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:poison-fizz-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.D8i3OBVMkxmCCREV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:poison-fizz-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XdHMroAomWalt7I9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:poison-fizz-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.GDbDpe7W7vOEwnEr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:roaring-potion-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.m6oNZUSSWYMnk7ii",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "description.frequency",
+          "raw": "once every [[/r 1d4 #rounds]]{1d4 rounds}"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:roaring-potion-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oYjlcrarrZoA01D0",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "description.frequency",
+          "raw": "once every [[/r 1d4 #rounds]]{1d4 rounds}"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:roaring-potion-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Vm0xyg3xE4iMq3V3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "description.frequency",
+          "raw": "once every [[/r 1d4 #rounds]]{1d4 rounds}"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:rusting-ammunition-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Z333awQuoTxGkbgG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[rage-of-elements-bestiary]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:rusting-ammunition-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.lQn0OkifOW0Grp9z",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[rage-of-elements-bestiary]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:serpent-oil-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BnYABzPAgdU89nLk",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:serpent-oil-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.K6D2Ld8Md6PVsAaV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:serpent-oil-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VTuKWBEGuBS3HqF4",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core-2]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:serpent-oil-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.l2M9P6kI3z3xPBOa",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core-2]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:serpent-oil-true",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.1DmcPUZERWeKpiMM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:silver-crescent-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XWO5pMQcYNybqWzf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:silver-crescent-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Pjxotvrj7uXe92Qc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:silver-crescent-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.2wV9SHAWbC4rUlcc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:void-fragment",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.u1ouo0mH0sS6QoGw",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "usage",
+          "raw": "touched"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:wand-of-choking-mist-2nd-rank",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Rhr6rkOwjFwCJV0T",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:wand-of-choking-mist-4th-rank",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.GL1C4vC6mmXFm25L",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:wand-of-chromatic-burst-4th-rank",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.hgWCwA6Yfqiz9tyr",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["self:effect:chromatic-armor"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "{item|flags.system.rulesSelections.chromaticBurst}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:wand-of-chromatic-burst-7th-rank",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0KaC1NryNfckdS7T",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["self:effect:chromatic-armor"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-inline-damage"],
+            "value": "{item|flags.system.rulesSelections.chromaticBurst}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:wand-of-the-ash-puppet",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.JzGuXGSjsfWDMu7P",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core-2]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:aura-elysian-dew",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.KQnDfdYxyg5FhyCX",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "removeOnExit": false,
+                "uuid": "Compendium.pf2e.equipment-effects.Item.Effect: Elysian Dew"
+              }
+            ],
+            "key": "Aura",
+            "radius": 10,
+            "traits": ["magical"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-ancestral-geometry",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.oI7DVO9uKNG4zGtZ",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "SubstituteRoll",
+          "raw": {
+            "key": "SubstituteRoll",
+            "removeAfterRoll": "if-enabled",
+            "selector": "{actor|flags.system.ancestralGeometry}",
+            "slug": "ancestral-geometry",
+            "value": "@item.badge.value"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-ancestral-geometry-save-type",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Iwn7XovHu9HXp129",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.ancestralGeometry",
+            "predicate": ["parent:badge:value:1"],
+            "value": "fortitude"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.ancestralGeometry",
+            "predicate": ["parent:badge:value:2"],
+            "value": "reflex"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.ancestralGeometry",
+            "predicate": ["parent:badge:value:3"],
+            "value": "will"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-bendy-arm-mutagen-greater",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.HlUL7FmGLyS35Jpp",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "strike-damage",
+            "value": "@weapon.system.damage.dice * -1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-bendy-arm-mutagen-lesser",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.FDSl6DFblUjITOgP",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "strike-damage",
+            "value": "@weapon.system.damage.dice * -1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-bendy-arm-mutagen-major",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.pZjJv8r28uASg6zp",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "strike-damage",
+            "value": "@weapon.system.damage.dice * -1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-bendy-arm-mutagen-moderate",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.IBu1RWKW5JX70nse",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "strike-damage",
+            "value": "@weapon.system.damage.dice * -1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-bewitching-bloom-lotus",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.ri5qxyVViva60ilN",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "add",
+            "predicate": ["item:trait:emotion"],
+            "selector": "will",
+            "slug": "betwitching-bloom-lotus",
+            "type": "status",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-blade-byrnie",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.kV87sJS7XoOXi2cw",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "flag": "bladeByrnieDagger",
+            "key": "GrantItem",
+            "onDeleteActions": {
+              "granter": "cascade"
+            },
+            "track": true,
+            "uuid": "Compendium.pf2e.equipment-srd.Item.Dagger"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": ["parent:origin:item"],
+            "property": "runes-potency",
+            "value": "min(3,@armor.system.runes.potency)"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": [
+              {
+                "not": "parent:origin:item"
+              },
+              "effect-blade-byrnie-bonus:1"
+            ],
+            "property": "runes-potency",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": [
+              {
+                "not": "parent:origin:item"
+              },
+              "effect-blade-byrnie-bonus:2"
+            ],
+            "property": "runes-potency",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": [
+              {
+                "not": "parent:origin:item"
+              },
+              "effect-blade-byrnie-bonus:3"
+            ],
+            "property": "runes-potency",
+            "value": 3
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": ["blade-byrnie:blade-byrnie"],
+            "property": "runes-striking",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": [
+              {
+                "or": ["blade-byrnie:blade-byrnie-greater", "blade-byrnie:blade-byrnie-major"]
+              }
+            ],
+            "property": "runes-striking",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-blood-booster",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.LfhCO3rP5ImzPyNY",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["damage:category:persistent", "damage:type:poison"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.PersistentPoison",
+            "predicate": ["blood-booster:blood-booster-lesser"],
+            "type": "custom",
+            "value": 5
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["damage:category:persistent", "damage:type:poison"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.PersistentPoison",
+            "predicate": ["blood-booster:blood-booster-moderate"],
+            "type": "custom",
+            "value": 10
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["damage:category:persistent", "damage:type:poison"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.PersistentPoison",
+            "predicate": ["blood-booster:blood-booster-greater"],
+            "type": "custom",
+            "value": 20
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "condition",
+            "key": "ItemAlteration",
+            "mode": "downgrade",
+            "predicate": [
+              {
+                "or": ["item:damage:type:bleed", "item:damage:type:poison"]
+              }
+            ],
+            "property": "pd-recovery-dc",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-bracers-of-devotion",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.RwDdIlkzt8TpEjHD",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "disabledIf": [
+              {
+                "not": "self:shield:raised"
+              }
+            ],
+            "disabledValue": false,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Equipment.BracersOfDevotion.BlessedShieldToggle",
+            "option": "bracers-of-devotion-resistance",
+            "phase": "beforeDerived",
+            "predicate": ["bracers-of-devotion:blessed-shield"],
+            "toggleable": true,
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-cloister-robe",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.yryez4kaltjOUm7C",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["item:trait:divine", "item:type:spell"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.AllDamageFromDivineSpells",
+            "type": "custom",
+            "value": "@item.origin.flags.system.cloisterRobeResistance"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-energy-mutagen-greater",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.JbJykktAYMR4BRav",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "{item|flags.system.rulesSelections.energy}",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": [
+              {
+                "not": "item:trait:unarmed"
+              }
+            ],
+            "selector": "melee-strike-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "key": "Resistance",
+            "type": "{item|flags.system.rulesSelections.energy}",
+            "value": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-energy-mutagen-lesser",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.C9Tnl6Q7Z5Sbw5EY",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "{item|flags.system.rulesSelections.energy}",
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "not": "item:trait:unarmed"
+              }
+            ],
+            "selector": "melee-strike-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "key": "Resistance",
+            "type": "{item|flags.system.rulesSelections.energy}",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-energy-mutagen-major",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.RIozNOntRJok5ZJt",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "{item|flags.system.rulesSelections.energy}",
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": [
+              {
+                "not": "item:trait:unarmed"
+              }
+            ],
+            "selector": "melee-strike-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "key": "Resistance",
+            "type": "{item|flags.system.rulesSelections.energy}",
+            "value": 20
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-energy-mutagen-moderate",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.na2gf5mSkilFoHXk",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "{item|flags.system.rulesSelections.energy}",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "predicate": [
+              {
+                "not": "item:trait:unarmed"
+              }
+            ],
+            "selector": "melee-strike-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "key": "Resistance",
+            "type": "{item|flags.system.rulesSelections.energy}",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-ghostcallers-planchette-armor",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.EjLVjt3GMeHM0Ai3",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "exceptions": [
+              "ghost-touch",
+              {
+                "definition": ["origin:trait:incorporeal"],
+                "label": "PF2E.IWR.Custom.IncorporealCreatures"
+              }
+            ],
+            "key": "Resistance",
+            "predicate": ["ghostcallers-planchette:ghostcallers-planchette"],
+            "type": "physical",
+            "value": 5
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "exceptions": [
+              "ghost-touch",
+              {
+                "definition": ["origin:trait:incorporeal"],
+                "label": "PF2E.IWR.Custom.IncorporealCreatures"
+              }
+            ],
+            "key": "Resistance",
+            "predicate": ["ghostcallers-planchette:ghostcallers-planchette-greater"],
+            "type": "physical",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-ghostcallers-planchette-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.grXFmNl8Zy3VRVpR",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectGhostcallersPlanchetteWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": [
+              {
+                "or": [
+                  "item:category:{item|flags.system.rulesSelections.effectGhostcallersPlanchetteWeapon}",
+                  "item:id:{item|flags.system.rulesSelections.effectGhostcallersPlanchetteWeapon}"
+                ]
+              }
+            ],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "property": "property-runes",
+            "value": "ghost-touch"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": [
+              {
+                "or": [
+                  "item:category:{item|flags.system.rulesSelections.effectGhostcallersPlanchetteWeapon}",
+                  "item:id:{item|flags.system.rulesSelections.effectGhostcallersPlanchetteWeapon}"
+                ]
+              }
+            ],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["ghostcallers-planchette:ghostcallers-planchette-greater"],
+            "property": "property-runes",
+            "value": "greater-disrupting"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-golden-breath-fulu",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.hwrH1R1ecWI16liX",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "condition",
+            "key": "ItemAlteration",
+            "mode": "subtract",
+            "priority": 150,
+            "property": "pd-recovery-dc",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-great-bear",
+      "foundry": "Compendium.pf2e.feat-effects.Item.PZuICqcgpErGQcqG",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": [
+              {
+                "label": "PF2E.ActorSizeHuge",
+                "predicate": ["feat:mighty-bear"],
+                "value": {
+                  "damage": 4,
+                  "reach": 15,
+                  "size": "huge"
+                }
+              },
+              {
+                "label": "PF2E.ActorSizeLarge",
+                "predicate": [
+                  {
+                    "not": "feat:mighty-bear"
+                  }
+                ],
+                "value": {
+                  "damage": 2,
+                  "reach": 10,
+                  "size": "large"
+                }
+              }
+            ],
+            "flag": "enlarge",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.CreatureSize"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "CreatureSize",
+          "raw": {
+            "key": "CreatureSize",
+            "predicate": ["self:effect:ursine-avenger-form"],
+            "reach": {
+              "override": "{item|flags.system.rulesSelections.enlarge.reach}"
+            },
+            "resizeEquipment": true,
+            "value": "{item|flags.system.rulesSelections.enlarge.size}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["self:effect:ursine-avenger-form"],
+            "selector": "melee-damage",
+            "type": "status",
+            "value": "{item|flags.system.rulesSelections.enlarge.damage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-grudgestone",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Hq1FthmyHvDDuESp",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectGrudgestone",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["target:mark:grudgestone"],
+            "selector": "{item|flags.system.rulesSelections.effectGrudgestone}-damage",
+            "slug": "grudgestone-bonus",
+            "type": "status",
+            "value": 3
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "upgrade",
+            "predicate": ["grudgestone:grudgestone-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectGrudgestone}-damage",
+            "slug": "grudgestone-bonus",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-insight-coffee",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.2qHgwcYtCg4csC2w",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "upgrade",
+            "predicate": ["dice:slug:strategic-strike"],
+            "property": "dice-faces",
+            "selectors": ["strike-damage"],
+            "value": 8
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "upgrade",
+            "predicate": ["certain-stratagem"],
+            "property": "dice-faces",
+            "selectors": ["inline-damage"],
+            "value": 8
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-instinct-crown",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.1eoxVAx1z9AoNKTt",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "TempHP",
+          "raw": {
+            "key": "TempHP",
+            "predicate": ["feature:animal-instinct", "instinct-crown-boon:animal-instinct", "self:effect:rage"],
+            "value": "10 + @actor.system.attributes.hp.temp"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": [
+              "item:type:spell",
+              {
+                "or": ["item:trait:arcane", "item:trait:divine", "item:trait:occult", "item:trait:primal"]
+              }
+            ],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.SpellsFromAllTraditions",
+            "predicate": [
+              "self:effect:rage",
+              "feature:raging-resistance",
+              "feature:superstition-instinct",
+              "instinct-crown-boon:superstition-instinct"
+            ],
+            "type": "custom",
+            "value": "3 + @actor.abilities.con.mod"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": [
+              "item:type:spell",
+              {
+                "or": ["item:trait:arcane", "item:trait:divine", "item:trait:occult", "item:trait:primal"]
+              }
+            ],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.SpellsFromAllTraditions",
+            "predicate": [
+              "self:effect:rage",
+              "feature:raging-resistance",
+              "feature:superstition-instinct",
+              "feat:unstoppable-juggernaut",
+              "instinct-crown-boon:superstition-instinct"
+            ],
+            "type": "custom",
+            "value": "8 + @actor.abilities.con.mod"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-jolt-coil-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.mHIdEC7RX6isILiM",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectJoltCoilWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "electricity",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "predicate": ["jolt-coil:jolt-coil"],
+            "selector": "{item|flags.system.rulesSelections.effectJoltCoilWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "electricity",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "key": "DamageDice",
+            "predicate": ["jolt-coil:jolt-coil-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectJoltCoilWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "electricity",
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "key": "DamageDice",
+            "predicate": ["jolt-coil:jolt-coil-major"],
+            "selector": "{item|flags.system.rulesSelections.effectJoltCoilWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-jyotis-feather-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.KJXNLvJAl0mNnGvn",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectJyotisFeatherWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": [
+              {
+                "or": [
+                  "item:category:{item|flags.system.rulesSelections.effectJyotisFeatherWeapon}",
+                  "item:id:{item|flags.system.rulesSelections.effectJyotisFeatherWeapon}"
+                ]
+              }
+            ],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": [
+              {
+                "or": ["jyotis-feather:jyotis-feather", "jyotis-feather:jyotis-feather-greater"]
+              }
+            ],
+            "property": "property-runes",
+            "value": "disrupting"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustStrike",
+          "raw": {
+            "definition": [
+              {
+                "or": [
+                  "item:category:{item|flags.system.rulesSelections.effectJyotisFeatherWeapon}",
+                  "item:id:{item|flags.system.rulesSelections.effectJyotisFeatherWeapon}"
+                ]
+              }
+            ],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["jyotis-feather:jyotis-feather-major"],
+            "property": "property-runes",
+            "value": "greater-disrupting"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-merciful-balm",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.ycKxoeZwg7g9Ivh5",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|flags.system.rulesSelections.effectMercifulBalmWeapon}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "traits",
+            "value": "nonlethal"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-ooze-ammunition",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.m77YnEX1T7bdk7Qa",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "persistent-damage",
+                "value": {
+                  "damageType": "acid",
+                  "formula": "1d4"
+                }
+              }
+            ],
+            "key": "GrantItem",
+            "predicate": ["ooze-ammunition:ooze-ammunition-lesser"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Persistent Damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "persistent-damage",
+                "value": {
+                  "damageType": "acid",
+                  "formula": "2d4"
+                }
+              }
+            ],
+            "key": "GrantItem",
+            "predicate": ["ooze-ammunition:ooze-ammunition-moderate"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Persistent Damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "persistent-damage",
+                "value": {
+                  "damageType": "acid",
+                  "formula": "3d4"
+                }
+              }
+            ],
+            "key": "GrantItem",
+            "predicate": ["ooze-ammunition:ooze-ammunition-greater"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Persistent Damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "GrantItem",
+          "raw": {
+            "alterations": [
+              {
+                "mode": "override",
+                "property": "persistent-damage",
+                "value": {
+                  "damageType": "acid",
+                  "formula": "4d4"
+                }
+              }
+            ],
+            "key": "GrantItem",
+            "predicate": ["ooze-ammunition:ooze-ammunition-major"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Persistent Damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-phantasmal-doorknob-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.5mQ51m1lqQlvfi8n",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectPhantasmalDoorknobWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "predicate": ["phantasmal-doorknob:phantasmal-doorknob"],
+            "selector": "{item|flags.system.rulesSelections.effectPhantasmalDoorknobWeapon}-damage",
+            "text": "PF2E.SpecificRule.Spellheart.PhantasmalDoorknob.CriticalHitNote.Weapon",
+            "title": "{item|name}"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "predicate": [
+              {
+                "or": [
+                  "phantasmal-doorknob:phantasmal-doorknob-greater",
+                  "phantasmal-doorknob:phantasmal-doorknob-major"
+                ]
+              }
+            ],
+            "selector": "{item|flags.system.rulesSelections.effectPhantasmalDoorknobWeapon}-damage",
+            "text": "PF2E.SpecificRule.Spellheart.PhantasmalDoorknob.CriticalHitNote.GreaterOrMajor",
+            "title": "{item|name}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-sanguine-fang-weapon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.bKEx53h6lrFOYvpu",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "includeHandwraps": true,
+              "ownedItems": true,
+              "types": ["weapon"]
+            },
+            "flag": "effectSanguineFangWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "bleed",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["sanguine-fang:sanguine-fang"],
+            "selector": "{item|flags.system.rulesSelections.effectSanguineFangWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "bleed",
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["sanguine-fang:sanguine-fang-greater"],
+            "selector": "{item|flags.system.rulesSelections.effectSanguineFangWeapon}-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "bleed",
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "hideIfDisabled": true,
+            "key": "DamageDice",
+            "predicate": ["sanguine-fang:sanguine-fang-major"],
+            "selector": "{item|flags.system.rulesSelections.effectSanguineFangWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-soothing-toddy",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.kIzYHyIN6xzbocuh",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "or": ["item:trait:emotion", "item:trait:{item|flags.system.rulesSelections.soothing}"]
+              },
+              "effect-soothing-toddy-soothing:auditory"
+            ],
+            "selector": "saving-throw",
+            "type": "item",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "or": ["item:trait:emotion", "item:trait:{item|flags.system.rulesSelections.soothing}"]
+              },
+              "effect-soothing-toddy-soothing:olfactory"
+            ],
+            "selector": "saving-throw",
+            "type": "item",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "or": ["item:trait:emotion", "item:trait:{item|flags.system.rulesSelections.soothing}"]
+              },
+              "effect-soothing-toddy-soothing:visual"
+            ],
+            "selector": "saving-throw",
+            "type": "item",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-sparkler",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.uYWi2vxFQVBJgJR6",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Strike",
+          "raw": {
+            "category": "simple",
+            "damage": {
+              "base": {
+                "damageType": "fire",
+                "dice": 0,
+                "modifier": 1
+              }
+            },
+            "key": "Strike",
+            "label": "PF2E.SpecificRule.Equipment.Sparkler.StrikeLabel",
+            "otherTags": ["improvised"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "{item|_id}-attack",
+            "text": "PF2E.SpecificRule.Equipment.Sparkler.CriticalHitNote",
+            "title": "{item|name}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-starsong-nectar",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.ENUkD70XmIP4Hekz",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-tome-of-restorative-cleansing",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.r1IsOaxM5tgVU29b",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.spellheart.tomeOfRestorativeCleansing",
+            "predicate": ["tome-of-restorative-cleansing:tome-of-restorative-cleansing-lesser"],
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.spellheart.tomeOfRestorativeCleansing",
+            "predicate": ["tome-of-restorative-cleansing:tome-of-restorative-cleansing-moderate"],
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.spellheart.tomeOfRestorativeCleansing",
+            "predicate": ["tome-of-restorative-cleansing:tome-of-restorative-cleansing-greater"],
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-triangular-teeth",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.cEGqwfN7EIpMCkNM",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["target:mark:triangular-teeth-damage"],
+            "removeAfterRoll": "if-enabled",
+            "selector": ["damage"],
+            "type": "status",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-warding-statuette-armor",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Empv55xGFN2Mk3cu",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": [
+              "item:ranged",
+              {
+                "or": ["item:type:melee", "item:type:weapon"]
+              },
+              {
+                "not": "item:category:unarmed"
+              }
+            ],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.RangedWeaponAttacks",
+            "predicate": ["warding-statuette:warding-statuette"],
+            "type": "custom",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": [
+              "item:ranged",
+              {
+                "or": ["item:type:melee", "item:type:weapon"]
+              },
+              {
+                "not": "item:category:unarmed"
+              }
+            ],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.RangedWeaponAttacks",
+            "predicate": ["warding-statuette:warding-statuette-greater"],
+            "type": "custom",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-weapon-siphon",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.FYdyPSPz6566GlUs",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "actorFlag": true,
+            "choices": {
+              "ownedItems": true,
+              "predicate": ["item:melee"],
+              "types": ["weapon"]
+            },
+            "flag": "weaponSiphonWeapon",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "mode": "subtract",
+            "predicate": ["item:id:{actor|flags.system.weaponSiphonWeapon}"],
+            "selector": "strike-attack-roll",
+            "slug": "multiple-attack-penalty",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-weapon-siphon-bomb-fitted",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.S2BhyDioaXgB5y4W",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": {
+              "config": "energyDamageTypes"
+            },
+            "flag": "damage",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.EnergyType"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "damageType": "{item|flags.system.rulesSelections.damage}",
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "key": "DamageDice",
+            "selector": "{actor|flags.system.weaponSiphonWeapon}-damage"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-whispering-staff-enemy",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.NBxTbdCCqmilAxqA",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["item:type:spell", "origin:signature:{item|origin.signature}"],
+            "selector": "saving-throw",
+            "type": "circumstance",
+            "value": -2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "effect:effect-wolfjaw-armor",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.JvwzM4rJWwtB9HAP",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "cold",
+            "key": "FlatModifier",
+            "selector": "{item|_id}-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:beastmasters-sigil",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.JWFR4O5V06UUvx6W",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:beastmasters-sigil-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.fWgH0JxNCOpI7SVr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:beastmasters-sigil-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ZxOoQ4cHfJXXbP9F",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core-2]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:codex-of-destruction-and-renewal",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.AVBhZdhq6qCp96Se",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "spellshape:codex-of-destruction-and-renewal",
+              "spell-type:renewal",
+              "healing",
+              {
+                "not": "item:trait:cantrip"
+              }
+            ],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Spellshape.CodexofDestructionAndRenewal.Note.{item|flags.system.rulesSelections.spellType}"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "spellshape:codex-of-destruction-and-renewal",
+              "spell-type:destruction",
+              "damaging-effect",
+              {
+                "not": "item:trait:cantrip"
+              }
+            ],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Spellshape.CodexofDestructionAndRenewal.Note.{item|flags.system.rulesSelections.spellType}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:desolation-locket",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mOOJwTOxEFYfi9LV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:desolation-locket-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.WC0MDw9oLnAtLmh5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:desolation-locket-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.3p4fk9pbwDeue1NG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:druids-crown",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.b0kltGQGBUBHN8Ap",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "{item|flags.system.rulesSelections.druidCrownType}",
+            "type": "item",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:faith-tattoo",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.rT93xVoebhCm9uVA",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActorTraits",
+          "raw": {
+            "add": ["{item|flags.system.rulesSelections.sanctification}"],
+            "key": "ActorTraits",
+            "predicate": [
+              {
+                "not": "faith-tattoo:none"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:faith-tattoo-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ywsDnHaJSD9oHvh7",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActorTraits",
+          "raw": {
+            "add": ["{item|flags.system.rulesSelections.sanctification}"],
+            "key": "ActorTraits",
+            "predicate": [
+              {
+                "not": "faith-tattoo:none"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:faith-tattoo-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.hLVRI4JS5vsyfPoV",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActorTraits",
+          "raw": {
+            "add": ["{item|flags.system.rulesSelections.sanctification}"],
+            "key": "ActorTraits",
+            "predicate": [
+              {
+                "not": "faith-tattoo:none"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:faith-tattoo-true",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.yqAVU3Y9w4O19e24",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActorTraits",
+          "raw": {
+            "add": ["{item|flags.system.rulesSelections.sanctification}"],
+            "key": "ActorTraits",
+            "predicate": [
+              {
+                "not": "faith-tattoo:none"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:fortunes-coin",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.2cWs7heYDt9jCSJ4",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "SubstituteRoll",
+          "raw": {
+            "key": "SubstituteRoll",
+            "predicate": ["fortunes-coin"],
+            "required": true,
+            "selectors": ["attack", "check"],
+            "slug": "fortunes-coin",
+            "value": 12
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:fortunes-coin-platinum",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.X0pjLMXjW8RGr8pg",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "SubstituteRoll",
+          "raw": {
+            "key": "SubstituteRoll",
+            "predicate": ["fortunes-coin"],
+            "required": true,
+            "selectors": ["attack", "check"],
+            "slug": "fortunes-coin",
+            "value": 14
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:gelid-shard",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.e6lhw1SPdq3koAqG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:hexing-jar",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0fHBB9Xb4m3oAoko",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "choices": [
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.BabaYaga",
+                "value": "occultism"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.ChoirPolitic",
+                "value": "society"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.Cobyslarni",
+                "value": "occultism"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.DevourerOfDecay",
+                "value": "nature"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.FaithsFlamekeeper",
+                "value": "religion"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.MosquitoWitch",
+                "value": "nature"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.ParadoxOfOpposites",
+                "value": "religion"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.RippleInTheDeep",
+                "value": "nature"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.SilenceInSnow",
+                "value": "Nature"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.SpinnerOfThreads",
+                "value": "occultism"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.StarlessShadow",
+                "value": "occultism"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.TheInscribedOne",
+                "value": "arcana"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.TheResentment",
+                "value": "occultism"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.TheUnseenBroker",
+                "value": "occultism"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.WhisperOfWings",
+                "value": "nature"
+              },
+              {
+                "label": "PF2E.SpecificRule.Witch.Patron.Theme.WildingSteward",
+                "value": "nature"
+              }
+            ],
+            "flag": "hexingJarSelection",
+            "key": "ChoiceSet",
+            "prompt": "Select your Patron"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "selector": "{item|flags.system.rulesSelections.hexingJarSelection}",
+            "type": "item",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:instinct-crown-animal",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QbCraR5KFlkIJiVA",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.rageTempHP",
+            "phase": "beforeDerived",
+            "predicate": ["instinct-crown-quick-tempered"],
+            "priority": 41,
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:instinct-crown-dragon",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.a4RIB8GPOliFoN31",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.rageTempHP",
+            "phase": "beforeDerived",
+            "predicate": ["instinct-crown-quick-tempered"],
+            "priority": 41,
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:instinct-crown-fury",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.htukDa8cAycwf7zr",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.rageTempHP",
+            "phase": "beforeDerived",
+            "predicate": ["instinct-crown-quick-tempered"],
+            "priority": 41,
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:instinct-crown-giant",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.hA0o5qdKXcuPJVmn",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.rageTempHP",
+            "phase": "beforeDerived",
+            "predicate": ["instinct-crown-quick-tempered"],
+            "priority": 41,
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:instinct-crown-spirit",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.MxS9ifx1gr1PKxBl",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.rageTempHP",
+            "phase": "beforeDerived",
+            "predicate": ["instinct-crown-quick-tempered"],
+            "priority": 41,
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:instinct-crown-superstition",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.gtDHRMgsyERaxf2c",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "flags.system.rageTempHP",
+            "phase": "beforeDerived",
+            "predicate": ["instinct-crown-quick-tempered"],
+            "priority": 41,
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:inventors-chair",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.AUVNxFeognmids36",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:mask-of-uncanny-breath",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.D2CGb29g3ZUNZNWk",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "Resistance",
+          "raw": {
+            "definition": ["item:trait:inhaled", "item:trait:poison"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.InhaledPoisons",
+            "type": "custom",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:minds-light-circlet",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FW4vzcHuehTXnCLX",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "disabledIf": [
+              {
+                "not": "amp-spell"
+              }
+            ],
+            "disabledValue": false,
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.Psychic.Amp.AlternateAmp",
+            "mergeable": true,
+            "option": "alternate-amp",
+            "placement": "spellcasting",
+            "priority": 51,
+            "suboptions": [
+              {
+                "label": "{item|name}",
+                "value": "minds-light-circlet"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:tag:psi-cantrip", "alternate-amp:minds-light-circlet"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.Psychic.Amp.MindsLightCirclet",
+                "title": "PF2E.TraitAmp"
+              },
+              {
+                "text": "@UUID[Compendium.pf2e.equipment-effects.Item.Effect: Mind's Light Circlet]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:mother-maw",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.DtEhaF5fZcqgcQ3H",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "stowing",
+          "raw": false
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "bulk.capacity",
+          "raw": 0
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:pathfinders-mentor",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.tNoQ2moQzt0BaHm4",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "AdjustModifier",
+          "raw": {
+            "key": "AdjustModifier",
+            "requiresEquipped": false,
+            "selector": "survival",
+            "slug": "no-compass",
+            "suppress": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:planar-tunnel",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ulgsKBzOXJbjqnmW",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "stowing",
+          "raw": false
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "bulk.capacity",
+          "raw": 0
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:ring-of-discretion",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FABVnBeYtGXshlwm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:saurian-spike",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nx5Y4GybdZqf9rIf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:saurian-spike-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.u7NB1e1rUqYoQ0nz",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:saurian-spike-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0Tu55QMhTXAijFvl",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:spurned-lute",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.HSAj9FBx2yAyjfzf",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["playing-other-than-spurned-lute"],
+            "requiresEquipped": false,
+            "selector": "performance",
+            "slug": "spurned-lute-other",
+            "type": "circumstance",
+            "value": -4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:thunderblast-slippers",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LV8nFuV3NiNYlxpo",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:thunderblast-slippers-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.cEXLUGa9qTh8Y6kX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:troubadours-cap",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.h7OCAvvnUnCIM9Aj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:unfathomable-stargazer",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.7YkaMoB3YfYRZ21G",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[overrideTraits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:ursine-avenger-hood",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QgSPvZupjCsWhqAp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:vaultbreakers-harness",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LmveO9fSuEnkMKAH",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens Pathfinder Society Guide"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder #158: Sixty Feet Under"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:violin-of-the-waves",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.xtSMGL3f9c5ZHUAm",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "RollOption",
+          "raw": {
+            "disabledIf": [
+              {
+                "not": "playing"
+              }
+            ],
+            "disabledValue": false,
+            "domain": "performance",
+            "key": "RollOption",
+            "label": "PF2E.SkillVariant.NearTheOcean",
+            "option": "terrain:ocean",
+            "toggleable": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:warding-statuette-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ap9Bn8MLUJa8AtGj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:bear-empathy",
+      "foundry": "Compendium.pf2e.feats-srd.Item.4w73cxvqhGRiozsK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:bear-hug",
+      "foundry": "Compendium.pf2e.feats-srd.Item.U3A0kqJ2HKBYiu7X",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:call-ursine-ally",
+      "foundry": "Compendium.pf2e.feats-srd.Item.kYYB7ziQZjlgQWWu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-bestiary-2]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:expert-snowcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.llDw5DqnB4LbIUCV",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:fearsome-fangs",
+      "foundry": "Compendium.pf2e.feats-srd.Item.CtC7DM1poHDwwu52",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "dieSize": "d12"
+            },
+            "predicate": ["self:effect:ursine-avenger-form"],
+            "selector": "jaws-damage"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "DamageDice",
+          "raw": {
+            "key": "DamageDice",
+            "override": {
+              "dieSize": "d8"
+            },
+            "predicate": ["self:effect:ursine-avenger-form"],
+            "selector": "claw-damage"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:first-frost",
+      "foundry": "Compendium.pf2e.feats-srd.Item.j2XKVhDuhdcI15kD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:frozen-breadth",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YMrcnO2l3mA71ohM",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:great-bear",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ysXXa8K9fa383HAD",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["great-bear"],
+            "property": "description",
+            "value": [
+              {
+                "text": "PF2E.SpecificRule.UrsineAvenger.GreatBear.Frequency"
+              },
+              {
+                "text": "PF2E.SpecificRule.UrsineAvenger.GreatBear.Description"
+              },
+              {
+                "text": "PF2E.SpecificRule.UrsineAvenger.GreatBear.Effect"
+              },
+              {
+                "divider": true,
+                "predicate": ["feat:mighty-bear"],
+                "text": "PF2E.SpecificRule.UrsineAvenger.GreatBear.MightyBear"
+              }
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:greater-snow-step",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Mix4IwZRuCz7JS3T",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:icy-apotheosis",
+      "foundry": "Compendium.pf2e.feats-srd.Item.kOqW5ZtnOiWxKl9M",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:immortal-bear",
+      "foundry": "Compendium.pf2e.feats-srd.Item.bwbPuv4JsilmMnPz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:master-snowcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.syxJQ48bxE8NY91a",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:mighty-bear",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YaJ1JTBMhpu1RWXV",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:senses-of-the-bear",
+      "foundry": "Compendium.pf2e.feats-srd.Item.bj5QmGyrt7OYORjo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:snow-step",
+      "foundry": "Compendium.pf2e.feats-srd.Item.p6j4nLPRwksjfwPW",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:snowcaster",
+      "foundry": "Compendium.pf2e.feats-srd.Item.81pD03pQup9sPzXv",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:terrible-transformation",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Ec9Q8cvOKFgeezx6",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:ursine-avenger-form",
+      "foundry": "Compendium.pf2e.feats-srd.Item.zV4vzcl7eoVewz5p",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:winters-embrace",
+      "foundry": "Compendium.pf2e.feats-srd.Item.NLjxAO9Mhx3k7gpc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "feat:winters-kiss",
+      "foundry": "Compendium.pf2e.feats-srd.Item.mprVzno2BR2VhRSJ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "shield:sapling-shield-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QR7rqHMuU72NA47A",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "ac-bonus",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "hardness",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["expanded-buckler"],
+            "property": "bulk",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "shield:sapling-shield-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nS4ev4BZn9OUPYgt",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "ac-bonus",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "hardness",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["expanded-buckler"],
+            "property": "bulk",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "shield:sapling-shield-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Qm9mmqMNKBaMn5so",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "ac-bonus",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "hardness",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["expanded-buckler"],
+            "property": "bulk",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "shield:sapling-shield-minor",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.w0SXrrYSH1EL088n",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "ac-bonus",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "hardness",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["expanded-buckler"],
+            "property": "bulk",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "shield:sapling-shield-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.3yeRZNUF4qZzCzHp",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "ac-bonus",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "hardness",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["expanded-buckler"],
+            "property": "bulk",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "shield:sapling-shield-true",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VJiKPxewJNLhimEi",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "ac-bonus",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["expanded-buckler"],
+            "property": "hardness",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["expanded-buckler"],
+            "property": "bulk",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "shield:scale-of-igroon",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XkIfwSTy0PQL3RPJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:alicorn-lance",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FSIDKg5gYiXlr39j",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "damageType": "spirit",
+            "key": "FlatModifier",
+            "selector": "{item|_id}-damage",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:boreal-staff",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.tU4PKaoo1XuPkKg1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Lost Omens World Guide"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:boreal-staff-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.PAZQrWMLfYTpDoal",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:boreal-staff-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.rYBX6v9JqpxAiQvn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:bow-staff",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.K9ndlHU5JRHj0ivP",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "meleeUsage",
+          "raw": {
+            "damage": {
+              "die": "d6",
+              "type": "bludgeoning"
+            },
+            "group": "club",
+            "traits": ["finesse", "monk", "parry", "sweep"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:crescent-cross",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.KaYvuSNXZaOammij",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "meleeUsage",
+          "raw": {
+            "damage": {
+              "die": "d4",
+              "type": "slashing"
+            },
+            "group": "knife",
+            "traits": ["critical-fusion", "parry"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:dezullon-fountain",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.kP51e5Ul3Q1fusSg",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:dragon-handwraps",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BzVwQ0Go1GFp9R0U",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "apex",
+          "raw": {
+            "attribute": "str"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:ghosthands-comet",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.xxSpHT2vnCFxTr0q",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "predicate": ["ghosthands-comet-damage"],
+            "property": "damage-type",
+            "selectors": ["{item|id}-damage"],
+            "slug": "base",
+            "value": "{item|flags.system.rulesSelections.ghosthandsCometDamage}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:ghoul-stiletto",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VOmOhm3Rc3VUkIu0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:guardian-staff-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.REvrniIEqBykkWyI",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:lancer",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.cSGWhw4Wn6Z98tVK",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "meleeUsage",
+          "raw": {
+            "damage": {
+              "die": "d6",
+              "type": "piercing"
+            },
+            "group": "spear",
+            "traits": ["critical-fusion", "reach"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:mikazuki",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.oW9neeVcpHjEvjcN",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "meleeUsage",
+          "raw": {
+            "damage": {
+              "die": "d6",
+              "type": "bludgeoning"
+            },
+            "group": "flail",
+            "traits": ["backswing", "disarm", "monk", "parry"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:solar-shellflower",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mf5eeIdKjfSZ0K3p",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "description.frequency",
+          "raw": "once per day (but see below)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:spark-dancer",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.f1UCVpGYLHa089SE",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "DamageAlteration",
+          "raw": {
+            "key": "DamageAlteration",
+            "mode": "override",
+            "property": "damage-type",
+            "selectors": ["{item|id}-damage"],
+            "value": "{item|flags.system.rulesSelections.sparkDancer}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:viper-rapier",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nSAA77N0cnSkljmE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "apex",
+          "raw": {
+            "attribute": "dex"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:whispering-staff",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.WrNHmsU8ZaBY3V9S",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "apex",
+          "raw": {
+            "attribute": "int"
+          }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:wrecker",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.fZxI5GkBFfAUUf1z",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "meleeUsage",
+          "raw": {
+            "damage": {
+              "die": "d8",
+              "type": "bludgeoning"
+            },
+            "group": "flail",
+            "traits": ["dwarf", "razing", "reach"]
+          }
+        }
+      ]
+    }
+  ]
+}
