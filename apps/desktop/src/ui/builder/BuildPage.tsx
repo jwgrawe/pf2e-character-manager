@@ -6,7 +6,7 @@ import { useApp } from '../../state/app-store';
 import { LevelTimeline } from './LevelTimeline';
 import { LiveStrip } from './LiveStrip';
 import { SlotPicker } from './SlotPicker';
-import { SpellbookModal } from '../sheet/Spellcasting';
+import { keepsBook, SpellbookModal } from '../sheet/Spellcasting';
 
 function describe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -33,7 +33,7 @@ export function BuildPage({ id }: { readonly id: string }) {
   const [bookOf, setBookOf] = useState<string>();
   // Select the stable list, then filter: a selector returning a new array each time would re-render forever.
   const casting = useApp((state) => state.sheets[id]?.result?.play.casting);
-  const books = casting?.filter((entry) => entry.preparation === 'prepared');
+  const books = casting?.filter(keepsBook);
 
   useEffect(() => {
     if (build === undefined) {

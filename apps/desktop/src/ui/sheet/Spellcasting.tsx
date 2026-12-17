@@ -53,6 +53,15 @@ function actionGlyph(actions: string | undefined): string {
   }
 }
 
+/**
+ * Whether a block offers its spellbook: a prepared entry that keeps one, or an arcane prepared one (a wizard's, a magus's,
+ * an archetype's). The content says nothing of spellbooks, so this is the one place the app assumes which casters keep
+ * them; any other prepared entry prepares from its whole list (ADR 0013).
+ */
+export function keepsBook(entry: CastingEntryView): boolean {
+  return entry.preparation === 'prepared' && (entry.spellbook !== undefined || entry.tradition === 'arcane');
+}
+
 function rankLabel(rank: string): string {
   return rank === 'cantrip' ? 'Cantrips' : `Rank ${rank}`;
 }
@@ -348,7 +357,7 @@ export function CastingBlock({
         <Text size="xs" c="dimmed" tt="capitalize">
           {[entry.tradition === 'any' ? undefined : entry.tradition, entry.preparation, entry.attribute === undefined ? undefined : ATTRIBUTE_NAMES[entry.attribute]].filter((part) => part !== undefined).join(' · ')}
         </Text>
-        {entry.preparation === 'prepared' && entry.source !== 'innate' && (
+        {keepsBook(entry) && (
           <UnstyledButton onClick={() => setBook(true)} aria-label={`${entry.label} spellbook`}>
             <Text size="xs" c="blue">
               {entry.spellbook === undefined ? 'Spellbook…' : `Spellbook (${entry.spellbook.spells})…`}
