@@ -46,14 +46,18 @@ describe('grantedStrikes', () => {
     expect(givers).toContain(String(strikes[0]?.origin.entry));
   });
 
-  test('is favoured when the deity favours the fist, and gives none while no element holds', () => {
+  test('is favoured when the deity favours the fist, and is the basic fist while no element holds', () => {
     const gated = resolved({
       'deity-cleric': { ...FIST, predicate: { nodes: ['deity:primary:favored-weapon:fist'], roots: [0] } },
     });
 
     const always = resolved({ 'iron-fists': FIST });
 
-    expect(grantedStrikes(gated, FAVOURS_FIST)).toEqual([]);
+    const basic = grantedStrikes(gated, FAVOURS_FIST);
+
+    expect(basic.map(({ slug }) => String(slug))).toEqual(['fist']);
+    expect(basic[0]).toMatchObject({ category: 'unarmed', favored: true });
+    expect(String(basic[0]?.origin.entry)).toBe(idOf('deity-cleric'));
     expect(grantedStrikes(always, FAVOURS_FIST)[0]?.favored).toBe(true);
     expect(grantedStrikes(always, NO_FAVOURED)[0]?.favored).toBe(false);
   });
@@ -82,8 +86,8 @@ describe('grantedStrikes', () => {
       NO_FAVOURED,
     );
 
-    expect(strikes.map(({ slug }) => String(slug))).toEqual(['claw', 'seed-spit']);
-    expect(strikes[1]?.range).toBe(Feet.parse(30));
+    expect(strikes.map(({ slug }) => String(slug))).toEqual(['fist', 'claw', 'seed-spit']);
+    expect(strikes[2]?.range).toBe(Feet.parse(30));
   });
 
   test('a pick the level allows gates a Strike, and a pick it does not allow gives none', () => {
@@ -111,8 +115,8 @@ describe('grantedStrikes', () => {
       return resolveGrants(inputsOf({ entries: [effect], roots: [picked('animal-feature')], level: 1, picks }));
     };
 
-    expect(slugs(feature(4))).toEqual(['wings-slam']);
-    expect(slugs(feature(3))).toEqual([]);
+    expect(slugs(feature(4))).toEqual(['fist', 'wings-slam']);
+    expect(slugs(feature(3))).toEqual(['fist']);
   });
 
   test('the first attack of a slug wins', () => {
@@ -121,7 +125,21 @@ describe('grantedStrikes', () => {
       NO_FAVOURED,
     );
 
-    expect(strikes.map(({ damage }) => damage?.die)).toEqual(['d8']);
+    expect(strikes.map(({ damage }) => damage?.die)).toEqual(['d4', 'd8']);
+  });
+
+  test('every character has the basic fist, put down to its ancestry, though no element gives one (E2)', () => {
+    const entries = [entry('fighter', []), entry('human', [])];
+    const roots = [picked('fighter', 'class'), picked('human', 'ancestry')];
+    const strikes = grantedStrikes(resolveGrants(inputsOf({ entries, roots, level: 1 })), NO_FAVOURED);
+
+    expect(strikes.map(({ slug }) => String(slug))).toEqual(['fist']);
+    expect(strikes[0]?.damage).toEqual(WeaponDamage.parse({ dice: 1, die: 'd4', damageType: 'bludgeoning' }));
+    expect(String(strikes[0]?.origin.entry)).toBe(idOf('human'));
+  });
+
+  test('a build with nothing picked has no fist yet', () => {
+    expect(slugs(resolveGrants(inputsOf({ entries: [], roots: [], level: 1 })))).toEqual([]);
   });
 });
 

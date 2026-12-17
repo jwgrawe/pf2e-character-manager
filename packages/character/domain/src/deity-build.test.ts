@@ -229,9 +229,9 @@ describe("a cleric's fist", () => {
     expect(strikesOf('cleric', IRORI)).toEqual([['fist', true]]);
   });
 
-  test("is no Strike of a feature's otherwise, nor a fighter's of the same deity", () => {
-    expect(strikesOf('cleric', SARENRAE)).toEqual([]);
-    expect(strikesOf('fighter', IRORI)).toEqual([]);
+  test('is the basic fist otherwise, unfavoured for a cleric of another deity', () => {
+    expect(strikesOf('cleric', SARENRAE)).toEqual([['fist', false]]);
+    expect(strikesOf('fighter', IRORI)).toEqual([['fist', true]]);
   });
 
   test('does 1d4 bludgeoning, and its later attacks take the agile penalty', () => {

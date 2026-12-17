@@ -4,7 +4,7 @@ import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import { NumericItemProperty, RuleElementKey, WeaponCategory } from '@pioneer/rules/rule-elements';
 import type { StrikeElement } from '@pioneer/rules/rule-elements';
-import { BaseWeapon, RollOptionTail, Slug } from '@pioneer/rules/sdk';
+import { BaseWeapon, OriginHopKind, RollOptionTail, Slug } from '@pioneer/rules/sdk';
 import type { Origin } from '@pioneer/rules/sdk';
 
 import { gradeOf } from './item-alteration-inputs';
@@ -68,9 +68,28 @@ function altered(strike: WeaponInputs, rules: ModifierInputs): WeaponInputs {
   };
 }
 
+/** The slot of the build's root every character has; the basic fist is put down to it when no element gives one. */
+const ANCESTRY_ROOT = 'ancestry';
+
 /**
- * The Strikes the character's grants give (ADR-0048): a fist for each `Strike` element in its fist form whose predicate
- * holds, once however many give one, with the origin of the first the grants list, and an attack of its own for each
+ * Where the fist every character has comes from when no `Strike` element gives it (Player Core, "Unarmed Attacks"):
+ * the ancestry the build starts from, or else its first root pick. Undefined for a build with no root picked yet.
+ */
+function basicUnarmedOrigin(items: GrantResolution['items']): Origin | undefined {
+  const roots = items.filter(({ origin }) => origin.hops.length === 1 && origin.hops[0]?.kind === OriginHopKind.Choice);
+  const ancestry = roots.find(({ origin }) => {
+    const [hop] = origin.hops;
+
+    return hop?.kind === OriginHopKind.Choice && String(hop.slot) === ANCESTRY_ROOT;
+  });
+
+  return (ancestry ?? roots[0])?.origin;
+}
+
+/**
+ * The Strikes the character's grants give (ADR-0048): the fist every character has (Foundry pf2e's basic unarmed
+ * attack), once however many `Strike` elements in their fist form give one, with the origin of the first the grants
+ * list whose predicate holds, or else the build's ancestry (`basicUnarmedOrigin`); and an attack of its own for each
  * element that defines one, the first of a slug winning. A favoured weapon when the deity favours the fist. Each goes
  * through the `ItemAlteration` elements of `rules`.
  */
@@ -88,11 +107,13 @@ export function grantedStrikes(
     ),
   );
 
-  const fist = given.find(({ element }) => element.fist === true);
+  const fistOrigin = given.find(({ element }) => element.fist === true)?.origin ?? basicUnarmedOrigin(items);
   const own = given.flatMap((strike) => ownStrike(strike) ?? []);
   const taken = new Set<Slug>();
 
-  const strikes = [...(fist === undefined ? [] : [fistStrike(fist.origin, favored)]), ...own].filter(({ slug }) => {
+  const fist = fistOrigin === undefined ? [] : [fistStrike(fistOrigin, favored)];
+
+  const strikes = [...fist, ...own].filter(({ slug }) => {
     const fresh = !taken.has(slug);
     taken.add(slug);
 
