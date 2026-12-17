@@ -1,6 +1,6 @@
 # 0015: Core deities in Player Core, no substitution in the Pathbuilder import, and die sizes as validation issues
 
-- **Status:** Accepted, 2026-12-17.
+- **Status:** Accepted, 2026-12-17. Decision 1's listing (each core deity twice) is amended by [ADR 0016](0016-prerequisite-pass-remaster-casters-deity-listing.md): one entry per deity.
 
 ## Context
 

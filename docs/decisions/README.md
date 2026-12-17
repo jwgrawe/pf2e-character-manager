@@ -19,3 +19,4 @@ Short records of significant decisions: context, decision, consequences. A recor
 | [0013](0013-spellcasting-class-abilities-inventories.md) | Spellcasting by source, prepared casts and spellbooks; class abilities; inventories by place | Accepted |
 | [0014](0014-build-rules-on-gear-and-import-specials.md) | Build rules on gear and Strikes, rank roll options, the Speed floor, and specials in the Pathbuilder import | Accepted |
 | [0015](0015-core-deities-no-substitution-die-sizes.md) | Core deities in Player Core, no substitution in the Pathbuilder import, die sizes as validation issues | Accepted |
+| [0016](0016-prerequisite-pass-remaster-casters-deity-listing.md) | The prerequisite pass and confirmable unchecked feats, the remastered casters' slots, one entry per deity | Accepted |
