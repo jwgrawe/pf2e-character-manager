@@ -25,18 +25,20 @@ import { weaponPotencies } from './weapon-potency';
 /** Where a predicate reads a weapon's own roll options (`item:damage:type:slashing`). */
 const ITEM_NAMESPACE = RollOptionNamespace.parse('item');
 
-/** The selector family of a weapon's Strike: `strike:<slug>`. */
-const STRIKE_PREFIX = 'strike:';
+/** The selector families of a weapon's Strike: its attack, `strike:<slug>`, and its damage, `strike-damage:<slug>`. */
+const STRIKE_PREFIXES = ['strike:', 'strike-damage:'];
 
-/** The facts a Strike's attack is read against: the character's, and under `item:` the weapon's own roll options. */
+/**
+ * The facts a Strike's attack or damage is read against: the character's, and under `item:` the weapon's own roll
+ * options (`item:trait:finesse`).
+ */
 function strikeFacts(
   facts: ModifierInputs['facts'],
   selector: Selector,
   weapons: ReadonlyArray<WeaponInputs>,
 ): ModifierInputs['facts'] {
-  const weapon = selector.startsWith(STRIKE_PREFIX)
-    ? weapons.find(({ slug }) => `${STRIKE_PREFIX}${slug}` === selector)
-    : undefined;
+  const prefix = STRIKE_PREFIXES.find((each) => selector.startsWith(each));
+  const weapon = prefix === undefined ? undefined : weapons.find(({ slug }) => `${prefix}${slug}` === selector);
 
   return weapon === undefined ? facts : facts.withNamespace(ITEM_NAMESPACE, weapon.rollOptions ?? []);
 }

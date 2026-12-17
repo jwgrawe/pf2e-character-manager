@@ -326,13 +326,10 @@ export function strikeRules(inputs: ModifierInputs, scope: StrikeScope, targets:
   };
 
   let reading = start;
+  // Every element is read against the Strike's weapon under `item:` (`item:trait:finesse`), as Foundry reads a Strike's.
+  const facts = inputs.facts.withNamespace(ITEM_NAMESPACE, targets.rollOptions ?? []);
 
   for (const rule of inputs.rules) {
-    const facts =
-      rule.element.key === RuleElementKey.CriticalSpecialization
-        ? inputs.facts.withNamespace(ITEM_NAMESPACE, targets.rollOptions ?? [])
-        : inputs.facts;
-
     const truth = truthOf(rule.element.predicate, facts);
     const claimed = truth === Truth.Unknown && inputs.situation?.has(ruleIdOf(rule)) === true;
 

@@ -40,7 +40,7 @@ function substitute(fields: Fields): Fields {
 }
 
 describe('AdjustDegreeOfSuccess from Foundry', () => {
-  test('a save is read as a statistic, and its predicate carries over', () => {
+  test("a save is read as a statistic, and its predicate carries over, the fear it is against as the source's", () => {
     const rules = rulesOf(degree({ predicate: ['item:trait:fear'], selector: 'will' }));
 
     expect(rules).toEqual([
@@ -48,7 +48,7 @@ describe('AdjustDegreeOfSuccess from Foundry', () => {
         key: 'AdjustDegreeOfSuccess',
         selectors: ['save:will'],
         adjustment: BETTER,
-        predicate: ['item:trait:fear'],
+        predicate: ['option:fear'],
       },
     ]);
   });

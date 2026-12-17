@@ -206,7 +206,82 @@ export function withModifierFields(raw: unknown): unknown {
   const sized = withFastHealing(withCreatureSize(raw));
   const capped = withSpecialStatistic(withAgileTrait(withDexterityCap(sized)), namespacedStatement);
 
-  return withBaseSpeed(withModifierSelectors(capped));
+  return withSourceTraits(withBaseSpeed(withModifierSelectors(capped)));
+}
+
+/** Where a Foundry predicate reads a trait of the item a roll is made with or against: `item:trait:fear`. */
+const ITEM_TRAIT = /^item:trait:(?<trait>[a-z0-9-]+)$/u;
+
+/** The selectors that are no Strike's: a roll the character makes or suffers against a source, whose traits are `option:`. */
+const SOURCE_ROLLS: ReadonlySet<string> = new Set([
+  'all',
+  'ac',
+  'check',
+  'counteract-check',
+  'damage-received',
+  'healing-received',
+  'initiative',
+  'lore-skill-check',
+  'perception',
+  'saving-throw',
+  'skill-check',
+]);
+
+const SOURCE_ROLL_PREFIXES = ['save:', 'skill:', 'spell-'];
+
+/** Whether `selector` is a roll against a source (a save, a skill check, AC, a spell's DC) rather than a weapon's. */
+export function isSourceRoll(selector: string): boolean {
+  return (
+    SOURCE_ROLLS.has(selector) ||
+    SOURCE_ROLL_PREFIXES.some((prefix) => selector.startsWith(prefix)) ||
+    /^[a-z]+-dc$/u.test(selector)
+  );
+}
+
+/** A predicate statement with each `item:trait:<x>` as the source trait `option:<x>`; anything else as it was. */
+function sourceTraitStatement(statement: unknown): unknown {
+  if (typeof statement === 'string') {
+    const trait = ITEM_TRAIT.exec(statement)?.groups?.['trait'];
+
+    return trait === undefined ? statement : `${BARE_OPTION_NAMESPACE}${SEPARATOR}${trait}`;
+  }
+
+  if (typeof statement !== 'object' || statement === null || Array.isArray(statement)) {
+    return statement;
+  }
+
+  return Object.fromEntries(
+    Object.entries(statement).map(([operator, operand]) => [
+      operator,
+      Array.isArray(operand)
+        ? operand.map((each: unknown) => sourceTraitStatement(each))
+        : sourceTraitStatement(operand),
+    ]),
+  );
+}
+
+/**
+ * An element whose every selector is a roll against a source (`saving-throw`, `perception`, `skill:*`, `ac`) with
+ * each `item:trait:<x>` of its predicate as `option:<x>` (E4). Foundry puts the traits of what the roll is against
+ * (the fear effect, the poison) under `item:` there; Pioneer files a source's traits under `option:` (`RollContext`),
+ * and its `item:` is the character's own weapon, which no save has, so the predicate never held. An element on a
+ * Strike's rolls keeps `item:`, which is its weapon's. Any other element as it is.
+ */
+export function withSourceTraits<Raw>(raw: Raw): Raw | Fields {
+  if (
+    typeof raw !== 'object' ||
+    raw === null ||
+    !('selectors' in raw) ||
+    !Array.isArray(raw.selectors) ||
+    raw.selectors.length === 0 ||
+    !raw.selectors.every((selector: unknown) => typeof selector === 'string' && isSourceRoll(selector)) ||
+    !('predicate' in raw) ||
+    !Array.isArray(raw.predicate)
+  ) {
+    return raw;
+  }
+
+  return { ...raw, predicate: raw.predicate.map((statement: unknown) => sourceTraitStatement(statement)) };
 }
 
 /** A modifier-like element with its `selector` as `selectors`, and a check-shaping one with its fields renamed too. */

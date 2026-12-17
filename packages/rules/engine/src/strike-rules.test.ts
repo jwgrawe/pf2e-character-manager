@@ -57,6 +57,22 @@ describe('Strike damage dice from rule elements', () => {
     expect(strike?.damage?.damageType).toBe('cold');
   });
 
+  test("an element whose predicate reads the weapon's trait under item: adds to a weapon with it only (E4)", () => {
+    const sly = {
+      key: 'DamageDice',
+      selectors: ['strike-damage'],
+      diceNumber: 1,
+      dieSize: 'd6',
+      category: 'precision',
+      predicate: { nodes: ['item:trait:agile', 'item:trait:finesse', { or: [0, 1] }], roots: [2] },
+    };
+
+    const rapier = { ...LONGSWORD, slug: 'rapier', traits: ['finesse'], rollOptions: ['trait:finesse'] };
+
+    expect(numbers(strikeOf([[sly, 'sly-striker']], rapier))).toEqual([1, 1]);
+    expect(numbers(strikeOf([[sly, 'sly-striker']]))).toEqual([1]);
+  });
+
   test('a formula reads the character', () => {
     const element = { key: 'DamageDice', selectors: ['damage'], diceNumber: '@level', dieSize: 'd6' };
 

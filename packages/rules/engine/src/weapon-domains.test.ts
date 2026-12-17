@@ -47,6 +47,7 @@ const FIST = {
   category: 'unarmed',
   group: 'brawling',
   traits: ['agile', 'finesse', 'nonlethal', 'unarmed'],
+  rollOptions: ['slug:fist', 'trait:agile', 'trait:finesse', 'trait:nonlethal', 'trait:unarmed'],
   damage: { dice: 1, die: 'd4', damageType: 'bludgeoning' },
 };
 
@@ -156,5 +157,20 @@ describe("a weapon's Strike statistics are in its Foundry domains (E1)", () => {
 
     expect(total(results, 'strike:shortbow')).toBe(3 + 3 + 1);
     expect(total(results, 'strike:longsword')).toBe(4 + 3);
+  });
+
+  test("a damage bonus whose predicate reads the weapon's trait under item: reaches only a weapon with it (E4)", () => {
+    const finesse = inPlay(
+      {
+        ...flatModifier('untyped', 2, ['melee-strike-damage']),
+        predicate: { nodes: ['item:trait:finesse'], roots: [0] },
+      },
+      'finesse-damage',
+    );
+
+    const results = statistics([LONGSWORD, FIST], [finesse]);
+
+    expect(total(results, 'strike-damage:longsword')).toBe(4);
+    expect(total(results, 'strike-damage:fist')).toBe(4 + 2);
   });
 });

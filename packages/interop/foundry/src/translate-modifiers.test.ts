@@ -112,8 +112,42 @@ describe('predicates from Foundry', () => {
     );
 
     expect(rules[0]).toMatchObject({
-      predicate: [{ or: ['item:trait:sleep', 'inflicts:paralyzed', 'inflicts:immobilized', 'inflicts:prone'] }],
+      predicate: [{ or: ['option:sleep', 'inflicts:paralyzed', 'inflicts:immobilized', 'inflicts:prone'] }],
     });
+  });
+
+  test("a trait of what a save, check or AC is against is the source's option, not the character's item (E4)", () => {
+    const bravery = rulesOf({
+      key: 'AdjustDegreeOfSuccess',
+      selector: 'will',
+      adjustment: { success: 'one-degree-better' },
+      predicate: ['item:trait:fear'],
+    });
+
+    const wrap = rulesOf(
+      flat({
+        predicate: [{ or: ['item:trait:mental', { not: 'item:trait:emotion' }] }],
+        selector: ['saving-throw', 'perception'],
+        type: 'status',
+        value: 1,
+      }),
+    );
+
+    expect(bravery[0]).toMatchObject({ predicate: ['option:fear'] });
+    expect(wrap[0]).toMatchObject({ predicate: [{ or: ['option:mental', { not: 'option:emotion' }] }] });
+  });
+
+  test("a trait on a Strike's roll stays the weapon's, as does one beside a Strike's selector", () => {
+    const thief = rulesOf(
+      flat({ predicate: ['item:trait:finesse'], selector: 'melee-strike-damage', type: 'untyped', value: 1 }),
+    );
+
+    const mixed = rulesOf(
+      flat({ predicate: ['item:trait:agile'], selector: ['saving-throw', 'strike-damage'], type: 'status', value: 1 }),
+    );
+
+    expect(thief[0]).toMatchObject({ predicate: ['item:trait:finesse'] });
+    expect(mixed[0]).toMatchObject({ predicate: ['item:trait:agile'] });
   });
 
   test('a bare roll option gets a namespace, in compounds and comparisons too', () => {
