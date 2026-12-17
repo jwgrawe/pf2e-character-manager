@@ -12,6 +12,7 @@ import {
   INVESTED_MAX,
   investedCount,
   inventoryBulk,
+  isContainer,
   isInvestable,
   isWearable,
   itemContent,
@@ -20,7 +21,7 @@ import {
   purchaseCost,
   spellContent,
 } from '@pioneer/character/domain';
-import type { CharacterDocument, ItemContent, ItemEntry, SlotContent } from '@pioneer/character/domain';
+import type { CharacterDocument, Inventory, ItemContent, ItemEntry, SlotContent } from '@pioneer/character/domain';
 import type { ToggleSlot } from '@pioneer/rules/grants';
 import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 
@@ -43,6 +44,10 @@ export interface ItemLineView {
   /** Whether it is worn (armour, worn items) rather than held. */
   readonly wearable: boolean;
   readonly container?: string;
+  /** The line id of the container it is in. */
+  readonly containerId?: string;
+  /** Whether it holds other items (a backpack, a bag of holding). */
+  readonly isContainer: boolean;
   readonly traits: ReadonlyArray<string>;
   readonly homebrew: boolean;
   /** The price of one, in copper (0 when it has none). */
@@ -77,6 +82,22 @@ export interface InventoryView {
   readonly coins: CoinsView;
   readonly bulk: { readonly carried: string; readonly encumberedAfter: number; readonly maximum: number; readonly encumbrance: string };
   readonly invested: { readonly count: number; readonly max: number };
+  /** What everything carried is worth, coins included, in copper. */
+  readonly value: number;
+  /** Named places items are kept but not carried (ADR 0013): their items and coins count for no Bulk. */
+  readonly locations: ReadonlyArray<StorageLocationView>;
+}
+
+export interface StorageLocationView {
+  readonly id: string;
+  readonly name: string;
+  readonly items: ReadonlyArray<ItemLineView>;
+  readonly customItems: ReadonlyArray<{ readonly id: string; readonly name: string; readonly quantity: number }>;
+  readonly coins: CoinsView;
+  /** The Bulk kept there, for information: it is not carried. */
+  readonly bulk: string;
+  /** What is kept there is worth, coins included, in copper. */
+  readonly value: number;
 }
 
 export interface SpellListView {
@@ -134,6 +155,49 @@ export function priceText(copper: number): string {
   return parts.join(' ');
 }
 
+function coinsView(inventory: Inventory): CoinsView {
+  return {
+    pp: Number(inventory.coins.pp),
+    gp: Number(inventory.coins.gp),
+    sp: Number(inventory.coins.sp),
+    cp: Number(inventory.coins.cp),
+    value: Number(coinsValue(inventory.coins)),
+  };
+}
+
+/** The lines of one inventory (carried, or a storage location's). */
+function lineViews(inventory: Inventory, content: ItemContent, homebrewPacks: ReadonlySet<string>): Array<ItemLineView> {
+  const names = new Map(inventory.items.map((line) => [String(line.id), String(line.name ?? content.get(line.item)?.name ?? 'Unknown item')]));
+
+  return inventory.items.map((line): ItemLineView => {
+    const entry = content.get(line.item);
+
+    return {
+      id: String(line.id),
+      item: String(line.item),
+      name: names.get(String(line.id)) ?? 'Unknown item',
+      kind: entry?.kind ?? 'unknown',
+      level: Number(entry?.level ?? 0),
+      quantity: Number(line.quantity),
+      bulk: itemBulk(entry),
+      carry: line.carry.state,
+      ...(line.carry.state === 'held' ? { hands: Number(line.carry.hands) } : {}),
+      invested: line.invested === true,
+      investable: isInvestable(line, entry),
+      wearable: entry !== undefined && isWearable(entry),
+      ...(line.container === undefined ? {} : { container: names.get(String(line.container)) ?? 'a container', containerId: String(line.container) }),
+      isContainer: isContainer(entry),
+      traits: (entry?.traits ?? []).map(String),
+      homebrew: entry !== undefined && homebrewPacks.has(String(entry.pack)),
+      price: entry === undefined ? 0 : Number(purchaseCost((entry.data as unknown as { readonly price?: never }).price, 1 as never)),
+    };
+  });
+}
+
+function worth(lines: ReadonlyArray<ItemLineView>, coins: CoinsView): number {
+  return lines.reduce((sum, line) => sum + line.price * line.quantity, coins.value);
+}
+
 export function inventoryView(
   document: CharacterDocument,
   registry: ContentRegistry,
@@ -142,39 +206,13 @@ export function inventoryView(
   const content = itemContent(registry);
   const { inventory } = document;
   const bulk = inventoryBulk(inventory, content, strength as never);
-  const names = new Map(inventory.items.map((line) => [String(line.id), String(line.name ?? content.get(line.item)?.name ?? 'Unknown item')]));
+  const items = lineViews(inventory, content, homebrewPacks);
+  const coins = coinsView(inventory);
 
   return {
-    items: inventory.items.map((line): ItemLineView => {
-      const entry = content.get(line.item);
-
-      return {
-        id: String(line.id),
-        item: String(line.item),
-        name: names.get(String(line.id)) ?? 'Unknown item',
-        kind: entry?.kind ?? 'unknown',
-        level: Number(entry?.level ?? 0),
-        quantity: Number(line.quantity),
-        bulk: itemBulk(entry),
-        carry: line.carry.state,
-        ...(line.carry.state === 'held' ? { hands: Number(line.carry.hands) } : {}),
-        invested: line.invested === true,
-        investable: isInvestable(line, entry),
-        wearable: entry !== undefined && isWearable(entry),
-        ...(line.container === undefined ? {} : { container: names.get(String(line.container)) ?? 'a container' }),
-        traits: (entry?.traits ?? []).map(String),
-        homebrew: entry !== undefined && homebrewPacks.has(String(entry.pack)),
-        price: entry === undefined ? 0 : Number(purchaseCost((entry.data as unknown as { readonly price?: never }).price, 1 as never)),
-      };
-    }),
+    items,
     customItems: inventory.customItems.map((line) => ({ id: String(line.id), name: String(line.name), quantity: Number(line.quantity) })),
-    coins: {
-      pp: Number(inventory.coins.pp),
-      gp: Number(inventory.coins.gp),
-      sp: Number(inventory.coins.sp),
-      cp: Number(inventory.coins.cp),
-      value: Number(coinsValue(inventory.coins)),
-    },
+    coins,
     bulk: {
       carried: bulkText(Number(bulk.carried)),
       encumberedAfter: Number(bulk.encumberedAfter),
@@ -182,6 +220,21 @@ export function inventoryView(
       encumbrance: bulk.encumbrance,
     },
     invested: { count: Number(investedCount(inventory.items)), max: Number(INVESTED_MAX) },
+    value: worth(items, coins),
+    locations: document.storage.map((location): StorageLocationView => {
+      const kept = lineViews(location.inventory, content, homebrewPacks);
+      const keptCoins = coinsView(location.inventory);
+
+      return {
+        id: String(location.id),
+        name: String(location.name),
+        items: kept,
+        customItems: location.inventory.customItems.map((line) => ({ id: String(line.id), name: String(line.name), quantity: Number(line.quantity) })),
+        coins: keptCoins,
+        bulk: bulkText(Number(inventoryBulk(location.inventory, content, strength as never).carried)),
+        value: worth(kept, keptCoins),
+      };
+    }),
   };
 }
 

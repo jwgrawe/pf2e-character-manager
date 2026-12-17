@@ -1,10 +1,12 @@
-import { ActionIcon, Alert, Badge, Button, Card, Checkbox, Group, Modal, NumberInput, Select, Stack, Table, Text, Title } from '@mantine/core';
+import { ActionIcon, Alert, Badge, Button, Card, Checkbox, Group, Modal, NumberInput, ScrollArea, SegmentedControl, Select, Stack, Table, Text, Title } from '@mantine/core';
 import { useState } from 'react';
 
 import type { InventoryView, ItemLineView } from '../../engine/inventory-view';
 import { useApp } from '../../state/app-store';
 import { EntryNoteButton } from '../notes/EntryNote';
 import { ShopPanel } from './ShopPanel';
+import { coinsLabel, LocationModal, MoveCoinsModal, MoveItemModal, ON_PERSON, worthText } from './StoragePanel';
+import type { Place } from './StoragePanel';
 
 const CARRY_OPTIONS = [
   { value: 'worn', label: 'Worn' },
@@ -85,17 +87,32 @@ export function InventoryCard({
   const [error, setError] = useState<string>();
   const [adding, setAdding] = useState(false);
   const [editingCoins, setEditingCoins] = useState(false);
+  const [placeKey, setPlaceKey] = useState(ON_PERSON);
+  const [moving, setMoving] = useState<ItemLineView>();
+  const [movingCoins, setMovingCoins] = useState(false);
+  const [locationEdit, setLocationEdit] = useState<{ readonly location?: string }>();
   const atLimit = inventory.invested.count >= inventory.invested.max;
+  const location = inventory.locations.find((each) => each.id === placeKey);
+  const place: Place = location === undefined ? undefined : location.id;
 
-  const run = async (patch: object): Promise<void> => {
+  const run = async (patch: object): Promise<boolean> => {
     setError(undefined);
 
     try {
       await edit(id, patch as never, { save: true });
+
+      return true;
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : String(caught));
+
+      return false;
     }
   };
+
+  const places = [
+    { value: ON_PERSON, label: `On person (${inventory.items.length})` },
+    ...inventory.locations.map((each) => ({ value: each.id, label: `${each.name} (${each.items.length})` })),
+  ];
 
   const encumbranceColor = inventory.bulk.encumbrance === 'unencumbered' ? 'teal' : inventory.bulk.encumbrance === 'encumbered' ? 'orange' : 'red';
 
@@ -103,107 +120,221 @@ export function InventoryCard({
     <Card withBorder data-testid="inventory">
       <Group justify="space-between" mb="xs">
         <Title order={5}>Inventory</Title>
-        <Button size="compact-xs" variant="light" onClick={() => setAdding(true)}>
-          Add item…
-        </Button>
+        <Group gap={6}>
+          {places.length > 1 && (
+            <SegmentedControl size="xs" value={place === undefined ? ON_PERSON : place} onChange={setPlaceKey} data={places} aria-label="Where" data-testid="inventory-place" />
+          )}
+          {location !== undefined && (
+            <Button size="compact-xs" variant="subtle" onClick={() => setLocationEdit({ location: location.id })} title="Rename or remove this location">
+              Edit location…
+            </Button>
+          )}
+          <Button size="compact-xs" variant="subtle" onClick={() => setLocationEdit({})} data-testid="add-location">
+            New location…
+          </Button>
+          <Button size="compact-xs" variant="light" onClick={() => setAdding(true)}>
+            Add item…
+          </Button>
+        </Group>
       </Group>
-      <Group gap="xs" mb="xs">
-        <Badge variant="light" color={encumbranceColor} title="Bulk carried / encumbered after / maximum (from Strength)">
-          Bulk {inventory.bulk.carried} / {inventory.bulk.encumberedAfter} (max {inventory.bulk.maximum})
-          {inventory.bulk.encumbrance === 'unencumbered' ? '' : inventory.bulk.encumbrance === 'encumbered' ? ' · encumbered' : ' · over maximum'}
-        </Badge>
-        <Badge variant="light" color={atLimit ? 'orange' : 'gray'} data-testid="invested">
-          Invested {inventory.invested.count}/{inventory.invested.max}
-        </Badge>
-        <Button size="compact-xs" variant="subtle" onClick={() => setEditingCoins(true)} title="Edit coins">
-          {coinsText(inventory)}
-        </Button>
-      </Group>
-      {error !== undefined && (
-        <Alert color="red" p="xs" mb="xs" withCloseButton onClose={() => setError(undefined)} title="Not allowed">
-          {error}
-        </Alert>
+      {location !== undefined && (
+        <Stack gap="xs" data-testid="storage-location" data-location={location.name}>
+          <Group gap="xs">
+            <Badge variant="light" color="gray" title="Kept here, not carried: it counts for no Bulk">
+              Bulk kept {location.bulk} (not carried)
+            </Badge>
+            <Badge variant="light" color="gray" data-testid="location-worth">
+              Worth {worthText(location.value)}
+            </Badge>
+            <Text size="sm" data-testid="location-coins">
+              {coinsLabel(location.coins)}
+            </Text>
+            <Button size="compact-xs" variant="subtle" onClick={() => setMovingCoins(true)}>
+              Move coins…
+            </Button>
+          </Group>
+          {error !== undefined && (
+            <Alert color="red" p="xs" withCloseButton onClose={() => setError(undefined)} title="Not allowed">
+              {error}
+            </Alert>
+          )}
+          {location.items.length === 0 && location.customItems.length === 0 ? (
+            <Text size="sm" c="dimmed">
+              Nothing kept here. Move items here from the character with Move….
+            </Text>
+          ) : (
+            <ScrollArea.Autosize mah={360} type="auto">
+              <Table verticalSpacing={2} fz="sm">
+                <Table.Tbody>
+                  {location.items.map((item) => (
+                    <Table.Tr key={item.id} data-item={item.name}>
+                      <Table.Td>
+                        <Text size="sm" fw={500}>
+                          {item.quantity > 1 ? `${item.quantity} × ` : ''}
+                          {item.name}
+                        </Text>
+                        {item.container !== undefined && (
+                          <Text size="xs" c="dimmed">
+                            in {item.container}
+                          </Text>
+                        )}
+                      </Table.Td>
+                      <Table.Td w={34} title="Bulk">
+                        {item.bulk}
+                      </Table.Td>
+                      <Table.Td w={90} title="Price of one">
+                        {worthText(item.price)}
+                      </Table.Td>
+                      <Table.Td w={70}>
+                        {item.containerId === undefined && (
+                          <Button size="compact-xs" variant="subtle" onClick={() => setMoving(item)} aria-label={`Move ${item.name}`}>
+                            Move…
+                          </Button>
+                        )}
+                      </Table.Td>
+                    </Table.Tr>
+                  ))}
+                  {location.customItems.map((item) => (
+                    <Table.Tr key={item.id}>
+                      <Table.Td colSpan={4}>
+                        <Text size="sm" c="dimmed">
+                          {item.quantity > 1 ? `${item.quantity} × ` : ''}
+                          {item.name} (imported, no content matched)
+                        </Text>
+                      </Table.Td>
+                    </Table.Tr>
+                  ))}
+                </Table.Tbody>
+              </Table>
+            </ScrollArea.Autosize>
+          )}
+        </Stack>
       )}
-      {inventory.items.length === 0 && inventory.customItems.length === 0 ? (
-        <Text size="sm" c="dimmed">
-          Nothing carried.
-        </Text>
-      ) : (
-        <Table verticalSpacing={2} fz="sm">
-          <Table.Tbody>
-            {inventory.items.map((item) => (
-              <Table.Tr key={item.id} data-item={item.name}>
-                <Table.Td>
-                  <Group gap={4} wrap="nowrap">
-                    <Text size="sm" fw={500}>
-                      {item.quantity > 1 ? `${item.quantity} × ` : ''}
-                      {item.name}
-                    </Text>
-                    {item.homebrew && (
-                      <Badge size="xs" color="grape" variant="light">
-                        HB
-                      </Badge>
-                    )}
-                    {notes !== undefined && <EntryNoteButton characterId={id} noteKey={`item:${item.id}`} note={notes[`item:${item.id}`]} subject={item.name} />}
-                  </Group>
-                  {notes?.[`item:${item.id}`] !== undefined && (
-                    <Text size="xs" c="yellow.7" lineClamp={2}>
-                      {notes[`item:${item.id}`]}
-                    </Text>
-                  )}
-                  {item.container !== undefined && (
-                    <Text size="xs" c="dimmed">
-                      in {item.container}
-                    </Text>
-                  )}
-                </Table.Td>
-                <Table.Td w={34} title="Bulk">
-                  {item.bulk}
-                </Table.Td>
-                <Table.Td w={140}>
-                  {item.container === undefined && (
-                    <Select
-                      size="xs"
-                      data={CARRY_OPTIONS}
-                      value={carryValue(item)}
-                      allowDeselect={false}
-                      aria-label={`How ${item.name} is carried`}
-                      onChange={(value) => value !== null && void run({ field: 'carryItem', id: item.id, carry: carryPatch(value) })}
-                    />
-                  )}
-                </Table.Td>
-                <Table.Td w={84}>
-                  {item.investable && (
-                    <Checkbox
-                      size="xs"
-                      label="Invested"
-                      checked={item.invested}
-                      disabled={!item.invested && atLimit}
-                      title={!item.invested && atLimit ? 'At the investiture limit' : undefined}
-                      aria-label={`Invest ${item.name}`}
-                      onChange={(event) => void run({ field: 'investItem', id: item.id, invested: event.currentTarget.checked })}
-                    />
-                  )}
-                </Table.Td>
-                <Table.Td w={28}>
-                  <ActionIcon size="sm" variant="subtle" color="red" aria-label={`Remove ${item.name}`} onClick={() => void run({ field: 'removeItem', id: item.id })}>
-                    ×
-                  </ActionIcon>
-                </Table.Td>
-              </Table.Tr>
-            ))}
-            {inventory.customItems.map((item) => (
-              <Table.Tr key={item.id}>
-                <Table.Td colSpan={5}>
-                  <Text size="sm" c="dimmed">
-                    {item.quantity > 1 ? `${item.quantity} × ` : ''}
-                    {item.name} (imported, no content matched)
-                  </Text>
-                </Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </Table>
+      {location === undefined && (
+        <>
+          <Group gap="xs" mb="xs">
+            <Badge variant="light" color={encumbranceColor} title="Bulk carried / encumbered after / maximum (from Strength)">
+              Bulk {inventory.bulk.carried} / {inventory.bulk.encumberedAfter} (max {inventory.bulk.maximum})
+              {inventory.bulk.encumbrance === 'unencumbered' ? '' : inventory.bulk.encumbrance === 'encumbered' ? ' · encumbered' : ' · over maximum'}
+            </Badge>
+            <Badge variant="light" color={atLimit ? 'orange' : 'gray'} data-testid="invested">
+              Invested {inventory.invested.count}/{inventory.invested.max}
+            </Badge>
+            <Button size="compact-xs" variant="subtle" onClick={() => setEditingCoins(true)} title="Edit coins">
+              {coinsText(inventory)}
+            </Button>
+            {inventory.locations.length > 0 && (
+              <Button size="compact-xs" variant="subtle" onClick={() => setMovingCoins(true)}>
+                Move coins…
+              </Button>
+            )}
+            <Badge variant="light" color="gray" data-testid="person-worth" title="What the carried items and coins are worth">
+              Worth {worthText(inventory.value)}
+            </Badge>
+          </Group>
+          {error !== undefined && (
+            <Alert color="red" p="xs" mb="xs" withCloseButton onClose={() => setError(undefined)} title="Not allowed">
+              {error}
+            </Alert>
+          )}
+          {inventory.items.length === 0 && inventory.customItems.length === 0 ? (
+            <Text size="sm" c="dimmed">
+              Nothing carried.
+            </Text>
+          ) : (
+            <Table verticalSpacing={2} fz="sm">
+              <Table.Tbody>
+                {inventory.items.map((item) => (
+                  <Table.Tr key={item.id} data-item={item.name}>
+                    <Table.Td>
+                      <Group gap={4} wrap="nowrap">
+                        <Text size="sm" fw={500}>
+                          {item.quantity > 1 ? `${item.quantity} × ` : ''}
+                          {item.name}
+                        </Text>
+                        {item.homebrew && (
+                          <Badge size="xs" color="grape" variant="light">
+                            HB
+                          </Badge>
+                        )}
+                        {notes !== undefined && <EntryNoteButton characterId={id} noteKey={`item:${item.id}`} note={notes[`item:${item.id}`]} subject={item.name} />}
+                      </Group>
+                      {notes?.[`item:${item.id}`] !== undefined && (
+                        <Text size="xs" c="yellow.7" lineClamp={2}>
+                          {notes[`item:${item.id}`]}
+                        </Text>
+                      )}
+                      {item.container !== undefined && (
+                        <Text size="xs" c="dimmed">
+                          in {item.container}
+                        </Text>
+                      )}
+                    </Table.Td>
+                    <Table.Td w={34} title="Bulk">
+                      {item.bulk}
+                    </Table.Td>
+                    <Table.Td w={140}>
+                      {item.container === undefined && (
+                        <Select
+                          size="xs"
+                          data={CARRY_OPTIONS}
+                          value={carryValue(item)}
+                          allowDeselect={false}
+                          aria-label={`How ${item.name} is carried`}
+                          onChange={(value) => value !== null && void run({ field: 'carryItem', id: item.id, carry: carryPatch(value) })}
+                        />
+                      )}
+                    </Table.Td>
+                    <Table.Td w={84}>
+                      {item.investable && (
+                        <Checkbox
+                          size="xs"
+                          label="Invested"
+                          checked={item.invested}
+                          disabled={!item.invested && atLimit}
+                          title={!item.invested && atLimit ? 'At the investiture limit' : undefined}
+                          aria-label={`Invest ${item.name}`}
+                          onChange={(event) => void run({ field: 'investItem', id: item.id, invested: event.currentTarget.checked })}
+                        />
+                      )}
+                    </Table.Td>
+                    <Table.Td w={64}>
+                      <Button size="compact-xs" variant="subtle" onClick={() => setMoving(item)} aria-label={`Move ${item.name}`} title="To a container or a storage location">
+                        Move…
+                      </Button>
+                    </Table.Td>
+                    <Table.Td w={28}>
+                      <ActionIcon size="sm" variant="subtle" color="red" aria-label={`Remove ${item.name}`} onClick={() => void run({ field: 'removeItem', id: item.id })}>
+                        ×
+                      </ActionIcon>
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
+                {inventory.customItems.map((item) => (
+                  <Table.Tr key={item.id}>
+                    <Table.Td colSpan={6}>
+                      <Text size="sm" c="dimmed">
+                        {item.quantity > 1 ? `${item.quantity} × ` : ''}
+                        {item.name} (imported, no content matched)
+                      </Text>
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          )}
+        </>
+      )}
+      {moving !== undefined && <MoveItemModal inventory={inventory} item={moving} from={place} run={run} onClose={() => setMoving(undefined)} />}
+      {movingCoins && <MoveCoinsModal inventory={inventory} from={place} run={run} onClose={() => setMovingCoins(false)} />}
+      {locationEdit !== undefined && (
+        <LocationModal
+          inventory={inventory}
+          {...(locationEdit.location === undefined ? {} : { location: locationEdit.location })}
+          run={run}
+          onClose={() => setLocationEdit(undefined)}
+          onAdded={setPlaceKey}
+        />
       )}
       <Modal opened={adding} onClose={() => setAdding(false)} title="Add an item" size="xl">
         <ShopPanel characterId={id} coinValue={inventory.coins.value} level={level} save revision={revision} />
