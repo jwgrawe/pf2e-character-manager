@@ -5272,6 +5272,762 @@
     ],
     "rules": [
       {
+        "key": "ChoiceSet",
+        "flag": "fighter-weapon-mastery",
+        "choices": [
+          {
+            "value": "axe",
+            "label": "Axe"
+          },
+          {
+            "value": "bomb",
+            "label": "Bomb"
+          },
+          {
+            "value": "bow",
+            "label": "Bow"
+          },
+          {
+            "value": "brawling",
+            "label": "Brawling"
+          },
+          {
+            "value": "club",
+            "label": "Club"
+          },
+          {
+            "value": "crossbow",
+            "label": "Crossbow"
+          },
+          {
+            "value": "dart",
+            "label": "Dart"
+          },
+          {
+            "value": "firearm",
+            "label": "Firearm"
+          },
+          {
+            "value": "flail",
+            "label": "Flail"
+          },
+          {
+            "value": "hammer",
+            "label": "Hammer"
+          },
+          {
+            "value": "knife",
+            "label": "Knife"
+          },
+          {
+            "value": "pick",
+            "label": "Pick"
+          },
+          {
+            "value": "polearm",
+            "label": "Polearm"
+          },
+          {
+            "value": "shield",
+            "label": "Shield"
+          },
+          {
+            "value": "sling",
+            "label": "Sling"
+          },
+          {
+            "value": "spear",
+            "label": "Spear"
+          },
+          {
+            "value": "sword",
+            "label": "Sword"
+          }
+        ],
+        "prompt": "Select a weapon group.",
+        "rollOption": "fighter-weapon-mastery"
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-axe",
+        "definition": {
+          "nodes": [
+            "item:group:axe",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:axe"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Axe (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-axe",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:axe"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:axe"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Axe (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-bomb",
+        "definition": {
+          "nodes": [
+            "item:group:bomb",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:bomb"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bomb (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-bomb",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:bomb"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:bomb"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bomb (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-bow",
+        "definition": {
+          "nodes": [
+            "item:group:bow",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:bow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bow (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-bow",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:bow"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:bow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bow (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-brawling",
+        "definition": {
+          "nodes": [
+            "item:group:brawling",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:brawling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Brawling (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-brawling",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:brawling"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:brawling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Brawling (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-club",
+        "definition": {
+          "nodes": [
+            "item:group:club",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:club"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Club (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-club",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:club"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:club"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Club (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-crossbow",
+        "definition": {
+          "nodes": [
+            "item:group:crossbow",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:crossbow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Crossbow (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-crossbow",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:crossbow"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:crossbow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Crossbow (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-dart",
+        "definition": {
+          "nodes": [
+            "item:group:dart",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:dart"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Dart (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-dart",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:dart"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:dart"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Dart (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-firearm",
+        "definition": {
+          "nodes": [
+            "item:group:firearm",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:firearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Firearm (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-firearm",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:firearm"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:firearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Firearm (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-flail",
+        "definition": {
+          "nodes": [
+            "item:group:flail",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:flail"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Flail (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-flail",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:flail"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:flail"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Flail (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-hammer",
+        "definition": {
+          "nodes": [
+            "item:group:hammer",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:hammer"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Hammer (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-hammer",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:hammer"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:hammer"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Hammer (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-knife",
+        "definition": {
+          "nodes": [
+            "item:group:knife",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:knife"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Knife (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-knife",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:knife"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:knife"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Knife (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-pick",
+        "definition": {
+          "nodes": [
+            "item:group:pick",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:pick"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Pick (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-pick",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:pick"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:pick"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Pick (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-polearm",
+        "definition": {
+          "nodes": [
+            "item:group:polearm",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:polearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Polearm (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-polearm",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:polearm"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:polearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Polearm (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-shield",
+        "definition": {
+          "nodes": [
+            "item:group:shield",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:shield"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Shield (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-shield",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:shield"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:shield"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Shield (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-sling",
+        "definition": {
+          "nodes": [
+            "item:group:sling",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:sling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sling (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-sling",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:sling"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:sling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sling (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-spear",
+        "definition": {
+          "nodes": [
+            "item:group:spear",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:spear"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Spear (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-spear",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:spear"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:spear"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Spear (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-simple-martial-sword",
+        "definition": {
+          "nodes": [
+            "item:group:sword",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:sword"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sword (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-mastery-advanced-sword",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:sword"],
+          "roots": [0, 1]
+        },
+        "value": "expert",
+        "predicate": {
+          "nodes": ["fighter-weapon-mastery:sword"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sword (advanced)"
+        }
+      },
+      {
         "key": "CriticalSpecialization",
         "predicate": {
           "nodes": [
@@ -6234,7 +6990,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["unarmed-damage", "weapon-damage"],
+        "slug": "weapon-specialization",
+        "mode": "multiply",
+        "value": 2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Z7HX6TeFsaup7Dx9"
     },
@@ -15683,6 +16447,20 @@
         "key": "Proficiency",
         "selector": "skill:thievery",
         "rank": "trained"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["melee-strike-damage"],
+        "type": "untyped",
+        "value": "max(0, @attr.dex - @attr.str)",
+        "slug": "thief-dexterity-damage",
+        "predicate": {
+          "nodes": ["item:trait:finesse"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Thief: Dexterity instead of Strength to damage"
+        }
       }
     ],
     "externalIds": {
@@ -16845,6 +17623,762 @@
         "key": "Proficiency",
         "selector": "attack:unarmed",
         "rank": "master"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon-legend",
+        "choices": [
+          {
+            "value": "axe",
+            "label": "Axe"
+          },
+          {
+            "value": "bomb",
+            "label": "Bomb"
+          },
+          {
+            "value": "bow",
+            "label": "Bow"
+          },
+          {
+            "value": "brawling",
+            "label": "Brawling"
+          },
+          {
+            "value": "club",
+            "label": "Club"
+          },
+          {
+            "value": "crossbow",
+            "label": "Crossbow"
+          },
+          {
+            "value": "dart",
+            "label": "Dart"
+          },
+          {
+            "value": "firearm",
+            "label": "Firearm"
+          },
+          {
+            "value": "flail",
+            "label": "Flail"
+          },
+          {
+            "value": "hammer",
+            "label": "Hammer"
+          },
+          {
+            "value": "knife",
+            "label": "Knife"
+          },
+          {
+            "value": "pick",
+            "label": "Pick"
+          },
+          {
+            "value": "polearm",
+            "label": "Polearm"
+          },
+          {
+            "value": "shield",
+            "label": "Shield"
+          },
+          {
+            "value": "sling",
+            "label": "Sling"
+          },
+          {
+            "value": "spear",
+            "label": "Spear"
+          },
+          {
+            "value": "sword",
+            "label": "Sword"
+          }
+        ],
+        "prompt": "Select a weapon group.",
+        "rollOption": "weapon-legend"
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-axe",
+        "definition": {
+          "nodes": [
+            "item:group:axe",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:axe"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Axe (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-axe",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:axe"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:axe"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Axe (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-bomb",
+        "definition": {
+          "nodes": [
+            "item:group:bomb",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:bomb"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bomb (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-bomb",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:bomb"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:bomb"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bomb (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-bow",
+        "definition": {
+          "nodes": [
+            "item:group:bow",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:bow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bow (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-bow",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:bow"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:bow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Bow (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-brawling",
+        "definition": {
+          "nodes": [
+            "item:group:brawling",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:brawling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Brawling (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-brawling",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:brawling"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:brawling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Brawling (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-club",
+        "definition": {
+          "nodes": [
+            "item:group:club",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:club"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Club (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-club",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:club"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:club"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Club (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-crossbow",
+        "definition": {
+          "nodes": [
+            "item:group:crossbow",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:crossbow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Crossbow (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-crossbow",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:crossbow"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:crossbow"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Crossbow (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-dart",
+        "definition": {
+          "nodes": [
+            "item:group:dart",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:dart"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Dart (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-dart",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:dart"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:dart"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Dart (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-firearm",
+        "definition": {
+          "nodes": [
+            "item:group:firearm",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:firearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Firearm (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-firearm",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:firearm"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:firearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Firearm (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-flail",
+        "definition": {
+          "nodes": [
+            "item:group:flail",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:flail"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Flail (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-flail",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:flail"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:flail"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Flail (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-hammer",
+        "definition": {
+          "nodes": [
+            "item:group:hammer",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:hammer"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Hammer (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-hammer",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:hammer"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:hammer"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Hammer (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-knife",
+        "definition": {
+          "nodes": [
+            "item:group:knife",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:knife"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Knife (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-knife",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:knife"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:knife"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Knife (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-pick",
+        "definition": {
+          "nodes": [
+            "item:group:pick",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:pick"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Pick (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-pick",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:pick"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:pick"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Pick (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-polearm",
+        "definition": {
+          "nodes": [
+            "item:group:polearm",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:polearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Polearm (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-polearm",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:polearm"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:polearm"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Polearm (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-shield",
+        "definition": {
+          "nodes": [
+            "item:group:shield",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:shield"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Shield (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-shield",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:shield"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:shield"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Shield (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-sling",
+        "definition": {
+          "nodes": [
+            "item:group:sling",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:sling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sling (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-sling",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:sling"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:sling"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sling (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-spear",
+        "definition": {
+          "nodes": [
+            "item:group:spear",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:spear"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Spear (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-spear",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:spear"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:spear"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Spear (advanced)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-simple-martial-sword",
+        "definition": {
+          "nodes": [
+            "item:group:sword",
+            "item:category:unarmed",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
+        "value": "legendary",
+        "predicate": {
+          "nodes": ["weapon-legend:sword"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sword (simple and martial)"
+        }
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "weapon-legend-advanced-sword",
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:sword"],
+          "roots": [0, 1]
+        },
+        "value": "master",
+        "predicate": {
+          "nodes": ["weapon-legend:sword"],
+          "roots": [0]
+        },
+        "display": {
+          "label": "Sword (advanced)"
+        }
       }
     ],
     "externalIds": {

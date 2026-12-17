@@ -4,7 +4,7 @@ import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import { NumericItemProperty, RuleElementKey, WeaponCategory } from '@pioneer/rules/rule-elements';
 import type { StrikeElement } from '@pioneer/rules/rule-elements';
-import { BaseWeapon, OriginHopKind, RollOptionTail, Slug } from '@pioneer/rules/sdk';
+import { BaseWeapon, OriginHopKind, RollOptionTail, Slug, WeaponGroup } from '@pioneer/rules/sdk';
 import type { Origin } from '@pioneer/rules/sdk';
 
 import { gradeOf } from './item-alteration-inputs';
@@ -22,6 +22,8 @@ function fistStrike(origin: Origin, favored: ReadonlySet<BaseWeapon>): WeaponInp
   return {
     slug: Slug.parse(FIST),
     category: WeaponCategory.Unarmed,
+    // Player Core, "Unarmed Attacks": unarmed attacks are in the brawling group.
+    group: WeaponGroup.Brawling,
     traits: FIST_TRAITS,
     damage: FIST_DAMAGE,
     favored: favored.has(FIST),
@@ -31,22 +33,30 @@ function fistStrike(origin: Origin, favored: ReadonlySet<BaseWeapon>): WeaponInp
 
 /** The attack an element of its own gives; undefined while it lacks what makes one (the schema rules that out). */
 function ownStrike({ element, origin }: GivenStrike): WeaponInputs | undefined {
-  const { slug, category, damage, traits = [], range, display } = element;
+  const { slug, category, group, damage, traits = [], range, display } = element;
 
   return slug === undefined || category === undefined
     ? undefined
-    : { slug, category, traits, range, damage, label: display?.label, origin };
+    : { slug, category, group, traits, range, damage, label: display?.label, origin };
 }
 
-/** The roll options of a granted Strike, as a held weapon's are, so an alteration of weapons reaches it. */
-function strikeRollOptions({ category, range, traits }: WeaponInputs): ReadonlyArray<RollOptionTail> {
+/**
+ * The roll options of a granted Strike, as a held weapon's are, so an alteration of weapons reaches it and a predicate
+ * on the Strike reads its traits (`item:trait:finesse`).
+ */
+function strikeRollOptions(strike: WeaponInputs): ReadonlyArray<RollOptionTail> {
+  const { slug, category, group, range, traits, damage } = strike;
+
   return [
     'type:weapon',
+    `slug:${slug}`,
     `category:${category}`,
+    ...(group === undefined ? [] : [`group:${group}`]),
     range === undefined ? 'melee' : 'ranged',
     ...(category === WeaponCategory.Unarmed ? ['unarmed'] : []),
     ...traits.map((trait) => `trait:${trait}`),
     'equipped',
+    ...(damage === undefined ? [] : [`damage:type:${damage.damageType}`]),
   ].map((option) => RollOptionTail.parse(option));
 }
 
@@ -63,6 +73,7 @@ function altered(strike: WeaponInputs, rules: ModifierInputs): WeaponInputs {
 
   return {
     ...strike,
+    rollOptions: item.rollOptions,
     potency: gradeOf(item, NumericItemProperty.Potency),
     striking: gradeOf(item, NumericItemProperty.Striking),
   };

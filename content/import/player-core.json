@@ -898,54 +898,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "class-feature:fighter-weapon-mastery",
-      "foundry": "Compendium.pf2e.classfeatures.Item.gApJtAdNb9ST4Ms9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "weaponGroups",
-            "flag": "fighterWeaponMastery",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.WeaponGroup"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:group:{item|flags.system.rulesSelections.fighterWeaponMastery}",
-              {
-                "or": ["item:category:unarmed", "item:category:simple", "item:category:martial"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.FighterWeaponMasteryLegend.SimpleMartial.{item|flags.system.rulesSelections.fighterWeaponMastery}",
-            "slug": "weapon-mastery-simple-martial",
-            "value": 3
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:category:advanced",
-              "item:group:{item|flags.system.rulesSelections.fighterWeaponMastery}"
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.FighterWeaponMasteryLegend.Advanced.{item|flags.system.rulesSelections.fighterWeaponMastery}",
-            "slug": "weapon-mastery-advanced",
-            "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "class-feature:flurry",
       "foundry": "Compendium.pf2e.classfeatures.Item.6v4Rj7wWfOH1882r",
       "gaps": [
@@ -1048,26 +1000,6 @@
             "mode": "add",
             "property": "traits",
             "value": "{actor|class.slug}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "class-feature:greater-weapon-specialization",
-      "foundry": "Compendium.pf2e.classfeatures.Item.Z7HX6TeFsaup7Dx9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "multiply",
-            "relabel": "PF2E.GreaterWeaponSpecialization",
-            "selectors": ["unarmed-damage", "weapon-damage"],
-            "slug": "weapon-specialization",
-            "value": 2
           }
         }
       ]
@@ -1818,25 +1750,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "class-feature:thief",
-      "foundry": "Compendium.pf2e.classfeatures.Item.wAh2riuFRzz0edPl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "ability": "dex",
-            "key": "FlatModifier",
-            "predicate": ["item:trait:finesse"],
-            "selector": "melee-strike-damage",
-            "type": "ability"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "class-feature:unimpeded-journey",
       "foundry": "Compendium.pf2e.classfeatures.Item.RlwE99yKnhq8FUuy",
       "gaps": [
@@ -1885,51 +1798,6 @@
                 "text": "PF2E.SpecificRule.ClassFeatures.WeaponExpertise.{actor|class.slug}.Description"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "class-feature:weapon-legend",
-      "foundry": "Compendium.pf2e.classfeatures.Item.F5VenhIQMDkeGvmV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "weaponGroups",
-            "flag": "weaponLegend",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.WeaponGroup"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              "item:group:{item|flags.system.rulesSelections.weaponLegend}",
-              {
-                "or": ["item:category:unarmed", "item:category:simple", "item:category:martial"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.FighterWeaponMasteryLegend.SimpleMartial.{item|flags.system.rulesSelections.weaponLegend}",
-            "slug": "weapon-legend-simple-martial",
-            "value": 4
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": ["item:category:advanced", "item:group:{item|flags.system.rulesSelections.weaponLegend}"],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.FighterWeaponMasteryLegend.Advanced.{item|flags.system.rulesSelections.weaponLegend}",
-            "slug": "weapon-legend-advanced",
-            "value": 3
           }
         }
       ]
@@ -9944,36 +9812,6 @@
             "mode": "override",
             "path": "system.attributes.ancestryhp",
             "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "heritage:skilled-human",
-      "foundry": "Compendium.pf2e.heritages.Item.zVf0Hlp5xG0Q7kmc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "config": "skills"
-            },
-            "flag": "skill",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Skill"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "upgrade",
-            "path": "system.skills.{item|flags.system.rulesSelections.skill}.rank",
-            "value": "ternary(gte(@actor.level,5),2,1)"
           }
         }
       ]

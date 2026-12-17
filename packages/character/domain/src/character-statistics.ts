@@ -1,6 +1,7 @@
 // oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
 import {
   deriveStatistics,
+  martialSelectorsOf,
   NO_SITUATION,
   variantRulesInPlay,
   vitalsInPlay,
@@ -14,9 +15,11 @@ import type {
   StatisticResult,
   StrikeRulesInput,
   VitalsInPlay,
+  WeaponInputs,
 } from '@pioneer/rules/engine';
+import type { GrantResolution } from '@pioneer/rules/grants';
 import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/rule-elements';
-import { AncestryId } from '@pioneer/rules/sdk';
+import { AncestryId, RollOptionTail } from '@pioneer/rules/sdk';
 import type { Selector } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
@@ -30,6 +33,7 @@ import { equippedRules, shiftedDocument } from './equipped';
 import type { EquippedRules } from './equipped';
 import { equippedInputs } from './equipped-inputs';
 import { favoredWeapons } from './favored-weapons';
+import { grantedRules } from './granted-rules';
 import { grantedStrikes } from './granted-strikes';
 import type { RollAs } from './initiative-roll';
 import { itemContent } from './inventory-content';
@@ -91,6 +95,47 @@ export function equippedRulesWithVariants(
   return withVariants(equippedRules(document, items, slots), variants, document);
 }
 
+/** A weapon's roll options as a `MartialProficiency` definition reads them; a granted Strike's from its category, group and range. */
+function martialOptions(weapon: WeaponInputs): ReadonlyArray<RollOptionTail> {
+  if (weapon.rollOptions !== undefined) {
+    return weapon.rollOptions;
+  }
+
+  return [
+    'type:weapon',
+    `category:${weapon.category}`,
+    ...(weapon.group === undefined ? [] : [`group:${weapon.group}`]),
+    weapon.range === undefined ? 'melee' : 'ranged',
+    ...(weapon.category === 'unarmed' ? ['unarmed'] : []),
+    ...weapon.traits.map((trait) => `trait:${trait}`),
+  ].map((option) => RollOptionTail.parse(option));
+}
+
+/**
+ * `weapons`, each also covered by the `MartialProficiency` elements of the build (a class feature's Fighter Weapon
+ * Mastery, a gunslinger's firearms) whose definition it meets, beside those of the gear and effects in play, so its
+ * Strike reads the better rank. The ranks themselves come from the build (`buildRanks`).
+ */
+function withBuildMartialProficiencies(
+  weapons: ReadonlyArray<WeaponInputs>,
+  grants: GrantResolution,
+  rules: () => EquippedRules,
+): ReadonlyArray<WeaponInputs> {
+  if (weapons.length === 0) {
+    return weapons;
+  }
+
+  const inputs = { rules: [...grantedRules(grants), ...rules().rules], facts: grants.facts };
+
+  return weapons.map((weapon) => {
+    const selectors = [
+      ...new Set([...(weapon.proficiencies ?? []), ...martialSelectorsOf(inputs, martialOptions(weapon))]),
+    ];
+
+    return selectors.length === (weapon.proficiencies ?? []).length ? weapon : { ...weapon, proficiencies: selectors };
+  });
+}
+
 /** The content `characterStatisticInputs` reads a character against: its slots, and the variant rules in force. */
 export interface StatisticInputContent {
   readonly slots: SlotContent;
@@ -119,6 +164,7 @@ export function characterStatisticInputs(
   const equipped = equippedInputs(shiftedDocument(document, items, slots).inventory, items, { favored, rules });
   const held = new Set(equipped.weapons.map(({ slug }) => slug));
   const granted = grantedStrikes(grants, favored, rules).filter(({ slug }) => !held.has(slug));
+  const covered = withBuildMartialProficiencies([...equipped.weapons, ...granted], grants, rules);
 
   const inputs: StatisticInputs = {
     level: document.level,
@@ -128,7 +174,7 @@ export function characterStatisticInputs(
     ...ancestryInputs(registry, document),
     ...classInputsOf(registry, document, slots),
     ...equipped,
-    weapons: [...equipped.weapons, ...granted],
+    weapons: covered,
   };
 
   // An invested item, an effect or a condition may raise a rank while it holds (a slime's mode training Deception).
