@@ -31,7 +31,9 @@ export function BuildPage({ id }: { readonly id: string }) {
   const [leaving, setLeaving] = useState(false);
   const [working, setWorking] = useState(false);
   const [bookOf, setBookOf] = useState<string>();
-  const books = useApp((state) => state.sheets[id]?.result?.play.casting.filter((entry) => entry.preparation === 'prepared'));
+  // Select the stable list, then filter: a selector returning a new array each time would re-render forever.
+  const casting = useApp((state) => state.sheets[id]?.result?.play.casting);
+  const books = casting?.filter((entry) => entry.preparation === 'prepared');
 
   useEffect(() => {
     if (build === undefined) {

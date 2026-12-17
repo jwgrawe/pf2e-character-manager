@@ -366,7 +366,7 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
       label: humanise(slug),
       tradition: String(entry.tradition),
       preparation: preparation as CastingEntryView['preparation'],
-      source: sourceKind(preparation, lookup.entry(entry.origin.entry)?.rollOptions.map(String) ?? [], lookup.entry(entry.origin.entry)?.kind),
+      source: sourceKind(preparation, originEntries(document, entry.origin).map((id) => lookup.entry(id as never))),
       attribute: String(entry.attribute),
       ...(attack === undefined ? {} : { attack }),
       ...(dc === undefined ? {} : { dc }),
@@ -531,20 +531,49 @@ function actionsOf(cast: ReadonlyArray<string>): { readonly actions?: string } {
 }
 
 /**
- * Where an entry comes from, read from the content entry whose rule element made it: an archetype's dedication (or any
- * archetype feat), the class (or a class feature), or something else (an ancestry feat, a background); innate and
- * focus entries are their own kind.
+ * The entries an entry's origin passes through: the entry holding its rule element, each entry that granted the next,
+ * and each pick a choice made on the way.
  */
-function sourceKind(preparation: string, options: ReadonlyArray<string>, kind: string | undefined): SpellSourceKind {
+function originEntries(
+  document: CharacterDocument,
+  origin: { readonly entry: unknown; readonly hops: ReadonlyArray<{ readonly kind: string; readonly by?: unknown; readonly slot?: unknown }> },
+): Array<string> {
+  const choices = document.build.choices as Readonly<Record<string, unknown>>;
+
+  return [
+    String(origin.entry),
+    ...origin.hops.flatMap((hop) => {
+      if (hop.kind === 'grant' && hop.by !== undefined) {
+        return [String(hop.by)];
+      }
+
+      const picked = hop.kind === 'choice' ? choices[String(hop.slot)] : undefined;
+
+      return picked === undefined ? [] : [String(picked)];
+    }),
+  ];
+}
+
+/**
+ * Where an entry comes from, read from the content entries its origin passes through: an archetype's dedication (or any
+ * archetype feat) anywhere on the way, else the class (or a class feature), else something else (an ancestry feat, a
+ * background); innate and focus entries are their own kind.
+ */
+function sourceKind(
+  preparation: string,
+  path: ReadonlyArray<{ readonly kind: string; readonly rollOptions: ReadonlyArray<unknown> } | undefined>,
+): SpellSourceKind {
   if (preparation === 'innate' || preparation === 'focus') {
     return preparation;
   }
 
-  if (options.includes('trait:dedication') || options.includes('trait:archetype')) {
+  const found = path.filter((each) => each !== undefined);
+
+  if (found.some((each) => each.rollOptions.some((option) => String(option) === 'trait:dedication' || String(option) === 'trait:archetype'))) {
     return 'archetype';
   }
 
-  return kind === 'class' || kind === 'classfeature' || kind === 'class-feature' ? 'class' : 'other';
+  return found.some((each) => ['class', 'classfeature', 'class-feature'].includes(String(each.kind))) ? 'class' : 'other';
 }
 
 /** The rituals the character knows, as one block: no slots, each cast by its own checks. */
