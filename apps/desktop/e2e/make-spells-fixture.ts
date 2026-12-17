@@ -115,6 +115,15 @@ for (const [name, quantity] of [['Torch', 10], ['Rope', 1], ['Backpack', 1], ['H
   }
 }
 
+// A Staff of Fire in hand, for preparing a staff and casting from its charges (S4).
+const staff = (await engine.shop(id, 'Staff of Fire', undefined)).items.find((each) => each.name === 'Staff of Fire');
+
+if (staff !== undefined) {
+  await engine.edit(id, { field: 'giftItem', item: staff.id, quantity: 1 } as never);
+  const held = (await engine.sheet(id)).inventory.items.find((each) => each.name === 'Staff of Fire');
+  await engine.edit(id, { field: 'carryItem', id: held?.id ?? '', carry: { state: 'held', hands: 1 } } as never);
+}
+
 await engine.edit(id, { field: 'setCoins', coins: { pp: 0, gp: 40, sp: 6, cp: 0 } } as never);
 await engine.setCustomEntries(id, [{ id: 'pip', kind: 'familiar', name: 'Pip', text: 'A toad familiar: amphibious, darkvision.', traits: ['animal'] }]);
 

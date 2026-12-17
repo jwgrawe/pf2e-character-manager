@@ -91,8 +91,13 @@ export function playLabel(command: PlayCommand, names: ReadonlyMap<string, strin
       return `${command.field === 'castPrepared' ? 'Cast' : 'Took back the cast of'} ${name} (rank ${rank} ${humanise(entry ?? '')} slot)`;
     }
     case 'castStaff':
-    case 'uncastStaff':
-      return `${command.field === 'castStaff' ? 'Cast' : 'Took back the cast of'} ${names.get(String(command.spell)) ?? 'a spell'} from ${names.get(String(command.item)) ?? 'a staff'}`;
+    case 'uncastStaff': {
+      // A spontaneous caster's staff cast also spends one of its slots (`sorcerer:3`).
+      const [entry, rank] = command.slot === undefined ? [] : String(command.slot).split(':');
+      const paid = entry === undefined ? '' : ` (1 charge and a rank ${rank ?? '?'} ${humanise(entry)} slot)`;
+
+      return `${command.field === 'castStaff' ? 'Cast' : 'Took back the cast of'} ${names.get(String(command.spell)) ?? 'a spell'} from ${names.get(String(command.item)) ?? 'a staff'}${paid}`;
+    }
     case 'setToggle':
       return `${humanise(String(command.toggle).split(':').at(-1) ?? '')} ${command.state.on ? `set${command.state.suboption === undefined ? ' on' : ` to ${humanise(String(command.state.suboption))}`}` : 'off'}`;
     default:

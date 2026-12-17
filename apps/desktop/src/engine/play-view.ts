@@ -33,6 +33,7 @@ import {
 } from '@pioneer/character/domain';
 import type { CharacterDocument, CountedMaxima, SlotContent, StatisticSources, Tracker } from '@pioneer/character/domain';
 import type { Defences } from '@pioneer/rules/engine';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
 import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import type { HitPoints } from '@pioneer/rules/sdk';
 
@@ -84,7 +85,20 @@ export interface CastableSpellView {
   /** What casting it costs in actions (`1`, `2`, `1 to 3`, `reaction`, `10 minutes`). */
   readonly actions?: string;
   /** A staff's spell: the staff and what it costs in charges. */
-  readonly staff?: { readonly item: string; readonly charges: number; readonly problem?: string };
+  readonly staff?: StaffSpellView;
+}
+
+/**
+ * A spell on a held staff: the staff, the charges it costs a prepared caster, and why it can't be cast. A spontaneous
+ * caster may instead spend 1 charge and one of its own slots of the spell's rank or higher (Player Core, Staves): each
+ * such slot is in `slotCasts` with what is left of it.
+ */
+export interface StaffSpellView {
+  readonly item: string;
+  readonly charges: number;
+  readonly problem?: string;
+  /** The spontaneous entry's slots that can pay with 1 charge, lowest rank first; absent for a cantrip or a prepared caster. */
+  readonly slotCasts?: ReadonlyArray<CountView & { readonly rank: number }>;
 }
 
 /** Where a spellcasting block comes from: the class, an archetype's dedication, innate, focus, rituals or a staff. */
@@ -430,7 +444,7 @@ export function playView({ document, registry, slots, names, sources, sheet }: P
     casting.push({ ...base, ranks: views });
   }
 
-  casting.push(...ritualEntries(document, registry, names), ...staffEntries(document, registry, spells, entries, names));
+  casting.push(...ritualEntries(document, registry, names), ...staffEntries({ document, registry, spells, entries, names, counted }));
 
   // Uses: feats and actions, item activations, wands. Innate casts and trackers are shown with their own.
   const itemNames = new Map(document.inventory.items.map((item) => [String(item.id), names.get(String(item.item)) ?? humanise(String(item.item))]));
@@ -610,13 +624,21 @@ function ritualEntries(document: CharacterDocument, registry: ContentRegistry, n
 }
 
 /** Each staff the character holds or wears, with its spells and, for the one prepared today, its charges. */
-function staffEntries(
-  document: CharacterDocument,
-  registry: ContentRegistry,
-  spells: ReturnType<typeof spellContent>,
-  entries: ReturnType<typeof characterSpellcasting>,
-  names: ReadonlyMap<string, string>,
-): Array<CastingEntryView> {
+function staffEntries({
+  document,
+  registry,
+  spells,
+  entries,
+  names,
+  counted,
+}: {
+  readonly document: CharacterDocument;
+  readonly registry: ContentRegistry;
+  readonly spells: ReturnType<typeof spellContent>;
+  readonly entries: ReturnType<typeof characterSpellcasting>;
+  readonly names: ReadonlyMap<string, string>;
+  readonly counted: CountedMaxima;
+}): Array<CastingEntryView> {
   const sources = staffSources({
     inventory: document.inventory.items,
     items: itemContent(registry),
@@ -631,6 +653,18 @@ function staffEntries(
     for (const each of source.spells) {
       const key = each.spell?.cantrip === true ? 'cantrip' : String(each.rank);
       const problem = each.problem === undefined ? undefined : humanise(String(each.problem));
+      // A spontaneous caster's other way to pay: 1 charge and a slot of its own of the spell's rank or higher.
+      const { entry } = each;
+      const slotCasts =
+        entry === undefined || entry.preparation !== SpellPreparation.Spontaneous || key === 'cantrip'
+          ? []
+          : entry.slots.ranks
+              .filter((slot) => Number(slot.rank) >= Number(each.rank))
+              .flatMap((slot) => {
+                const view = count(document, counted, String(slotCountKey(entry.slug, undefined, slot.rank)), 'slots');
+
+                return view === undefined ? [] : [{ ...view, rank: Number(slot.rank) }];
+              });
 
       ranks.set(key, [
         ...(ranks.get(key) ?? []),
@@ -639,7 +673,12 @@ function staffEntries(
           name: each.spell === undefined ? (names.get(String(each.id)) ?? 'Unknown spell (content not loaded)') : String(each.spell.name),
           rank: Number(each.rank),
           cantrip: each.spell?.cantrip === true,
-          staff: { item: String(source.item.id), charges: Number(each.charges), ...(problem === undefined ? {} : { problem }) },
+          staff: {
+            item: String(source.item.id),
+            charges: Number(each.charges),
+            ...(problem === undefined ? {} : { problem }),
+            ...(slotCasts.length === 0 ? {} : { slotCasts }),
+          },
           ...actionsOf(each.spell?.cast ?? []),
         },
       ]);

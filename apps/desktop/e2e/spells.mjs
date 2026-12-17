@@ -132,6 +132,20 @@ try {
   await act('take back cast', () => rank1.getByRole('button', { name: `Take back the cast of ${name}` }).click(), async () => (await rank1.locator('[data-expended="true"]').count()) === 0);
   check((await held(rank1.locator('[role="group"]'))) === slots, 'taking it back gives the slot back');
 
+  // A staff: prepared at daily preparations (3 charges, the wizard's highest rank), then a spell cast from it.
+  await page.getByRole('button', { name: 'Daily preparations…' }).click();
+  const daily = page.getByRole('dialog', { name: 'Daily preparations' });
+  await daily.getByTestId('prepare-staff').waitFor({ timeout: 30000 });
+  check((await daily.getByLabel(/^Staff to prepare/u).inputValue()) === 'Staff of Fire', 'daily preparations offer the held staff, chosen');
+  await daily.getByRole('button', { name: 'Prepare' }).click();
+  await daily.waitFor({ state: 'detached' });
+  const staffBlock = play().locator('[data-source="staff"]');
+  await until(async () => (await staffBlock.locator('[data-charges]').getAttribute('data-charges')) === '3', 'the staff has 3 charges');
+  const staffSpell = staffBlock.locator('[data-rank="1"] [data-spell]').first();
+  const staffSpellName = await staffSpell.getAttribute('data-spell');
+  await act('cast from staff', () => staffSpell.getByRole('button', { name: `Cast ${staffSpellName}` }).click(), async () => (await staffBlock.locator('[data-charges]').getAttribute('data-charges')) === '2');
+  check(true, `casting ${staffSpellName} from the staff spends 1 charge (3 → 2)`);
+
   // Actions: the class's Drain Bonded Item with its daily use, and the familiar.
   await page.getByRole('tab', { name: 'Actions' }).click();
   const drain = page.locator('[data-ability="Drain Bonded Item"]');

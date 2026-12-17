@@ -5,7 +5,7 @@
  * it: a prepared slot (recording which prepared spell was cast), a spontaneous slot, a focus point, an innate daily use
  * or a staff's charges. A prepared entry's spellbook is kept in a dialog of its own.
  */
-import { Alert, Badge, Button, Card, Group, Loader, Modal, ScrollArea, Stack, Switch, Text, TextInput, Title, UnstyledButton } from '@mantine/core';
+import { Alert, Badge, Button, Card, Group, Loader, Menu, Modal, ScrollArea, Stack, Switch, Text, TextInput, Title, UnstyledButton } from '@mantine/core';
 import type { CharacterPatch } from '@pioneer/character/domain';
 import { useEffect, useState } from 'react';
 
@@ -127,6 +127,32 @@ function castAction(entry: CastingEntryView, spell: CastableSpellView, play: Pla
   }
 
   return slots === undefined ? undefined : { label: 'Cast', command: { field: 'spendSlot', slot: slots.key }, disabled: slots.held === 0 };
+}
+
+/**
+ * The ways to pay for a staff spell when a spontaneous caster holds the staff: its charges, or 1 charge and one of the
+ * caster's own slots of the spell's rank or higher (Player Core, Staves). A prepared caster pays with charges alone, so
+ * it gets the single Cast button of `castAction`. Each option is the `castStaff` command the engine checks.
+ */
+function staffCastOptions(entry: CastingEntryView, spell: CastableSpellView): ReadonlyArray<CastAction> {
+  const staff = spell.staff;
+
+  if (staff?.slotCasts === undefined || staff.slotCasts.length === 0) {
+    return [];
+  }
+
+  const held = entry.charges?.held ?? 0;
+  const base = { field: 'castStaff', item: staff.item, spell: spell.id };
+  const unusable = staff.problem !== undefined || entry.charges === undefined;
+
+  return [
+    { label: `${staff.charges} ${staff.charges === 1 ? 'charge' : 'charges'}`, command: base, disabled: unusable || held < staff.charges },
+    ...staff.slotCasts.map((slot) => ({
+      label: `1 charge + rank ${slot.rank} slot (${slot.held}/${slot.max} left)`,
+      command: { ...base, slot: slot.key },
+      disabled: unusable || held < 1 || slot.held === 0,
+    })),
+  ];
 }
 
 /** One spell's details: its stat block facts, traits and text, with the casting entry's attack and DC. */
@@ -397,7 +423,8 @@ export function CastingBlock({
               </Group>
             </Group>
             {groupSpells(rank.spells, entry.preparation === 'prepared' && rank.rank !== 'cantrip').map(({ spell, copies }, index) => {
-              const action = live ? castAction(entry, spell, play, counts) : undefined;
+              const options = live ? staffCastOptions(entry, spell) : [];
+              const action = live && options.length === 0 ? castAction(entry, spell, play, counts) : undefined;
               const free = spell.cantrip || entry.preparation === 'ritual';
 
               return (
@@ -424,7 +451,29 @@ export function CastingBlock({
                         {spell.staff.problem === undefined ? `${spell.staff.charges} ch` : 'can’t cast'}
                       </Text>
                     )}
-                    {live && action === undefined && (
+                    {options.length > 0 && (
+                      <Menu position="bottom-end" withinPortal>
+                        <Menu.Target>
+                          <Button size="compact-xs" variant="light" disabled={options.every((option) => option.disabled)} aria-label={`Cast ${spell.name}`} data-staff-cast={spell.name}>
+                            Cast ▾
+                          </Button>
+                        </Menu.Target>
+                        <Menu.Dropdown>
+                          <Menu.Label>Pay with</Menu.Label>
+                          {options.map((option) => (
+                            <Menu.Item
+                              key={option.label}
+                              disabled={option.disabled}
+                              aria-label={`Cast ${spell.name} with ${option.label}`}
+                              onClick={() => void edit(`Cast ${spell.name}`, option.command)}
+                            >
+                              {option.label}
+                            </Menu.Item>
+                          ))}
+                        </Menu.Dropdown>
+                      </Menu>
+                    )}
+                    {live && action === undefined && options.length === 0 && (
                       <Text size="xs" c="dimmed">
                         {entry.preparation === 'ritual' ? 'ritual' : free ? 'at will' : ''}
                       </Text>

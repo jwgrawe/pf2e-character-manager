@@ -29,6 +29,7 @@ import {
   characterStrikeRules,
   CLASS_SLOT,
   characterDefences,
+  characterGrants,
   currentHitPoints,
   HERITAGE_SLOT,
   isPreparedSlotKey,
@@ -38,6 +39,7 @@ import {
   preparedReads,
   preparedSlots,
   slotContent,
+  staffLimits,
   TrackersSchema,
   trackerUseKey,
 } from '@pioneer/character/domain';
@@ -298,10 +300,32 @@ export interface PreparationSlotView {
   readonly options: ReadonlyArray<{ readonly value: string; readonly label: string }>;
 }
 
-/** What daily preparations asks about: item modes (an item's daily mode) and the spells to prepare. */
+/**
+ * A staff that can be prepared for the day (Player Core, Staves): it gets as many charges as the character's highest
+ * spell rank. `current` marks the one prepared now.
+ */
+export interface PreparableStaffView {
+  readonly item: string;
+  readonly name: string;
+  readonly charges: number;
+  readonly current: boolean;
+}
+
+/** A slot a prepared caster may expend at daily preparations to add its rank in charges to the staff. */
+export interface ExpendableSlotView {
+  readonly entry: string;
+  readonly rank: number;
+  readonly label: string;
+}
+
+/** What daily preparations asks about: item modes (an item's daily mode), the spells to prepare and the staff. */
 export interface PreparationView {
   readonly modes: ReadonlyArray<ToggleView>;
   readonly prepared: ReadonlyArray<PreparationSlotView>;
+  /** The staves the character has (not dropped); one of them can be prepared. */
+  readonly staves: ReadonlyArray<PreparableStaffView>;
+  /** The slots a prepared caster may expend for more charges; none for a spontaneous caster. */
+  readonly expendable: ReadonlyArray<ExpendableSlotView>;
 }
 
 export interface DailyPreparationsRequest {
@@ -309,6 +333,10 @@ export interface DailyPreparationsRequest {
   readonly modes?: ReadonlyArray<{ readonly toggle: string; readonly on: boolean; readonly suboption?: string }>;
   /** Prepared slots to change. */
   readonly prepared?: ReadonlyArray<{ readonly slot: string; readonly selection: string }>;
+  /** The staff to prepare for the day; absent prepares none (a staff prepared before loses its charges). */
+  readonly staff?: string;
+  /** A prepared caster's slot expended for that many more charges. */
+  readonly staffSlot?: { readonly entry: string; readonly rank: number };
 }
 
 export interface BuildView {
@@ -1129,7 +1157,24 @@ export class DesktopEngine {
         options: slot.options.map((option) => ({ value: String(option.id), label: String(option.name) })),
       }));
 
-    return { modes, prepared };
+    const items = itemContent(registry);
+    const limits = staffLimits(characterGrants(document, slots), document.inventory.items, items);
+    const highest = limits.highestRank === undefined ? 0 : Number(limits.highestRank);
+    const staves = document.inventory.items
+      .filter((item) => limits.staves.has(item.id))
+      .map((item): PreparableStaffView => ({
+        item: String(item.id),
+        name: names.get(String(item.item)) ?? 'Staff',
+        charges: highest,
+        current: document.play.resources.staff[item.id] !== undefined,
+      }));
+    const expendable = [...limits.expendable].map((key): ExpendableSlotView => {
+      const [entry = '', rank = '0'] = String(key).split(':');
+
+      return { entry, rank: Number(rank), label: `Rank ${rank} ${humanise(entry)} slot (+${rank} charges)` };
+    });
+
+    return { modes, prepared, staves: highest === 0 ? [] : staves, expendable: staves.length === 0 ? [] : expendable };
   }
 
   /**
@@ -1148,7 +1193,12 @@ export class DesktopEngine {
 
       const prepared = (request.prepared ?? []).map(({ slot, selection }) => ({ slot, selection }));
 
-      await this.#applyPlay(id, { field: 'dailyPreparations', ...(prepared.length === 0 ? {} : { prepared }) } as PlayCommand);
+      await this.#applyPlay(id, {
+        field: 'dailyPreparations',
+        ...(prepared.length === 0 ? {} : { prepared }),
+        ...(request.staff === undefined ? {} : { staff: request.staff }),
+        ...(request.staff === undefined || request.staffSlot === undefined ? {} : { slot: request.staffSlot }),
+      } as PlayCommand);
     });
   }
 
