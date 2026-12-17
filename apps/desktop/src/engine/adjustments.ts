@@ -7,8 +7,7 @@
 import { activeCustomEffects } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
 import type { StatisticResult } from '@pioneer/rules/engine';
-import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { Origin, Selector } from '@pioneer/rules/sdk';
+import type { Selector } from '@pioneer/rules/sdk';
 
 import type { SheetView } from './sheet-view';
 
@@ -42,14 +41,6 @@ export interface AdjustmentView {
   readonly lines: ReadonlyArray<{ readonly target: string; readonly targetLabel: string; readonly value: number; readonly type: string }>;
   /** Why it changes nothing: a target the character has no statistic for. */
   readonly problem?: string;
-}
-
-/** The entry every custom effect's rule element sits on (`customEffectRules` in the character domain). */
-const MANUAL_ENTRY = String(contentId(PackId.parse('character'), EntrySlug.parse('effect:custom-effects')));
-
-/** Whether a breakdown line comes from a manual adjustment. */
-export function isManualLine(origin: Origin | undefined): boolean {
-  return origin !== undefined && String(origin.entry) === MANUAL_ENTRY;
 }
 
 /** Groups of statistics the engine's statistics name as domains, which a modifier can target as a whole. */

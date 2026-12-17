@@ -17,7 +17,7 @@ import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import type { Selector } from '@pioneer/rules/sdk';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
-import { isManualLine } from './adjustments';
+import { isManualLine } from './manual-line';
 
 /** How a number is shown: a modifier (`+5`) or a value (AC 16, 17 HP, 25 feet). */
 export type StatDisplay = 'modifier' | 'value';
