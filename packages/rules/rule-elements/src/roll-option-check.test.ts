@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { NamespaceKind, RulesMessage } from '@pioneer/rules/core';
-import type { JsonObject } from '@pioneer/rules/core';
+import type { JsonObject } from '@pioneer/rules/core/testing';
 
 import { rollOptionIssues } from './roll-option-check';
 import { ContentPackBuilder } from './testing';
