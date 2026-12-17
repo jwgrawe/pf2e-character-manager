@@ -33,7 +33,11 @@ pack
   .withSpell('read-fate', { rank: 1, traditions: [], traits: ['focus'] })
   .withSpell('shield', { rank: 1, traditions: [], traits: ['cantrip', 'focus'] })
   .withSpell('vessel-a', { rank: 1, traditions: [], traits: ['focus'] })
-  .withSpell('vessel-b', { rank: 1, traditions: [], traits: ['focus'] });
+  .withSpell('vessel-b', { rank: 1, traditions: [], traits: ['focus'] })
+  .withSpell('puppet', { rank: 1, traditions: [], traits: ['focus'] })
+  .withSpell('hex-a', { rank: 1, traditions: [], traits: ['cantrip', 'focus'] })
+  .withSpell('hex-b', { rank: 1, traditions: [], traits: ['cantrip', 'focus'] })
+  .withSpell('hex-c', { rank: 1, traditions: [], traits: ['cantrip', 'focus'] });
 
 const spellId = (name: string): string => pack.idOf(ContentKind.Spell, name);
 
@@ -89,6 +93,42 @@ pack
       },
     ],
   })
+  // A witch: the patron opens the focus entry of its tradition and gives its own hex cantrip; another feature gives
+  // every witch Patron's Puppet in that entry, whichever patron opened it.
+  .withClassFeature('patron-a', {
+    rules: [
+      { key: 'SpellcastingEntry', slug: 'witch-focus', tradition: 'divine', attribute: 'cha', preparation: 'focus' },
+      { key: 'FocusSpells', entry: 'witch-focus', spells: [spellId('hex-a')] },
+    ],
+  })
+  .withClassFeature('patron-b', {
+    rules: [
+      { key: 'SpellcastingEntry', slug: 'witch-focus', tradition: 'divine', attribute: 'cha', preparation: 'focus' },
+      { key: 'FocusSpells', entry: 'witch-focus', spells: [spellId('hex-b')] },
+    ],
+  })
+  .withClassFeature('patron', {
+    rules: [
+      {
+        key: 'ChoiceSet',
+        flag: 'patron',
+        choices: [
+          { value: pack.idOf(ContentKind.ClassFeature, 'patron-a'), label: 'Patron A' },
+          { value: pack.idOf(ContentKind.ClassFeature, 'patron-b'), label: 'Patron B' },
+        ],
+      },
+      { key: 'GrantItem', item: { choice: 'patron' } },
+    ],
+  })
+  .withClassFeature('hexes', {
+    rules: [{ key: 'FocusSpells', entry: 'witch-focus', spells: [spellId('puppet')] }],
+  })
+  .withClass('witch', ['cha'], {
+    rules: [
+      { key: 'GrantItem', item: pack.idOf(ContentKind.ClassFeature, 'patron') },
+      { key: 'GrantItem', item: pack.idOf(ContentKind.ClassFeature, 'hexes') },
+    ],
+  })
   .withClass('animist', ['cha'], {
     rules: [{ key: 'GrantItem', item: pack.idOf(ContentKind.ClassFeature, 'attunement') }],
   })
@@ -110,6 +150,10 @@ const lookup = entryLookup({
     ['shield', 'Shield'],
     ['vessel-a', 'Vessel A'],
     ['vessel-b', 'Vessel B'],
+    ['puppet', "Patron's Puppet"],
+    ['hex-a', 'Hex A'],
+    ['hex-b', 'Hex B'],
+    ['hex-c', 'Hex C'],
   ].map(([slug, name]) => ({ id: ContentId.parse(spellId(slug ?? '')), name: ContentText.parse(name ?? '') })),
 });
 
@@ -200,5 +244,36 @@ describe('placeFocus', () => {
     expect(gaps).toStrictEqual([
       { ...gap('Read Fate', 3, SpellGapReason.NoEntry), caster: PathbuilderName.parse('occult cha focus') },
     ]);
+  });
+});
+
+describe('placeFocus for a patron the content lacks', () => {
+  test("picks the patron whose own hex cantrip the export lists, beside Patron's Puppet", () => {
+    const { choices, gaps } = placeFocus(character('witch'), content, exporting('divine', ['Hex B'], ["Patron's Puppet"]));
+
+    expect(Object.values(choices).map(String)).toStrictEqual([pack.idOf(ContentKind.ClassFeature, 'patron-b')]);
+    expect(gaps).toStrictEqual([]);
+  });
+
+  test("an unloaded patron's hex leaves the patron unanswered, never a patron of the same tradition, and reports the gaps", () => {
+    const { choices, gaps } = placeFocus(character('witch'), content, exporting('divine', ['Hex C'], ["Patron's Puppet"]));
+
+    expect(choices).toStrictEqual({});
+    expect(gaps).toStrictEqual([
+      gap('Hex C', SlotRank.Cantrip, SpellGapReason.NoEntry),
+      gap("Patron's Puppet", 3, SpellGapReason.NoEntry),
+    ]);
+  });
+
+  test('the patron the export names is picked, though only the generic hex tells it', () => {
+    const named = {
+      ...exporting('divine', [], ["Patron's Puppet"]),
+      names: [{ kind: ImportKind.ClassFeature, name: PathbuilderName.parse('Patron B') }],
+    };
+
+    const { choices, gaps } = placeFocus(character('witch'), content, named);
+
+    expect(Object.values(choices).map(String)).toStrictEqual([pack.idOf(ContentKind.ClassFeature, 'patron-b')]);
+    expect(gaps).toStrictEqual([]);
   });
 });

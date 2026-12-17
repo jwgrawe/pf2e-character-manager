@@ -176,37 +176,79 @@ function mayGiveFocus(content: SpellPlacementContent, [, value]: ChoicePick): bo
   return !offered.success || givesFocus(content, offered.data, GRANT_DEPTH - 1);
 }
 
+/**
+ * Whether the entry itself carries a `FocusSpells` element for one of `spells`, or grants an entry that does, a few
+ * grants down: the spell is the entry's own (a patron's hex cantrip, an order's order spell), not one another feature
+ * gives once the entry opens a focus entry of its tradition.
+ */
+function bringsSpell(
+  content: SpellPlacementContent,
+  id: ContentId,
+  spells: ReadonlySet<ContentId>,
+  depth: number = GRANT_DEPTH - 1,
+): boolean {
+  const rules = content.slots.lookup.entry(id)?.rules ?? [];
+
+  return (
+    depth >= 0 &&
+    rules.some((rule) => {
+      if (rule.key === RuleElementKey.FocusSpells) {
+        return rule.spells.some((spell) => spells.has(ContentId.parse(spell)));
+      }
+
+      const granted = rule.key === RuleElementKey.GrantItem ? ContentId.safeParse(rule.item) : undefined;
+
+      return granted?.success === true && bringsSpell(content, granted.data, spells, depth - 1);
+    })
+  );
+}
+
+/**
+ * Whether a pick the export doesn't name is still the one it means: an option that isn't an entry is predicated on by
+ * the spells it gives, and an entry must bring one of the spells itself. An entry that only opens a focus entry, so that
+ * a spell another feature gives lands in it, is a guess: a witch's patron the content lacks would be replaced by any
+ * loaded patron of the same tradition, which holds the generic hexes (Patron's Puppet) but is the wrong patron.
+ */
+function identified(content: SpellPlacementContent, [, value]: ChoicePick, spells: ReadonlySet<ContentId>): boolean {
+  const offered = ContentId.safeParse(value);
+
+  return !offered.success || bringsSpell(content, offered.data, spells);
+}
+
 /** The label of the option a pick answers with, among the document's open choices. */
 function labelOf(open: ReadonlyArray<ChoiceSlot>, [key, value]: ChoicePick): string | undefined {
   return open.find((slot) => slot.key === key)?.options.find((option) => option.value === value)?.label;
 }
 
 /**
- * The open choice option that gives the character one of the `left` spells, if any does: the first, unless the export
- * names another (Cultivation Order is a variant of Leaf Order and gives the same order spell).
+ * The open choice option that gives the character one of the `left` spells, if any does: the one the export names
+ * (Cultivation Order is a variant of Leaf Order and gives the same order spell), else the first that brings one of the
+ * spells itself. An option is never picked as the nearest match for one the content lacks: that choice stays open, and
+ * the spells it would give are reported as gaps.
  */
 function helpful(placed: Placed, content: SpellPlacementContent, left: ReadonlyArray<Listed>): ChoicePick | undefined {
   const { document, exported } = placed;
 
-  const helping = openPicks(document, content, (slot) => answersFocus(content, slot)).filter((pick) => {
+  const helping = openPicks(document, content, (slot) => answersFocus(content, slot)).flatMap((pick) => {
     if (!mayGiveFocus(content, pick)) {
-      return false;
+      return [];
     }
 
     const have = held(picking(document, pick), content);
+    const gained = new Set(left.filter((spell) => have.has(spell.key)).map((spell) => spell.id));
 
-    return left.some((spell) => have.has(spell.key));
+    return gained.size === 0 ? [] : [{ pick, gained }];
   });
 
   const { open } = characterGrants(document, content.slots);
 
-  const meant = helping.find((pick) => {
+  const meant = helping.find(({ pick }) => {
     const label = labelOf(open, pick);
 
     return label !== undefined && exported.has(foldName(label));
   });
 
-  return meant ?? helping[0];
+  return (meant ?? helping.find(({ pick, gained }) => identified(content, pick, gained)))?.pick;
 }
 
 /** The picks that give the wanted spells, one choice at a time: each makes the character hold one more of them. */
