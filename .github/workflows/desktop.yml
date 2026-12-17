@@ -1,0 +1,62 @@
+# Desktop app CI (ADR 0001, docs/desktop.md).
+# - Every push and pull request: `bun run check` on Ubuntu, and Windows NSIS (.exe) + MSI installers built natively
+#   on windows-latest, uploaded as workflow artifacts.
+# - A `v*` tag: the same build, attached to a draft GitHub Release.
+name: desktop
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  check:
+    name: bun run check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --ignore-scripts --frozen-lockfile
+      - run: bun run check
+
+  windows:
+    name: Windows installers (NSIS + MSI)
+    runs-on: windows-latest
+    permissions:
+      contents: write # only used to create the draft release on v* tags
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: 'apps/desktop/src-tauri -> target'
+      - run: bun install --ignore-scripts --frozen-lockfile
+      # `tauri build` runs `bun run build` (beforeBuildCommand): content bundles, then the Vite build.
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          tauriScript: bun run tauri
+          args: --bundles nsis,msi
+          uploadWorkflowArtifacts: true
+          # A draft release only for version tags; plain pushes just upload artifacts.
+          tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+          releaseName: ${{ startsWith(github.ref, 'refs/tags/v') && format('PF2e Character Manager {0}', github.ref_name) || '' }}
+          releaseBody: 'Unsigned pre-alpha build. Windows SmartScreen will ask you to confirm ("More info" → "Run anyway").'
+          releaseDraft: true
+          prerelease: true

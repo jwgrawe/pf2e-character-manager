@@ -17,7 +17,7 @@
   - `packages/interop/*`: Foundry and Pathbuilder importers and the Pioneer format.
   - `content/`: the committed content packs, with `NOTICE.md`.
   - `tools/content-import/`: the Foundry import tool.
-  - `apps/desktop/` *(planned)*: the Tauri 2 + React app.
+  - `apps/desktop/`: the Tauri 2 + React app ([ADR 0007](0007-desktop-app-architecture.md), [docs/desktop.md](../desktop.md)).
 - **Commands:**
   - `bun run typecheck` runs `tsc`;
   - `bun run test` runs `bun test`;
