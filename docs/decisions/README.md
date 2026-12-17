@@ -12,3 +12,4 @@ Short records of significant decisions: context, decision, consequences. A recor
 | [0006](0006-workspace-and-tooling.md) | Bun workspaces, layout and tooling | Accepted |
 | [0007](0007-desktop-app-architecture.md) | Desktop app architecture: engine worker, build-time content bundles, library storage | Accepted |
 | [0008](0008-homebrew-source-format.md) | Homebrew source format, compiler and mode semantics | Accepted |
+| [0009](0009-in-app-updates.md) | In-app update checks and signed updates | Proposed |
