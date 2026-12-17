@@ -6,13 +6,50 @@ Known issues in the vendored engine and content, found by the Pioneer hands-on s
 
 | # | Issue | Effect | Notes |
 |---|---|---|---|
-| E1 | Weapon Specialization never applies to Remaster classes | Damage too low, e.g. Champion 12 +4 instead of +6 | Class features use `weapon-damage`/`unarmed-damage` selectors; the engine expects `strike-damage`. 20 occurrences in the packs. |
-| E2 | No default fist Strike | Missing unarmed attack | |
+| E1 | ~~Weapon Specialization never applies to Remaster classes~~ **Done** | Damage too low, e.g. Champion 12 +4 instead of +6 | Strikes now carry Foundry's per-weapon domains (`weapon-damage`, `unarmed-damage`, `<slug>-`, `<group>-weapon-group-`, `<base>-base-type-`, melee/ranged and `<attr>-attack`), and a Strike's attack and damage read `item:proficiency:rank`, so Weapon Specialization and Greater Weapon Specialization apply. Greater Weapon Specialization had no rules and now doubles it. |
+| E2 | ~~No default fist Strike~~ **Done** | Missing unarmed attack | Every build with a root pick has the fist (brawling group). |
 | E3 | ~~Proficiency granted by items or effects is ignored~~ **Done** | HB-3 Mode A ("trained in Deception") | Fixed: `withRanksInPlay` merges ranks from equipped items' and effects' `Proficiency` rules (higher wins, predicates respected) into the sheet and `deriveStatistics`. Follow-up: `available-actions` still reads build-only ranks. |
-| E4 | `item:trait:<x>` predicates never fire | 46 official entries (e.g. Resolute Mind Wrap) silently do nothing | Translate to `option:<x>` in the importer, or support it in the engine. |
-| E5 | Psychic has no class inputs | Class DC, HP and spellcasting fail | |
-| E6 | Cloistered cleric doctrine progression missing | Spell DC off by up to 6 | |
-| E7 | Gunslinger firearm proficiency missing | −3 to hit | |
+| E4 | ~~`item:trait:<x>` predicates never fire~~ **Done** | Official entries (e.g. Resolute Mind Wrap) silently did nothing | Strike damage and Strike rule elements read the weapon's options under `item:`. On rolls against a source the importer writes `item:trait:<x>` as `option:<x>`; the packs got the same rewrite surgically (712 rules in 130 files). |
+| E5 | ~~Psychic has no class inputs~~ **Done** | Class DC, HP and spellcasting fail | Was the Pathbuilder import leaving the Subconscious Mind open: a class's own choices are now answered from the export's specials. |
+| E6 | ~~Cloistered cleric doctrine progression missing~~ **Done** | Spell DC off by up to 6 | Same cause and fix as E5 (the Doctrine choice). A class choice prefers the option from the class's own book, so a druid's Storm Order no longer takes the legacy copy. |
+| E7 | ~~Gunslinger firearm proficiency missing~~ **Done** | −3 to hit | A build's `MartialProficiency` (on a feature or feat) never reached weapons; it now does. Regression test checks expert firearms. |
+
+Also fixed while doing these: armour's Speed penalty is applied; noisy armour keeps its check penalty on Stealth when Strength meets it; Fighter Weapon Mastery and Weapon Legend, Skilled Human and the Thief racket have rules; ancestry Lore feats (28 entries, e.g. Elven Lore) train their Lore with level-based increases; 10 heritages that set ancestry Hit Points (Hold-Scarred Orc, Great Kholo...) give them; the Pathbuilder import no longer counts those Hit Points twice; the random generator trains skills before Lores.
+
+### Found by the OCF oracle and the Pathbuilder harness (open)
+
+| # | Issue | Effect | Notes |
+|---|---|---|---|
+| E8 | Powerful Fist does not raise the fist to d6 | Monk fist damage 1d4 | Foundry uses an `ItemAlteration` on `damage-dice-faces`; our item alterations can't change die size. Oracle: orc-ren. |
+| E9 | Untrained Improvisation has no rule | Untrained skills too low from 3rd level | Foundry's proficiency-typed modifier with a clamp formula is in the import backlog. Oracle: orc-corvin (7 skills). |
+| E10 | Ancestral Longevity has no rule | Its daily trained skill is missing | Foundry's `RollOption` suboptions plus `ActiveEffectLike`. Oracle: orc-fenn. |
+| E11 | The Scout background has no terrain Lore choice | Missing Lore | Foundry carries none either. Oracle: orc-bramble. |
+| E12 | Champion Cause has no `ChoiceSet`, and the deity slot offers no candidates | Cause and deity can't be picked | Seen building the L10 champion golden and translating OCF champions. OCF's custom deities (orc-aldric, orc-oriel) are build-side differences. |
+| E13 | Cleric Domain Initiate isn't answered from Pathbuilder's "Domain: X" specials | Focus points 0 (most of the 24 focus mismatches) | Pathbuilder import. |
+| E14 | Psychic class DC is 1–3 off at higher levels | Class DC | Pathbuilder harness; not yet triaged. |
+| E15 | Speeds with a base of 0 (fly, swim, climb, burrow) go negative under armour's Speed penalty | Negative Speeds shown | Clamp at 0, or only penalise speeds the character has. |
+| E16 | Sneak Attack has no damage dice | Rogue damage | Pathbuilder harness. |
+| E17 | Wizard weapon expertise (`wizard-weapon-expertise`) missing | Attack rank at 11+ | Pathbuilder harness. |
+| E18 | A build's `ItemAlteration`s don't reach gear | Feats that alter items do nothing | |
+| E19 | Class features shared across books live in other packs | Missing features when those packs aren't loaded | Foundry keeps one copy: Weapon Specialization is in Guns & Gears, Perception and Will Expertise in Rage of Elements. A Player Core-only selection loses them; the goldens load both. Fix in the catalog (depend on the hosting pack, or copy the entries). |
+| E20 | Unbreakable-er Goblin and the awakened animal's chosen Hit Points | HP | Still in the import backlog (ancestry HP set by a feat or a choice). |
+| E21 | Remaining `item:trait` rules outside the rewritten contexts | Predicates that never fire | The rewrite covered Strikes and rolls against a source; other contexts (e.g. a spell's own traits) still need checking. |
+
+Pathbuilder fixtures also show Pathbuilder's own mistakes (e.g. Stoutheart Centaur at 8 ancestry HP instead of 10); those are not ours.
+
+## Reference checks
+
+See [ADR 0010](decisions/0010-reference-oracles.md).
+
+- **OCF oracle** (`bun test tools/oracle`, report with `bun run --cwd tools/oracle ocf`): 23 characters (OCF's 17 examples and 6 goldens), 723 values, 706 agree (97.6%). Every difference is triaged in `tools/oracle/triage.ts`: 10 ours (E8–E11 above), 4 OCF's (Precise Strike without panache; a skill increase after Skilled Human), 1 rules-reading difference (OCF floors a negative Intelligence's extra skills at 0) and 2 build gaps (custom deities). The goldens agree except where OCF is wrong.
+- **Pathbuilder accuracy** (`bun tools/accuracy/pathbuilder-run.ts <pathmuncher>/tests/fixtures/pathbuilder packages/interop/pathbuilder/src/fixtures`): 263 exports.
+
+| Run | Values | Agree | Exact characters | Failed statistics | Strike attack | Strike damage |
+|---|---:|---:|---:|---:|---:|---:|
+| Before (start of the E1–E7 work) | 14,800 | 85.1% | 10 | 14 | 8/11 | 4/11 |
+| After E1–E7 and the oracle fixes | 14,825 | 88.0% | 14 | 0 | 9/12 | 9/12 |
+
+After the fixes, characters with a wrong total: AC 13, HP 23, Perception 7, Fortitude 18, Reflex 21, Will 22, class DC 31, focus points 24 (Speed 0). Class DC and focus rose from 26 and 20 because statistics that used to fail now derive (E5, E13, E14). Two HP mismatches are new for the same reason or are Pathbuilder's (a psychic whose Constitution boost placement differs; Stoutheart Centaur). The largest families are skill totals and ranks (854 and 490), mostly skill increases Pathbuilder doesn't attribute to a level, and spell slots (192).
 
 ## Features needed for homebrew test cases
 
