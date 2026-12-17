@@ -2,7 +2,7 @@
 
 A free, offline desktop app for building and managing **Pathfinder Second Edition (Remastered)** player characters, with first-class support for **homebrew content whose mechanics affect the calculated numbers**.
 
-> **Status: pre-alpha, research and design phase.** No usable app yet. See [the roadmap](docs/roadmap.md) and [decision records](docs/decisions/).
+> **Status: pre-alpha.** The engine is vendored and a first desktop app exists (library folder, character list, sheet with breakdowns); there is no builder yet. See [the roadmap](docs/roadmap.md) and [decision records](docs/decisions/).
 
 ## Goals
 
@@ -36,4 +36,5 @@ This is an unofficial fan project, not affiliated with or endorsed by Paizo Inc.
 - [Homebrew test cases](docs/homebrew-test-cases.md): real homebrew the engine must express.
 - [Decision records](docs/decisions/)
 - [Roadmap](docs/roadmap.md)
+- [Desktop app](docs/desktop.md): running and building it, on Windows too.
 - [Research](docs/research/): landscape survey, data sources, licensing, engine evaluations.
