@@ -63,7 +63,7 @@ import { newId, systemClock, UserId } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { buildSlots, entryPackIndex, levelSummaries, slotOptions } from './build-view';
+import { buildSlots, deitySlotEmpty, emptyDeityMessage, entryPackIndex, levelSummaries, slotOptions } from './build-view';
 import type { BuildContext, LevelSummary, OptionView, SlotView } from './build-view';
 import {
   CharacterExtras,
@@ -1235,6 +1235,7 @@ export class DesktopEngine {
       loaded: context.loaded,
       variantIssues: context.variantIssues,
       disallowed: (pack) => (allowed.has(pack) ? undefined : `From ${packs.get(pack)?.title ?? pack}, which the profile "${context.profile.name}" doesn't allow`),
+      profileName: context.profile.name,
     };
   }
 
@@ -1454,7 +1455,7 @@ export class DesktopEngine {
       play,
       log: this.#logView(id),
       adjustments,
-      profile: this.#profileStatus(id, document, { registry, entryPacks: entryPackIndex(registry), packs: this.#packInfo(registry), profile: context.profile }),
+      profile: this.#profileStatus(id, document, { registry, slots, entryPacks: entryPackIndex(registry), packs: this.#packInfo(registry), profile: context.profile }),
       extras,
     };
   }
@@ -1463,10 +1464,18 @@ export class DesktopEngine {
   #profileStatus(
     id: string,
     document: CharacterDocument,
-    context: { readonly registry: ContentRegistry; readonly entryPacks: ReadonlyMap<string, string>; readonly packs: ReadonlyMap<string, { readonly title: string }>; readonly profile?: CampaignProfile },
+    context: {
+      readonly registry: ContentRegistry;
+      readonly slots: SlotContent;
+      readonly entryPacks: ReadonlyMap<string, string>;
+      readonly packs: ReadonlyMap<string, { readonly title: string }>;
+      readonly profile?: CampaignProfile;
+    },
   ): ProfileStatus {
     const profile = context.profile ?? this.#profileOf(id);
     const problem = this.#profileProblems.get(id);
+    const allowed = allowedPacks(profile);
+    const noDeity = deitySlotEmpty(document, { slots: context.slots, entryPacks: context.entryPacks, disallowed: (pack) => (allowed.has(pack) ? undefined : pack) });
 
     return {
       id: profile.id,
@@ -1477,6 +1486,7 @@ export class DesktopEngine {
         ...disallowedPicks(document, profile, context.entryPacks, this.#names(context.registry)).map(
           (pick) => `${pick.name} comes from ${context.packs.get(pick.pack)?.title ?? pick.pack}, which the profile "${profile.name}" doesn't allow`,
         ),
+        ...(noDeity ? [emptyDeityMessage(profile.name)] : []),
       ],
     };
   }

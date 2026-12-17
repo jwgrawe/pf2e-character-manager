@@ -5,7 +5,7 @@
 import type { PackBundleInfo } from '../../engine/content-index';
 
 const DESCRIPTIONS: Readonly<Record<string, string>> = {
-  'player-core': 'The Remaster core for players: ancestries, backgrounds, eight classes, feats, spells and gear.',
+  'player-core': 'The Remaster core for players: ancestries, backgrounds, eight classes, feats, spells, gear and the twenty core deities.',
   'player-core-2': 'More Remaster ancestries and classes (alchemist, barbarian, champion, monk, sorcerer and others).',
   'gm-core': 'Remaster rules for GMs: magic items, treasure and the optional rules a profile can switch on.',
   'monster-core': 'Remaster creatures; for companions, summons and battle forms.',
@@ -14,7 +14,7 @@ const DESCRIPTIONS: Readonly<Record<string, string>> = {
   'treasure-vault': 'Magic items, alchemical items and runes, remastered.',
   'rage-of-elements': 'The kineticist class and elemental options.',
   'war-of-immortals': 'The animist and exemplar classes, and mythic options.',
-  'divine-mysteries': 'Deities and divine options for any character.',
+  'divine-mysteries': 'Over 400 deities (the core twenty are also in Player Core) and divine options for any character.',
   'battlecry': 'The commander and guardian classes, and options for war.',
   'core-rulebook': 'The pre-Remaster core rulebook (legacy, OGL).',
   'advanced-players-guide': 'Legacy classes (investigator, oracle, swashbuckler, witch), archetypes and options.',

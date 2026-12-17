@@ -61,6 +61,11 @@ function SlotRow({ slot, active, onClick }: { readonly slot: SlotView; readonly 
           {slot.selectionName ?? slot.selection}: {slot.reason}
         </Text>
       )}
+      {slot.empty !== undefined && (
+        <Text size="xs" c="orange">
+          Nothing to pick in this profile's books
+        </Text>
+      )}
     </UnstyledButton>
   );
 }
@@ -418,8 +423,8 @@ export function SlotPicker({ characterId, slots, revision, save, emptyText, list
             {loadingOptions && options === undefined ? (
               <Loader size="sm" />
             ) : shown.length === 0 ? (
-              <Text size="sm" c="dimmed">
-                {selected?.status === 'hidden' ? 'This pick is kept for a slot the character no longer has.' : 'Nothing is offered here.'}
+              <Text size="sm" c={selected?.empty === undefined ? 'dimmed' : 'orange'} data-empty-reason={selected?.empty === undefined ? undefined : 'true'}>
+                {selected?.status === 'hidden' ? 'This pick is kept for a slot the character no longer has.' : (selected?.empty ?? 'Nothing is offered here.')}
               </Text>
             ) : (
               <Stack gap={1}>

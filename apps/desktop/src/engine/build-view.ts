@@ -6,6 +6,7 @@
  */
 import {
   characterSlots,
+  DEITY_SLOT,
   featSlots,
   levelTimeline,
   skillContent,
@@ -40,6 +41,8 @@ export interface SlotView {
   readonly selectionName?: string;
   /** Why the pick needs re-selection. */
   readonly reason?: string;
+  /** Why an open slot offers nothing, and what would fix it (a deity slot in a profile whose books hold no deity). */
+  readonly empty?: string;
 }
 
 export interface OptionView {
@@ -102,6 +105,8 @@ export interface BuildContext {
    * such a pack needs re-selection, and the pack's options are offered as not available.
    */
   readonly disallowed?: (pack: string) => string | undefined;
+  /** The campaign profile's name, for messages that say what to change in it. */
+  readonly profileName?: string;
 }
 
 /** One kind of choice at one level of the timeline, with how many of its slots are in each state. */
@@ -268,11 +273,42 @@ function withProfileCheck(slot: SlotView, context: BuildContext): SlotView {
   return reason === undefined ? slot : { ...slot, status: 'invalid', reason };
 }
 
+/**
+ * Whether the character's deity slot is open with no deity it may take: the loaded books and homebrew hold none, or
+ * only ones the profile doesn't allow. The slot is listed open only for a character that needs a deity (a cleric, a
+ * champion), so this is a dead end the player must be told how to leave.
+ */
+export function deitySlotEmpty(document: CharacterDocument, context: Pick<BuildContext, 'slots' | 'entryPacks' | 'disallowed'>): boolean {
+  const slot = characterSlots(document, context.slots).find((each) => each.key === DEITY_SLOT && each.status === SlotStatus.Open);
+
+  if (slot === undefined) {
+    return false;
+  }
+
+  return !slotCandidates(document, context.slots, slot).some((value) => {
+    const pack = context.entryPacks.get(String(value));
+
+    return pack === undefined || context.disallowed?.(pack) === undefined;
+  });
+}
+
+/** What the empty deity slot says: why nothing is offered, and where to fix it. */
+export function emptyDeityMessage(profileName: string | undefined): string {
+  const profile = profileName === undefined ? "this character's books" : `the books of the profile "${profileName}"`;
+
+  return `No deity to pick: ${profile} hold none. Add Player Core or Divine Mysteries, or a homebrew pack with a deity, in Profiles`;
+}
+
 /** Every slot from 1st to 20th level, each at the level it opens, and the picks kept for slots the character lost. */
 export function buildSlots(document: CharacterDocument, context: BuildContext): { slots: Array<SlotView>; hidden: Array<SlotView> } {
   const feats = featKeys(document, context.slots);
+  const noDeity = deitySlotEmpty(document, context);
   const slots = levelTimeline(document, context.slots).flatMap((row) =>
-    row.slots.map((slot) => withProfileCheck(slotView(slot, Number(row.level), context, feats), context)),
+    row.slots.map((slot) => {
+      const view = withProfileCheck(slotView(slot, Number(row.level), context, feats), context);
+
+      return noDeity && view.key === DEITY_SLOT && view.status === 'open' ? { ...view, empty: emptyDeityMessage(context.profileName) } : view;
+    }),
   );
   const hidden = characterSlots(document, context.slots)
     .filter((slot) => slot.status === SlotStatus.Hidden)
