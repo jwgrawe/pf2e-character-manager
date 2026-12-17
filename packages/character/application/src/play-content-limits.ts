@@ -46,6 +46,7 @@ export async function countedOf(source: CharacterContentSource, character: Chara
     activations: itemActivationsOf(registry),
     wands: itemWands(registry),
     chosen: pickedFamiliarAbilityIds(character.document, registry),
+    trackers: character.document.play.trackers,
   });
 }
 

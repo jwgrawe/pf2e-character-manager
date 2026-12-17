@@ -50,6 +50,7 @@ import type { ShieldContent } from './shield-commands';
 import { shieldsRecreated } from './shield-recreation';
 import { SpendCommandField, SpendCommandSchema, SpendLogSchema } from './spend-log';
 import { ToggleCommandField, ToggleCommandSchema, TogglesSchema } from './toggle-commands';
+import { TrackersSchema } from './trackers';
 import { TurnEventSchema } from './turn-events';
 import { OUT_OF_ENCOUNTER, TurnCommandSchema, TurnStateSchema } from './turn-state';
 import { ShiftCommandField, ShiftCommandSchema, ShiftsSchema } from './weapon-shifts';
@@ -108,6 +109,8 @@ export const PlayStateSchema = z.strictObject({
   exploration: ExplorationActivitySchema,
   /** The status of each companion the character owns (ADR-0079); one with no entry is active. */
   companions: CompanionsPlaySchema,
+  /** Extra resources the player tracks (Stamina, a house rule's pool); what is spent of each is in `resources.uses`. */
+  trackers: TrackersSchema,
   ...DeathTrackSchema.shape,
 });
 

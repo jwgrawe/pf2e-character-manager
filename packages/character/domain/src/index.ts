@@ -206,6 +206,18 @@ export { characterSpellcasting } from './spellcasting-build';
 export { type CharacterFocus, characterFocus, type FocusEntrySpells } from './focus-spells';
 
 export { characterInnate, type InnateEntrySpells, type InnateSpell } from './innate-spells';
+export { innateUseKey, innateUseMaxima } from './innate-uses';
+export {
+  type Tracker,
+  TrackerId,
+  trackerMaxima,
+  TrackerReset,
+  TrackerSchema,
+  TRACKERS_MAX,
+  TrackersSchema,
+  trackerUseKey,
+  TRACKER_VALUE_MAX,
+} from './trackers';
 
 export { type ListedChoice, listedChoices } from './listed-choices';
 

@@ -5,10 +5,13 @@ import type { Activation, ContentId, Frequency } from '@pioneer/rules/sdk';
 
 import { activationMaxima, slotMaxima, useMaxima, wandMaxima } from './counted-resources';
 import type { CountedMaxima } from './counted-resources';
+import { innateUseMaxima } from './innate-uses';
 import type { InventoryItem } from './inventory';
 import { itemContent } from './inventory-content';
 import { readerOf, runeContent, workingPropertyRunes } from './item-runes';
 import { characterSpellcasting } from './spellcasting-build';
+import { trackerMaxima } from './trackers';
+import type { Tracker } from './trackers';
 import type { WandSpell } from './wand-items';
 
 /** Frequencies already read, by registry: a registry's packs never change once loaded. */
@@ -114,24 +117,30 @@ export interface CarriedActivations {
   readonly wands: ReadonlyMap<ContentId, WandSpell>;
   /** Abilities held without a grant, such as the day's familiar abilities, whose frequencies count too. */
   readonly chosen: ReadonlyArray<ContentId>;
+  /** The extra resources the player tracks in play (`trackers.ts`); none when absent. */
+  readonly trackers?: ReadonlyArray<Tracker>;
 }
 
 /**
  * What the character can spend and how much: a maximum for each rank of each spellcasting entry and pool, and for each
- * feat or action it has with a frequency and each activation with a frequency of its items, each with the boundary it
- * comes back on.
+ * feat or action it has with a frequency and each activation with a frequency of its items, each innate spell that
+ * isn't a cantrip (once a day) and each extra resource the player tracks, each with the boundary it comes back on.
  */
 export function characterCounted(
   resolution: GrantResolution,
   frequencies: ReadonlyMap<ContentId, Frequency>,
   carried: CarriedActivations,
 ): CountedMaxima {
+  const entries = characterSpellcasting(resolution);
+
   return {
-    slots: slotMaxima(characterSpellcasting(resolution)),
+    slots: slotMaxima(entries),
     uses: new Map([
       ...useMaxima([...resolution.items.map(({ entry }) => entry.id), ...carried.chosen], (id) => frequencies.get(id)),
       ...activationMaxima(carried.items, carried.activations),
       ...wandMaxima(carried.items, (id) => carried.wands.get(id)),
+      ...innateUseMaxima(entries),
+      ...trackerMaxima(carried.trackers ?? []),
     ]),
   };
 }
