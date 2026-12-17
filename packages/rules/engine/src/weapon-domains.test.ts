@@ -69,15 +69,16 @@ const parsedWeapon = (weapon: JsonObject) =>
     weapons: [wielded(weapon as { slug: string })],
   }).weapons?.[0];
 
-/** The statistics of a level 1 character with Strength 4 wielding `weapons`, under `rules`. */
+/** The statistics of a level 1 character with Strength 4 wielding `weapons`, `martial` in martial weapons, under `rules`. */
 function statistics(
   weapons: ReadonlyArray<JsonObject>,
   rules: ReadonlyArray<RuleInPlay>,
+  martial = 'trained',
 ): ReadonlyMap<Selector, StatisticResult> {
   const inputs = StatisticInputsJson.parse({
     level: 1,
     attributes: { str: 4, dex: 3, con: 0, int: 0, wis: 0, cha: 0 },
-    ranks: { 'attack:martial': 'trained', 'attack:unarmed': 'trained' },
+    ranks: { 'attack:martial': martial, 'attack:unarmed': 'trained' },
     // SAFETY: the weapons are test weapons with a slug; wielded() only needs that to build their inputs.
     weapons: weapons.map((weapon) => wielded(weapon as { slug: string })),
   });
@@ -172,5 +173,18 @@ describe("a weapon's Strike statistics are in its Foundry domains (E1)", () => {
 
     expect(total(results, 'strike-damage:longsword')).toBe(4);
     expect(total(results, 'strike-damage:fist')).toBe(4 + 2);
+  });
+
+  test("Weapon Specialization's predicate reads the character's proficiency with the weapon under item:", () => {
+    const specialization = inPlay(
+      {
+        ...flatModifier('untyped', 2, ['weapon-damage']),
+        predicate: { nodes: [{ gte: ['item:proficiency:rank', 2] }], roots: [0] },
+      },
+      'weapon-specialization',
+    );
+
+    expect(total(statistics([LONGSWORD], [specialization], 'trained'), 'strike-damage:longsword')).toBe(4);
+    expect(total(statistics([LONGSWORD], [specialization], 'expert'), 'strike-damage:longsword')).toBe(4 + 2);
   });
 });

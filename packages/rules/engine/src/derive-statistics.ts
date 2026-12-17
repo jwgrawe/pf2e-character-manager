@@ -14,12 +14,12 @@ import { withRanksInPlay } from './ranks-in-play';
 import { applyRollEffects, collectRollEffects, rollEffectsInPlay } from './roll-effects';
 import { contextOptions, NO_ITEM, NO_MODIFIERS, NO_SITUATION } from './rule-in-play';
 import type { ItemScope, ModifierInputs, RollContext } from './rule-in-play';
-import type { WeaponInputs } from './source-inputs';
 import { StatisticBases } from './statistic-bases';
 import { resolverFor } from './statistic-inputs';
 import type { StatisticInputs } from './statistic-inputs';
 import type { StatisticResult } from './statistic-result';
 import { finished } from './totals';
+import { weaponProficiencyOption } from './weapon-domains';
 import { weaponPotencies } from './weapon-potency';
 
 /** Where a predicate reads a weapon's own roll options (`item:damage:type:slashing`). */
@@ -30,17 +30,24 @@ const STRIKE_PREFIXES = ['strike:', 'strike-damage:'];
 
 /**
  * The facts a Strike's attack or damage is read against: the character's, and under `item:` the weapon's own roll
- * options (`item:trait:finesse`).
+ * options (`item:trait:finesse`) and the character's proficiency with it (`item:proficiency:rank`, which Weapon
+ * Specialization reads).
  */
 function strikeFacts(
   facts: ModifierInputs['facts'],
   selector: Selector,
-  weapons: ReadonlyArray<WeaponInputs>,
+  inputs: StatisticInputs,
 ): ModifierInputs['facts'] {
   const prefix = STRIKE_PREFIXES.find((each) => selector.startsWith(each));
-  const weapon = prefix === undefined ? undefined : weapons.find(({ slug }) => `${prefix}${slug}` === selector);
+  const weapon =
+    prefix === undefined ? undefined : (inputs.weapons ?? []).find(({ slug }) => `${prefix}${slug}` === selector);
 
-  return weapon === undefined ? facts : facts.withNamespace(ITEM_NAMESPACE, weapon.rollOptions ?? []);
+  return weapon === undefined
+    ? facts
+    : facts.withNamespace(ITEM_NAMESPACE, [
+        ...(weapon.rollOptions ?? []),
+        weaponProficiencyOption(weapon, inputs.ranks),
+      ]);
 }
 
 /**
@@ -97,7 +104,7 @@ export function deriveStatistics(
 
   return new Map(
     bases.bases.map(({ definition, result }) => {
-      const lineFacts = strikeFacts(context.facts, definition.selector, inputs.weapons ?? []);
+      const lineFacts = strikeFacts(context.facts, definition.selector, inputs);
       const lines = collectLines(definition, modifiers, { ...context, facts: lineFacts, situation });
       const sets = changes.set.get(definition.selector) ?? [];
       const finishedResult = finished(result, { lines, sets, context });

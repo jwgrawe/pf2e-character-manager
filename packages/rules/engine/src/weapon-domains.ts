@@ -1,5 +1,5 @@
-import { WeaponCategory } from '@pioneer/rules/rule-elements';
-import { Domain } from '@pioneer/rules/sdk';
+import { FAVORED_WEAPON, WeaponCategory } from '@pioneer/rules/rule-elements';
+import { Domain, Proficiency, RollOptionTail, Selector } from '@pioneer/rules/sdk';
 import type { Attribute } from '@pioneer/rules/sdk';
 
 import type { WeaponInputs } from './source-inputs';
@@ -73,4 +73,26 @@ export function weaponDomains(weapon: WeaponInputs, roll: WeaponRoll, attribute?
 
     return parsed.success ? [parsed.data] : [];
   });
+}
+
+const RANKS: ReadonlyArray<Proficiency> = Object.values(Proficiency);
+
+/**
+ * The roll option of the character's proficiency with the weapon (`proficiency:rank:2`, which a predicate reads as
+ * `item:proficiency:rank`, untrained 0 to legendary 4): its category's rank, or the best of that, the favoured weapon
+ * rank for a favoured weapon and the rank of each `MartialProficiency` that covers it. Weapon Specialization reads it.
+ */
+export function weaponProficiencyOption(
+  weapon: WeaponInputs,
+  ranks: ReadonlyMap<Selector, Proficiency>,
+): RollOptionTail {
+  const selectors = [
+    Selector.parse(`attack:${weapon.category}`),
+    ...(weapon.favored === true ? [FAVORED_WEAPON] : []),
+    ...(weapon.proficiencies ?? []),
+  ];
+
+  const reached = selectors.map((selector) => RANKS.indexOf(ranks.get(selector) ?? Proficiency.Untrained));
+
+  return RollOptionTail.parse(`proficiency:rank:${Math.max(...reached)}`);
 }

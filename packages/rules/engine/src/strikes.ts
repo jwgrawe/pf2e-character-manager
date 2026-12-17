@@ -1,14 +1,5 @@
-import { FAVORED_WEAPON, ModifierTarget } from '@pioneer/rules/rule-elements';
-import {
-  DamageException,
-  DamageType,
-  DiceCount,
-  Modifier,
-  Proficiency,
-  RollOptionTail,
-  Selector,
-  Trait,
-} from '@pioneer/rules/sdk';
+import { ModifierTarget } from '@pioneer/rules/rule-elements';
+import { DamageException, DamageType, DiceCount, Modifier, Selector, Trait } from '@pioneer/rules/sdk';
 import type { DamageAmount, DieSize, PersistentDamage } from '@pioneer/rules/sdk';
 
 import { strikesUnderForm } from './battle-form-strikes';
@@ -22,7 +13,7 @@ import type { HitEffect } from './strike-hit-effects';
 import { strikeRules } from './strike-rules';
 import type { ExtraDice, RuleSplash, StrikeNote, StrikeRules, StrikeScope } from './strike-rules';
 import type { CriticalWeakness } from './strike-weaknesses';
-import { WeaponRoll, weaponDomains } from './weapon-domains';
+import { WeaponRoll, weaponDomains, weaponProficiencyOption } from './weapon-domains';
 
 /** The family each weapon's attack roll is derived under: `strike:<weapon slug>`. */
 const ATTACK = 'strike';
@@ -150,27 +141,6 @@ function damageTargets(weapon: WeaponInputs): ReadonlySet<ModifierTarget> {
   );
 }
 
-const RANKS: ReadonlyArray<Proficiency> = Object.values(Proficiency);
-
-/**
- * The roll option of the character's proficiency with the weapon (`proficiency:rank:2`, which a predicate reads as
- * `item:proficiency:rank`, untrained 0 to legendary 4): its category's rank, or the best of that, the favoured weapon rank
- * for a favoured weapon and the rank of each `MartialProficiency` that covers it.
- */
-function proficiencyOption(weapon: WeaponInputs, scope: StrikeScope): RollOptionTail {
-  const { ranks } = scope.character;
-
-  const selectors = [
-    Selector.parse(`attack:${weapon.category}`),
-    ...(weapon.favored === true ? [FAVORED_WEAPON] : []),
-    ...(weapon.proficiencies ?? []),
-  ];
-
-  const reached = selectors.map((selector) => RANKS.indexOf(ranks.get(selector) ?? Proficiency.Untrained));
-
-  return RollOptionTail.parse(`proficiency:rank:${Math.max(...reached)}`);
-}
-
 /** What the rule elements in play change about the weapon's Strike: its dice, extra dice and notes. */
 function rulesOf(weapon: WeaponInputs, rules: StrikeRulesInput | undefined): StrikeRules | undefined {
   if (rules === undefined) {
@@ -193,7 +163,7 @@ function rulesOf(weapon: WeaponInputs, rules: StrikeRulesInput | undefined): Str
     damage: damageTargets(weapon),
     origin: weapon.origin,
     group: weapon.group,
-    rollOptions: [...(weapon.rollOptions ?? []), proficiencyOption(weapon, rules.scope)],
+    rollOptions: [...(weapon.rollOptions ?? []), weaponProficiencyOption(weapon, rules.scope.character.ranks)],
   });
 }
 
