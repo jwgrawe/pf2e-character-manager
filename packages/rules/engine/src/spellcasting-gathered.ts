@@ -4,11 +4,12 @@ import type {
   FocusSpellsElement,
   GrantedSpell,
   InnateSpellsElement,
+  ListSpellsElement,
   PoolSpellsElement,
   RuleElement,
   RuleSlug,
 } from '@pioneer/rules/rule-elements';
-import type { ContentId, Slug } from '@pioneer/rules/sdk';
+import type { ContentId, MagicTradition, Slug } from '@pioneer/rules/sdk';
 
 import { addDeityRepertoire, addGrantedSpells, addRepertoireCount, freshSpells } from './spellcasting-granted-spells';
 import type { DeityRepertoire } from './spellcasting-granted-spells';
@@ -21,6 +22,8 @@ export interface Gathered {
   readonly poolSpells: Map<Slug, Map<RuleSlug, Array<ContentId>>>;
   /** The entries a `DeitySpells` element names. */
   readonly deitySpells: Set<Slug>;
+  /** The `ListSpells` elements that hold, in order: each names an entry, or a tradition (F1). */
+  readonly listSpells: Array<ListSpellsElement>;
   /** The entries a `SignatureSpells` element names. */
   readonly signatures: Set<Slug>;
   /** The entries a `SignatureSpells` element with `every` names: all their repertoire spells are signature spells. */
@@ -97,7 +100,7 @@ function gatherRepertoire({ grantedSpells, repertoireCounts, deityRepertoire }: 
   }
 }
 
-/** Adds the spells an element names an entry: its pool spells, deity spells, signature spells or focus spells. */
+/** Adds the spells an element names an entry: its pool spells, deity spells, listed spells, signature spells or focus spells. */
 export function gatherSpells(gathered: Gathered, element: RuleElement): void {
   if (element.key === RuleElementKey.PoolSpells) {
     addPoolSpells(gathered, element);
@@ -105,6 +108,10 @@ export function gatherSpells(gathered: Gathered, element: RuleElement): void {
 
   if (element.key === RuleElementKey.DeitySpells) {
     gathered.deitySpells.add(element.entry);
+  }
+
+  if (element.key === RuleElementKey.ListSpells) {
+    gathered.listSpells.push(element);
   }
 
   if (element.key === RuleElementKey.SignatureSpells) {
@@ -122,4 +129,23 @@ export function gatherSpells(gathered: Gathered, element: RuleElement): void {
   }
 
   gatherRepertoire(gathered, element);
+}
+
+/**
+ * The spells the `ListSpells` elements in play add to the list of a prepared or spontaneous entry with `slug` and
+ * `tradition`: those naming the entry, and those naming its tradition, each spell once in the order they name them.
+ */
+export function listedSpells(
+  elements: ReadonlyArray<ListSpellsElement>,
+  { slug, tradition }: { readonly slug: Slug; readonly tradition: MagicTradition },
+): ReadonlyArray<ContentId> {
+  const listed: Array<ContentId> = [];
+
+  for (const element of elements) {
+    if (element.entry === slug || element.tradition === tradition) {
+      listed.push(...freshIds(listed, element.spells));
+    }
+  }
+
+  return listed;
 }

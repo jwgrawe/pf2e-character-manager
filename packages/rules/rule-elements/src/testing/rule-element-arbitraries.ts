@@ -203,6 +203,14 @@ const poolSpells = element('PoolSpells', {
 
 const deitySpells = element('DeitySpells', { entry: slugText });
 
+const listSpells = oneof(
+  element('ListSpells', { entry: slugText, spells: uniqueArray(uuid(), { minLength: 1, maxLength: LIST_MAX }) }),
+  element('ListSpells', {
+    tradition: anyOf(MagicTradition),
+    spells: uniqueArray(uuid(), { minLength: 1, maxLength: LIST_MAX }),
+  }),
+);
+
 const actorTraits = oneof(
   element('ActorTraits', { add: uniqueArray(slugText, { minLength: 1, maxLength: LIST_MAX }) }),
   element('ActorTraits', { remove: uniqueArray(slugText, { minLength: 1, maxLength: LIST_MAX }) }),
@@ -317,6 +325,7 @@ export const ruleElementJson: Arbitrary<JsonObject> = oneof(
   spellSlots,
   poolSpells,
   deitySpells,
+  listSpells,
   signatureSpells,
   repertoireSpells,
   repertoireCount,

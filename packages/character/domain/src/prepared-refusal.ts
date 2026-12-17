@@ -3,7 +3,7 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 import type { CharacterDocument } from './character-document';
 import { NO_DEITY_SPELLS } from './deity-ranks';
 import { PreparedPickProblem } from './prepared-pick-problem';
-import { preparedSlots, problemOf } from './prepared-spells';
+import { NO_LISTED_SPELLS, preparedSlots, problemOf } from './prepared-spells';
 import type { PreparedReads } from './prepared-spells';
 import type { SlotPick } from './slot-offer';
 
@@ -43,6 +43,7 @@ export function preparedRefusal(
       ...slot,
       takes: undefined,
       deity: NO_DEITY_SPELLS,
+      listed: NO_LISTED_SPELLS,
       gift: undefined,
       gifts: [],
       floating: false,

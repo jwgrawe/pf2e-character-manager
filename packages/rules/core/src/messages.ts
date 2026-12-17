@@ -21,6 +21,7 @@ export const RulesMessage = {
   AdjustModeOrSuppress: 'rules.element.adjustModeOrSuppress',
   AdjustDegreeNeedsChange: 'rules.element.adjustDegreeNeedsChange',
   SpellcastingSlugLength: 'rules.element.spellcastingSlugLength',
+  ListSpellsTarget: 'rules.element.listSpellsTarget',
   LanguageGrantOrSlots: 'rules.element.languageGrantOrSlots',
   ActorTraitsAddOrRemove: 'rules.element.actorTraitsAddOrRemove',
   StrikeSource: 'rules.element.strikeShape',

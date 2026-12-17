@@ -16,7 +16,7 @@ import type { ContentId, Origin, Slug } from '@pioneer/rules/sdk';
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';
 import { truthOf } from './rule-value';
 import type { SpellcastingInputs } from './source-inputs';
-import { gatherSpells } from './spellcasting-gathered';
+import { gatherSpells, listedSpells } from './spellcasting-gathered';
 import type { Gathered } from './spellcasting-gathered';
 import type { DeityRepertoire } from './spellcasting-granted-spells';
 
@@ -107,6 +107,11 @@ export interface SpellcastingInPlay
     EntryDeityRepertoire {
   /** Whether a `DeitySpells` element in play adds the character's deity's spells to its list (ADR-0048). */
   readonly deitySpells: boolean;
+  /**
+   * The spells the `ListSpells` elements in play add to a prepared or spontaneous entry's list, whatever their tradition
+   * or rarity, each once (F1); none for an innate or focus entry.
+   */
+  readonly listedSpells: ReadonlyArray<ContentId>;
 }
 
 /** `items` in the code-unit order of their slugs, so a result never depends on the host's locale. */
@@ -227,6 +232,7 @@ function nothingGathered(): Gathered {
     slots: new Map(),
     poolSpells: new Map(),
     deitySpells: new Set(),
+    listSpells: [],
     signatures: new Set(),
     everySignature: new Set(),
     focusSpells: new Map(),
@@ -276,7 +282,8 @@ function pointsAdded(gathered: ReadonlyMap<Slug, number>, entry: EntryInPlay): F
  * (ADR-0045), and whether a `DeitySpells` element in play adds the deity's spells to its list (ADR-0048). A spontaneous
  * entry a `SignatureSpells` element in play names has signature spells (ADR-0047); a prepared or innate one never does.
  * A focus entry has the spells the `FocusSpells` elements in play name it (ADR-0050); any other entry has none. A spontaneous entry's repertoire spells are those of its `RepertoireSpells` elements (ADR-0062).
- * An innate entry has the spells the `InnateSpells` elements in play name it (ADR-0067).
+ * An innate entry has the spells the `InnateSpells` elements in play name it (ADR-0067). A prepared or spontaneous
+ * entry lists the spells the `ListSpells` elements in play add to it or its tradition (F1).
  */
 export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyArray<SpellcastingInPlay> {
   const gathered = nothingGathered();
@@ -290,6 +297,7 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyAr
     slots,
     poolSpells,
     deitySpells,
+    listSpells,
     signatures,
     everySignature,
     focusSpells,
@@ -305,9 +313,11 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyAr
       const spontaneous = entry.preparation === SpellPreparation.Spontaneous;
       const counted = entrySlots(slots.get(entry.slug) ?? [], poolSpells.get(entry.slug) ?? NO_POOL_SPELLS);
       const focus = entry.preparation === SpellPreparation.Focus ? (focusSpells.get(entry.slug) ?? []) : [];
+      const listing = spontaneous || entry.preparation === SpellPreparation.Prepared;
 
       return Object.assign(counted, entry, {
         deitySpells: deitySpells.has(entry.slug),
+        listedSpells: listing ? listedSpells(listSpells, entry) : [],
         signatures: spontaneous && signatures.has(entry.slug),
         everySignature: spontaneous && everySignature.has(entry.slug),
         focusSpells: focus,

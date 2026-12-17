@@ -22,6 +22,7 @@ export const RuleElementKey = {
   SpellSlots: 'SpellSlots',
   PoolSpells: 'PoolSpells',
   DeitySpells: 'DeitySpells',
+  ListSpells: 'ListSpells',
   SignatureSpells: 'SignatureSpells',
   FocusSpells: 'FocusSpells',
   FocusPool: 'FocusPool',

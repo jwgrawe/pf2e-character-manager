@@ -230,6 +230,7 @@ export {
   FocusPoolPoints,
   FocusSpellsElement,
   GrantedSpell,
+  ListSpellsElement,
   PoolSpellsElement,
   RepertoireCountElement,
   RepertoireDeitySpellsElement,

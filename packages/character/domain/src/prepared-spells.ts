@@ -114,6 +114,11 @@ export interface SlotHome {
    * none in a pool's slot, or for an entry no `DeitySpells` element names.
    */
   readonly deity: DeityRanks;
+  /**
+   * The spells `ListSpells` elements add to the entry's list, which an entry's own slot takes like a spell of its
+   * tradition, whatever their tradition or rarity (F1); none in a pool's slot.
+   */
+  readonly listed: ReadonlySet<ContentId>;
   /** The spells a spontaneous entry must know, `RepertoireSpells` gives, in order; empty for any other. */
   readonly gifts: ReadonlyArray<GrantedSpell>;
   /** Whether a `RepertoireDeitySpells` element gave the slot: it takes a deity's spell of any rank it can, read at that rank (ADR-0063). */
@@ -128,6 +133,9 @@ export interface SlotPlace extends SlotHome {
   readonly gift: ContentId | undefined;
 }
 
+/** No spells added to a list: a pool's slots take their own. */
+export const NO_LISTED_SPELLS: ReadonlySet<ContentId> = new Set();
+
 /** Whether `spell` goes in a slot of `rank`: a cantrip in a cantrip slot, any other spell in a slot of its rank or higher. */
 function fitsRank(spell: SpellOption, rank: PreparedRank): boolean {
   return rank === SlotRank.Cantrip ? spell.cantrip : !spell.cantrip && spell.rank <= rank;
@@ -140,11 +148,13 @@ function fitsRank(spell: SpellOption, rank: PreparedRank): boolean {
 function fits(spell: SpellOption, place: SlotPlace): boolean {
   const { tradition, rank, takes } = place;
 
+  const listed = spell.traditions.includes(tradition) || place.listed.has(spell.id);
+
   if (place.preparation === SpellPreparation.Spontaneous && rank === SPELL_RANK_MAX) {
-    return !spell.cantrip && spell.rank === SPELL_RANK_MAX && spell.traditions.includes(tradition);
+    return !spell.cantrip && spell.rank === SPELL_RANK_MAX && listed;
   }
 
-  const taken = takes === undefined ? spell.traditions.includes(tradition) : takes.has(spell.id);
+  const taken = takes === undefined ? listed : takes.has(spell.id);
 
   return (taken && fitsRank(spell, rank)) || fitsAsDeitySpell(spell, place);
 }
@@ -195,6 +205,7 @@ function poolPlaces(own: SlotHome, slotPool: SlotPool): Array<SlotPlace> {
     pool,
     takes: new Set(slotPool.spells),
     deity: NO_DEITY_SPELLS,
+    listed: NO_LISTED_SPELLS,
     gifts: [],
     floating: false,
   });
@@ -219,6 +230,7 @@ function entryPlaces(
     pool: undefined,
     takes: undefined,
     deity: own,
+    listed: new Set(entry.listedSpells),
     gifts,
     floating: false,
   };
@@ -242,15 +254,20 @@ function entryPlaces(
  * other spell in a slot of its rank or higher (heightened), common ones always, uncommon and rare ones once the build
  * lists access to them. A pool's slot offers the spells the pool takes that fit it, whatever their tradition or
  * rarity, since the feature names them (ADR-0045). An entry a `DeitySpells` element names also offers the deity's spells
- * in its own slots of the rank the deity grants each at or higher, whatever their tradition or rarity (ADR-0048). Focus
- * spells never go in a slot.
+ * in its own slots of the rank the deity grants each at or higher, whatever their tradition or rarity (ADR-0048). An
+ * entry's own slot also offers the spells `ListSpells` elements add to its list, whatever their tradition or rarity
+ * (F1). Focus spells never go in a slot.
  */
 export function preparedSlots(document: CharacterDocument, reads: PreparedReads): Array<PreparedSlot> {
   const { spells, resolution } = reads;
   const access = new Set<ContentId>(document.build.spellAccess);
 
   const accessible = (spell: SpellOption, place: SlotPlace): boolean =>
-    place.takes !== undefined || fitsAsDeitySpell(spell, place) || !needsAccess(spell.rarity) || access.has(spell.id);
+    place.takes !== undefined ||
+    fitsAsDeitySpell(spell, place) ||
+    place.listed.has(spell.id) ||
+    !needsAccess(spell.rarity) ||
+    access.has(spell.id);
 
   // A slot's options depend only on its place: the key up to its trailing index (entry, pool, rank or choice).
   // Slots sharing a place share one scan of every spell in the content.

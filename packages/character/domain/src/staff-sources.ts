@@ -100,12 +100,18 @@ export interface CastingQuery {
 }
 
 /**
- * The entry among `entries` that casts spell `id` listed at `rank`: one whose tradition lists the spell and that casts
+ * The entry among `entries` that casts spell `id` listed at `rank`: one whose tradition lists the spell (or whose list a
+ * `ListSpells` element added it to) and that casts
  * spells of the rank, or why none does. Focus entries have no spell list and are left out by the callers.
  */
 export function castingEntry({ id, rank, content, entries }: CastingQuery): CastingEntry {
   const spell = content.anySpell(id);
-  const listing = spell === undefined ? [] : entries.filter(({ tradition }) => spell.traditions.includes(tradition));
+  const listing =
+    spell === undefined
+      ? []
+      : entries.filter(
+          ({ tradition, listedSpells = [] }) => spell.traditions.includes(tradition) || listedSpells.includes(spell.id),
+        );
   const entry = listing.find((each) => castsRank(each, rank));
 
   return { spell, entry, problem: problemOf(entry, listing) };

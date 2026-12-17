@@ -70,6 +70,7 @@ export function casterEntry({ slug, tradition, attribute, preparation, ranks }: 
     repertoireCounts: [],
     deityRepertoire: [],
     deitySpells: false,
+    listedSpells: [],
   };
 }
 

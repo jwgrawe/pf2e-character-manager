@@ -110,6 +110,34 @@ export const DeitySpellsElement = z.strictObject({
 
 export type DeitySpellsElement = z.infer<typeof DeitySpellsElement>;
 
+/** The most spells a `ListSpells` element names: a feat or item adds one or a few. */
+const LIST_SPELLS_MAX = 16;
+
+/**
+ * Adds spells to a prepared or spontaneous entry's spell list (F1), as if they were spells of its tradition: an ancestry
+ * feat that puts a homebrew spell in a wizard's spellbook, an item that teaches a sorcerer an uncommon spell. Each goes
+ * in the entry's own slots like any spell of its list, a cantrip in a cantrip slot and any other spell in a slot of its
+ * rank or higher, heightened; whatever its tradition or rarity, since the feature grants the access. It names the entry
+ * by `entry`, or every prepared and spontaneous entry of `tradition` by that (one of the two, never both). Those of every
+ * element in play add up, each spell once; one naming no entry in play, or only innate or focus entries, adds nothing.
+ * The spellbook a wizard keeps is the arcane list (ADR-0044), so this is how a spell joins it. A Pioneer element with no
+ * Foundry counterpart: Foundry's spellbook is spells the player adds by hand.
+ */
+export const ListSpellsElement = z
+  .strictObject({
+    key: z.literal(RuleElementKey.ListSpells),
+    entry: EntrySourceSlug.optional(),
+    tradition: MagicTraditionSchema.optional(),
+    spells: z.array(ContentId).min(1).max(LIST_SPELLS_MAX).readonly().check(uniqueItems),
+    ...ruleElementBase,
+  })
+  .refine((element) => (element.entry === undefined) !== (element.tradition === undefined), {
+    ...issueParams(message(RulesMessage.ListSpellsTarget)),
+    path: ['entry'],
+  });
+
+export type ListSpellsElement = z.infer<typeof ListSpellsElement>;
+
 /**
  * Gives a spontaneous entry signature spells (ADR-0047): one spell of each rank of its slots, picked from its
  * repertoire at that rank, which it casts heightened to any rank of its slots, or lower down to its own rank, without
