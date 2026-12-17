@@ -62,7 +62,7 @@ See [ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md).
 
 | Item | Status |
 |---|---|
-| One spellcasting block per source on the sheet and in play: class, archetype (dedication), innate, focus pools, rituals, staves (charges); tradition, attribute, spell attack and DC with breakdowns | Done; the Witch Dedication and witch spellcasting feats give their slots and a familiar (the oracle, psychic, animist, magus and summoner dedications still give none in the content) |
+| One spellcasting block per source on the sheet and in play: class, archetype (dedication), innate, focus pools, rituals, staves (charges); tradition, attribute, spell attack and DC with breakdowns | Done; the witch, oracle and animist dedications and their spellcasting feats give their slots (the witch's a familiar too); witch lessons and Cantrip Expansion have their rules (engine backlog E22). The psychic, magus and summoner dedications still give none: those classes have no spellcasting entry in the content (E23) |
 | Spell details: rank and cast rank, traditions, cast, range, area, targets, defense, duration, heightening, text, with the entry's attack/DC breakdowns | Done |
 | Prepared casters: spellbook kept optionally (learn, remove; slots then offer the book plus listed spells, HB-2 included), slots incl. curriculum/font pools, heightening shown; cleric/druid prepare from the whole list | Done (schema 33) |
 | Spontaneous casters: repertoire and signature spells in the build slots; casting spends the rank's slot | Done (existing build slots; casting UI) |
@@ -73,3 +73,6 @@ See [ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md).
 | Companions and familiars | Named entries with notes (manager v2); stat blocks open (engine backlog) |
 | Storage locations (items and coins), moving items (part of a stack) and coins, containers on the person, Bulk only for what is carried, invested only on person, per-place worth | Done (schema 31) |
 | Free Archetype slot "0 available" in `18-timeline.png` | A screenshot timing issue, not an engine bug: the e2e now waits for the options (15 dedications in 90 ms) |
+| Deities with the default books: the core twenty in Player Core; an empty deity slot says why and what fixes it; homebrew deities fill it | Done ([ADR 0015](decisions/0015-core-deities-no-substitution-die-sizes.md)) |
+| Validation: an item alteration's impossible die size is reported (homebrew compile, sheet issues); the Pathbuilder import leaves a choice open rather than substituting a near match | Done (ADR 0015) |
+| Archetype feats past Player Core whose prerequisite is another feat can't be checked, so the builder doesn't offer them | Open (engine backlog E24) |
