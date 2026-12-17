@@ -5874,7 +5874,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "lesson",
+        "choices": {
+          "kind": "class-feature",
+          "filter": {
+            "nodes": ["item:tag:witch-lesson", "item:level:2"],
+            "roots": [0, 1]
+          }
+        },
+        "prompt": "Select a basic lesson."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "lesson"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.wsq8nncD25Q1fRn2"
     },
@@ -9529,7 +9548,68 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "SpellSlots",
+        "entry": "bard",
+        "rank": "cantrip",
+        "value": 2,
+        "predicate": {
+          "nodes": ["class:bard"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "cleric",
+        "rank": "cantrip",
+        "value": 2,
+        "predicate": {
+          "nodes": ["class:cleric"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": "cantrip",
+        "value": 2,
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "sorcerer",
+        "rank": "cantrip",
+        "value": 2,
+        "predicate": {
+          "nodes": ["class:sorcerer"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": "cantrip",
+        "value": 2,
+        "predicate": {
+          "nodes": ["class:witch"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "wizard",
+        "rank": "cantrip",
+        "value": 2,
+        "predicate": {
+          "nodes": ["class:wizard"],
+          "roots": [0]
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.A7ofsoPva0UtjqrX"
     },
@@ -28348,7 +28428,33 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "lesson",
+        "choices": {
+          "kind": "class-feature",
+          "filter": {
+            "nodes": [
+              "item:tag:witch-lesson",
+              "item:level:2",
+              "item:level:6",
+              {
+                "or": [1, 2]
+              }
+            ],
+            "roots": [0, 3]
+          }
+        },
+        "prompt": "Select a greater or basic lesson."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "lesson"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qDfTqetM9UEpp8ty"
     },
@@ -38096,7 +38202,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "lesson",
+        "choices": {
+          "kind": "class-feature",
+          "filter": {
+            "nodes": [
+              "item:tag:witch-lesson",
+              "item:level:2",
+              "item:level:6",
+              "item:level:10",
+              {
+                "or": [1, 2, 3]
+              }
+            ],
+            "roots": [0, 4]
+          }
+        },
+        "prompt": "Select a major, greater or basic lesson."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "lesson"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ZFkCMl63ogK55Otq"
     },

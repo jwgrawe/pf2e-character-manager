@@ -785,8 +785,10 @@ export class DesktopEngine {
   async #fileText(id: CharacterId): Promise<string> {
     const named = this.#characterPacks.get(String(id)) ?? new Set<string>();
     // Named against every loaded pack, not only the character's: a pick from a homebrew pack it no longer uses is
-    // kept in the file (and flagged on the sheet), never lost.
-    const content: ContentSource = { registry: async () => (await this.#base(named)).registry };
+    // kept in the file (and flagged on the sheet), never lost. The profile's books are among them, so the first save
+    // after a pick from a book outside the default profile names it too.
+    const books = [...this.#profileOf(String(id)).books, ...named];
+    const content: ContentSource = { registry: async () => (await this.#base(books)).registry };
     const files = new PioneerFileService({ repository: this.#repository, content, clock: this.#clock, homebrew: this.#homebrewStore });
     const file = (await files.export(LOCAL_USER, id)) as unknown as Record<string, unknown>;
     const extras = this.#extras.get(String(id)) ?? newExtras(this.#defaultProfile);
