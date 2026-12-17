@@ -1,28 +1,67 @@
 # Desktop app (`apps/desktop`)
 
-The Tauri 2 + React app: library folder, character list, character sheet with breakdowns, settings and an About/licences screen. Architecture and the reasons for it are in [ADR 0007](decisions/0007-desktop-app-architecture.md).
+The Tauri 2 + React app: library folder, character list, creation wizard, level-up, character sheet with breakdowns, inventory, homebrew, settings and an About/licences screen. Architecture and the reasons for it are in [ADR 0007](decisions/0007-desktop-app-architecture.md).
 
 ## What it does today
 
 - **First run:** asks for a library folder. The choice and the folder's access grant survive restarts.
-- **Characters:** lists the library's character files. **New character** makes a complete level-1 character with the engine's character generator (name, role and seed are optional), from the enabled books. **Import character file…** reads a Pioneer character file and saves a copy into the library.
-- **Sheet:** attributes, Hit Points, AC, saves, Perception, skills (with proficiency rank), class DC, spell attack and spell DC for each spellcasting entry, speed and Strikes (attack, multiple attack penalty, damage). Hover, focus or click any number to see its breakdown: base terms, modifier lines (struck through when they don't count, with the reason), overrides, and a separate **Situational** section of conditional lines that are not in the total. Numbers with situational lines are marked ◆. Problems the engine reports (a statistic that failed, content that isn't loaded) are shown on the sheet.
+- **Characters:** lists the library's character files. Each card's menu has **Level up / edit build**, **Rename…** (the file is renamed to match, with its history), **Duplicate** and **Delete…** (with a confirmation; a last copy stays in the history). **New character** opens the creation wizard; **Random character…** makes a complete level-1 character with the engine's character generator (name, role and seed are optional). **Import character file…** reads a Pioneer character file and saves a copy into the library; when the file carries homebrew the library lacks, the import offers **Save to homebrew/<pack>.json**.
+- **Creation wizard** (`src/ui/builder/CreatePage.tsx`): ancestry → heritage → background → class → attributes → skills → feats → spells (casters) → equipment → details. Every step lists the slots the engine's builder services report for 1st level, with what each offers (`slotCandidates`, `featSlots`), from the enabled books and the homebrew packs ticked on the first step.
+  - Options that are not allowed stay visible, dimmed, with the reason: unmet or unknown prerequisites, a dedication lock, a feat already taken, or a boost already taken in the same set. The engine's `slotRefusal` is the final check, and its refusals are shown, never swallowed.
+  - The highlighted option's full text, prerequisites and source are shown beside the list. Keyboard: type to filter, ↑/↓ to move, Enter to choose. Choosing moves on to the next open slot.
+  - **Attributes:** ancestry, background and class boosts, then the four free boosts. Partial boosts at +4 and above are worked out by the engine. **Voluntary flaws** are optional chips (any attribute the ancestry doesn't already flaw). Alternate ancestry boosts are not supported yet (see *Not yet*).
+  - **Equipment:** a 15 gp starting purse. Items and kits from the enabled books and homebrew can be bought (paid with change made; refused when the purse is short) or added free. **Return** removes an item and refunds its price.
+  - **Details:** the name, and a summary of what is still open or needs re-selection. Picks that need re-selection, or a missing ancestry, background or class, block **Finish and save**; open choices can be made later.
+  - A strip of key numbers (attributes, HP, AC, saves, Perception) follows every choice, and **Full sheet** opens the whole live sheet in a drawer. Nothing is written until **Finish and save**; **Cancel** discards the draft. A new character is at full Hit Points.
+- **Level-up and build editing** (`src/ui/builder/BuildPage.tsx`): levels 1–20, each with its count of open choices and picks that need re-selection. Each level's slots are listed: feats, skill increases, boosts at 5/10/15/20, class feature choices and prepared spells.
+  - **Level up to N+1** (and **Level down**). Levels above the character's are a plan: picks there don't count until the level is reached.
+  - Earlier picks can be changed. Later picks that no longer hold are flagged **Needs re-selection** with the engine's reason, and listed at the top with links to their level.
+  - The character's homebrew packs can be changed here too.
+  - Build edits stay **unsaved** until **Save**. **Discard changes** reads the saved file back, and leaving the page with unsaved edits asks which to do.
+- **Sheet:** attributes, Hit Points (current / maximum), AC, saves, Perception, skills (with proficiency rank), class DC, spell attack and spell DC for each spellcasting entry, speed and Strikes (attack, multiple attack penalty, damage). Hover, focus or click any number to see its breakdown: base terms, modifier lines (struck through when they don't count, with the reason), overrides, and a separate **Situational** section of conditional lines that are not in the total. Numbers with situational lines are marked ◆. Problems the engine reports (a statistic that failed, content that isn't loaded) are shown on the sheet. Sheet edits are saved at once.
+  - **Inventory:**
+    - add items or kits (buy or add free);
+    - remove items;
+    - set how each item is carried (worn, held in one or two hands, stowed, dropped);
+    - invest items, up to the limit of 10 (the checkbox is disabled at the limit, and the engine refuses more);
+    - Bulk carried against the Strength-based encumbered and maximum limits, with an encumbered / over-maximum badge;
+    - coins (click to edit).
+  - **Modes & options:** toggles and suboptions from the build and from worn or invested items (an item's daily mode, a stance). They are play state; the sheet's numbers follow them.
+  - **Spells:** what each prepared slot holds, and innate spells. **Prepare…** opens the build page, where prepared slots are chosen.
+- **Homebrew** (`src/ui/HomebrewPage.tsx`): every pack in the library's `homebrew/` folder, whether it is loaded or not, with its entry counts and problems as **file › entry › path: message**. **Reload homebrew** reads the folder again and recomputes open sheets and builds. **Import sample (Our Campaign Homebrew)** copies the shipped sample sources (the HB-1 to HB-5 test cases, `content/homebrew-examples/our-campaign/`) into `homebrew/our-campaign/`. Packs are enabled **per character**, in the wizard's first step or on the build page; the character file records them (`character.packs`).
 - **Settings:** the library location, which books are enabled (saved in the library's `library.json`), and diagnostics (time to first sheet and content-load timings).
 - **About & licences:** renders `content/NOTICE.md`, `CONTENT-LICENSES.md`, `THIRD_PARTY_NOTICES.md` and `LICENSE`. The Paizo Community Use notice is shown in full there and on the first-run screen, and summarised in the footer of every screen.
 
-Not yet: the step-by-step creation wizard and level-up (the route union in `src/state/app-store.ts` has room for `create` and `level-up`), editing, deleting or renaming characters, live tracking, the homebrew editor.
+**Not yet:**
+- **Alternate ancestry boosts** (two free boosts instead of the ancestry's boosts and flaw). The engine's `attribute-boosts.ts` has no slot for the choice yet. It needs an additive domain change: a marker slot that `readBoostSets` reads as `[FREE, FREE]` with no ancestry flaws, plus its refusal and status.
+- **Live tracking** of HP, conditions and slots (the next phase). Play state already lives in the character file and the engine's play service, and the store keeps no copy of it.
+- A history browser to restore earlier versions; the versions are on disk (below).
+- The homebrew editor.
+
+### How state is kept
+
+Characters live in the engine worker (an in-memory repository). The store (`src/state/app-store.ts`) sends each edit to the engine first, which refuses what the rules don't allow, and only then writes the file:
+
+- **sheet edits** (inventory, coins, modes) are written at once;
+- **build edits** mark the character unsaved until Save or Discard;
+- the **wizard's draft** is written only when it finishes.
+
+Edits run one at a time in a queue, so each reads the version the previous one wrote.
 
 ## Library folder
 
 ```
 <library>/
-  library.json            { "version": 1, "books": ["player-core", "player-core-2", "gm-core"] }
-  characters/<name>.json  one Pioneer character file per character
-  homebrew/<pack>.json    homebrew packs: { "pack": { id, title, publisher, license: "homebrew" }, "entries": [...] }
+  library.json                 { "version": 1, "books": ["player-core", "player-core-2", "gm-core"] }
+  characters/<name>.json       one Pioneer character file per character
+  characters/.history/<name>/  the last 10 versions of each character file (timestamped .json)
+  homebrew/<pack>.json         compiled homebrew packs: { "pack": { id, title, publisher, license: "homebrew" }, "entries": [...] }
+  homebrew/<pack>/pack.yaml    homebrew sources (docs/homebrew-format.md), with one or more YAML/JSON entry files
 ```
 
 - **Character files** use Pioneer's character format (`"format": "pioneer-character"`). It names each content entry by pack and slug, for example `{ "source": "player-core", "slug": "class:fighter" }`, so a file works in any library with those books. Older character schema versions are upgraded on read.
-- **Homebrew packs** in `homebrew/` are fully validated when the library opens. A pack that fails is listed under the library's problems; the others still load.
+- **Saving is atomic.** The new text is written to `<name>.json.tmp`, then renamed over the file, so a crash leaves the old file or the new one, never half of one. Before a file is replaced or deleted, its previous text is copied into `characters/.history/<name>/`. Only the last 10 versions are kept, and saving unchanged text writes nothing.
+- **Homebrew** in `homebrew/` is loaded when the library opens and on **Reload homebrew**. Compiled packs (`*.json`) are validated, then each source folder is compiled with the homebrew compiler (`@pioneer/interop/homebrew`, ADR 0008). Sources are compiled against the official books they reference and the homebrew loaded before them. A pack that fails, or whose id clashes with another pack, is listed with its problems; the others still load. Sources are parsed with the `yaml` package (ISC), because `Bun.YAML` is not available in the webview.
 - **Book loading:** a character that names content from a book that isn't enabled still loads that book.
 
 ## Running it
@@ -57,6 +96,7 @@ bun run tauri:build      # release build; on Windows: NSIS .exe + MSI under src-
 | `bun run tauri:build:windows-cross` | A Windows NSIS installer cross-built from Linux (see below). |
 | `bun run test` | The app's unit tests (also part of `bun run check` at the root). |
 | `bun run e2e` | Drives the production build in Chromium with Playwright and writes screenshots to `docs/screenshots/`. Run `bun run build` first; it needs Playwright with Chromium installed. |
+| `node e2e/builder.mjs` | The builder end to end: it imports the sample homebrew, then creates a level-1 Gnome Wizard in the wizard (Our Campaign Homebrew enabled). It levels the character to 5 with the HB-2 feat (Frostbreath Lineage) and prepares its spell (Breathe Frost). It adds, wears and invests the HB-3 slime and switches its mode, checking that Deception changes (+1 → +8 → +1). Finally it duplicates, renames and deletes a character. Writes screenshots 09–12. |
 
 ### Windows installers from CI
 
@@ -84,9 +124,10 @@ This is experimental in Tauri and builds NSIS only (no MSI, no signing). It is u
 - **Capabilities.** `src-tauri/capabilities/default.json` grants only:
   - `core:default`;
   - `dialog:allow-open`;
-  - the fs commands `exists`, `mkdir`, `read-dir`, `read-text-file` and `write-text-file`.
+  - the fs commands `exists`, `mkdir`, `read-dir`, `read-text-file`, `write-text-file`, `rename` and `remove`.
 
-  Nothing can delete or rename files.
+  `rename` is used for atomic saves and for renaming characters (and their history folder); `remove` is used for deleting a character (after its last version is copied to the history) and for pruning the history. Both are limited to the runtime-granted library folder, like every other fs command. The app never deletes anything outside `characters/`.
+- **Dot folders.** `plugins.fs.requireLiteralLeadingDot` is `false` in `tauri.conf.json`, so the runtime scope's glob also covers `characters/.history/`. Without it, Tauri's default on Unix refuses paths with a dot-folder component.
 - **No static filesystem scope.** The folder picked in the dialog is granted at runtime. `tauri-plugin-persisted-scope` restores that grant at the next start. Any path outside it is refused by Tauri.
 - **If access is lost** (the folder was moved, or its grant was lost), the first-run screen explains what happened and asks for the folder again.
 - **Strict CSP.** `'self'` only, plus Tauri IPC. There is no remote content. Links in the licence texts are not followed inside the window.
@@ -102,18 +143,22 @@ This is experimental in Tauri and builds NSIS only (no MSI, no signing). It is u
 | Creating a character (generator) | About 0.85 s per character in Chromium. |
 | Release build, Linux (`tauri build --bundles deb`) | 2 min 50 s with warm dependencies. The binary is 14.6 MB and the `.deb` 10.7 MiB. |
 | Windows cross-build (`cargo-xwin`, NSIS) | 2 min 41 s with warm dependencies. `pf2e-character-manager.exe` is 14.1 MB; the **NSIS installer is 10.3 MiB**. All content bundles are embedded, compressed. |
-| Frontend | The UI bundle is 647 kB (196 kB gzip), the engine worker 670 kB, and the CSS 269 kB. |
+| Frontend | The UI bundle is 792 kB (237 kB gzip), the engine worker 906 kB, and the CSS 270 kB. |
+| Builder, engine side (bun, Gnome Wizard with homebrew) | A slot's options take 40–330 ms (feat slots are the slowest), an edit 20–55 ms, and a build view 20–130 ms. |
+| Builder in Chromium (`e2e/builder.mjs`) | About 0.3–1.1 s per choice through the UI. This covers the options, the edit, and the build and sheet worked out again. The creation wizard took about 22 s and levelling to 5 about 25 s, both at driver speed. Skill and spell slots, with their long option lists, are the slowest. |
 
 ## Layout of `apps/desktop`
 
 ```
 scripts/bundle-content.ts   build-time content bundles (validated with the engine's schemas)
-src/engine/                 worker side: DesktopEngine, content loader, sheet view model, worker + client
+src/engine/                 worker side: DesktopEngine, content and homebrew loading, view models (sheet, build slots
+                            and options, inventory, rich text), English messages, worker + client
 src/storage/                StorageAdapter interface, Tauri and in-memory adapters
 src/state/                  Zustand store (routing, library, sheets, metrics), library.json schema
-src/ui/                     pages and components (Mantine)
+src/ui/                     pages and components (Mantine); builder/ (wizard, level-up, slot picker), sheet/ (inventory,
+                            shop, modes, spells)
 src-tauri/                  Rust shell: plugins, capabilities, config, icons
-e2e/                        Playwright driver and fixture maker
+e2e/                        Playwright drivers (drive.mjs, builder.mjs), shared harness, fixture maker
 ```
 
 ## Screenshots
@@ -121,4 +166,9 @@ e2e/                        Playwright driver and fixture maker
 These are in `docs/screenshots/`:
 
 - `01-first-run.png` to `06-about.png`: the browser preview, driven by `e2e/drive.mjs`.
+- `09-wizard-attributes.png`: the creation wizard's attribute step, with the live strip and voluntary flaws.
+- `10-level-up.png`: the build page at level 5, with Breathe Frost (homebrew) prepared in a Wizard slot.
+- `11-inventory-modes.png`: the sheet's spells, modes (the slime's daily mode) and inventory (Bulk, invested 1/10).
+- `12-homebrew.png`: the Homebrew page after importing the sample.
+- Shots 09–12 are driven by `e2e/builder.mjs`.
 - `07-tauri-linux-sheet.png` and `08-tauri-linux-diagnostics.png`: the Linux release build under Xvfb, using the real GTK folder dialog and a real library folder.
