@@ -6,14 +6,26 @@
  * Library layout:
  *
  *     <library>/
- *       library.json          settings: enabled books (`LibrarySettings`)
- *       characters/<name>.json one Pioneer character file per character
- *       homebrew/<pack>.json   homebrew content packs ({ "pack": manifest, "entries": [...] })
+ *       library.json                 settings: enabled books (`LibrarySettings`)
+ *       characters/<name>.json       one Pioneer character file per character
+ *       characters/.history/<name>/  the last versions of each character file, newest last (`HISTORY_KEEP`)
+ *       homebrew/<pack>.json         compiled homebrew packs ({ "pack": manifest, "entries": [...] })
+ *       homebrew/<pack>/pack.yaml    homebrew sources (docs/homebrew-format.md), compiled when the library opens
+ *
+ * Character files are written atomically: the new text goes to `<name>.json.tmp`, which is then renamed over the
+ * file, so a crash never leaves half a character. Before a file is replaced or deleted, its previous text is copied
+ * into the history folder.
  */
+import type { HomebrewItem, HomebrewSourceText } from '../engine/homebrew-sources';
 
 export const CHARACTERS_DIR = 'characters';
 export const HOMEBREW_DIR = 'homebrew';
 export const SETTINGS_FILE = 'library.json';
+export const HISTORY_DIR = '.history';
+/** How many earlier versions of each character file the history keeps. */
+export const HISTORY_KEEP = 10;
+/** The suffix of the temporary file an atomic write goes through. */
+export const TEMP_SUFFIX = '.tmp';
 
 /** A JSON file the library holds, by its name within its folder. */
 export interface StoredFile {
@@ -26,9 +38,23 @@ export interface Library {
   /** Where it is, for display: a filesystem path, or a label for an in-memory library. */
   readonly location: string;
   listCharacters(): Promise<ReadonlyArray<StoredFile>>;
-  /** Writes `characters/<fileName>`, replacing it if it exists. */
+  /**
+   * Writes `characters/<fileName>` atomically (temporary file, then rename), replacing it if it exists; the text it
+   * replaces is kept in the history first. Writing the same text again changes nothing.
+   */
   saveCharacter(fileName: string, text: string): Promise<void>;
-  listHomebrew(): Promise<ReadonlyArray<StoredFile>>;
+  /** Renames `characters/<from>` to `<to>`, with its history; refuses when `<to>` exists. */
+  renameCharacter(from: string, to: string): Promise<void>;
+  /** Deletes `characters/<fileName>`; its last text stays in the history. */
+  deleteCharacter(fileName: string): Promise<void>;
+  /** The saved versions of a character file in the history, oldest first (file names: their timestamps). */
+  historyOf(fileName: string): Promise<ReadonlyArray<string>>;
+  /** What `homebrew/` holds: compiled `.json` packs and source directories with their YAML/JSON files. */
+  listHomebrew(): Promise<ReadonlyArray<HomebrewItem>>;
+  /** Writes a compiled pack as `homebrew/<fileName>`; refuses to replace one. */
+  saveHomebrewPack(fileName: string, text: string): Promise<void>;
+  /** Writes a source directory `homebrew/<directory>/` with `files`; refuses to replace one. */
+  saveHomebrewSource(directory: string, files: ReadonlyArray<HomebrewSourceText>): Promise<void>;
   /** `library.json`'s text, or undefined when there is none yet. */
   readSettings(): Promise<string | undefined>;
   writeSettings(text: string): Promise<void>;
@@ -79,4 +105,24 @@ export function characterFileName(name: string, taken: ReadonlySet<string>): str
 /** Only plain `.json` file names are read or written: no paths, no hidden files. */
 export function isLibraryJsonName(fileName: string): boolean {
   return /^[^./\\][^/\\]*\.json$/u.test(fileName);
+}
+
+/** Only plain directory names in `homebrew/`: no paths, no hidden folders. */
+export function isLibraryDirectoryName(name: string): boolean {
+  return /^[^./\\][^/\\]*$/u.test(name);
+}
+
+/** Only plain YAML or JSON names inside a homebrew source directory. */
+export function isSourceFileName(name: string): boolean {
+  return /^[^./\\][^/\\]*\.(?:ya?ml|json)$/u.test(name);
+}
+
+/** A history file name for a version saved at `date`: sortable, and valid on every file system. */
+export function historyName(date: Date): string {
+  return `${date.toISOString().replaceAll(':', '-').replace('.', '-')}.json`;
+}
+
+/** The history folder name of a character file: its name without `.json`. */
+export function historyFolder(fileName: string): string {
+  return fileName.replace(/\.json$/u, '');
 }

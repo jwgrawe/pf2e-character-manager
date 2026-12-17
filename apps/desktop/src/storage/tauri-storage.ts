@@ -3,13 +3,29 @@
  *
  * Security model (see `src-tauri/capabilities/default.json`): the app has no static filesystem scope. Picking a
  * folder in the dialog grants that folder (recursively) to the fs plugin at runtime; `tauri-plugin-persisted-scope`
- * saves the grant so the same folder is readable after a restart. Everything outside it is refused by Tauri.
+ * saves the grant so the same folder is readable after a restart. Everything outside it is refused by Tauri. The
+ * fs commands granted are exists, mkdir, read-dir, read-text-file, write-text-file, rename (atomic saves, renaming a
+ * character) and remove (deleting a character, pruning its history), all within that runtime scope.
  */
 import { join } from '@tauri-apps/api/path';
 import { open } from '@tauri-apps/plugin-dialog';
-import { exists, mkdir, readDir, readTextFile, writeTextFile } from '@tauri-apps/plugin-fs';
+import { exists, mkdir, readDir, readTextFile, remove, rename, writeTextFile } from '@tauri-apps/plugin-fs';
 
-import { CHARACTERS_DIR, HOMEBREW_DIR, isLibraryJsonName, SETTINGS_FILE, StorageError } from './storage-adapter';
+import type { HomebrewItem, HomebrewSourceText } from '../engine/homebrew-sources';
+import {
+  CHARACTERS_DIR,
+  HISTORY_DIR,
+  HISTORY_KEEP,
+  historyFolder,
+  historyName,
+  HOMEBREW_DIR,
+  isLibraryDirectoryName,
+  isLibraryJsonName,
+  isSourceFileName,
+  SETTINGS_FILE,
+  StorageError,
+  TEMP_SUFFIX,
+} from './storage-adapter';
 import type { Library, StorageAdapter, StoredFile } from './storage-adapter';
 
 const REMEMBERED_KEY = 'pf2e-cm.library-path';
@@ -55,12 +71,159 @@ class TauriLibrary implements Library {
     return this.#list(CHARACTERS_DIR);
   }
 
-  public async saveCharacter(fileName: string, text: string): Promise<void> {
+  async #characterPath(fileName: string): Promise<string> {
     if (!isLibraryJsonName(fileName)) {
       throw new StorageError('Not a library file name', fileName);
     }
 
-    const path = await join(this.location, CHARACTERS_DIR, fileName);
+    return join(this.location, CHARACTERS_DIR, fileName);
+  }
+
+  /** Copies `text` (the file's current version) into its history folder, keeping the last `HISTORY_KEEP`. */
+  async #keep(fileName: string, text: string): Promise<void> {
+    const dir = await join(this.location, CHARACTERS_DIR, HISTORY_DIR, historyFolder(fileName));
+
+    try {
+      await mkdir(dir, { recursive: true });
+      let name = historyName(new Date());
+
+      for (let counter = 2; await exists(await join(dir, name)); counter += 1) {
+        name = name.replace(/(?:~\d+)?\.json$/u, `~${counter}.json`);
+      }
+
+      await writeTextFile(await join(dir, name), text);
+      const versions = (await readDir(dir))
+        .filter((entry) => entry.isFile && entry.name.endsWith('.json'))
+        .map((entry) => entry.name)
+        .toSorted();
+
+      for (const old of versions.slice(0, Math.max(0, versions.length - HISTORY_KEEP))) {
+        await remove(await join(dir, old));
+      }
+    } catch (error) {
+      throw new StorageError(`Could not keep the previous version in the history (${describe(error)})`, dir, { cause: error });
+    }
+  }
+
+  public async saveCharacter(fileName: string, text: string): Promise<void> {
+    const path = await this.#characterPath(fileName);
+    const temporary = `${path}${TEMP_SUFFIX}`;
+
+    try {
+      if (await exists(path)) {
+        const previous = await readTextFile(path);
+
+        if (previous === text) {
+          return;
+        }
+
+        await this.#keep(fileName, previous);
+      }
+
+      // Atomic: a crash leaves either the old file or the new one, never half of one.
+      await writeTextFile(temporary, text);
+      await rename(temporary, path);
+    } catch (error) {
+      throw error instanceof StorageError ? error : new StorageError(`Could not save (${describe(error)})`, path, { cause: error });
+    }
+  }
+
+  public async renameCharacter(from: string, to: string): Promise<void> {
+    const source = await this.#characterPath(from);
+    const target = await this.#characterPath(to);
+
+    if (await exists(target)) {
+      throw new StorageError('A character file with that name already exists', target);
+    }
+
+    try {
+      await rename(source, target);
+      const history = await join(this.location, CHARACTERS_DIR, HISTORY_DIR, historyFolder(from));
+      const renamed = await join(this.location, CHARACTERS_DIR, HISTORY_DIR, historyFolder(to));
+
+      if ((await exists(history)) && !(await exists(renamed))) {
+        await rename(history, renamed);
+      }
+    } catch (error) {
+      throw new StorageError(`Could not rename (${describe(error)})`, source, { cause: error });
+    }
+  }
+
+  public async deleteCharacter(fileName: string): Promise<void> {
+    const path = await this.#characterPath(fileName);
+
+    try {
+      await this.#keep(fileName, await readTextFile(path));
+      await remove(path);
+    } catch (error) {
+      throw error instanceof StorageError ? error : new StorageError(`Could not delete (${describe(error)})`, path, { cause: error });
+    }
+  }
+
+  public async historyOf(fileName: string): Promise<ReadonlyArray<string>> {
+    const dir = await join(this.location, CHARACTERS_DIR, HISTORY_DIR, historyFolder(fileName));
+
+    if (!(await exists(dir))) {
+      return [];
+    }
+
+    return (await readDir(dir))
+      .filter((entry) => entry.isFile && entry.name.endsWith('.json'))
+      .map((entry) => entry.name)
+      .toSorted();
+  }
+
+  public async listHomebrew(): Promise<ReadonlyArray<HomebrewItem>> {
+    const dir = await join(this.location, HOMEBREW_DIR);
+
+    if (!(await exists(dir))) {
+      return [];
+    }
+
+    const entries = (await readDir(dir)).toSorted((left, right) => left.name.localeCompare(right.name));
+    const items: Array<HomebrewItem> = [];
+
+    for (const entry of entries) {
+      if (entry.isFile && isLibraryJsonName(entry.name)) {
+        const path = await join(dir, entry.name);
+
+        try {
+          items.push({ kind: 'pack', fileName: entry.name, text: await readTextFile(path) });
+        } catch (error) {
+          throw new StorageError(`Could not read (${describe(error)})`, path, { cause: error });
+        }
+      } else if (entry.isDirectory && isLibraryDirectoryName(entry.name)) {
+        const sourceDir = await join(dir, entry.name);
+        const names = (await readDir(sourceDir)).filter((file) => file.isFile && isSourceFileName(file.name)).map((file) => file.name);
+        const files: Array<HomebrewSourceText> = [];
+
+        for (const name of names.toSorted()) {
+          const path = await join(sourceDir, name);
+
+          try {
+            files.push({ name, text: await readTextFile(path) });
+          } catch (error) {
+            throw new StorageError(`Could not read (${describe(error)})`, path, { cause: error });
+          }
+        }
+
+        items.push({ kind: 'source', directory: entry.name, files });
+      }
+    }
+
+    return items;
+  }
+
+  public async saveHomebrewPack(fileName: string, text: string): Promise<void> {
+    if (!isLibraryJsonName(fileName)) {
+      throw new StorageError('Not a library file name', fileName);
+    }
+
+    const path = await join(this.location, HOMEBREW_DIR, fileName);
+
+    if (await exists(path)) {
+      throw new StorageError('A homebrew pack with that name already exists', path);
+    }
 
     try {
       await writeTextFile(path, text);
@@ -69,8 +232,26 @@ class TauriLibrary implements Library {
     }
   }
 
-  public async listHomebrew(): Promise<ReadonlyArray<StoredFile>> {
-    return this.#list(HOMEBREW_DIR);
+  public async saveHomebrewSource(directory: string, files: ReadonlyArray<HomebrewSourceText>): Promise<void> {
+    if (!isLibraryDirectoryName(directory) || files.some((file) => !isSourceFileName(file.name))) {
+      throw new StorageError('Not a homebrew source directory', directory);
+    }
+
+    const dir = await join(this.location, HOMEBREW_DIR, directory);
+
+    if (await exists(dir)) {
+      throw new StorageError('A homebrew folder with that name already exists', dir);
+    }
+
+    try {
+      await mkdir(dir, { recursive: true });
+
+      for (const file of files) {
+        await writeTextFile(await join(dir, file.name), file.text);
+      }
+    } catch (error) {
+      throw new StorageError(`Could not save (${describe(error)})`, dir, { cause: error });
+    }
   }
 
   public async readSettings(): Promise<string | undefined> {
