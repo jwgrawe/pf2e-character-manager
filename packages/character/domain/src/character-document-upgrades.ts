@@ -125,6 +125,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 29 → 30: the portrait is stored apart and the document keeps only when it was uploaded (#2774). A version 29 portrait was an inline image, which is dropped. */
   withoutPortrait,
+  /** 30 → 31: storage locations (ADR 0013). A version 30 document keeps nothing in storage, which reads as none. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

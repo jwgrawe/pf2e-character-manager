@@ -92,15 +92,21 @@ function changeNotes(document: Stored, rewrite: RewriteReference): Stored {
 
 /**
  * A stored character document with `rewrite` applied at every place it names a content entry: choices, spell access,
- * inventory items and their property runes, conditions, and the entry links inside notes, appearance and
+ * inventory items and their property runes (carried and in storage locations), conditions, and the entry links inside notes, appearance and
  * personality. The one list of those places, so export and read cannot disagree on it. Anything of another shape is
  * left for the schema to refuse.
  */
 export function rewriteReferences(document: Fields, rewrite: RewriteReference): Fields {
   const withBuild = changeField(document, 'build', (build) => changeBuild(build, rewrite));
 
-  const withInventory = changeField(withBuild, 'inventory', (inventory) =>
-    changeField(inventory, 'items', (items) => changeEach(items, (item) => changeItem(item, rewrite))),
+  const changeInventory = (inventory: Stored): Stored =>
+    changeField(inventory, 'items', (items) => changeEach(items, (item) => changeItem(item, rewrite)));
+
+  const withCarried = changeField(withBuild, 'inventory', changeInventory);
+
+  // Storage locations hold inventories of their own (ADR 0013).
+  const withInventory = changeField(withCarried, 'storage', (storage) =>
+    changeEach(storage, (location) => changeField(location, 'inventory', changeInventory)),
   );
 
   const withPlay = changeField(withInventory, 'play', (play) =>

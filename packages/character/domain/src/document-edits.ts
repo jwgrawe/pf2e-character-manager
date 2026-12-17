@@ -12,6 +12,7 @@ import { withDowntimeEdit } from './downtime-edits';
 import { isDowntimePatch } from './downtime-patch';
 import type { EditInputs } from './item-purchase';
 import type { DocumentPatch } from './patch-kinds';
+import { isStoragePatch, withStorageEdit } from './storage-patch';
 
 export { isDocumentPatch } from './patch-kinds';
 
@@ -48,6 +49,10 @@ export function withDocumentEdit(
 
   if (isContentListPatch(patch)) {
     return withContentListEdit(document, patch);
+  }
+
+  if (isStoragePatch(patch)) {
+    return withStorageEdit(document, patch);
   }
 
   if (isDowntimePatch(patch)) {

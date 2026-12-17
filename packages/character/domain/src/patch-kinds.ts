@@ -5,6 +5,8 @@ import { DowntimePatchField } from './downtime-patch';
 import type { DowntimePatch } from './downtime-patch';
 import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import type { ProsePatch } from './prose-patch';
+import { StoragePatchField } from './storage-patch';
+import type { StoragePatch } from './storage-patch';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
 /** The edits that change the document apart from its slots and inventory: spell access, unplaced picks, boons, overrides, custom effects, prose. */
@@ -15,7 +17,8 @@ export type DocumentPatch =
   | OverridePatch
   | CustomEffectPatch
   | ProsePatch
-  | DowntimePatch;
+  | DowntimePatch
+  | StoragePatch;
 
 const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.GrantSpellAccess,
@@ -36,6 +39,7 @@ const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.ToggleCustomEffect,
   CharacterPatchField.RemoveCustomEffect,
   ...Object.values(DowntimePatchField),
+  ...Object.values(StoragePatchField),
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,

@@ -245,6 +245,14 @@ const VERSION_29 = {
   portrait: 'iVBORw0KGgo=',
 };
 
+/** Version 30, before storage locations (ADR 0013): the document had no `storage`. */
+const { portrait: _inlinePortrait, ...VERSION_29_WITHOUT_PORTRAIT } = VERSION_29;
+
+const VERSION_30 = {
+  ...VERSION_29_WITHOUT_PORTRAIT,
+  schemaVersion: 30,
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -279,4 +287,5 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_27.schemaVersion), VERSION_27],
   [CharacterSchemaVersion.parse(VERSION_28.schemaVersion), VERSION_28],
   [CharacterSchemaVersion.parse(VERSION_29.schemaVersion), VERSION_29],
+  [CharacterSchemaVersion.parse(VERSION_30.schemaVersion), VERSION_30],
 ]);

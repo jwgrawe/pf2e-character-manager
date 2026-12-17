@@ -32,6 +32,8 @@ import {
   retrainingRefused,
   takeRefused,
 } from './testing';
+import { isStoragePatch, storageEdit, StoragePatchField } from './storage-patch';
+import type { StoragePatch } from './storage-patch';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
 installRulesFakes();
@@ -130,6 +132,7 @@ type UnaimedField =
   | OverridePatch['field']
   | CustomEffectPatch['field']
   | DowntimePatch['field']
+  | StoragePatch['field']
   | typeof CharacterPatchField.SetAppearance
   | typeof CharacterPatchField.SetPersonality
   | typeof CharacterPatchField.SetPortrait;
@@ -164,6 +167,7 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.ToggleCustomEffect,
   CharacterPatchField.RemoveCustomEffect,
   ...Object.values(DowntimePatchField),
+  ...Object.values(StoragePatchField),
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,
@@ -305,6 +309,8 @@ describe('Character (properties)', () => {
         pre(!formulaRefused(original, patch));
         pre(!craftingRefused(original, patch));
         pre(!takeRefused(original, patch));
+        // A storage edit names a location or line the character has, which the service checks.
+        pre(!isStoragePatch(patch) || storageEdit(original.document, patch).problem === undefined);
 
         const next = original.apply(patch, later, {
           newItemId,

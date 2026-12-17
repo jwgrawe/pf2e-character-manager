@@ -1365,3 +1365,29 @@ export {
 } from './crafting';
 
 export type { CraftingCheck, CraftingOutcome } from './crafting';
+
+export {
+  addStorageLocation,
+  type CoinMove,
+  type Holdings,
+  inventoryAt,
+  type LineMove,
+  moveCoins,
+  moveLine,
+  type Place,
+  removeStorageLocation,
+  renameStorageLocation,
+  type Storage,
+  STORAGE_LOCATION_NAME_MAX_LENGTH,
+  STORAGE_LOCATIONS_MAX,
+  type StorageLocation,
+  StorageLocationId,
+  StorageLocationName,
+  StorageLocationSchema,
+  storageLocation,
+  StorageProblem,
+  type StorageResult,
+  StorageSchema,
+} from './storage-locations';
+
+export { isStoragePatch, storageEdit, type StoragePatch, StoragePatchField, withStorageEdit } from './storage-patch';

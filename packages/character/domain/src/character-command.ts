@@ -139,6 +139,11 @@ export const CharacterCommand = {
   AcceptTransfer: 'acceptTransfer',
   /** A member moves a line, with what it holds, between their character and the campaign's party stash. */
   MoveToPartyStash: 'moveToPartyStash',
+  AddStorageLocation: 'addStorageLocation',
+  RenameStorageLocation: 'renameStorageLocation',
+  RemoveStorageLocation: 'removeStorageLocation',
+  RelocateItem: 'relocateItem',
+  RelocateCoins: 'relocateCoins',
 } as const;
 
 export type CharacterCommand = ValueOf<typeof CharacterCommand>;
@@ -203,6 +208,11 @@ export const PATCH_COMMANDS = {
   [CharacterPatchField.SetAppearance]: CharacterCommand.SetAppearance,
   [CharacterPatchField.SetPersonality]: CharacterCommand.SetPersonality,
   [CharacterPatchField.SetPortrait]: CharacterCommand.SetPortrait,
+  [CharacterPatchField.AddStorageLocation]: CharacterCommand.AddStorageLocation,
+  [CharacterPatchField.RenameStorageLocation]: CharacterCommand.RenameStorageLocation,
+  [CharacterPatchField.RemoveStorageLocation]: CharacterCommand.RemoveStorageLocation,
+  [CharacterPatchField.RelocateItem]: CharacterCommand.RelocateItem,
+  [CharacterPatchField.RelocateCoins]: CharacterCommand.RelocateCoins,
 } as const satisfies Record<CharacterPatchField, CharacterCommand>;
 
 /** The command each play-state edit runs as. */

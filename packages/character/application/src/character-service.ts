@@ -59,6 +59,7 @@ import type { OverrideAuthorDirectory } from './override-author-directory';
 import { assertOverrideAllowed } from './override-guard';
 import { SlotContentCache } from './slot-content-cache';
 import { assertSlotEditAllowed, isSlotEdit, needsSlotContent, withoutPicks } from './slot-edit-guard';
+import { assertStorageAllowed } from './storage-guard';
 
 /** A character as an edit saved it, and the picks the edit cleared (`unfitPicks`). */
 export interface PatchedCharacter {
@@ -309,6 +310,7 @@ export class CharacterService {
     await assertCompanionLive(this.#companions, current.id, patch);
     assertOverrideAllowed(current, patch, actorRole);
     assertCustomEffectAllowed(current, patch, actorRole);
+    assertStorageAllowed(current, patch);
     await assertInventoryAllows(current, patch, {
       content: this.#contentOf(current),
       tableLimits: await this.#limitsOf(current),

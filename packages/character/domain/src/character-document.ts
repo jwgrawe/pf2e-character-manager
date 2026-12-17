@@ -15,6 +15,7 @@ import { EMPTY_INVENTORY, InventorySchema } from './inventory';
 import { OVERRIDES_MAX, OverrideSchema } from './override-schema';
 import { FRESH_PLAY, PlayStateSchema } from './play-state';
 import { RetrainingProject } from './retraining-fields';
+import { StorageSchema } from './storage-locations';
 
 /** The most permanent boons a build lists. */
 export const BOONS_MAX = 100;
@@ -106,6 +107,8 @@ export const CharacterDocumentSchema = z.strictObject({
     formulas: [],
   }),
   inventory: InventorySchema.default(EMPTY_INVENTORY),
+  /** Places the character keeps things without carrying them, each with its own items and coins (ADR 0013). */
+  storage: StorageSchema.default([]),
   /** Stored apart, in `character_play` (ADR-0022); a build save never writes it. */
   play: PlayStateSchema.default(FRESH_PLAY),
   /** What was set by hand on a statistic, removed ones kept (#1127); only the active ones compile to rule elements. */
