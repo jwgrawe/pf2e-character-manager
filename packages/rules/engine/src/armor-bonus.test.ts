@@ -215,3 +215,47 @@ describe('armour check penalty', () => {
     expect(skill('skill:athletics', 0, {})).toMatchObject({ ok: true, total: 0, lines: [] });
   });
 });
+
+const LAND_SPEED = StatisticDefinition.parse({
+  slug: 'statistic:land-speed',
+  name: 'land-speed',
+  selector: 'speed:land',
+  domains: ['speed', 'all-speeds', 'land-speed'],
+  base: '25',
+  kind: StatisticKind.Value,
+});
+
+/** The land Speed, 25 feet, of a level 1 character with Strength `str` wearing armour of a Strength entry of 3. */
+function speed(str: number, speedPenalty: number | undefined): StatisticResult | undefined {
+  const inputs = StatisticInputsJson.parse({
+    level: 1,
+    attributes: { str, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
+    ranks: {},
+    armor: { bonus: 5, origin: ORIGIN, strength: 3, ...(speedPenalty === undefined ? {} : { speedPenalty }) },
+  });
+
+  const content = { definitions: [LAND_SPEED], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS };
+
+  return deriveStatistics(content, inputs, { rules: [], facts: new PredicateFacts([], CORE_NAMESPACES) }).get(
+    Selector.parse('speed:land'),
+  );
+}
+
+describe('armour Speed penalty', () => {
+  test('reaches every Speed as an item penalty named by the armour', () => {
+    expect(speed(0, 10)).toMatchObject({
+      ok: true,
+      total: 25 - 10,
+      lines: [{ modifier: { slug: 'speed-penalty', label: { entry: LEATHER }, type: 'item' }, value: -10 }],
+    });
+  });
+
+  test('drops by 5 feet once Strength meets the armour, so a 5-foot penalty goes away', () => {
+    expect(speed(3, 10)).toMatchObject({ ok: true, total: 25 - 5 });
+    expect(speed(4, 5)).toMatchObject({ ok: true, total: 25, lines: [] });
+  });
+
+  test('armour with no Speed penalty adds none', () => {
+    expect(speed(0, undefined)).toMatchObject({ ok: true, total: 25, lines: [] });
+  });
+});

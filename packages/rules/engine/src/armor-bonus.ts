@@ -1,6 +1,6 @@
 import { ModifierTarget, RuleSlug } from '@pioneer/rules/rule-elements';
 import { Attribute, Modifier, ModifierType } from '@pioneer/rules/sdk';
-import type { AttributeModifier, AttributeModifiers, CheckPenalty, Origin, RuneGrade } from '@pioneer/rules/sdk';
+import type { AttributeModifier, AttributeModifiers, CheckPenalty, Feet, Origin, RuneGrade } from '@pioneer/rules/sdk';
 
 import type { ModifierSource } from './modifier';
 import { NO_ITEM, RuleId } from './rule-in-play';
@@ -13,8 +13,10 @@ export interface ArmorInputs {
   readonly resilient?: RuneGrade | undefined;
   /** The size of its check penalty to Strength- and Dexterity-based skill checks: 1 is -1. None when it has none. */
   readonly checkPenalty?: CheckPenalty | undefined;
-  /** The Strength modifier at which its check penalty goes away. None when it names none. */
+  /** The Strength modifier at which its check penalty goes away and its Speed penalty drops by 5 feet. None if none. */
   readonly strength?: AttributeModifier | undefined;
+  /** Its penalty to every Speed, in feet (10 is -10 feet). None when it has none. */
+  readonly speedPenalty?: Feet | undefined;
   /** Why the character wears it: its entry and the inventory hop that put it there. The lines' origin and name. */
   readonly origin: Origin;
 }
@@ -35,6 +37,15 @@ const PHYSICAL_SKILLS = ['acrobatics', 'athletics', 'stealth', 'thievery'].map((
 
 /** Lets an `AdjustModifier` find the armour's check penalty line. */
 export const CHECK_PENALTY = RuleSlug.parse('check-penalty');
+
+/** The domain every Speed is in. */
+const ALL_SPEEDS = ModifierTarget.parse('all-speeds');
+
+/** Lets an `AdjustModifier` find the armour's Speed penalty line. */
+export const SPEED_PENALTY = RuleSlug.parse('speed-penalty');
+
+/** How much meeting the armour's Strength takes off its Speed penalty (Player Core, "Armor"). */
+const STRENGTH_SPEED_RELIEF = 5;
 
 /** Lets an `AdjustModifier` find the resilient rune's line. */
 const RESILIENT = RuleSlug.parse('resilient');
@@ -77,9 +88,29 @@ function checkPenaltyLines(armor: ArmorInputs, attributes: AttributeModifiers): 
 }
 
 /**
+ * The Speed penalty line of armour (Player Core, "Armor"): its penalty to every Speed, 5 feet less when the wearer's
+ * Strength meets the armour's, so none for a 5-foot penalty. None without a penalty.
+ */
+function speedPenaltyLines(armor: ArmorInputs, attributes: AttributeModifiers): ReadonlyArray<ModifierSource> {
+  const { speedPenalty, strength, origin } = armor;
+
+  if (speedPenalty === undefined) {
+    return [];
+  }
+
+  const met = strength !== undefined && attributes.get(Attribute.Strength) >= strength;
+  const feet = Math.max(0, speedPenalty - (met ? STRENGTH_SPEED_RELIEF : 0));
+
+  return feet === 0
+    ? []
+    : [armorLine(origin, { slug: SPEED_PENALTY, target: ALL_SPEEDS, value: Modifier.parse(0 - feet) })];
+}
+
+/**
  * Synthetic `item` modifiers for worn armour, named by the armour, so they stack with other item bonuses the way PF2e
  * says (only the highest applies): its bonus to AC, its resilient rune's to every save, and its check penalty to
- * Acrobatics, Athletics, Stealth and Thievery unless the wearer's Strength meets the armour's. No armour adds none,
+ * Acrobatics, Athletics, Stealth and Thievery unless the wearer's Strength meets the armour's, and its Speed penalty to
+ * every Speed (`speedPenaltyLines`). No armour adds none,
  * nor does armour with no bonus (clothing) to AC, no resilient rune to saves, or no check penalty to skills.
  */
 export function armorBonus(
@@ -94,6 +125,7 @@ export function armorBonus(
 
   return [
     ...checkPenaltyLines(armor, attributes),
+    ...speedPenaltyLines(armor, attributes),
     ...(bonus === 0 ? [] : [armorLine(origin, { slug: ARMOR_BONUS, target: AC, value: bonus })]),
     ...(resilient === undefined
       ? []

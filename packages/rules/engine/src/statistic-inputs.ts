@@ -76,6 +76,7 @@ const ArmorInputsJson = z.strictObject({
   resilient: RuneGrade.optional(),
   checkPenalty: CheckPenalty.optional(),
   strength: AttributeModifier.optional(),
+  speedPenalty: Feet.optional(),
   origin: Origin,
 });
 

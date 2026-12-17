@@ -6,6 +6,7 @@ import {
   AttributeModifier,
   CheckPenalty,
   ContentKind,
+  Feet,
   ItemCount,
   Modifier,
   RollOptionTail,
@@ -65,12 +66,14 @@ function armorInputs(
   const dexCap = numbers.get(NumericItemProperty.DexCap);
   const checkPenalty = numbers.get(NumericItemProperty.CheckPenalty);
   const strength = numbers.get(NumericItemProperty.Strength);
+  const speedPenalty = numbers.get(NumericItemProperty.SpeedPenalty);
 
   const armor = {
     bonus: Modifier.parse(acBonus + (potencyOf(altered) ?? NO_POTENCY)),
     resilient: gradeOf(altered, NumericItemProperty.Resilient),
     checkPenalty: checkPenalty === undefined || checkPenalty === 0 ? undefined : CheckPenalty.parse(checkPenalty),
     strength: strength === undefined ? undefined : AttributeModifier.parse(strength),
+    speedPenalty: speedPenalty === undefined || speedPenalty === 0 ? undefined : Feet.parse(Math.abs(speedPenalty)),
     origin: originOf(active),
   };
 
