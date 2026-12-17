@@ -115,3 +115,84 @@ describe('golden: Valeros, level 5 fighter', () => {
     });
   });
 });
+
+/**
+ * Valeros taken on to level 12 with the same gear: master in swords from Weapon Mastery, so Weapon Specialization adds
+ * 3 to his longsword's damage and 2 to his fist's (expert).
+ */
+const VALEROS_12: GoldenSpec = {
+  ...VALEROS,
+  level: 12,
+  picks: [
+    ...VALEROS.picks,
+    { slot: 'boost:10:free:0', value: 'str' },
+    { slot: 'boost:10:free:1', value: 'con' },
+    { slot: 'boost:10:free:2', value: 'dex' },
+    { slot: 'boost:10:free:3', value: 'wis' },
+    { slot: /Natural Ambition/, value: 'feat:sudden-charge' },
+    { slot: /:39 /, value: 'feat:intimidating-strike' },
+    { slot: /:41 /, value: 'feat:agile-grace' },
+    { slot: /:43 /, value: 'feat:dazing-blow' },
+    { slot: /:55 /, value: 'feat:fleet' },
+    { slot: /:57 /, value: 'feat:diehard' },
+    { slot: /:67 /, value: 'feat:intimidating-glare' },
+    { slot: /:69 /, value: 'feat:quick-jump' },
+    { slot: /:71 /, value: 'feat:titan-wrestler' },
+    { slot: /:73 /, value: 'feat:quick-coercion' },
+    { value: 'feat:cooperative-soul' },
+    { slot: /^skill-increase:7/, value: 'skill:athletics' },
+    { slot: /^skill-increase:9/, value: 'skill:acrobatics' },
+    { slot: /^skill-increase:11/, value: 'skill:intimidation' },
+  ],
+};
+
+describe('golden: Valeros, level 12 fighter', () => {
+  const build = buildGolden(registry, VALEROS_12);
+
+  test('every pick is placed and no slot is left open or invalid', () => {
+    expect(build.unused).toEqual([]);
+    expect(build.open).toEqual([]);
+    expect(build.invalid).toEqual([]);
+  });
+
+  test('has the sheet worked by hand from Player Core', () => {
+    // Attributes: Str 18 at 1, 19 at 5, 20 at 10 (+5); Con +4 (background, free, 5, 10); Dex +3 (human, free, 10);
+    // Int +1; Wis +2 (5, 10); Cha +1 (5). Level 12: trained +14, expert +16, master +18.
+    expect(goldenSheet(registry, build)).toEqual({
+      ac: 10 + 5 + 1 + 16, // half plate +5, Dex capped at +1, expert from Armor Expertise at 11
+      hp: 8 + (10 + 4) * 12 + 12, // human 8, fighter 10 + Con 4 a level, Toughness + level
+      perception: 18 + 2, // master from Battlefield Surveyor at 7, Wis
+      fortitude: 18 + 4, // master from Juggernaut at 9, Con
+      reflex: 16 + 3, // expert, Dex
+      will: 16 + 2, // expert from Bravery, Wis
+      classDc: 10 + 16 + 5, // expert from Fighter Expertise at 11, Str
+      speed: 25 + 5 - 10 + 5, // human 25, Fleet, half plate -10 but 5 less as Str meets its Str +3
+      skills: {
+        acrobatics: 16 + 3, // expert at 9
+        arcana: 1,
+        athletics: 18 + 5, // master at 7
+        crafting: 16 + 1, // expert at 5
+        deception: 1,
+        diplomacy: 14 + 1,
+        intimidation: 18 + 1, // Skilled Human's expert at 5, master at 11
+        medicine: 2,
+        nature: 2,
+        occultism: 14 + 1 + 1, // pendant of the occult +1 item
+        performance: 1,
+        religion: 2,
+        society: 1,
+        stealth: 3,
+        survival: 2,
+        thievery: 3,
+        'lore:farming': 14 + 1,
+        'lore:warfare': 14 + 1,
+      },
+      spellcasting: {},
+      strikes: {
+        // Master in swords, Str, potency +1; striking: two dice; Weapon Specialization: +3 at master, +2 at expert.
+        longsword: { attack: 18 + 5 + 1, damage: '2d8+8 slashing' },
+        fist: { attack: 16 + 5, damage: '1d4+7 bludgeoning' },
+      },
+    });
+  });
+});
