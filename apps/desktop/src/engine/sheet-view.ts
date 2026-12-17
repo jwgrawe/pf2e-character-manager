@@ -261,7 +261,7 @@ export interface ViewContext {
   readonly inputs: StatisticInputs;
 }
 
-function labelText(label: ModifierLabel, context: ViewContext): string {
+export function labelText(label: ModifierLabel, context: Pick<ViewContext, 'names'>): string {
   if ('entry' in label) {
     return context.names.get(String(label.entry)) ?? 'Unknown content entry';
   }

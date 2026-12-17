@@ -28,15 +28,30 @@ import {
   characterStatistics,
   characterStrikeRules,
   CLASS_SLOT,
+  characterDefences,
   currentHitPoints,
   HERITAGE_SLOT,
+  isPreparedSlotKey,
   itemContent,
   PlayCommandSchema,
+  PlayStateSchema,
+  preparedReads,
+  preparedSlots,
   slotContent,
+  TrackersSchema,
+  trackerUseKey,
 } from '@pioneer/character/domain';
-import type { CharacterDocument, CharacterPatch, GenerateCharacterBody, PlayCommand } from '@pioneer/character/domain';
+import type {
+  CharacterDocument,
+  CharacterPatch,
+  GenerateCharacterBody,
+  PlayCommand,
+  PlayState,
+  Tracker,
+} from '@pioneer/character/domain';
 import { ContentReference, readPioneerCharacter } from '@pioneer/interop/pioneer';
-import { deriveStrikes } from '@pioneer/rules/engine';
+import { applyDamage, cryptoRandom, DiceExpressionText, parseDiceExpression, rollDice } from '@pioneer/rules/dice';
+import { damageTargetOf, deriveStrikes } from '@pioneer/rules/engine';
 import type { ContentRegistry, ContentSource } from '@pioneer/rules/rule-elements';
 import { AncestryId, ContentId, PackId } from '@pioneer/rules/sdk';
 import type { Selector } from '@pioneer/rules/sdk';
@@ -53,6 +68,9 @@ import type { HomebrewItem, HomebrewPackStatus } from './homebrew-sources';
 import { inventoryView, shopItems, spellListViews, toggleViews } from './inventory-view';
 import type { InventoryView, ShopItemView, SpellListView, ToggleView } from './inventory-view';
 import { englishMessage } from './messages';
+import { playLabel } from './play-labels';
+import { playView } from './play-view';
+import type { PlayView } from './play-view';
 import { richTextView } from './rich-text-view';
 import type { BlockView } from './rich-text-view';
 import {
@@ -160,6 +178,59 @@ export interface SheetResult {
   readonly inventory: InventoryView;
   readonly toggles: ReadonlyArray<ToggleView>;
   readonly spells: ReadonlyArray<SpellListView>;
+  /** The "at the table" view: Hit Points, conditions, slots, points, uses. */
+  readonly play: PlayView;
+  /** This session's play edits, newest last, and whether they can be undone or redone. */
+  readonly log: PlayLogView;
+}
+
+export interface PlayLogView {
+  readonly entries: ReadonlyArray<{ readonly label: string; readonly at: string }>;
+  readonly canUndo: boolean;
+  readonly canRedo: boolean;
+  /** The label of the edit Undo takes back, and the one Redo makes again. */
+  readonly undo?: string;
+  readonly redo?: string;
+}
+
+/** Damage as the table gives it: an amount of one type, before the character's immunities, weaknesses and resistances. */
+export interface DamageRequest {
+  readonly amount: number;
+  /** A damage type (`fire`, `slashing`…); untyped when absent. */
+  readonly type?: string;
+  /** Persistent damage is a condition, not taken now; only immediate damage is applied here. */
+  readonly critical?: boolean;
+}
+
+export interface DamageResult extends EditResult {
+  /** What was taken after immunities, weaknesses and resistances, and why it differs from the amount. */
+  readonly taken: number;
+  readonly lines: ReadonlyArray<string>;
+}
+
+/** One prepared slot daily preparations can change, with what it may hold. */
+export interface PreparationSlotView {
+  readonly slot: string;
+  readonly entry: string;
+  readonly rank: string;
+  /** The pool the slot is kept in (a wizard's curriculum slot), in words; undefined for one of the entry's own. */
+  readonly pool: string | undefined;
+  readonly current: string | undefined;
+  readonly currentName: string | undefined;
+  readonly options: ReadonlyArray<{ readonly value: string; readonly label: string }>;
+}
+
+/** What daily preparations asks about: item modes (an item's daily mode) and the spells to prepare. */
+export interface PreparationView {
+  readonly modes: ReadonlyArray<ToggleView>;
+  readonly prepared: ReadonlyArray<PreparationSlotView>;
+}
+
+export interface DailyPreparationsRequest {
+  /** Item modes to set before preparing, by toggle key. */
+  readonly modes?: ReadonlyArray<{ readonly toggle: string; readonly on: boolean; readonly suboption?: string }>;
+  /** Prepared slots to change. */
+  readonly prepared?: ReadonlyArray<{ readonly slot: string; readonly selection: string }>;
 }
 
 export interface BuildView {
@@ -242,6 +313,23 @@ const ATTRIBUTE_NAMES: Readonly<Record<string, string>> = {
 /** The most registries kept: one per distinct content set (characters with the same books and homebrew share one). */
 const REGISTRY_CACHE = 8;
 
+/** The most play edits a character's session log keeps for undo. */
+const PLAY_LOG_MAX = 50;
+
+interface PlayLogEntry {
+  readonly label: string;
+  readonly at: string;
+  /** The character as it was before the edit (play state and build: daily preparations may change prepared spells). */
+  readonly before: CharacterDocument;
+  /** The character as the edit left it, for Redo. */
+  readonly after: CharacterDocument;
+}
+
+interface PlayLog {
+  readonly done: Array<PlayLogEntry>;
+  readonly undone: Array<PlayLogEntry>;
+}
+
 export class DesktopEngine {
   readonly #content: BundledContent;
   readonly #clock: Clock;
@@ -254,6 +342,8 @@ export class DesktopEngine {
   #homebrew: ReadonlyArray<HomebrewPackStatus> = [];
   readonly #registries = new Map<string, Promise<Loaded>>();
   #nameCache: { registry: ContentRegistry; names: ReadonlyMap<string, string> } | undefined;
+  /** Each character's play edits this session, for the log and undo. */
+  readonly #playLogs = new Map<string, PlayLog>();
 
   public constructor(fetcher: BundleFetcher, clock: Clock = systemClock) {
     this.#content = new BundledContent(fetcher);
@@ -549,29 +639,43 @@ export class DesktopEngine {
       throw new Error(`The saved file can no longer be read (${read.problem})`);
     }
 
-    const document = read.character;
-    const now = this.#clock.now();
-    const replaced = new Character({ document, version: current.version, createdAt: current.createdAt, updatedAt: now });
-    const saved = await this.#repository.update(replaced, current.version, { actor: LOCAL_USER, command: CharacterCommand.ImportPioneer });
-    const play = await this.#repository.findPlay(current.id);
-
-    if (play !== undefined) {
-      await this.#repository.updatePlay({
-        id: current.id,
-        play: document.play,
-        expectedRevision: play.revision,
-        audit: { actor: LOCAL_USER, command: CharacterCommand.ImportPioneer },
-        now,
-      });
-    }
-
+    const saved = await this.#restore(id, read.character);
     this.#characterPacks.set(id, referencedPacks(JSON.parse(text)));
+    this.#playLogs.delete(id);
 
     return this.#summaryOf(saved);
   }
 
+  /** Replaces a character's document, play state included, as `document` has it. */
+  async #restore(id: string, document: CharacterDocument): Promise<Character> {
+    const current = await this.#character(id);
+    const now = this.#clock.now();
+    const replaced = new Character({ document, version: current.version, createdAt: current.createdAt, updatedAt: now });
+    const saved = await this.#repository.update(replaced, current.version, { actor: LOCAL_USER, command: CharacterCommand.ImportPioneer });
+    await this.#writePlay(id, document.play);
+
+    return saved;
+  }
+
+  /** Writes a character's play state outright (a restore, trackers set by hand), checked against the schema. */
+  async #writePlay(id: string, play: PlayState): Promise<void> {
+    const characterId = CharacterId.parse(id);
+    const stored = await this.#repository.findPlay(characterId);
+
+    if (stored !== undefined) {
+      await this.#repository.updatePlay({
+        id: characterId,
+        play: PlayStateSchema.parse(play),
+        expectedRevision: stored.revision,
+        audit: { actor: LOCAL_USER, command: CharacterCommand.ImportPioneer },
+        now: this.#clock.now(),
+      });
+    }
+  }
+
   /** Forgets a character (a draft the wizard cancelled, or one deleted from the library). */
   public async discard(id: string): Promise<void> {
+    this.#playLogs.delete(id);
     await this.#repository.archive(CharacterId.parse(id), this.#clock.now(), { actor: LOCAL_USER, command: CharacterCommand.ArchiveCharacter });
     this.#characterPacks.delete(id);
   }
@@ -593,6 +697,7 @@ export class DesktopEngine {
     }
 
     const current = await this.#character(id);
+    this.#playLogs.delete(id);
 
     try {
       const { character, cleared } = await this.#services().characters.patch(LOCAL_USER, current.id, {
@@ -615,9 +720,26 @@ export class DesktopEngine {
     }
   }
 
-  /** One play edit (a toggle's state: an item's daily mode) through the play service. */
+  /** One play edit through the play service, logged for undo: refused with the engine's reason when not allowed. */
   public async playEdit(id: string, command: PlayCommand): Promise<EditResult> {
-    const parsed = PlayCommandSchema.safeParse(command);
+    const { document } = await this.#character(id);
+    const names = new Map(this.#names((await this.#forCharacter(document)).registry));
+
+    // Item activations and wands are counted per inventory line: name them by the line's item.
+    for (const line of document.inventory.items) {
+      names.set(String(line.id), names.get(String(line.item)) ?? 'an item');
+    }
+
+    return this.#logged(id, playLabel(command, names), async () => this.#applyPlay(id, command));
+  }
+
+  /** One play edit, unlogged. A condition added without an instance id gets one. */
+  async #applyPlay(id: string, command: PlayCommand): Promise<void> {
+    const withId =
+      command.field === 'addCondition' && (command.condition as { readonly id?: unknown }).id === undefined
+        ? { ...command, condition: { ...command.condition, id: newId() } }
+        : command;
+    const parsed = PlayCommandSchema.safeParse(withId);
 
     if (!parsed.success) {
       throw new Error(`Not a play edit the engine knows: ${messageOf(parsed.error)}`);
@@ -632,8 +754,179 @@ export class DesktopEngine {
     } catch (error) {
       throw new Error(messageOf(error), { cause: error });
     }
+  }
 
-    return this.#saved(await this.#character(id));
+  /** Runs `change` as one entry of the character's play log: Undo puts the character back as it was before. */
+  async #logged(id: string, label: string, change: () => Promise<void>): Promise<EditResult> {
+    const before = (await this.#character(id)).document;
+    await change();
+    const after = await this.#character(id);
+    const log = this.#playLogs.get(id) ?? { done: [], undone: [] };
+
+    log.done.push({ label, at: new Date(this.#clock.now().epochMilliseconds).toISOString(), before, after: after.document });
+    log.done.splice(0, Math.max(0, log.done.length - PLAY_LOG_MAX));
+    log.undone.length = 0;
+    this.#playLogs.set(id, log);
+
+    return this.#saved(after);
+  }
+
+  /** Takes back the last play edit of this session. */
+  public async undoPlay(id: string): Promise<EditResult> {
+    const log = this.#playLogs.get(id);
+    const last = log?.done.pop();
+
+    if (log === undefined || last === undefined) {
+      throw new Error('Nothing to undo');
+    }
+
+    log.undone.push(last);
+
+    return this.#saved(await this.#restore(id, last.before));
+  }
+
+  /** Makes the last undone play edit again. */
+  public async redoPlay(id: string): Promise<EditResult> {
+    const log = this.#playLogs.get(id);
+    const next = log?.undone.pop();
+
+    if (log === undefined || next === undefined) {
+      throw new Error('Nothing to redo');
+    }
+
+    log.done.push(next);
+
+    return this.#saved(await this.#restore(id, next.after));
+  }
+
+  #logView(id: string): PlayLogView {
+    const log = this.#playLogs.get(id);
+    const done = log?.done ?? [];
+    const undone = log?.undone ?? [];
+    const undo = done.at(-1)?.label;
+    const redo = undone.at(-1)?.label;
+
+    return {
+      entries: done.map(({ label, at }) => ({ label, at })),
+      canUndo: undo !== undefined,
+      canRedo: redo !== undefined,
+      ...(undo === undefined ? {} : { undo }),
+      ...(redo === undefined ? {} : { redo }),
+    };
+  }
+
+  /**
+   * Damage of one type, as the table gives it: the character's immunities, weaknesses and resistances (those that
+   * apply now) are applied by the engine's damage pipeline, then temporary Hit Points take it first.
+   */
+  public async damage(id: string, request: DamageRequest): Promise<DamageResult> {
+    if (!Number.isInteger(request.amount) || request.amount < 0 || request.amount > 32_767) {
+      throw new Error('Damage is a whole number from 0 to 32767');
+    }
+
+    const type = request.type?.trim().toLowerCase() ?? '';
+
+    if (type !== '' && !/^[a-z-]+$/u.test(type)) {
+      throw new Error(`Not a damage type: ${request.type}`);
+    }
+
+    const parsed = parseDiceExpression(DiceExpressionText.parse(`${request.amount}${type === '' ? '' : `[${type}]`}`));
+
+    if (!parsed.ok) {
+      throw new Error(`Not a damage type: ${request.type} (${englishMessage(parsed.error as never)})`);
+    }
+
+    const { document } = await this.#character(id);
+    const { registry } = await this.#forCharacter(document);
+    const slots = slotContent(registry);
+    const inputs = characterStatisticInputs(registry, document, { slots });
+    const target = damageTargetOf(characterDefences(document, { registry, slots, inputs, variants: [] }));
+    const application = applyDamage(rollDice(parsed.expression, cryptoRandom), target, { critical: request.critical === true });
+    const lines = application.immediate.flatMap((instance) => instance.lines.map((line) => englishMessage(line)));
+    const label = `Took ${application.taken} damage${type === '' ? '' : ` (${request.amount} ${type}${lines.length > 0 ? `; ${lines.join(', ')}` : ''})`}`;
+    const result = await this.#logged(id, label, async () => this.#applyPlay(id, { field: 'damage', damage: application } as PlayCommand));
+
+    return { ...result, taken: Number(application.taken), lines };
+  }
+
+  /** Sets the extra resources a character tracks; what was spent of a removed one is dropped. */
+  public async setTrackers(id: string, trackers: ReadonlyArray<Tracker>): Promise<EditResult> {
+    const parsed = TrackersSchema.safeParse(trackers);
+
+    if (!parsed.success) {
+      throw new Error(`Not a valid list of tracked resources: ${messageOf(parsed.error)}`);
+    }
+
+    return this.#logged(id, 'Changed tracked resources', async () => {
+      const { play } = (await this.#character(id)).document;
+      const kept = new Set(parsed.data.map((tracker) => String(trackerUseKey(tracker.id))));
+      const uses = Object.fromEntries(Object.entries(play.resources.uses).filter(([key]) => !key.startsWith('tracker:') || kept.has(key)));
+
+      await this.#writePlay(id, { ...play, trackers: parsed.data, resources: { ...play.resources, uses } });
+    });
+  }
+
+  /** Sets what a tracked resource holds now, within 0 and its maximum. */
+  public async setTrackerHeld(id: string, trackerId: string, held: number): Promise<EditResult> {
+    const { play } = (await this.#character(id)).document;
+    const tracker = play.trackers.find((each) => String(each.id) === trackerId);
+
+    if (tracker === undefined) {
+      throw new Error(`No tracked resource ${trackerId}`);
+    }
+
+    if (!Number.isInteger(held) || held < 0 || held > tracker.max) {
+      throw new Error(`${tracker.label} holds a whole number from 0 to ${tracker.max}`);
+    }
+
+    return this.#logged(id, `${tracker.label} set to ${held}`, async () => {
+      const current = (await this.#character(id)).document.play;
+      const key = String(trackerUseKey(tracker.id));
+
+      await this.#writePlay(id, { ...current, resources: { ...current.resources, uses: { ...current.resources.uses, [key]: tracker.max - held } } });
+    });
+  }
+
+  /** What daily preparations asks about: item modes from worn and invested items, and the prepared slots. */
+  public async preparation(id: string): Promise<PreparationView> {
+    const { document } = await this.#character(id);
+    const { registry } = await this.#forCharacter(document);
+    const slots = slotContent(registry);
+    const names = this.#names(registry);
+    const modes = toggleViews(document, itemContent(registry), slots).filter((toggle) => toggle.fromItem);
+    const prepared = preparedSlots(document, preparedReads(document, slots))
+      .filter((slot) => slot.preparation === 'prepared' && isPreparedSlotKey(slot.key) && !slot.granted)
+      .map((slot): PreparationSlotView => ({
+        slot: String(slot.key),
+        entry: humanise(String(slot.entry)),
+        rank: String(slot.rank),
+        pool: slot.pool === undefined ? undefined : humanise(String(slot.pool.slug)),
+        current: slot.stored === undefined ? undefined : String(slot.stored),
+        currentName: slot.pick === undefined ? (slot.stored === undefined ? undefined : names.get(String(slot.stored))) : String(slot.pick.name),
+        options: slot.options.map((option) => ({ value: String(option.id), label: String(option.name) })),
+      }));
+
+    return { modes, prepared };
+  }
+
+  /**
+   * Daily preparations as one edit of the log: the item modes chosen for the day are set, then the play service's
+   * daily preparations refreshes slots, focus points and per-day uses and prepares the spells chosen.
+   */
+  public async dailyPreparations(id: string, request: DailyPreparationsRequest): Promise<EditResult> {
+    return this.#logged(id, 'Daily preparations', async () => {
+      for (const mode of request.modes ?? []) {
+        await this.#applyPlay(id, {
+          field: 'setToggle',
+          toggle: mode.toggle,
+          state: mode.suboption === undefined ? { on: mode.on } : { on: mode.on, suboption: mode.suboption },
+        } as PlayCommand);
+      }
+
+      const prepared = (request.prepared ?? []).map(({ slot, selection }) => ({ slot, selection }));
+
+      await this.#applyPlay(id, { field: 'dailyPreparations', ...(prepared.length === 0 ? {} : { prepared }) } as PlayCommand);
+    });
   }
 
   /** Sets the homebrew packs a character uses. Picks from a pack taken away stay, flagged as content not loaded. */
@@ -646,6 +939,7 @@ export class DesktopEngine {
       throw new Error(`Not a loaded homebrew pack: ${unknown.join(', ')}`);
     }
 
+    this.#playLogs.delete(id);
     const document: CharacterDocument = { ...current.document, packs: [...new Set(packs)].toSorted().map((pack) => PackId.parse(pack)) };
     const next = new Character({ document, version: current.version, createdAt: current.createdAt, updatedAt: this.#clock.now() });
     const saved = await this.#repository.update(next, current.version, { actor: LOCAL_USER, command: CharacterCommand.SetLevel });
@@ -814,6 +1108,8 @@ export class DesktopEngine {
     const view = sheetView(document, registry, names, id);
     const deriveMs = performance.now() - started;
     const slots = slotContent(registry);
+    const inputs = characterStatisticInputs(registry, document, { slots, variants: [] });
+    const play = playView({ document, registry, slots, names, sources: { registry, slots, inputs, variants: [] }, sheet: view });
     const strength = view.attributes.find((attribute) => attribute.key === 'attribute:str')?.total ?? 0;
     const homebrewPacks = new Set(registry.packs.filter((pack) => String(pack.manifest.license) === 'homebrew').map((pack) => String(pack.id)));
     const max = view.hp.total;
@@ -830,6 +1126,8 @@ export class DesktopEngine {
       inventory: inventoryView(document, registry, { strength, homebrewPacks }),
       toggles: toggleViews(document, itemContent(registry), slots),
       spells: spellListViews(document, registry, slots),
+      play,
+      log: this.#logView(id),
     };
   }
 }

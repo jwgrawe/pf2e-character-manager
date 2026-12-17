@@ -36,6 +36,20 @@ const WORDING: Readonly<Record<string, string>> = {
   'character.validation.unknownAncestry': 'That ancestry is not loaded',
 };
 
+type Params = Readonly<Record<string, unknown>>;
+
+/** Wording that reads the message's parameters: damage adjustments. */
+const PHRASED: Readonly<Record<string, (params: Params) => string>> = {
+  'dice.damage.immune': ({ type }) => `immune to ${String(type)}`,
+  'dice.damage.weakness': ({ value, target }) => `weakness ${String(target)} +${String(value)}`,
+  'dice.damage.weaknessMaterial': ({ value, material }) => `weakness ${String(material)} +${String(value)}`,
+  'dice.damage.resistance': ({ value, target, prevented }) => `resistance ${String(target)} ${String(value)}${prevented === undefined ? '' : ` (−${String(prevented)})`}`,
+  'dice.damage.resistanceMaterial': ({ value, material, prevented }) =>
+    `resistance ${String(material)} ${String(value)}${prevented === undefined ? '' : ` (−${String(prevented)})`}`,
+};
+
 export function englishMessage(descriptor: MessageDescriptor): string {
-  return WORDING[descriptor.key] ?? messageText(descriptor);
+  const phrased = PHRASED[descriptor.key];
+
+  return WORDING[descriptor.key] ?? (phrased === undefined ? undefined : phrased((descriptor.params ?? {}) as Params)) ?? messageText(descriptor);
 }

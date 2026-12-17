@@ -188,6 +188,8 @@ export function slotView(slot: CharacterSlot, level: number, context: BuildConte
       return { ...base, group: 'attributes', label: BOOST_LABELS[subject.source] ?? `${humanise(subject.source)} boost` };
     case SlotSubjectKind.Flaw:
       return { ...base, group: 'attributes', label: 'Voluntary flaw' };
+    case SlotSubjectKind.AlternateBoosts:
+      return { ...base, group: 'attributes', label: 'Alternate ancestry boosts' };
     case SlotSubjectKind.Skill:
       return { ...base, group: 'skills', label: subject.source === 'training' ? 'Trained skill' : 'Skill increase' };
     case SlotSubjectKind.Language:
