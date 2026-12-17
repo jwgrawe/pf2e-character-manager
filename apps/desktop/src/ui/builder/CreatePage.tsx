@@ -50,7 +50,7 @@ function needsWork(slots: ReadonlyArray<SlotView>): number {
 
 /** First-level slots of the given groups. */
 function stepSlots(build: BuildView, step: Step): ReadonlyArray<SlotView> {
-  return build.slots.filter((slot) => slot.level <= 1 && step.groups.includes(slot.group) && !slot.key.startsWith('flaw:'));
+  return build.slots.filter((slot) => slot.level <= 1 && step.groups.includes(slot.group) && !slot.key.startsWith('flaw:') && slot.key !== ALTERNATE_BOOSTS_SLOT);
 }
 
 function coinsFrom(copper: number): { pp: number; gp: number; sp: number; cp: number } {
@@ -153,6 +153,56 @@ function VoluntaryFlaws({ id, build }: { readonly id: string; readonly build: Bu
           </Chip>
         ))}
       </Group>
+      {error !== undefined && (
+        <Text size="xs" c="red">
+          {error}
+        </Text>
+      )}
+    </Card>
+  );
+}
+
+/** The slot that, filled, swaps the ancestry's boosts and flaws for two free boosts (Player Core). */
+const ALTERNATE_BOOSTS_SLOT = 'alternate-boosts:1:ancestry';
+
+/**
+ * Alternate ancestry boosts (Player Core): two free boosts in place of the ancestry's boosts and flaws. Switching
+ * clears the ancestry boosts already picked, since the slots they were in change.
+ */
+function AlternateBoosts({ id, build }: { readonly id: string; readonly build: BuildView }) {
+  const edit = useApp((state) => state.edit);
+  const [error, setError] = useState<string>();
+  const [working, setWorking] = useState(false);
+  const on = build.slots.some((slot) => slot.key === ALTERNATE_BOOSTS_SLOT && slot.selection !== undefined);
+  const ancestryChosen = build.slots.some((slot) => slot.key === 'ancestry' && slot.selection !== undefined);
+
+  const toggle = async (next: boolean): Promise<void> => {
+    setError(undefined);
+    setWorking(true);
+
+    try {
+      for (const slot of build.slots.filter((each) => each.key.startsWith('boost:1:ancestry:') && each.selection !== undefined)) {
+        await edit(id, { field: 'clearSlot', slot: slot.key } as never);
+      }
+
+      await edit(id, next ? ({ field: 'selectSlot', slot: ALTERNATE_BOOSTS_SLOT, selection: 'alternate' } as never) : ({ field: 'clearSlot', slot: ALTERNATE_BOOSTS_SLOT } as never));
+    } catch (caught) {
+      setError(describe(caught));
+    } finally {
+      setWorking(false);
+    }
+  };
+
+  return (
+    <Card withBorder p="xs">
+      <Checkbox
+        size="xs"
+        label="Alternate ancestry boosts: two free boosts instead of the ancestry's boosts and flaw"
+        checked={on}
+        disabled={!ancestryChosen || working}
+        onChange={(event) => void toggle(event.currentTarget.checked)}
+        data-testid="alternate-boosts"
+      />
       {error !== undefined && (
         <Text size="xs" c="red">
           {error}
@@ -429,6 +479,7 @@ export function CreatePage({ id }: { readonly id: string }) {
                 modifier by 1 (a partial boost at +4 and above: two partial boosts make +1). One set can't boost the same
                 attribute twice.
               </Text>
+              <AlternateBoosts id={id} build={view} />
               <VoluntaryFlaws id={id} build={view} />
             </>
           )}
