@@ -62,13 +62,13 @@ See [ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md).
 
 | Item | Status |
 |---|---|
-| One spellcasting block per source on the sheet and in play: class, archetype (dedication), innate, focus pools, rituals, staves (charges); tradition, attribute, spell attack and DC with breakdowns | Done |
+| One spellcasting block per source on the sheet and in play: class, archetype (dedication), innate, focus pools, rituals, staves (charges); tradition, attribute, spell attack and DC with breakdowns | Done; the Witch Dedication and witch spellcasting feats give their slots and a familiar (the oracle, psychic, animist, magus and summoner dedications still give none in the content) |
 | Spell details: rank and cast rank, traditions, cast, range, area, targets, defense, duration, heightening, text, with the entry's attack/DC breakdowns | Done |
 | Prepared casters: spellbook kept optionally (learn, remove; slots then offer the book plus listed spells, HB-2 included), slots incl. curriculum/font pools, heightening shown; cleric/druid prepare from the whole list | Done (schema 33) |
 | Spontaneous casters: repertoire and signature spells in the build slots; casting spends the rank's slot | Done (existing build slots; casting UI) |
 | Casting in play records which prepared spell was cast; undo; daily preparations give it back | Done (schema 32) |
 | Focus pool (max 3), innate spells with daily uses, cantrips auto-heightened, rituals known | Done |
-| Staff charges as a resource with Cast from the staff block | Done for charges; a spontaneous caster's charge + slot cast is engine-only |
+| Staff charges as a resource with Cast from the staff block; the staff chosen at daily preparations (a prepared caster may expend a slot for more charges); a spontaneous caster casts with 1 charge and a slot | Done |
 | Actions list (cost glyphs, traits, modes filter, availability with reasons, frequency and uses, skill roll), stances and modes as toggles, resource counters | Done, all content driven |
 | Companions and familiars | Named entries with notes (manager v2); stat blocks open (engine backlog) |
 | Storage locations (items and coins), moving items (part of a stack) and coins, containers on the person, Bulk only for what is carried, invested only on person, per-place worth | Done (schema 31) |
