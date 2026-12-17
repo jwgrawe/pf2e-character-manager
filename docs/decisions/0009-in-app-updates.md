@@ -1,6 +1,6 @@
 # 0009: In-app "check for updates" and updating
 
-- **Status:** Proposed, 2026-12-17. Two owner decisions are needed (see "Open decisions").
+- **Status:** Accepted, 2026-12-17. The owner made the repository public and generated the signing key (see "Resolved decisions" and "Implementation").
 
 ## Context
 
@@ -29,12 +29,37 @@ Use the official **Tauri updater plugin** (`tauri-plugin-updater`) together with
 
 Update signatures protect the *update channel*. They do not remove the Windows SmartScreen prompt on the *first* install; that needs Authenticode signing (ADR 0001 notes free options if the project is published).
 
-## Open decisions (owner)
+## Resolved decisions (owner)
 
-1. **Where updates are published.** Release files of a *private* repository cannot be downloaded without a GitHub login. An app must never embed a GitHub token, so the private repo cannot serve updates. Options:
-   - **(a)** make this repository public;
-   - **(b)** recommended while the code stays private: a separate **public "releases-only" repository** (e.g. `pf2e-character-manager-releases`) that holds only installers, `latest.json` and release notes. CI publishes to it with a fine-grained token limited to that one repository.
-   - **(c)** keep updates manual (no in-app updates).
+1. **Where updates are published:** this repository was made public, so its GitHub Releases serve the updates.
+2. **Who holds the signing key:** the owner generated it on their own PC (`tauri signer generate`) and stored it, with
+   its password, as the repository secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, and
+   keeps the offline backup. The private key never passed through this project's tooling or chat. Only the public key
+   is in the repository (`apps/desktop/src-tauri/tauri.conf.json`, `plugins.updater.pubkey`, key id
+   `6C89FBB16ECD127D`).
 
-   Paizo's Community Use Policy allows free public distribution with the notices, which the app shows.
-2. **Who generates the signing key.** Either the owner runs one command on their PC and pastes the result into GitHub Secrets, or Claude generates it in the sandbox, stores it directly as repository secrets, and hands the owner a backup copy securely. If the key is lost, updates stop verifying and users must reinstall once, so a backup is essential.
+## Implementation
+
+- **Native side** (`apps/desktop/src-tauri/src/updates.rs`): three app commands, `check_for_update(channel)`,
+  `install_update(onEvent)` and `restart_app`. The web view only names a channel (`stable` or `nightly`); the URLs are
+  constants in Rust, so no update URL can come from the web view, a file or the network. The JS updater plugin API
+  and its permissions are not used.
+  - Stable: `https://github.com/jwgrawe/pf2e-character-manager/releases/latest/download/latest.json` (GitHub's latest
+    published, non-pre-release release).
+  - Nightly: `https://github.com/jwgrawe/pf2e-character-manager/releases/download/nightly/latest.json`.
+  - Windows installs in NSIS/MSI passive mode, which closes the app; other platforms show "Restart now".
+- **Web view** (`apps/desktop/src/updates/`, `ui/UpdatesSection.tsx`, `ui/UpdateBanner.tsx`): Settings → Updates
+  shows the installed version, channel, the once-a-day start-up check switch, "Check for updates", release notes,
+  "Download and install" with progress, and errors. A start-up check that finds an update only shows a banner that
+  leads to Settings; nothing downloads without a click. Preferences are per installation (web view storage). The
+  default channel is **nightly** while the project is pre-alpha and has no stable releases.
+- **CI** (`.github/workflows/desktop.yml`):
+  - Nightly (every push to main): version `<major>.<minor>.<workflow run number>` of `tauri.conf.json`'s version;
+    installers, `.sig` files and `latest.json` go to the rolling `nightly` pre-release.
+  - Stable (a `vMAJOR.MINOR.PATCH` tag): the tag's version; the same files go to a **draft** release. Publishing the
+    draft (a deliberate step by the owner) is what makes it the stable channel's update.
+  - The signing key is passed to the build only on pushes to main and on `v*` tags, never on pull requests. Release
+    files get fixed names so the URLs in `latest.json` are predictable. Third-party actions are pinned to commit SHAs.
+  - **Versioning rule:** after a stable release `vX.Y.0`, bump `tauri.conf.json` to `X.(Y+1).0`, so nightly builds
+    (`X.(Y+1).<run>`) sort above that release and below the next one.
+- The first build that contains the updater must be installed by hand once; from then on it updates itself.

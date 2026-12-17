@@ -1,9 +1,12 @@
-# Desktop app CI (ADR 0001, docs/desktop.md).
+# Desktop app CI (ADR 0001, ADR 0009, docs/desktop.md).
 # - Every push and pull request: `bun run check` on Ubuntu, and Windows NSIS (.exe) + MSI installers built natively
 #   on windows-latest, uploaded as workflow artifacts.
-# - Every push to main: the installers are also published as the rolling "nightly" pre-release
-#   (Releases page → "Nightly build"), replacing the previous one.
-# - A `v*` tag: the same build, attached to a draft GitHub Release.
+# - Every push to main: the installers are also published as the rolling "nightly" pre-release, with signed update
+#   files and the `latest.json` manifest the in-app updater reads (nightly channel).
+# - A `v*` tag (e.g. v0.2.0): the same, as a draft release. Publishing the draft makes it the stable channel's update.
+#
+# Security: third-party actions are pinned to commit SHAs (the comment names the tag). The update-signing key is only
+# given to the build on pushes to main and on v* tags, never to pull requests.
 name: desktop
 
 on:
@@ -18,15 +21,16 @@ permissions:
 
 concurrency:
   group: desktop-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  # Never cancel a run that may be publishing a release half-way.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
     name: bun run check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.4
       - run: bun install --ignore-scripts --frozen-lockfile
@@ -34,48 +38,128 @@ jobs:
 
   windows:
     name: Windows installers (NSIS + MSI)
+    # Nothing is built or published (and so offered to auto-updating users) unless the checks pass.
+    needs: check
     runs-on: windows-latest
     permissions:
-      contents: write # draft release on v* tags; rolling "nightly" pre-release on main
+      contents: write # the rolling "nightly" pre-release on main; draft releases on v* tags
+    env:
+      PUBLISH: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: 'apps/desktop/src-tauri -> target'
       - run: bun install --ignore-scripts --frozen-lockfile
+
+      # Version and update files (ADR 0009). Nightly builds are <major>.<minor>.<run number> of tauri.conf.json's
+      # version (numeric, because MSI allows no pre-release tags); a v* tag uses the tag's version. Update files are
+      # signed only when publishing and the key exists. The change is to this checkout only, never committed.
+      - name: Set the build version and updater settings
+        id: version
+        shell: bash
+        env:
+          HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+        run: |
+          set -euo pipefail
+          conf=apps/desktop/src-tauri/tauri.conf.json
+          base=$(jq -r .version "$conf")
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            channel=stable
+          else
+            version="${base%.*}.${GITHUB_RUN_NUMBER}"
+            channel=nightly
+          fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version '$version' must be MAJOR.MINOR.PATCH with numbers only (MSI rule)."
+            exit 1
+          fi
+          sign=false
+          if [[ "$PUBLISH" == true && "$HAS_KEY" == true ]]; then sign=true; fi
+          if [[ "$PUBLISH" == true && "$sign" == false ]]; then
+            echo "::warning::No update-signing key: this release will have no in-app update files."
+          fi
+          jq --arg v "$version" --argjson s "$sign" '.version = $v | .bundle.createUpdaterArtifacts = $s' "$conf" > "$RUNNER_TEMP/tauri.conf.json"
+          mv "$RUNNER_TEMP/tauri.conf.json" "$conf"
+          {
+            echo "version=$version"
+            echo "channel=$channel"
+            echo "signed=$sign"
+          } >> "$GITHUB_OUTPUT"
+          echo "Building $version ($channel), signed update files: $sign"
+
       # `tauri build` runs `bun run build` (beforeBuildCommand): content bundles, then the Vite build.
-      - uses: tauri-apps/tauri-action@v1
+      - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ steps.version.outputs.signed == 'true' && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ steps.version.outputs.signed == 'true' && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
         with:
           projectPath: apps/desktop
           tauriScript: bun run tauri
           args: --bundles nsis,msi
           uploadWorkflowArtifacts: true
-          # A draft release only for version tags; plain pushes just upload artifacts.
-          tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
-          releaseName: ${{ startsWith(github.ref, 'refs/tags/v') && format('PF2e Character Manager {0}', github.ref_name) || '' }}
-          releaseBody: 'Unsigned pre-alpha build. Windows SmartScreen will ask you to confirm ("More info" → "Run anyway").'
-          releaseDraft: true
-          prerelease: true
-      # Rolling pre-release so the latest main build is one click away on the Releases page.
-      - name: Publish nightly pre-release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+      # Release files get fixed names (no spaces), so the URLs in latest.json are predictable.
+      - name: Publish the release
+        if: env.PUBLISH == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          CHANNEL: ${{ steps.version.outputs.channel }}
+          SIGNED: ${{ steps.version.outputs.signed }}
         run: |
           set -euo pipefail
           bundle=apps/desktop/src-tauri/target/release/bundle
-          ls "$bundle"/nsis/*.exe "$bundle"/msi/*.msi
-          gh release delete nightly --cleanup-tag --yes || true
-          gh release create nightly \
-            --target "${GITHUB_SHA}" \
-            --prerelease \
-            --title "Nightly build ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
-            --notes "Latest build of main (${GITHUB_SHA}). Unsigned pre-alpha: Windows SmartScreen will ask you to confirm (\"More info\" → \"Run anyway\"). Install the -setup.exe; it upgrades an existing install in place." \
-            "$bundle"/nsis/*.exe "$bundle"/msi/*.msi
+          exe=$(ls "$bundle"/nsis/*-setup.exe)
+          msi=$(ls "$bundle"/msi/*.msi)
+          out="$RUNNER_TEMP/release"
+          mkdir -p "$out"
+          exe_name="pf2e-character-manager_${VERSION}_x64-setup.exe"
+          msi_name="pf2e-character-manager_${VERSION}_x64.msi"
+          cp "$exe" "$out/$exe_name"
+          cp "$msi" "$out/$msi_name"
+          if [[ "$CHANNEL" == nightly ]]; then tag=nightly; else tag="$GITHUB_REF_NAME"; fi
+          if [[ "$SIGNED" == true ]]; then
+            base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}"
+            jq -n \
+              --arg version "$VERSION" \
+              --arg notes "Build of ${GITHUB_SHA::7}. Release page: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" \
+              --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+              --arg exe_url "$base/$exe_name" --arg exe_sig "$(cat "$exe.sig")" \
+              --arg msi_url "$base/$msi_name" --arg msi_sig "$(cat "$msi.sig")" \
+              '{version: $version, notes: $notes, pub_date: $date, platforms: {
+                 "windows-x86_64": {url: $exe_url, signature: $exe_sig},
+                 "windows-x86_64-nsis": {url: $exe_url, signature: $exe_sig},
+                 "windows-x86_64-msi": {url: $msi_url, signature: $msi_sig}}}' > "$out/latest.json"
+            cp "$exe.sig" "$out/$exe_name.sig"
+            cp "$msi.sig" "$out/$msi_name.sig"
+          fi
+          ls -l "$out"
+          install_note="Install the -setup.exe; it upgrades an existing install in place. The installer itself is not Authenticode-signed yet, so Windows SmartScreen asks you to confirm (\"More info\" → \"Run anyway\"). In-app updates are signed and verified."
+          if [[ "$CHANNEL" == nightly ]]; then
+            gh release delete nightly --cleanup-tag --yes || true
+            gh release create nightly \
+              --target "${GITHUB_SHA}" \
+              --prerelease \
+              --title "Nightly build ${VERSION} ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
+              --notes "Latest build of main (${GITHUB_SHA}). ${install_note}" \
+              "$out"/*
+          elif gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" --clobber "$out"/*
+          else
+            gh release create "$tag" \
+              --draft \
+              --verify-tag \
+              --title "PF2e Character Manager ${VERSION}" \
+              --notes "${install_note}" \
+              "$out"/*
+          fi

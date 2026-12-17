@@ -3,6 +3,7 @@ import type { MantineColorScheme } from '@mantine/core';
 
 import { useApp } from '../state/app-store';
 import { IssuesAlert } from './IssuesAlert';
+import { UpdatesSection } from './UpdatesSection';
 
 function ms(value: number | undefined): string {
   return value === undefined ? '—' : `${Math.round(value)} ms`;
@@ -117,6 +118,7 @@ export function SettingsPage() {
     <Stack>
       <Title order={2}>Settings</Title>
       <Appearance />
+      <UpdatesSection />
       <Card withBorder>
         <Group justify="space-between">
           <div>

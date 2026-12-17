@@ -11,6 +11,7 @@ import { FirstRun } from './ui/FirstRun';
 import { HomebrewPage } from './ui/HomebrewPage';
 import { ProfilesPage } from './ui/profiles/ProfilesPage';
 import { SettingsPage } from './ui/SettingsPage';
+import { UpdateBanner } from './ui/UpdateBanner';
 import { SheetPage } from './ui/SheetPage';
 
 function Page({ route }: { readonly route: Route }) {
@@ -86,6 +87,7 @@ export function App() {
         </Group>
       </AppShell.Header>
       <AppShell.Main>
+        <UpdateBanner />
         {phase === 'opening' && (
           <Center mih={300}>
             <Stack align="center">
