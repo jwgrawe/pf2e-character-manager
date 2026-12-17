@@ -12891,7 +12891,21 @@
           ]
         }
       ],
-      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:int:mod", 2]
+          },
+          {
+            "gte": ["attribute:cha:mod", 2]
+          },
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -16951,7 +16965,15 @@
           ]
         }
       ],
-      "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
+      "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["aa54055c-c7c0-5f71-9a89-e2610a3d95bb"]
   },
@@ -17075,7 +17097,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 3]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["b03db4d7-ff8d-5a28-8a20-2546c6a55c75"]
   },

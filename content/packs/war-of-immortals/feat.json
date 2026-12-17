@@ -1202,6 +1202,19 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "trained"
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "animist",
+        "tradition": "divine",
+        "attribute": "wis",
+        "preparation": "prepared"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": "cantrip",
+        "value": 2
       }
     ],
     "externalIds": {
@@ -1220,7 +1233,15 @@
           ]
         }
       ],
-      "archetype": "c17093ac-35f9-5171-aa4a-af13961b3c02"
+      "archetype": "c17093ac-35f9-5171-aa4a-af13961b3c02",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:wis:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2773,7 +2794,50 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 1,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 2,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 3,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.l64p70oQ6a3AtMq9"
     },
@@ -9416,7 +9480,21 @@
           ]
         }
       ],
-      "archetype": "5b645939-372d-57f0-adf4-36689f8d582a"
+      "archetype": "5b645939-372d-57f0-adf4-36689f8d582a",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:str:mod", 2]
+          },
+          {
+            "gte": ["attribute:dex:mod", 2]
+          },
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -9564,6 +9642,48 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 4,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 5,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 6,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15962,6 +16082,34 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 7,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 8,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

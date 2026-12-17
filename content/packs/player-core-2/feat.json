@@ -61,7 +61,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 3]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["1e44484c-6b43-585e-af21-0220d5336d9f"]
   },
@@ -3002,7 +3010,15 @@
           ]
         }
       ],
-      "archetype": "6403db06-91cd-522f-94a3-5cb6a0cc5565"
+      "archetype": "6403db06-91cd-522f-94a3-5cb6a0cc5565",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:int:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["0298f46c-461a-5f03-a713-d70487df558a"]
   },
@@ -7555,7 +7571,50 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 1,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 2,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 3,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.7ycF0fgSw1ovUPit"
     },
@@ -13748,6 +13807,14 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 2]
+          }
+        ],
+        "roots": [0]
       }
     },
     "supersedes": ["92633db3-6fa9-55ed-be93-34e6d553f617"]
@@ -27112,6 +27179,48 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 4,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 5,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 6,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -39603,7 +39712,15 @@
           ]
         }
       ],
-      "archetype": "d87a14e2-e058-5916-9254-02f234c905bf"
+      "archetype": "d87a14e2-e058-5916-9254-02f234c905bf",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:int:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["856182a5-e5d5-5e2c-af8c-337fb2654267"]
   },
@@ -45260,6 +45377,34 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 7,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": 8,
+        "value": 1,
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -45799,7 +45944,15 @@
           ]
         }
       ],
-      "archetype": "1a884fe0-07c5-5faa-9a1c-a44e9fc0b409"
+      "archetype": "1a884fe0-07c5-5faa-9a1c-a44e9fc0b409",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:str:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["100f09d4-ecf0-54d4-9c13-b249f0fb6372"]
   },
@@ -50212,6 +50365,19 @@
         "item": {
           "choice": "mystery"
         }
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "oracle",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "spontaneous"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "oracle",
+        "rank": "cantrip",
+        "value": 2
       }
     ],
     "externalIds": {
@@ -50230,7 +50396,15 @@
           ]
         }
       ],
-      "archetype": "ebc68030-fc37-53bc-829b-a3ac45aff18a"
+      "archetype": "ebc68030-fc37-53bc-829b-a3ac45aff18a",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["4697057a-5413-5421-b606-474b128f5177"]
   },
@@ -52080,7 +52254,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:con:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["ce125978-57a6-5937-a260-e3315eedc2af"]
   },
@@ -64365,7 +64547,15 @@
           ]
         }
       ],
-      "archetype": "f12e1bb8-1bb4-5b0b-8b32-04b635a56d49"
+      "archetype": "f12e1bb8-1bb4-5b0b-8b32-04b635a56d49",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["e24d09f9-e97f-51e0-8fa1-8a919020a2b3"]
   },
