@@ -184,7 +184,11 @@
           ]
         }
       ],
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -270,7 +274,19 @@
         }
       ],
       "maxTakable": 2,
-      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614"
+      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614",
+      "prerequisiteClauses": [
+        {
+          "text": "Hallowed Necromancer Dedication",
+          "predicate": {
+            "nodes": ["feat:hallowed-necromancer-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "necromancer initial school spell or death initial domain spell"
+        }
+      ]
     }
   },
   {
@@ -378,7 +394,11 @@
           ]
         }
       ],
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -511,7 +531,11 @@
           "per": "hour"
         }
       },
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:vampire-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -587,7 +611,11 @@
           }
         ]
       },
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": ["feat:undead-slayer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -642,7 +670,36 @@
           ]
         }
       ],
-      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53"
+      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:lich-dedication",
+          {
+            "gte": ["skill:crafting:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Lich Dedication",
+          "predicate": {
+            "nodes": ["feat:lich-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -745,7 +802,11 @@
           "per": "day"
         }
       },
-      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d"
+      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d",
+      "prerequisitePredicate": {
+        "nodes": ["feat:reanimator-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1040,7 +1101,11 @@
           }
         ]
       },
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:feast"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1089,7 +1154,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00"
+      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00",
+      "prerequisitePredicate": {
+        "nodes": ["feat:exorcist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1276,7 +1345,11 @@
           ]
         }
       ],
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:accursed-touch"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1329,7 +1402,36 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:vampire-dedication",
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Vampire Dedication",
+          "predicate": {
+            "nodes": ["feat:vampire-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "trained in Athletics",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:athletics:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -1401,7 +1503,11 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:vampire-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1586,7 +1692,11 @@
           ]
         }
       ],
-      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614"
+      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614",
+      "prerequisitePredicate": {
+        "nodes": ["feat:hallowed-necromancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1683,7 +1793,11 @@
           ]
         }
       ],
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghoul-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1753,7 +1867,11 @@
           ]
         }
       ],
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soul-warden-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1821,7 +1939,11 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:vampire-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1883,7 +2005,11 @@
           ]
         }
       ],
-      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614"
+      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614",
+      "prerequisitePredicate": {
+        "nodes": ["feat:hallowed-necromancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1960,7 +2086,11 @@
         }
       ],
       "maxTakable": 2,
-      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d"
+      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d",
+      "prerequisitePredicate": {
+        "nodes": ["feat:reanimator-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2093,7 +2223,11 @@
           "per": "hour"
         }
       },
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2147,7 +2281,11 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:manipulative-charm"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2201,7 +2339,26 @@
           ]
         }
       ],
-      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53"
+      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53",
+      "prerequisiteClauses": [
+        {
+          "text": "Lich Dedication",
+          "predicate": {
+            "nodes": ["feat:lich-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Drain Bonded Item",
+          "predicate": {
+            "nodes": ["feature:arcane-bond"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "spellbook"
+        }
+      ]
     }
   },
   {
@@ -2276,7 +2433,11 @@
           ]
         }
       ],
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisitePredicate": {
+        "nodes": ["feat:psychopomp-familiar"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2338,7 +2499,11 @@
           ]
         }
       ],
-      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53"
+      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53",
+      "prerequisitePredicate": {
+        "nodes": ["feat:lich-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2423,7 +2588,36 @@
           }
         ]
       },
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:mummy-dedication",
+          {
+            "gte": ["skill:athletics:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Mummy Dedication",
+          "predicate": {
+            "nodes": ["feat:mummy-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Athletics",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:athletics:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -2469,7 +2663,11 @@
           ]
         }
       ],
-      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00"
+      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00",
+      "prerequisitePredicate": {
+        "nodes": ["feat:exorcist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2654,7 +2852,21 @@
           ]
         }
       ],
-      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00"
+      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:occultism:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -2700,7 +2912,11 @@
           ]
         }
       ],
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spiral-sworn"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2811,7 +3027,11 @@
           }
         ]
       },
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2857,7 +3077,11 @@
           ]
         }
       ],
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2933,7 +3157,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghoul-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2982,7 +3210,36 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:undead-slayer-dedication",
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Undead Slayer Dedication",
+          "predicate": {
+            "nodes": ["feat:undead-slayer-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "trained in Intimidation",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -3143,7 +3400,36 @@
           ]
         }
       ],
-      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53"
+      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:lich-dedication",
+          {
+            "gte": ["skill:intimidation:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Lich Dedication",
+          "predicate": {
+            "nodes": ["feat:lich-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Intimidation",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -3328,7 +3614,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5"
+      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghost-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3424,7 +3714,11 @@
           ]
         }
       ],
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": ["feat:undead-slayer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3668,7 +3962,11 @@
           "per": "day"
         }
       },
-      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5"
+      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghost-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3745,7 +4043,11 @@
           ]
         }
       ],
-      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5"
+      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghost-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3807,7 +4109,11 @@
           ]
         }
       ],
-      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5"
+      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghost-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4029,7 +4335,11 @@
           ]
         }
       ],
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghoul-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4097,7 +4407,11 @@
           ]
         }
       ],
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4178,7 +4492,11 @@
           ]
         }
       ],
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghoul-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4255,7 +4573,11 @@
         }
       ],
       "maxTakable": 2,
-      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d"
+      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d",
+      "prerequisitePredicate": {
+        "nodes": ["feat:deathly-secrets"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4326,7 +4648,11 @@
           ]
         }
       ],
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummys-despair"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4429,7 +4755,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "f66810b5-18db-5bf9-8256-552a34ac1e58"
+      "archetype": "f66810b5-18db-5bf9-8256-552a34ac1e58",
+      "prerequisitePredicate": {
+        "nodes": ["feat:undead-master-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4506,7 +4836,11 @@
         }
       ],
       "maxTakable": 2,
-      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614"
+      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614",
+      "prerequisitePredicate": {
+        "nodes": ["feat:hallowed-necromancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4599,7 +4933,29 @@
           ]
         }
       ],
-      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614"
+      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614",
+      "prerequisiteClauses": [
+        {
+          "text": "good alignment"
+        },
+        {
+          "text": "able to cast spells using spell slots"
+        },
+        {
+          "text": "able to cast at least one necromancy spell"
+        },
+        {
+          "text": "expert in Religion",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -4738,7 +5094,11 @@
           ]
         }
       ],
-      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53"
+      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53",
+      "prerequisitePredicate": {
+        "nodes": ["feat:lich-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4792,7 +5152,11 @@
           ]
         }
       ],
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": ["feat:undead-slayer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4913,7 +5277,11 @@
           "per": "hour"
         }
       },
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soul-warden-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4999,7 +5367,29 @@
           ]
         }
       ],
-      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53"
+      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53",
+      "prerequisiteClauses": [
+        {
+          "text": "living creature"
+        },
+        {
+          "text": "ability to cast 6th-rank or higher spells from spell slots"
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "completed ritual to become a lich and crafted a soul cage"
+        }
+      ]
     }
   },
   {
@@ -5077,7 +5467,54 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d"
+      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:reanimator-dedication",
+          {
+            "gte": ["skill:arcana:rank", 2]
+          },
+          {
+            "gte": ["skill:occultism:rank", 2]
+          },
+          {
+            "gte": ["skill:religion:rank", 2]
+          },
+          {
+            "or": [1, 2, 3]
+          }
+        ],
+        "roots": [0, 4]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Reanimator Dedication",
+          "predicate": {
+            "nodes": ["feat:reanimator-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Arcana, Occultism, or Religion",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 2]
+              },
+              {
+                "gte": ["skill:occultism:rank", 2]
+              },
+              {
+                "gte": ["skill:religion:rank", 2]
+              },
+              {
+                "or": [0, 1, 2]
+              }
+            ],
+            "roots": [3]
+          }
+        }
+      ]
     }
   },
   {
@@ -5192,7 +5629,48 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:vampire-dedication",
+          {
+            "gte": ["skill:deception:rank", 1]
+          },
+          {
+            "gte": ["skill:diplomacy:rank", 1]
+          },
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Vampire Dedication",
+          "predicate": {
+            "nodes": ["feat:vampire-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "trained in Deception or Diplomacy",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              },
+              {
+                "gte": ["skill:diplomacy:rank", 1]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        }
+      ]
     }
   },
   {
@@ -5246,7 +5724,11 @@
           ]
         }
       ],
-      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d"
+      "archetype": "f41f3c84-40f2-5a8b-97c4-61d280d49a6d",
+      "prerequisitePredicate": {
+        "nodes": ["feat:deathly-secrets"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5331,7 +5813,27 @@
           }
         ]
       },
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:coffin-bound", "feat:turn-to-mist"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Coffin Bound",
+          "predicate": {
+            "nodes": ["feat:coffin-bound"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Turn to Mist",
+          "predicate": {
+            "nodes": ["feat:turn-to-mist"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -5568,7 +6070,11 @@
           "per": "hour"
         }
       },
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5686,6 +6192,14 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "ability to create or control undead"
+        },
+        {
+          "text": "cleric with a negative font, oracle of bones, or necromancer wizard"
+        }
       ]
     }
   },
@@ -5789,7 +6303,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:undead-slayer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5860,7 +6378,36 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:vampire-dedication",
+          {
+            "gte": ["skill:nature:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Vampire Dedication",
+          "predicate": {
+            "nodes": ["feat:vampire-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "trained in Nature",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -5974,7 +6521,11 @@
           ]
         }
       ],
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6076,7 +6627,11 @@
           ]
         }
       ],
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6144,7 +6699,11 @@
           ]
         }
       ],
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6209,7 +6768,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:feverish-enzymes"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6380,7 +6943,36 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5"
+      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 3]
+          },
+          "feat:ghost-dedication"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "master in Acrobatics",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Ghost Dedication",
+          "predicate": {
+            "nodes": ["feat:ghost-dedication"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -6526,7 +7118,11 @@
           ]
         }
       ],
-      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614"
+      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614",
+      "prerequisitePredicate": {
+        "nodes": ["feat:hallowed-necromancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6605,7 +7201,11 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:vampire-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6704,7 +7304,27 @@
           ]
         }
       ],
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soul-warden-dedication", "feat:familiar"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Soul Warden Dedication",
+          "predicate": {
+            "nodes": ["feat:soul-warden-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "familiar",
+          "predicate": {
+            "nodes": ["feat:familiar"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -6761,7 +7381,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6884,7 +7508,11 @@
           ]
         }
       ],
-      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5"
+      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghost-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7007,7 +7635,11 @@
           ]
         }
       ],
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghoul-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7146,7 +7778,11 @@
           ]
         }
       ],
-      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614"
+      "archetype": "7195a0b6-4243-5054-b3e4-3c64f1a51614",
+      "prerequisitePredicate": {
+        "nodes": ["feat:hallowed-necromancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7228,7 +7864,11 @@
           ]
         }
       ],
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soul-warden-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7321,7 +7961,11 @@
           }
         ]
       },
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7406,7 +8050,11 @@
           }
         ]
       },
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7496,7 +8144,15 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "ability to permanently create or control undead"
+        },
+        {
+          "text": "cleric with a negative font, oracle of bones, or necromancer wizard"
+        }
+      ]
     }
   },
   {
@@ -7563,7 +8219,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7675,7 +8335,11 @@
           ]
         }
       ],
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghoul-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7824,7 +8488,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:religion:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7887,7 +8559,11 @@
           ]
         }
       ],
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": ["feat:slayers-strike"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7985,7 +8661,11 @@
           ]
         }
       ],
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": ["feat:frighten-undead"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8050,7 +8730,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": ["feat:undead-slayer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8177,7 +8861,29 @@
           ]
         }
       ],
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Occultism or Religion",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 1]
+              },
+              {
+                "gte": ["skill:religion:rank", 1]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        },
+        {
+          "text": "worships Pharasma or a psychopomp usher"
+        }
+      ]
     }
   },
   {
@@ -8256,7 +8962,36 @@
           ]
         }
       ],
-      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53"
+      "archetype": "9a8beacf-1f40-5637-9dc7-106093bbdf53",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:lich-dedication",
+          {
+            "gte": ["skill:crafting:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Lich Dedication",
+          "predicate": {
+            "nodes": ["feat:lich-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -8344,7 +9079,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2"
+      "archetype": "bb5176af-0295-5bb5-a5ab-a934470d44e2",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soul-warden-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8435,7 +9174,11 @@
           }
         ]
       },
-      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00"
+      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00",
+      "prerequisitePredicate": {
+        "nodes": ["feat:exorcist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8570,7 +9313,11 @@
           }
         ]
       },
-      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00"
+      "archetype": "c05f2895-952e-5090-ae65-4049d83cba00",
+      "prerequisitePredicate": {
+        "nodes": ["feat:exorcist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8623,7 +9370,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8709,7 +9464,11 @@
           "per": "hour"
         }
       },
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8791,7 +9550,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "daefd91f-1776-5275-943b-0ad735a34337"
+      "archetype": "daefd91f-1776-5275-943b-0ad735a34337",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghoul-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8917,7 +9680,11 @@
           "per": "day"
         }
       },
-      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc"
+      "archetype": "7a9aba21-a889-5b0f-a26b-3dbf8dd324bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mummy-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8966,7 +9733,26 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "f66810b5-18db-5bf9-8256-552a34ac1e58"
+      "archetype": "f66810b5-18db-5bf9-8256-552a34ac1e58",
+      "prerequisiteClauses": [
+        {
+          "text": "Undead Master Dedication",
+          "predicate": {
+            "nodes": ["feat:undead-master-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Call Companion",
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "at least one inactive undead companion whose remains or anchor are currently in your possession."
+        }
+      ]
     }
   },
   {
@@ -9045,7 +9831,11 @@
         },
         "selfEffect": "9bd14b32-28b1-5782-a42b-8c0a5e762c33"
       },
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:vampire-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9228,7 +10018,15 @@
           ]
         }
       ],
-      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196"
+      "archetype": "b7b43d45-dd3d-56d9-a81d-c58d4fa6c196",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:religion:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9313,6 +10111,14 @@
               "text": "able to create or control undead; cleric with a negative font, oracle of bones, or necromancer wizard"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "able to create or control undead"
+        },
+        {
+          "text": "cleric with a negative font, oracle of bones, or necromancer wizard"
         }
       ]
     }
@@ -9418,7 +10224,11 @@
           "per": "hour"
         }
       },
-      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22"
+      "archetype": "537d341f-cb60-53b0-b425-5232d0a0aa22",
+      "prerequisitePredicate": {
+        "nodes": ["feat:zombie-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9472,7 +10282,11 @@
           ]
         }
       ],
-      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5"
+      "archetype": "534dfc4e-da78-5ad3-a615-e1215fecb4b5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghost-flight"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9770,7 +10584,11 @@
           ]
         }
       ],
-      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8"
+      "archetype": "df4d6a8f-39e8-5fbd-8653-def7434206c8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:vampire-dedication"],
+        "roots": [0]
+      }
     }
   },
   {

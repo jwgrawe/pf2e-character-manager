@@ -1,11 +1,11 @@
 import { ContentEntry } from '@pioneer/rules/rule-elements';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { JsonObject } from '@pioneer/rules/sdk/testing';
+import type { JsonObject, JsonValue } from '@pioneer/rules/sdk/testing';
 
 const PACK = 'player-core';
 
-/** A Player Core entry of `kind` with `data`. */
-export function entry(name: string, kind: string, data: JsonObject): ContentEntry {
+/** A Player Core entry of `kind` with `data`, and `rules` if given. */
+export function entry(name: string, kind: string, data: JsonObject, rules: ReadonlyArray<JsonValue> = []): ContentEntry {
   const slug = `${kind}:${name
     .toLowerCase()
     .replaceAll(/[^a-z]+/gu, '-')
@@ -20,7 +20,7 @@ export function entry(name: string, kind: string, data: JsonObject): ContentEntr
     traits: [],
     sources: [{ kind: 'book', book: 'player-core', page: 1 }],
     description: [],
-    rules: [],
+    rules,
     kind,
     data,
   };

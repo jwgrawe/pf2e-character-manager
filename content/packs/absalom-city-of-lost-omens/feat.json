@@ -339,7 +339,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:azarketi-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -429,7 +433,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:azarketi-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -726,7 +734,21 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 2]
+          },
+          {
+            "gte": ["skill:occultism:rank", 2]
+          },
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -928,7 +950,36 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:drag-down",
+          {
+            "gte": ["skill:athletics:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Drag Down",
+          "predicate": {
+            "nodes": ["feat:drag-down"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Athletics",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:athletics:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {

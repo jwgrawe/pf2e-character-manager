@@ -10,6 +10,7 @@ import {
   predicateOf,
   Proficiency,
   RollOption,
+  SanctificationModal,
 } from '@pioneer/rules/sdk';
 import type { ContentKey, Predicate, PredicateStatement, PrerequisiteClause, RichText } from '@pioneer/rules/sdk';
 
@@ -49,11 +50,51 @@ const RANK_WORDS: ReadonlyMap<string, number> = new Map(
 const TRAIT_WORDS: ReadonlySet<string> = new Set(['holy', 'unholy']);
 
 const RANK_CLAUSE = /^(?<rank>trained|expert|master|legendary) in (?<statistics>.+)$/u;
+
+/** "trained in at least one skill", "expert in a skill": any of the skills, Lores aside. */
+const ANY_SKILL = /^(?:at least one skill|a skill|any skill)$/u;
+const SKILL_SELECTOR = /^skill:[a-z]+$/u;
+const LORE_SELECTOR = 'skill:lore';
 const ATTRIBUTE_CLAUSE = /^(?<attribute>[a-z]+) \+(?<modifier>\d)$/u;
+
+/** A legacy attribute score, "Dexterity 14": the modifier it gives, (14 − 10) / 2 = +2. */
+const SCORE_CLAUSE = /^(?<attribute>[a-z]+) (?<score>1\d|2\d)$/u;
+const SCORE_BASE = 10;
 
 /** "8th level" (any ordinal suffix) or "level 8". */
 const LEVEL_CLAUSE = /^(?:(?<ordinal>\d+)[a-z]{2} level|level (?<plain>\d+))$/u;
 const TRAIT_SUFFIX = / trait$/u;
+
+/** "you aren't holy", "you are not unholy", "you do not have the holy trait", "you are unholy". */
+const SELF_TRAIT_CLAUSE =
+  /^you (?<negation>aren't |are not |do not have the |don't have the )?(?:are )?(?<trait>holy|unholy)(?: trait)?$/u;
+
+/** "you are not sanctified with the holy or unholy trait", "you aren't sanctified". */
+const UNSANCTIFIED_CLAUSE = /^you (?:aren't|are not) sanctified(?: with the holy or unholy trait)?$/u;
+
+/** "follower of a specific religion", "worshipper of a deity", "you worship a deity". */
+const ANY_DEITY_CLAUSE =
+  /^(?:(?:a )?(?:follower|worshipper|worshiper) of a (?:specific )?|you (?:follow|worship) a )(?:deity|god|religion|religion or philosophy)$/u;
+
+/** "worshipper of Lamashtu", "follower of Torag or Angradd", "worships Zon-Kuthon", "you worship Pharasma". */
+const NAMED_DEITY_CLAUSE =
+  /^(?:(?:a )?(?:follower|worshipper|worshiper) of |worships |you (?:follow|worship) )(?<deities>.+)$/u;
+
+/** A cleric's divine font as its `ChoiceSet` writes it (`rollOption: divine-font`): Player Core's heal or harm. */
+const FONT_WORDS: ReadonlyMap<string, string> = new Map([
+  ['healing font', 'divine-font:heal'],
+  ['harmful font', 'divine-font:harm'],
+]);
+
+/** Where a deity's sanctification is written; every deity sets one of these (`grant-lookup.ts`). */
+const SANCTIFICATION_PREFIX = 'deity:primary:sanctification';
+const SANCTIFIED_TRAITS = ['holy', 'unholy'] as const;
+
+/**
+ * The kind words a list says once for all its items: "Acrobat, Celebrity, or Gladiator Dedication" is three
+ * dedications, "armor, construct, or weapon innovation" three innovations.
+ */
+const SHARED_KIND_WORDS = /(?<words> (?:dedication|innovation|instinct|racket|hybrid study|methodology|cause|order|muse|mystery|bloodline|patron|doctrine|style|way|implement|school))$/u;
 
 /** The words joining a list's last item: "A, B, or C", "A or B", "A and B". Text is normalised to single spaces. */
 const LIST_JOIN = /,? (?:or|and) /gu;
@@ -120,12 +161,36 @@ function rankClause(clause: string, names: PrerequisiteNames): ReadonlyArray<Pre
 
   const value = RANK_WORDS.get(rank);
 
+  if (value !== undefined && ANY_SKILL.test(statistics)) {
+    const skills = [...names.statistics]
+      .filter(([, selector]) => SKILL_SELECTOR.test(selector) && selector !== LORE_SELECTOR)
+      .flatMap(([statistic]) => rankStatement(statistic, value, names) ?? []);
+
+    return skills.length === 0 ? undefined : [{ or: skills }];
+  }
+
   return value === undefined ? undefined : combined(statistics, (statistic) => rankStatement(statistic, value, names));
 }
 
-/** "Strength +2": `{ "gte": ["attribute:str:mod", 2] }`, as Foundry writes it. */
+/** The modifier a clause asks for: "+2" as printed, or a legacy score's, "14" (+2). */
+function attributeModifier(clause: string): { readonly word: string | undefined; readonly modifier: string | undefined } {
+  const printed = ATTRIBUTE_CLAUSE.exec(clause)?.groups;
+
+  if (printed !== undefined) {
+    return { word: printed['attribute'], modifier: printed['modifier'] };
+  }
+
+  const { attribute, score } = SCORE_CLAUSE.exec(clause)?.groups ?? {};
+
+  return {
+    word: attribute,
+    modifier: score === undefined ? undefined : String(Math.floor((Number(score) - SCORE_BASE) / 2)),
+  };
+}
+
+/** "Strength +2": `{ "gte": ["attribute:str:mod", 2] }`, as Foundry writes it; a legacy "Strength 14" the same. */
 function attributeClause(clause: string): ReadonlyArray<PredicateStatement> | undefined {
-  const { attribute: word, modifier } = ATTRIBUTE_CLAUSE.exec(clause)?.groups ?? {};
+  const { word, modifier } = attributeModifier(clause);
   const attribute = word === undefined ? undefined : ATTRIBUTE_WORDS.get(word);
 
   if (attribute === undefined || modifier === undefined) {
@@ -150,6 +215,70 @@ function traitClause(clause: string): ReadonlyArray<PredicateStatement> | undefi
   return combined(clause.replace(TRAIT_SUFFIX, ''), (word) =>
     TRAIT_WORDS.has(word) ? RollOption.parse(`self:trait:${word}`) : undefined,
   );
+}
+
+/** "you aren't holy": `{ "not": "self:trait:holy" }`; "you are unholy": `self:trait:unholy`. */
+function selfTraitClause(clause: string): ReadonlyArray<PredicateStatement> | undefined {
+  if (UNSANCTIFIED_CLAUSE.test(clause)) {
+    return SANCTIFIED_TRAITS.map((trait) => ({ not: RollOption.parse(`self:trait:${trait}`) }));
+  }
+
+  const { negation, trait } = SELF_TRAIT_CLAUSE.exec(clause)?.groups ?? {};
+
+  if (trait === undefined) {
+    return undefined;
+  }
+
+  const option = RollOption.parse(`self:trait:${trait}`);
+
+  return [negation === undefined ? option : { not: option }];
+}
+
+/**
+ * "follower of a specific religion": the character has a deity, which sets its sanctification
+ * (`deity:primary:sanctification:none`, `…:can:holy`…), one of which every deity sets. "worshipper of Lamashtu": that
+ * deity, by name.
+ */
+function deityClause(clause: string, names: PrerequisiteNames): ReadonlyArray<PredicateStatement> | undefined {
+  if (ANY_DEITY_CLAUSE.test(clause)) {
+    const sanctified = Object.values(SanctificationModal).flatMap((modal) =>
+      SANCTIFIED_TRAITS.map((trait) => RollOption.parse(`${SANCTIFICATION_PREFIX}:${modal}:${trait}`)),
+    );
+
+    return [{ or: [RollOption.parse(`${SANCTIFICATION_PREFIX}:none`), ...sanctified] }];
+  }
+
+  const deities = NAMED_DEITY_CLAUSE.exec(clause)?.groups?.['deities'];
+
+  return deities === undefined
+    ? undefined
+    : combined(deities, (deity) => {
+        const options = (names.entries.get(deity) ?? [])
+          .filter(({ kind }) => kind === ContentKind.Deity)
+          .map(({ option }) => option);
+
+        return anyOf(options);
+      });
+}
+
+/** "healing font", "harmful font or healing font": the font a cleric's Divine Font picked. */
+function fontClause(clause: string): ReadonlyArray<PredicateStatement> | undefined {
+  return combined(clause, (font) => {
+    const option = FONT_WORDS.get(font);
+
+    return option === undefined ? undefined : RollOption.parse(option);
+  });
+}
+
+/** One option, or any of several; undefined for none. */
+function anyOf(options: ReadonlyArray<RollOption>): PredicateStatement | undefined {
+  const [only] = options;
+
+  if (only === undefined) {
+    return undefined;
+  }
+
+  return options.length === 1 ? only : { or: [...options] };
 }
 
 /** The kinds a name may be, and the name without the word that said so. */
@@ -179,21 +308,49 @@ function nameStatement(item: string, names: PrerequisiteNames): PredicateStateme
       .map(({ option }) => option)
       .toArray();
 
-    const [only] = options;
+    const statement = anyOf(options);
 
-    if (only !== undefined) {
-      return options.length === 1 ? only : { or: options };
+    if (statement !== undefined) {
+      return statement;
     }
   }
 
-  return undefined;
+  return anyOf(names.features.get(item) ?? []);
 }
 
-/** "Shield Block", "Rogue Dedication or Swashbuckler Dedication", "Aggressive Block or Brutish Shove". */
+/**
+ * The items of a list that says its kind once ("Acrobat or Gladiator Dedication"), each with the kind words: the last
+ * item has them, the others are read with them added.
+ */
+function withSharedKind(clause: string): string | undefined {
+  const words = SHARED_KIND_WORDS.exec(clause)?.groups?.['words'];
+  const list = listOf(clause);
+
+  if (words === undefined || list === undefined || list.items.length < 2 || list.conjunction === undefined) {
+    return undefined;
+  }
+
+  const items = list.items.map((item) => (item.endsWith(words) ? item : `${item}${words}`));
+
+  return `${items.slice(0, -1).join(', ')}, ${list.conjunction} ${items.at(-1) ?? ''}`;
+}
+
+/**
+ * "Shield Block", "Rogue Dedication or Swashbuckler Dedication", "Aggressive Block or Brutish Shove", "Acrobat or
+ * Gladiator Dedication". A name no feat, ancestry, heritage, class or deity has may be a class feature's or an
+ * action's ("Spellstrike", "ruffian racket").
+ */
 function nameClause(clause: string, names: PrerequisiteNames): ReadonlyArray<PredicateStatement> | undefined {
   const whole = nameStatement(clause, names);
 
-  return whole === undefined ? combined(clause, (item) => nameStatement(item, names)) : [whole];
+  if (whole !== undefined) {
+    return [whole];
+  }
+
+  const items = combined(clause, (item) => nameStatement(item, names));
+  const shared = items === undefined ? withSharedKind(clause) : undefined;
+
+  return items ?? (shared === undefined ? undefined : combined(shared, (item) => nameStatement(item, names)));
 }
 
 /** One clause of a feat's prerequisites as statements; undefined when the matcher doesn't know its shape. */
@@ -203,7 +360,10 @@ function clauseStatements(clause: string, names: PrerequisiteNames): ReadonlyArr
     attributeClause(clause) ??
     levelClause(clause) ??
     traitClause(clause) ??
+    selfTraitClause(clause) ??
     companionClause(clause) ??
+    fontClause(clause) ??
+    deityClause(clause, names) ??
     nameClause(clause, names)
   );
 }

@@ -295,7 +295,21 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:religion:rank", 2]
+          },
+          {
+            "gte": ["skill:lore:demon:rank", 2]
+          },
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -541,6 +555,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:demon-hunter"],
+        "roots": [0]
       }
     }
   },
@@ -621,7 +639,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["perception:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -684,7 +710,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:political-acumen"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -876,6 +906,14 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 2]
+          }
+        ],
+        "roots": [0]
       }
     }
   },

@@ -83,11 +83,12 @@ function OptionRow({
 }) {
   return (
     <UnstyledButton
-      className={`option-row${active ? ' active' : ''}${option.available ? '' : ' unavailable'}`}
+      className={`option-row${active ? ' active' : ''}${option.available || option.unchecked === true ? '' : ' unavailable'}`}
       onClick={onFocus}
       onDoubleClick={() => option.available && onChoose()}
       data-option={option.label}
       data-value={option.value}
+      data-unchecked={option.unchecked === true ? 'true' : undefined}
       aria-label={option.label}
     >
       <Group justify="space-between" wrap="nowrap" gap={6}>
@@ -119,7 +120,7 @@ function OptionRow({
         </Text>
       )}
       {option.note !== undefined && (
-        <Text size="xs" c={option.available ? 'dimmed' : 'red.7'} lineClamp={2}>
+        <Text size="xs" c={option.available ? 'dimmed' : option.unchecked === true ? 'orange.7' : 'red.7'} lineClamp={2}>
           {option.note}
         </Text>
       )}
@@ -165,7 +166,7 @@ function Detail({ detail, option }: { readonly detail: EntryDetailView | undefin
         </Text>
       ))}
       {option.note !== undefined && (
-        <Alert color={option.available ? 'gray' : 'red'} p="xs">
+        <Alert color={option.available ? 'gray' : option.unchecked === true ? 'orange' : 'red'} p="xs" title={option.unchecked === true ? 'Check these yourself' : undefined}>
           {option.note}
         </Alert>
       )}
@@ -265,9 +266,12 @@ export function SlotPicker({ characterId, slots, revision, save, emptyText, list
     // Available first, then the rest, each alphabetical within its level; the long list of Lores after the skills.
     const lore = (option: OptionView): number => Number(option.label.endsWith(' Lore'));
 
+    // Available, then those whose prerequisites the player checks, then the rest.
+    const rank = (option: OptionView): number => (option.available ? 0 : option.unchecked === true ? 1 : 2);
+
     return list.toSorted(
       (left, right) =>
-        Number(right.available) - Number(left.available) ||
+        rank(left) - rank(right) ||
         lore(left) - lore(right) ||
         (left.level ?? 0) - (right.level ?? 0) ||
         left.label.localeCompare(right.label),
@@ -296,8 +300,9 @@ export function SlotPicker({ characterId, slots, revision, save, emptyText, list
     };
   }, [characterId, focused?.value]);
 
-  const choose = async (option: OptionView): Promise<void> => {
-    if (selected === undefined || !option.available) {
+  /** Picks `option`; one whose prerequisites can't be checked only when the player has confirmed them (`confirmed`). */
+  const choose = async (option: OptionView, confirmed = false): Promise<void> => {
+    if (selected === undefined || !(option.available || (confirmed && option.unchecked === true))) {
       return;
     }
 
@@ -442,7 +447,10 @@ export function SlotPicker({ characterId, slots, revision, save, emptyText, list
           </ScrollArea>
           <Text size="xs" c="dimmed" mt={4}>
             {shown.filter((option) => option.available).length} available
-            {shown.some((option) => !option.available) ? `, ${shown.filter((option) => !option.available).length} not available` : ''}
+            {shown.some((option) => option.unchecked === true) ? `, ${shown.filter((option) => option.unchecked === true).length} with prerequisites to check yourself` : ''}
+            {shown.some((option) => !option.available && option.unchecked !== true)
+              ? `, ${shown.filter((option) => !option.available && option.unchecked !== true).length} not available`
+              : ''}
           </Text>
         </Card>
       </Grid.Col>
@@ -458,9 +466,15 @@ export function SlotPicker({ characterId, slots, revision, save, emptyText, list
                 <Detail detail={detail} option={focused} />
               </ScrollArea.Autosize>
               <Group>
-                <Button size="xs" disabled={!focused.available || focused.current === true} loading={working} onClick={() => void choose(focused)}>
-                  {focused.current === true ? 'Chosen' : `Choose ${focused.label}`}
-                </Button>
+                {focused.unchecked === true && focused.current !== true ? (
+                  <Button size="xs" color="orange" loading={working} onClick={() => void choose(focused, true)} data-confirm-prerequisites="true">
+                    {`I meet the prerequisites: choose ${focused.label}`}
+                  </Button>
+                ) : (
+                  <Button size="xs" disabled={!focused.available || focused.current === true} loading={working} onClick={() => void choose(focused)}>
+                    {focused.current === true ? 'Chosen' : `Choose ${focused.label}`}
+                  </Button>
+                )}
               </Group>
             </Stack>
           )}

@@ -51,6 +51,14 @@ const NAMES: PrerequisiteNames = {
     ['perception', 'perception'],
     ['cooking lore', 'skill:lore:cooking'],
   ]),
+  features: new Map([
+    ['spellstrike', [RollOption.parse('feature:spellstrike'), RollOption.parse('feat:spellstriker')]],
+    ['ruffian', [RollOption.parse('feature:ruffian')]],
+    ['ruffian racket', [RollOption.parse('feature:ruffian')]],
+    ['thief racket', [RollOption.parse('feature:thief')]],
+    ['armor innovation', [RollOption.parse('feature:armor-innovation')]],
+    ['weapon innovation', [RollOption.parse('feature:weapon-innovation')]],
+  ]),
 };
 
 const read = (words: string): Predicate | undefined => readPrerequisites(prose(words), NAMES).predicate;
@@ -89,6 +97,20 @@ describe('prerequisite matcher', () => {
       ],
     ],
     ['trained in Nature and Religion', [{ gte: ['skill:nature:rank', 1] }, { gte: ['skill:religion:rank', 1] }]],
+    [
+      'trained in at least one skill',
+      [
+        {
+          or: [
+            { gte: ['skill:athletics:rank', 1] },
+            { gte: ['skill:nature:rank', 1] },
+            { gte: ['skill:religion:rank', 1] },
+            { gte: ['skill:arcana:rank', 1] },
+            { gte: ['skill:occultism:rank', 1] },
+          ],
+        },
+      ],
+    ],
   ])('reads a skill rank: "%s"', (words, expected) => {
     expect(read(words)).toStrictEqual(predicate(expected));
   });
@@ -127,6 +149,59 @@ describe('prerequisite matcher', () => {
     ['Storm Order', ['feature:storm-order']],
   ])('reads a name as the option its entry sets: "%s"', (words, expected) => {
     expect(read(words)).toStrictEqual(predicate(expected));
+  });
+
+  test.each([
+    ['Dexterity 14', [{ gte: ['attribute:dex:mod', 2] }]],
+    ['Strength 16', [{ gte: ['attribute:str:mod', 3] }]],
+  ])('reads a legacy attribute score as the modifier it gives: "%s"', (words, expected) => {
+    expect(read(words)).toStrictEqual(predicate(expected));
+  });
+
+  test.each([
+    ['Spellstrike', [{ or: ['feature:spellstrike', 'feat:spellstriker'] }]],
+    ['ruffian racket', ['feature:ruffian']],
+    ['Ruffian Racket or Thief Racket', [{ or: ['feature:ruffian', 'feature:thief'] }]],
+    ['armor or weapon innovation', [{ or: ['feature:armor-innovation', 'feature:weapon-innovation'] }]],
+    ['Fighter or Rogue Dedication', [{ or: ['feat:fighter-dedication', 'feat:rogue-dedication'] }]],
+  ])('reads a class feature or an action by what gives it, and a kind said once for a list: "%s"', (words, expected) => {
+    expect(read(words)).toStrictEqual(predicate(expected));
+  });
+
+  test.each([
+    ['you aren\'t holy', [{ not: 'self:trait:holy' }]],
+    ['you are not unholy', [{ not: 'self:trait:unholy' }]],
+    ['you do not have the holy trait', [{ not: 'self:trait:holy' }]],
+    ['you are unholy', ['self:trait:unholy']],
+    ['you are not sanctified with the holy or unholy trait', [{ not: 'self:trait:holy' }, { not: 'self:trait:unholy' }]],
+  ])('reads the character\'s own sanctification: "%s"', (words, expected) => {
+    expect(read(words)).toStrictEqual(predicate(expected));
+  });
+
+  const anyDeity = {
+    or: [
+      'deity:primary:sanctification:none',
+      'deity:primary:sanctification:can:holy',
+      'deity:primary:sanctification:can:unholy',
+      'deity:primary:sanctification:must:holy',
+      'deity:primary:sanctification:must:unholy',
+    ],
+  };
+
+  test.each([
+    ['follower of a specific religion', [anyDeity]],
+    ['worshipper of a specific deity', [anyDeity]],
+    ['follower of a specific religion or philosophy', [anyDeity]],
+    ['worshipper of Sarenrae', ['deity:primary:sarenrae']],
+    ['worships Sarenrae', ['deity:primary:sarenrae']],
+    ['healing font', ['divine-font:heal']],
+    ['harmful font or healing font', [{ or: ['divine-font:harm', 'divine-font:heal'] }]],
+  ])('reads a deity or a divine font: "%s"', (words, expected) => {
+    expect(read(words)).toStrictEqual(predicate(expected));
+  });
+
+  test('a deity is read only as a deity', () => {
+    expect(read('worshipper of Fighter Dedication')).toBeUndefined();
   });
 
   test('a name several entries share is met by any of them', () => {

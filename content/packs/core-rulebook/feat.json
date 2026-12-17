@@ -49,6 +49,26 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:incredible-movement", "feature:ki-spells"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Incredible Movement",
+          "predicate": {
+            "nodes": ["feature:incredible-movement"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Ki Spells",
+          "predicate": {
+            "nodes": ["feature:ki-spells"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -106,7 +126,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:acute-vision",
+          "feature:darkvision",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -242,6 +272,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Adapted Cantrip",
+          "predicate": {
+            "nodes": ["feat:adapted-cantrip"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "can cast 3rd level spells"
+        }
       ]
     }
   },
@@ -303,7 +345,15 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -403,7 +453,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-arcana"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -468,7 +522,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3"
+      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-blood-potency"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -579,7 +637,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4"
+      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-concoction"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -625,7 +687,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:deitys-domain"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -690,7 +756,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7"
+      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-devotion"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -755,7 +825,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c"
+      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-dogma"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1116,7 +1190,11 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": ["feat:domain-initiate"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1181,7 +1259,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128"
+      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-fury"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1246,7 +1328,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "10038774-6006-5867-ba21-0097f4df9a61"
+      "archetype": "10038774-6006-5867-ba21-0097f4df9a61",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-hunters-trick"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1311,7 +1397,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-kata"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1376,7 +1466,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5"
+      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-maneuver"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1441,7 +1535,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-muses-whispers"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1569,7 +1667,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-school"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1634,7 +1736,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79"
+      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-trickery"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1734,7 +1840,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-wilding"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1900,7 +2010,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mercy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2184,7 +2298,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2316,7 +2438,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2848,7 +2978,19 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:fiendsbane-oath",
+          "feat:fiendsbane-oath-liberator",
+          "feat:fiendsbane-oath-paladin",
+          "feat:fiendsbane-oath-redeemer",
+          {
+            "or": [0, 1, 2, 3]
+          }
+        ],
+        "roots": [4]
+      }
     }
   },
   {
@@ -2929,7 +3071,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:animal-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2974,7 +3120,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:animal-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3129,7 +3279,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:burrow-elocutionist"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3185,6 +3339,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:animal-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -3246,7 +3404,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:animal-instinct"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3293,7 +3455,11 @@
           ]
         }
       ],
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-wizard-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3420,7 +3586,11 @@
           ]
         }
       ],
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wizard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3474,7 +3644,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3520,7 +3698,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:archwizards-spellcraft"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3627,7 +3809,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:deflect-arrow"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3786,7 +3972,63 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 1]
+          },
+          {
+            "gte": ["skill:arcana:rank", 1]
+          },
+          {
+            "gte": ["skill:athletics:rank", 1]
+          },
+          {
+            "gte": ["skill:crafting:rank", 1]
+          },
+          {
+            "gte": ["skill:deception:rank", 1]
+          },
+          {
+            "gte": ["skill:diplomacy:rank", 1]
+          },
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          },
+          {
+            "gte": ["skill:medicine:rank", 1]
+          },
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:occultism:rank", 1]
+          },
+          {
+            "gte": ["skill:performance:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "gte": ["skill:society:rank", 1]
+          },
+          {
+            "gte": ["skill:stealth:rank", 1]
+          },
+          {
+            "gte": ["skill:survival:rank", 1]
+          },
+          {
+            "gte": ["skill:thievery:rank", 1]
+          },
+          {
+            "or": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+          }
+        ],
+        "roots": [16]
+      }
     }
   },
   {
@@ -3978,7 +4220,19 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:shining-oath",
+          "feat:shining-oath-liberator",
+          "feat:shining-oath-paladin",
+          "feat:shining-oath-redeemer",
+          {
+            "or": [0, 1, 2, 3]
+          }
+        ],
+        "roots": [4]
+      }
     }
   },
   {
@@ -4083,6 +4337,26 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:exalt", "feat:vengeful-oath"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Exalt",
+          "predicate": {
+            "nodes": ["feature:exalt"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Vengeful Oath",
+          "predicate": {
+            "nodes": ["feat:vengeful-oath"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -4128,6 +4402,18 @@
               "text": "Divine Ally (Steed); Imposing Destrier"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Divine Ally (Steed)"
+        },
+        {
+          "text": "Imposing Destrier",
+          "predicate": {
+            "nodes": ["feat:imposing-destrier"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -4193,7 +4479,15 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisiteClauses": [
+        {
+          "text": "expert in a skill with the recall knowledge action"
+        },
+        {
+          "text": "Assurance in that skill"
+        }
+      ]
     }
   },
   {
@@ -4387,7 +4681,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knockback"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4492,7 +4790,31 @@
           }
         ],
         "roots": [0, 1]
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Strength +2",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Constitution +2",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:con:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -4539,7 +4861,19 @@
           ]
         }
       ],
-      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128"
+      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128",
+      "prerequisiteClauses": [
+        {
+          "text": "Barbarian Dedication",
+          "predicate": {
+            "nodes": ["feat:barbarian-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "class granting no more Hit Points per level than 10 + your Constitution modifier"
+        }
+      ]
     }
   },
   {
@@ -4617,7 +4951,15 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4663,7 +5005,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:enigma"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4709,7 +5055,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4756,7 +5110,11 @@
           ]
         }
       ],
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wizard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4846,7 +5204,11 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:bard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4893,7 +5255,11 @@
           ]
         }
       ],
-      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3"
+      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:sorcerer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5156,7 +5522,11 @@
           ]
         }
       ],
-      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3"
+      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:sorcerer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5246,7 +5616,11 @@
           ]
         }
       ],
-      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c"
+      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cleric-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5293,7 +5667,11 @@
           ]
         }
       ],
-      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4"
+      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4",
+      "prerequisitePredicate": {
+        "nodes": ["feat:alchemist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5340,7 +5718,11 @@
           ]
         }
       ],
-      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7"
+      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:champion-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5387,7 +5769,11 @@
           ]
         }
       ],
-      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c"
+      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cleric-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5477,7 +5863,11 @@
           ]
         }
       ],
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:druid-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5524,7 +5914,11 @@
           ]
         }
       ],
-      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128"
+      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128",
+      "prerequisitePredicate": {
+        "nodes": ["feat:barbarian-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5571,7 +5965,11 @@
           ]
         }
       ],
-      "archetype": "10038774-6006-5867-ba21-0097f4df9a61"
+      "archetype": "10038774-6006-5867-ba21-0097f4df9a61",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ranger-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5618,7 +6016,11 @@
           ]
         }
       ],
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisitePredicate": {
+        "nodes": ["feat:monk-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5665,7 +6067,11 @@
           ]
         }
       ],
-      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5"
+      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fighter-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5712,7 +6118,11 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:bard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5759,7 +6169,11 @@
           ]
         }
       ],
-      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3"
+      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:sorcerer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5806,7 +6220,11 @@
           ]
         }
       ],
-      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79"
+      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79",
+      "prerequisitePredicate": {
+        "nodes": ["feat:rogue-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5853,7 +6271,11 @@
           ]
         }
       ],
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:druid-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5943,7 +6365,11 @@
           ]
         }
       ],
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wizard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6118,7 +6544,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6243,6 +6677,14 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -6289,7 +6731,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:occultism:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6458,7 +6908,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6505,7 +6963,11 @@
           ]
         }
       ],
-      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3"
+      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-sorcerer-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6663,7 +7125,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:bloodline-paragon"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6764,7 +7230,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:bloodline-focus"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6866,6 +7336,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond"],
+        "roots": [0]
       }
     }
   },
@@ -6921,7 +7395,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:nature:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6967,7 +7449,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7051,6 +7537,10 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:rock-runner"],
+        "roots": [0]
       }
     }
   },
@@ -7295,7 +7785,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ruffian"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7355,7 +7849,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7846,7 +8348,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8041,6 +8551,16 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "divine-font:harm",
+          "divine-font:heal",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -8104,7 +8624,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:holy-castigation"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8150,7 +8674,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8238,7 +8770,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:distracting-shadows"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8346,6 +8882,14 @@
               "text": "Divine Ally (Steed); tenets of good"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Divine Ally (Steed)"
+        },
+        {
+          "text": "tenets of good"
         }
       ]
     }
@@ -8511,7 +9055,31 @@
           }
         ],
         "roots": [0, 1]
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Strength +2",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Charisma +2",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:cha:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -8558,7 +9126,19 @@
           ]
         }
       ],
-      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7"
+      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7",
+      "prerequisiteClauses": [
+        {
+          "text": "Champion Dedication",
+          "predicate": {
+            "nodes": ["feat:champion-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "class granting no more Hit Points per level than 8 + your Constitution modifier"
+        }
+      ]
     }
   },
   {
@@ -8605,7 +9185,11 @@
           ]
         }
       ],
-      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7"
+      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:champion-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8785,6 +9369,16 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "divine-font:harm",
+          "divine-font:heal",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -8880,7 +9474,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["divine-font:heal"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8926,7 +9524,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9186,7 +9792,15 @@
           ]
         }
       ],
-      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c"
+      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:wis:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9267,6 +9881,41 @@
               "text": "Counterspell; Quick Recognition"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:counterspell-prepared",
+          "feat:counterspell-sorcerer",
+          "feat:counterspell-spontaneous",
+          {
+            "or": [0, 1, 2]
+          },
+          "feat:quick-recognition"
+        ],
+        "roots": [3, 4]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Counterspell",
+          "predicate": {
+            "nodes": [
+              "feat:counterspell-prepared",
+              "feat:counterspell-sorcerer",
+              "feat:counterspell-spontaneous",
+              {
+                "or": [0, 1, 2]
+              }
+            ],
+            "roots": [3]
+          }
+        },
+        {
+          "text": "Quick Recognition",
+          "predicate": {
+            "nodes": ["feat:quick-recognition"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -9362,7 +10011,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9408,7 +10065,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9587,7 +10252,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:thrash"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9633,7 +10302,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10075,7 +10752,19 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "harmful font",
+          "predicate": {
+            "nodes": ["divine-font:harm"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "evil alignment"
+        }
+      ]
     }
   },
   {
@@ -10181,7 +10870,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["self:companion:animal-companion"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10227,7 +10920,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10272,6 +10973,35 @@
               "text": "expert in Society; Courtly Graces"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 2]
+          },
+          "feat:courtly-graces"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Society",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:society:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Courtly Graces",
+          "predicate": {
+            "nodes": ["feat:courtly-graces"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -10327,7 +11057,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:share-rage"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10381,7 +11115,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10473,7 +11215,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:cooperative-nature"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10528,7 +11274,11 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:bard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10574,7 +11324,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10620,7 +11378,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10792,6 +11558,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:crane-stance"],
+        "roots": [0]
       }
     }
   },
@@ -11117,7 +11887,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -11501,6 +12281,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:weapon-specialization"],
+        "roots": [0]
       }
     }
   },
@@ -11546,6 +12330,14 @@
               "text": "deity with a simple or unarmed attack favored weapon; trained with your deity's favored weapon"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "deity with a simple or unarmed attack favored weapon"
+        },
+        {
+          "text": "trained with your deity's favored weapon"
         }
       ]
     }
@@ -11801,6 +12593,35 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:enigma",
+          {
+            "gte": ["skill:occultism:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "enigma muse",
+          "predicate": {
+            "nodes": ["feature:enigma"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Occultism",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -11867,6 +12688,16 @@
       "action": {
         "cost": "one",
         "selfEffect": "ffc11ea5-4943-517d-910d-663e5866bc91"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "divine-font:harm",
+          "divine-font:heal",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -12151,7 +12982,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:advanced-domain"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12515,7 +13350,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:devotion-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12896,6 +13735,14 @@
           }
         ],
         "selfEffect": "01bb1a11-deef-531e-8a5f-ae732b50f0d0"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -13012,6 +13859,14 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -13395,7 +14250,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:scoundrel"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13535,7 +14394,19 @@
           ]
         }
       ],
-      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7"
+      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7",
+      "prerequisiteClauses": [
+        {
+          "text": "Champion Dedication",
+          "predicate": {
+            "nodes": ["feat:champion-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in unarmored defense or one or more types of armor"
+        }
+      ]
     }
   },
   {
@@ -13598,7 +14469,19 @@
           ]
         }
       ],
-      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5"
+      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5",
+      "prerequisiteClauses": [
+        {
+          "text": "Fighter Dedication",
+          "predicate": {
+            "nodes": ["feat:fighter-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in any kind of weapon or unarmed attacks"
+        }
+      ]
     }
   },
   {
@@ -13645,7 +14528,11 @@
           ]
         }
       ],
-      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7"
+      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:champion-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13692,7 +14579,11 @@
           ]
         }
       ],
-      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c"
+      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-cleric-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13880,7 +14771,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:religion:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -14894,7 +15793,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:domain-focus"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -15272,6 +16175,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:dragon-stance"],
+        "roots": [0]
       }
     }
   },
@@ -15362,7 +16269,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:soaring-shape"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -15515,7 +16426,27 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:dragon-instinct", "feat:dragons-rage-wings"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "dragon instinct",
+          "predicate": {
+            "nodes": ["feature:dragon-instinct"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Dragon's Rage Wings",
+          "predicate": {
+            "nodes": ["feat:dragons-rage-wings"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -15655,6 +16586,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:dragon-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -15705,6 +16640,10 @@
       "action": {
         "cost": "one",
         "selfEffect": "b007ceb6-77a5-5c8e-a350-95a9124f3312"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:dragon-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -15919,6 +16858,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "liberator cause",
+          "predicate": {
+            "nodes": ["feature:liberator"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -16043,6 +16994,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "paladin cause",
+          "predicate": {
+            "nodes": ["feature:paladin"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -16114,6 +17077,18 @@
               "text": "tenets of good; redeemer cause"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "redeemer cause",
+          "predicate": {
+            "nodes": ["feature:redeemer"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -16261,7 +17236,15 @@
           ]
         }
       ],
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:wis:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -16515,6 +17498,17 @@
           }
         ],
         "selfEffect": "bbca0e11-835b-50a3-815d-9ab7c108997c"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:dueling-parry",
+          "feat:dueling-parry-fighter",
+          "feat:dueling-parry-swashbuckler",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
       }
     }
   },
@@ -16710,6 +17704,17 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:dueling-parry",
+          "feat:dueling-parry-fighter",
+          "feat:dueling-parry-swashbuckler",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
       }
     }
   },
@@ -16807,7 +17812,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:dwarven-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -16852,7 +17861,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:dwarven-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17079,7 +18092,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:esoteric-polymath"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17149,6 +18166,35 @@
               "text": "polymath muse; master in Occultism"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:polymath",
+          {
+            "gte": ["skill:occultism:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "polymath muse",
+          "predicate": {
+            "nodes": ["feature:polymath"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Occultism",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -17336,7 +18382,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:ki-strike"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17445,7 +18495,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-shape"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17638,7 +18692,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:elven-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17683,7 +18741,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:elven-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17897,7 +18959,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:emblazon-armament"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18099,7 +19165,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:emblazon-armament"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18153,7 +19223,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ki-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18347,7 +19421,15 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "focus pool"
+        },
+        {
+          "text": "at least one innate spell from a gnome heritage or ancestry feat that shares a tradition with at least one of your focus spells"
+        }
+      ]
     }
   },
   {
@@ -18484,7 +19566,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:polymath"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18663,7 +19749,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:maestro"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18709,7 +19799,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:extend-elixir"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18756,7 +19850,19 @@
           ]
         }
       ],
-      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79"
+      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79",
+      "prerequisiteClauses": [
+        {
+          "text": "Rogue Dedication",
+          "predicate": {
+            "nodes": ["feat:rogue-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Reflex saves"
+        }
+      ]
     }
   },
   {
@@ -18875,7 +19981,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:calculated-splash"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18921,7 +20031,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["perception:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19000,7 +20118,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19099,7 +20225,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19145,7 +20279,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19191,7 +20333,36 @@
           ]
         }
       ],
-      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4"
+      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:alchemist-dedication",
+          {
+            "gte": ["skill:crafting:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Alchemist Dedication",
+          "predicate": {
+            "nodes": ["feat:alchemist-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -19286,7 +20457,36 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:basic-bard-spellcasting",
+          {
+            "gte": ["skill:occultism:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Bard Spellcasting",
+          "predicate": {
+            "nodes": ["feat:basic-bard-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Occultism",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -19381,7 +20581,36 @@
           ]
         }
       ],
-      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c"
+      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:basic-cleric-spellcasting",
+          {
+            "gte": ["skill:religion:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Cleric Spellcasting",
+          "predicate": {
+            "nodes": ["feat:basic-cleric-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Religion",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -19476,7 +20705,36 @@
           ]
         }
       ],
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:basic-druid-spellcasting",
+          {
+            "gte": ["skill:nature:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Druid Spellcasting",
+          "predicate": {
+            "nodes": ["feat:basic-druid-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Nature",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -19530,7 +20788,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:ancestral-longevity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19583,7 +20845,19 @@
           ]
         }
       ],
-      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3"
+      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3",
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Sorcerer Spellcasting",
+          "predicate": {
+            "nodes": ["feat:basic-sorcerer-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Arcana, Nature, Occultism, or Religion, depending on bloodline"
+        }
+      ]
     }
   },
   {
@@ -19634,7 +20908,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19729,7 +21007,36 @@
           ]
         }
       ],
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:basic-wizard-spellcasting",
+          {
+            "gte": ["skill:arcana:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Wizard Spellcasting",
+          "predicate": {
+            "nodes": ["feat:basic-wizard-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Arcana",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -19902,7 +21209,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:align-armament"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -20176,7 +21487,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:performance:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -20265,7 +21584,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "divine-font:harm",
+          "divine-font:heal",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -20384,7 +21713,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:con:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -20816,7 +22153,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:dex:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -21134,7 +22479,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-shape"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -21510,6 +22859,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "liberator cause",
+          "predicate": {
+            "nodes": ["feature:liberator"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -21634,6 +22995,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "paladin cause",
+          "predicate": {
+            "nodes": ["feature:paladin"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -21705,6 +23078,18 @@
               "text": "tenets of good; redeemer cause"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "redeemer cause",
+          "predicate": {
+            "nodes": ["feature:redeemer"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -21778,7 +23163,42 @@
           ]
         }
       ],
-      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5"
+      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:str:mod", 2]
+          },
+          {
+            "gte": ["attribute:dex:mod", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Strength 14",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Dexterity 14",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:dex:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -21825,7 +23245,19 @@
           ]
         }
       ],
-      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5"
+      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5",
+      "prerequisiteClauses": [
+        {
+          "text": "Fighter Dedication",
+          "predicate": {
+            "nodes": ["feat:fighter-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "class granting no more Hit Points per level than 8 + your Constitution modifier"
+        }
+      ]
     }
   },
   {
@@ -22035,7 +23467,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:aggressive-block",
+          "feat:brutish-shove",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -22108,7 +23550,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22225,7 +23675,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22328,7 +23786,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22485,7 +23951,36 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:str:mod", 2]
+          },
+          "feat:wild-shape"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Strength 14",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Wild Shape",
+          "predicate": {
+            "nodes": ["feat:wild-shape"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -22542,7 +24037,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22634,7 +24137,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:power-attack"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23013,6 +24520,10 @@
       "action": {
         "cost": "one",
         "selfEffect": "9ae9f45f-d69e-5c49-9568-5edb89287591"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:giant-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -23100,6 +24611,10 @@
           }
         ],
         "selfEffect": "815172fc-d7c7-5b24-92df-d3ce4ddc8e72"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:giant-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -23146,7 +24661,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23288,7 +24811,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:gnome-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23441,7 +24968,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:gnome-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23726,7 +25257,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:goblin-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23872,7 +25407,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:goblin-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23939,6 +25478,10 @@
       "action": {
         "cost": "one",
         "selfEffect": "7539c98a-4986-5f91-9c09-57c5c4e94462"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:double-slice"],
+        "roots": [0]
       }
     }
   },
@@ -23993,7 +25536,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:cleave"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24085,7 +25632,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:crossblooded-evolution"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24199,6 +25750,10 @@
       ],
       "action": {
         "cost": "free"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:debilitating-bomb"],
+        "roots": [0]
       }
     }
   },
@@ -24262,7 +25817,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:distracting-shot"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24308,7 +25867,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:arcane-evolution",
+          "feat:occult-evolution",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -24393,7 +25962,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:merciful-elixir"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24488,7 +26061,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mercy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24534,7 +26111,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:divine-evolution",
+          "feat:primal-evolution",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -24608,7 +26195,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:leaf-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24661,7 +26252,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:green-empathy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24715,7 +26310,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24761,7 +26364,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25046,7 +26657,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:halfling-luck"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25109,7 +26724,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:dueling-riposte"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25273,7 +26892,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:halfling-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25434,7 +27057,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:halfling-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25551,7 +27178,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["divine-font:harm"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25600,6 +27231,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:maestro"],
+        "roots": [0]
       }
     }
   },
@@ -25799,6 +27434,14 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "divine ally (steed)"
+        },
+        {
+          "text": "devotion spell (lay on hands)"
+        }
       ]
     }
   },
@@ -25853,7 +27496,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["divine-font:heal"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25900,7 +27547,11 @@
           ]
         }
       ],
-      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7"
+      "archetype": "6b10860f-2171-5c1a-9e0c-d3825d7464c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:champion-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -25984,7 +27635,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -26059,7 +27718,19 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "healing font",
+          "predicate": {
+            "nodes": ["divine-font:heal"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "good alignment"
+        }
+      ]
     }
   },
   {
@@ -26259,6 +27930,14 @@
           "max": 1,
           "per": "hour"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 4]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -26340,7 +28019,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -26694,7 +28381,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:leaf-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -26768,6 +28459,35 @@
               "text": "master in Crafting; Specialty Crafting"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 3]
+          },
+          "feat:specialty-crafting"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "master in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Specialty Crafting",
+          "predicate": {
+            "nodes": ["feat:specialty-crafting"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -26846,7 +28566,36 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 4]
+          },
+          "feat:quick-squeeze"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "legendary in Acrobatics",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Quick Squeeze",
+          "predicate": {
+            "nodes": ["feat:quick-squeeze"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -26891,6 +28640,18 @@
               "text": "divine ally (steed); Loyal Warhorse"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "divine ally (steed)"
+        },
+        {
+          "text": "Loyal Warhorse",
+          "predicate": {
+            "nodes": ["feat:loyal-warhorse"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -27004,6 +28765,53 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 1]
+          },
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "or": [0, 1, 2]
+          },
+          "feat:esoteric-polymath"
+        ],
+        "roots": [3, 4]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Arcana, Nature, or Religion",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 1]
+              },
+              {
+                "gte": ["skill:nature:rank", 1]
+              },
+              {
+                "gte": ["skill:religion:rank", 1]
+              },
+              {
+                "or": [0, 1, 2]
+              }
+            ],
+            "roots": [3]
+          }
+        },
+        {
+          "text": "Esoteric Polymath",
+          "predicate": {
+            "nodes": ["feat:esoteric-polymath"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -27067,7 +28875,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:sly-striker"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -27451,7 +29263,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:performance:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -27598,6 +29418,25 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "harmful font",
+          "predicate": {
+            "nodes": ["divine-font:harm"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Command Undead",
+          "predicate": {
+            "nodes": ["feat:command-undead"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "evil alignment"
+        }
       ]
     }
   },
@@ -27669,7 +29508,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:communal-healing"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -27741,7 +29584,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:dueling-riposte"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -27804,7 +29651,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -27884,7 +29739,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knockdown"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -27964,7 +29823,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:poison-weapon"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28010,7 +29873,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:reflexive-shield"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28100,7 +29967,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:swift-banishment"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28171,7 +30042,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:twin-riposte"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28233,7 +30108,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:twin-riposte"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28371,7 +30250,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:mature-animal-companion-druid",
+          "feat:mature-animal-companion-ranger",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -28417,7 +30306,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:mature-animal-companion-druid",
+          "feat:mature-animal-companion-ranger",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -28463,7 +30362,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:orc-ferocity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28575,6 +30478,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:clever-improviser"],
+        "roots": [0]
       }
     }
   },
@@ -28663,7 +30570,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:cha:mod", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28729,6 +30644,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:incredible-aim"],
+        "roots": [0]
       }
     }
   },
@@ -28871,7 +30790,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-shape"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -28953,7 +30876,11 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:bard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29006,7 +30933,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:maestro"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29059,7 +30990,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:maestro"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29112,7 +31047,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:maestro"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29240,7 +31179,11 @@
           ]
         }
       ],
-      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128"
+      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128",
+      "prerequisitePredicate": {
+        "nodes": ["feat:barbarian-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29328,6 +31271,14 @@
               "text": "divine ally (blade); tenets of good"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "divine ally (blade)"
+        },
+        {
+          "text": "tenets of good"
         }
       ]
     }
@@ -29441,7 +31392,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29502,6 +31461,41 @@
               "text": "Strength 16; expert in Intimidation"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:str:mod", 3]
+          },
+          {
+            "gte": ["skill:intimidation:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Strength 16",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Intimidation",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -29614,7 +31608,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29721,7 +31723,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wind-caller"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -29920,6 +31926,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:ironblood-stance"],
+        "roots": [0]
       }
     }
   },
@@ -30030,7 +32040,19 @@
           ]
         }
       ],
-      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128"
+      "archetype": "2a6d1247-a6e9-51ff-87ba-037c16a7b128",
+      "prerequisiteClauses": [
+        {
+          "text": "Barbarian Dedication",
+          "predicate": {
+            "nodes": ["feat:barbarian-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Fortitude saves"
+        }
+      ]
     }
   },
   {
@@ -30118,7 +32140,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ki-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -30251,6 +32277,14 @@
       ],
       "action": {
         "cost": "free"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 3]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -30446,6 +32480,14 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -30513,7 +32555,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:enigma"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -30567,7 +32613,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -30646,7 +32700,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:redeemer"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -30783,7 +32841,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -30828,6 +32894,35 @@
               "text": "legendary in Society; Multilingual"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 4]
+          },
+          "feat:multilingual"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "legendary in Society",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:society:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Multilingual",
+          "predicate": {
+            "nodes": ["feat:multilingual"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -30875,7 +32970,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -30955,6 +33058,35 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:nature:rank", 4]
+          },
+          "feat:master-monster-hunter"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "legendary in Nature",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Master Monster Hunter",
+          "predicate": {
+            "nodes": ["feat:master-monster-hunter"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -31004,6 +33136,14 @@
       ],
       "action": {
         "cost": "three"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 4]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -31059,6 +33199,35 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:performance:rank", 4]
+          },
+          "feat:virtuosic-performer"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "legendary in Performance",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Virtuosic Performer",
+          "predicate": {
+            "nodes": ["feat:virtuosic-performer"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -31113,7 +33282,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -31165,6 +33342,43 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:masterful-hunter",
+          {
+            "gte": ["perception:rank", 4]
+          },
+          "feat:far-shot"
+        ],
+        "roots": [0, 1, 2]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "masterful hunter",
+          "predicate": {
+            "nodes": ["feature:masterful-hunter"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Perception",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Far Shot",
+          "predicate": {
+            "nodes": ["feat:far-shot"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -31210,6 +33424,35 @@
               "text": "legendary in Stealth; Swift Sneak"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 4]
+          },
+          "feat:swift-sneak"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "legendary in Stealth",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Swift Sneak",
+          "predicate": {
+            "nodes": ["feat:swift-sneak"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -31257,7 +33500,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -31302,6 +33553,35 @@
               "text": "legendary in Thievery; Pickpocket"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:thievery:rank", 4]
+          },
+          "feat:pickpocket"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "legendary in Thievery",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:thievery:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Pickpocket",
+          "predicate": {
+            "nodes": ["feat:pickpocket"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -31349,7 +33629,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -31395,7 +33683,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:leaf-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -31524,7 +33816,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:liberator"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -31570,7 +33866,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -31667,6 +33971,43 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 3]
+          },
+          "feat:snare-specialist",
+          "feat:quick-snares"
+        ],
+        "roots": [0, 1, 2]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "master in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Snare Specialist",
+          "predicate": {
+            "nodes": ["feat:snare-specialist"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Quick Snares",
+          "predicate": {
+            "nodes": ["feat:quick-snares"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -31720,7 +34061,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:maestro"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -31798,7 +34143,27 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond", "feature:arcane-school"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "arcane bond",
+          "predicate": {
+            "nodes": ["feature:arcane-bond"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "arcane school",
+          "predicate": {
+            "nodes": ["feature:arcane-school"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -31850,6 +34215,18 @@
               "text": "devotion spells; tenets of good"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "devotion spells",
+          "predicate": {
+            "nodes": ["feature:devotion-spells"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "tenets of good"
         }
       ]
     }
@@ -31912,6 +34289,18 @@
               "text": "devotion spells; tenets of good"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "devotion spells",
+          "predicate": {
+            "nodes": ["feature:devotion-spells"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "tenets of good"
         }
       ]
     }
@@ -32028,7 +34417,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:enigma"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -32226,7 +34619,27 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:attack-of-opportunity", "feat:lunge"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "attack of opportunity",
+          "predicate": {
+            "nodes": ["feat:attack-of-opportunity"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Lunge",
+          "predicate": {
+            "nodes": ["feat:lunge"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -32272,7 +34685,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -32318,7 +34739,27 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 2]
+          },
+          {
+            "gte": ["skill:nature:rank", 2]
+          },
+          {
+            "gte": ["skill:occultism:rank", 2]
+          },
+          {
+            "gte": ["skill:religion:rank", 2]
+          },
+          {
+            "or": [0, 1, 2, 3]
+          }
+        ],
+        "roots": [4]
+      }
     }
   },
   {
@@ -32398,7 +34839,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:miraculous-spell"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -32451,6 +34896,26 @@
               "text": "hunter's edge; masterful hunter"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:hunters-edge", "feature:masterful-hunter"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "hunter's edge",
+          "predicate": {
+            "nodes": ["feature:hunters-edge"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "masterful hunter",
+          "predicate": {
+            "nodes": ["feature:masterful-hunter"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -32555,6 +35020,26 @@
               "text": "hunter's edge; masterful hunter"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:hunters-edge", "feature:masterful-hunter"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "hunter's edge",
+          "predicate": {
+            "nodes": ["feature:hunters-edge"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "masterful hunter",
+          "predicate": {
+            "nodes": ["feature:masterful-hunter"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -32675,6 +35160,26 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:hunters-edge", "feature:masterful-hunter"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "hunter's edge",
+          "predicate": {
+            "nodes": ["feature:hunters-edge"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "masterful hunter",
+          "predicate": {
+            "nodes": ["feature:masterful-hunter"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -32764,6 +35269,26 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:hunters-edge", "feature:masterful-hunter"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "hunter's edge",
+          "predicate": {
+            "nodes": ["feature:hunters-edge"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "masterful hunter",
+          "predicate": {
+            "nodes": ["feature:masterful-hunter"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -32810,7 +35335,36 @@
           ]
         }
       ],
-      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4"
+      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:expert-alchemy",
+          {
+            "gte": ["skill:crafting:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Alchemy",
+          "predicate": {
+            "nodes": ["feat:expert-alchemy"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -32891,7 +35445,36 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:expert-bard-spellcasting",
+          {
+            "gte": ["skill:occultism:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Bard Spellcasting",
+          "predicate": {
+            "nodes": ["feat:expert-bard-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Occultism",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -32972,7 +35555,36 @@
           ]
         }
       ],
-      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c"
+      "archetype": "2d7054b6-86af-544f-8884-3becd36d5a0c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:expert-cleric-spellcasting",
+          {
+            "gte": ["skill:religion:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Cleric Spellcasting",
+          "predicate": {
+            "nodes": ["feat:expert-cleric-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Religion",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -33053,7 +35665,36 @@
           ]
         }
       ],
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:expert-druid-spellcasting",
+          {
+            "gte": ["skill:nature:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Druid Spellcasting",
+          "predicate": {
+            "nodes": ["feat:expert-druid-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Nature",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -33122,6 +35763,35 @@
               "text": "master in Nature; Monster Hunter"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:nature:rank", 3]
+          },
+          "feat:monster-hunter"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "master in Nature",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Monster Hunter",
+          "predicate": {
+            "nodes": ["feat:monster-hunter"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -33199,6 +35869,16 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:stance-savant-fighter",
+          "feat:stance-savant-monk",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -33252,7 +35932,19 @@
           ]
         }
       ],
-      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3"
+      "archetype": "f0210013-db3b-53e2-8a82-3df2dd947ee3",
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Sorcerer Spellcasting",
+          "predicate": {
+            "nodes": ["feat:expert-sorcerer-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Arcana, Nature, Occultism, or Religion depending on bloodline"
+        }
+      ]
     }
   },
   {
@@ -33303,6 +35995,35 @@
               "text": "Ranger Dedication; expert in Perception"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:ranger-dedication",
+          {
+            "gte": ["perception:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Ranger Dedication",
+          "predicate": {
+            "nodes": ["feat:ranger-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in Perception",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -33385,7 +36106,36 @@
           ]
         }
       ],
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:expert-wizard-spellcasting",
+          {
+            "gte": ["skill:arcana:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Wizard Spellcasting",
+          "predicate": {
+            "nodes": ["feat:expert-wizard-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Arcana",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -33486,6 +36236,41 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:masterful-hunter",
+          "feat:animal-companion",
+          "feat:animal-companion-ranger",
+          "feat:animal-companion-druid",
+          {
+            "or": [1, 2, 3]
+          }
+        ],
+        "roots": [0, 4]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "masterful hunter",
+          "predicate": {
+            "nodes": ["feature:masterful-hunter"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Animal Companion",
+          "predicate": {
+            "nodes": [
+              "feat:animal-companion",
+              "feat:animal-companion-ranger",
+              "feat:animal-companion-druid",
+              {
+                "or": [0, 1, 2]
+              }
+            ],
+            "roots": [3]
+          }
+        }
       ]
     }
   },
@@ -33532,7 +36317,18 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:animal-companion",
+          "feat:animal-companion-ranger",
+          "feat:animal-companion-druid",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
+      }
     }
   },
   {
@@ -33603,7 +36399,18 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:animal-companion",
+          "feat:animal-companion-ranger",
+          "feat:animal-companion-druid",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
+      }
     }
   },
   {
@@ -33649,7 +36456,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ki-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -33694,7 +36505,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:meditative-focus"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -33806,6 +36621,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:expanded-splash"],
+        "roots": [0]
       }
     }
   },
@@ -34508,6 +37327,14 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 3]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -34785,7 +37612,31 @@
           }
         ],
         "roots": [0, 1]
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Strength +2",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Dexterity +2",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:dex:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -34839,7 +37690,11 @@
           ]
         }
       ],
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisitePredicate": {
+        "nodes": ["feat:monk-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -34886,7 +37741,19 @@
           ]
         }
       ],
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisiteClauses": [
+        {
+          "text": "Monk Dedication",
+          "predicate": {
+            "nodes": ["feat:monk-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "class granting no more Hit Points per level than 8 + your Constitution modifier"
+        }
+      ]
     }
   },
   {
@@ -34933,7 +37800,11 @@
           ]
         }
       ],
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisitePredicate": {
+        "nodes": ["feat:monk-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -35066,7 +37937,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:monster-hunter"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -35128,7 +38003,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-shape"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -35330,6 +38209,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:mountain-stronghold"],
+        "roots": [0]
       }
     }
   },
@@ -35551,6 +38434,10 @@
           }
         ],
         "selfEffect": "3e8bcf18-41f1-5530-aa63-6e3da01a7566"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:mountain-stance"],
+        "roots": [0]
       }
     }
   },
@@ -35729,7 +38616,15 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -35796,6 +38691,10 @@
       "action": {
         "cost": "one",
         "selfEffect": "9de0b9e5-5680-55f6-915e-548a107b53ea"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:triple-shot"],
+        "roots": [0]
       }
     }
   },
@@ -35926,7 +38825,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:nature:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -36053,7 +38960,19 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "harmful font",
+          "predicate": {
+            "nodes": ["divine-font:harm"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "evil alignment"
+        }
+      ]
     }
   },
   {
@@ -36099,7 +39018,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -36362,7 +39289,11 @@
           ]
         }
       ],
-      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f"
+      "archetype": "825af4c5-8205-5e15-860f-746379d55f6f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-bard-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -36477,7 +39408,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:occultism:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -36603,7 +39542,11 @@
           ]
         }
       ],
-      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5"
+      "archetype": "5a36e855-1cdd-53be-90f3-209ba0764bd5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fighter-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -36753,7 +39696,11 @@
           ]
         }
       ],
-      "onlyLevel1": true
+      "onlyLevel1": true,
+      "prerequisitePredicate": {
+        "nodes": ["feature:low-light-vision"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -36907,7 +39854,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:orc-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -36952,7 +39903,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:orc-weapon-familiarity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -37217,7 +40172,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:order-explorer"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -37272,7 +40231,11 @@
           ]
         }
       ],
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:druid-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -37788,6 +40751,14 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 4]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -37841,7 +40812,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:magnum-opus"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -37894,6 +40869,35 @@
               "text": "Form Control; Strength 18"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:form-control",
+          {
+            "gte": ["attribute:str:mod", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Form Control",
+          "predicate": {
+            "nodes": ["feat:form-control"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Strength 18",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -38047,7 +41051,19 @@
           ]
         }
       ],
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisiteClauses": [
+        {
+          "text": "Monk Dedication",
+          "predicate": {
+            "nodes": ["feat:monk-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in at least one saving throw"
+        }
+      ]
     }
   },
   {
@@ -38099,7 +41115,19 @@
           ]
         }
       ],
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisiteClauses": [
+        {
+          "text": "Monk Dedication",
+          "predicate": {
+            "nodes": ["feat:monk-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in at least one saving throw"
+        }
+      ]
     }
   },
   {
@@ -38151,7 +41179,19 @@
           ]
         }
       ],
-      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32"
+      "archetype": "9373c6f7-3924-5194-aab0-2d98e11c6d32",
+      "prerequisiteClauses": [
+        {
+          "text": "Monk Dedication",
+          "predicate": {
+            "nodes": ["feat:monk-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "expert in at least one saving throw"
+        }
+      ]
     }
   },
   {
@@ -38197,7 +41237,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:extend-elixir"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -38269,7 +41313,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:orc-superstition"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -38315,7 +41363,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:thievery:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -38361,7 +41417,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -38476,7 +41540,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:leaf-order",
+          "feat:wild-shape",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -38810,7 +41884,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:powerful-alchemy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -38901,7 +41979,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -38980,7 +42066,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:aggressive-block",
+          "feat:brutish-shove",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -39024,6 +42120,35 @@
               "text": "master in Crafting; Snare Specialist"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 3]
+          },
+          "feat:snare-specialist"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "master in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Snare Specialist",
+          "predicate": {
+            "nodes": ["feat:snare-specialist"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -39180,6 +42305,39 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:thief",
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "thief racket",
+          "predicate": {
+            "nodes": ["feature:thief"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Debilitating Strike",
+          "predicate": {
+            "nodes": [
+              "feature:debilitating-strike",
+              "feature:debilitating-strikes",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        }
       ]
     }
   },
@@ -39257,6 +42415,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:animal-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -39304,7 +42466,11 @@
           ]
         }
       ],
-      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c"
+      "archetype": "f0a43a00-bfef-5fd3-8cc8-0b033ec3380c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-druid-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -39454,7 +42620,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:call-of-the-wild"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -39500,7 +42670,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:primal-focus"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -39626,7 +42800,11 @@
           ]
         }
       ],
-      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4"
+      "archetype": "e5f1af93-0ce6-523b-beed-5f020c1b14a4",
+      "prerequisitePredicate": {
+        "nodes": ["feat:alchemist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -39739,7 +42917,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -39793,7 +42979,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -39839,7 +43033,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -39923,7 +43125,27 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 1]
+          },
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:occultism:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "or": [0, 1, 2, 3]
+          }
+        ],
+        "roots": [4]
+      }
     }
   },
   {
@@ -39969,7 +43191,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40035,7 +43265,60 @@
       ],
       "action": {
         "cost": "free"
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 3]
+          },
+          {
+            "gte": ["skill:nature:rank", 3]
+          },
+          {
+            "gte": ["skill:occultism:rank", 3]
+          },
+          {
+            "gte": ["skill:religion:rank", 3]
+          },
+          {
+            "or": [0, 1, 2, 3]
+          },
+          "feat:recognize-spell"
+        ],
+        "roots": [4, 5]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Master in Arcana, Nature, Occultism or Religion",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 3]
+              },
+              {
+                "gte": ["skill:nature:rank", 3]
+              },
+              {
+                "gte": ["skill:occultism:rank", 3]
+              },
+              {
+                "gte": ["skill:religion:rank", 3]
+              },
+              {
+                "or": [0, 1, 2, 3]
+              }
+            ],
+            "roots": [4]
+          }
+        },
+        {
+          "text": "Recognize Spell",
+          "predicate": {
+            "nodes": ["feat:recognize-spell"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -40081,7 +43364,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40201,7 +43492,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:shield-block"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40262,6 +43557,35 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 2]
+          },
+          "feat:snare-specialist"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Snare Specialist",
+          "predicate": {
+            "nodes": ["feat:snare-specialist"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -40308,7 +43632,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40375,7 +43707,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40421,7 +43761,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:thievery:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40467,7 +43815,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40520,7 +43876,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ki-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40608,6 +43968,18 @@
               "text": "divine ally (blade); Radiant Blade Spirit"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "divine ally (blade)"
+        },
+        {
+          "text": "Radiant Blade Spirit",
+          "predicate": {
+            "nodes": ["feat:radiant-blade-spirit"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -40743,7 +44115,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40888,7 +44268,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:paladin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -40966,7 +44350,15 @@
           ]
         }
       ],
-      "archetype": "10038774-6006-5867-ba21-0097f4df9a61"
+      "archetype": "10038774-6006-5867-ba21-0097f4df9a61",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:dex:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -41013,7 +44405,19 @@
           ]
         }
       ],
-      "archetype": "10038774-6006-5867-ba21-0097f4df9a61"
+      "archetype": "10038774-6006-5867-ba21-0097f4df9a61",
+      "prerequisiteClauses": [
+        {
+          "text": "Ranger Dedication",
+          "predicate": {
+            "nodes": ["feat:ranger-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "class granting no more Hit Points per level than 8 + your Constitution modifier"
+        }
+      ]
     }
   },
   {
@@ -41059,7 +44463,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -41186,7 +44598,36 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 4]
+          },
+          "feat:perfect-distraction"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "legendary in Deception",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Perfect Distraction",
+          "predicate": {
+            "nodes": ["feat:perfect-distraction"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -41438,7 +44879,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -41664,6 +45113,26 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 1]
+          },
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:occultism:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "or": [0, 1, 2, 3]
+          }
+        ],
+        "roots": [4]
       }
     }
   },
@@ -42207,7 +45676,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -42377,7 +45854,15 @@
           ]
         }
       ],
-      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79"
+      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:dex:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -42956,7 +46441,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -43095,7 +46588,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -43141,7 +46642,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:divine-ally"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -43415,7 +46920,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:camouflage"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -43515,7 +47024,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -43699,6 +47216,26 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:double-prey", "feat:wardens-boon"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Double Prey",
+          "predicate": {
+            "nodes": ["feat:double-prey"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Warden's Boon",
+          "predicate": {
+            "nodes": ["feat:wardens-boon"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -43783,7 +47320,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:replenishment-of-war"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -44033,7 +47574,18 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:shield-warden",
+          "feat:shield-warden-champion",
+          "feat:shield-warden-fighter",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
+      }
     }
   },
   {
@@ -44110,7 +47662,36 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "champion's reaction",
+          "predicate": {
+            "nodes": ["feat:champions-reaction"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "divine ally (shield)"
+        },
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "Shield Warden",
+          "predicate": {
+            "nodes": [
+              "feat:shield-warden",
+              "feat:shield-warden-champion",
+              "feat:shield-warden-fighter",
+              {
+                "or": [0, 1, 2]
+              }
+            ],
+            "roots": [3]
+          }
+        }
+      ]
     }
   },
   {
@@ -44201,6 +47782,14 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "divine ally (shield)"
+        },
+        {
+          "text": "tenets of good"
+        }
       ]
     }
   },
@@ -44247,7 +47836,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:shield-block"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -44505,6 +48098,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "liberator cause",
+          "predicate": {
+            "nodes": ["feature:liberator"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -44629,6 +48234,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "paladin cause",
+          "predicate": {
+            "nodes": ["feature:paladin"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -44701,6 +48318,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "tenets of good"
+        },
+        {
+          "text": "redeemer cause",
+          "predicate": {
+            "nodes": ["feature:redeemer"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -44747,7 +48376,18 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:animal-companion",
+          "feat:animal-companion-ranger",
+          "feat:animal-companion-druid",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
+      }
     }
   },
   {
@@ -44793,7 +48433,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["self:companion:animal-companion"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -44905,7 +48549,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -44979,6 +48631,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:conceal-spell"],
+        "roots": [0]
       }
     }
   },
@@ -45044,7 +48700,19 @@
         }
       ],
       "maxTakable": 5,
-      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79"
+      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79",
+      "prerequisiteClauses": [
+        {
+          "text": "Rogue Dedication",
+          "predicate": {
+            "nodes": ["feat:rogue-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "trained in at least one skill and expert in at least one skill"
+        }
+      ]
     }
   },
   {
@@ -45108,7 +48776,15 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:int:mod", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -45192,7 +48868,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:goblin-scuttle"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -45376,7 +49056,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -45487,7 +49175,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:sneak-attack"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -45555,7 +49247,15 @@
       "action": {
         "cost": "one",
         "selfEffect": "461c3179-bc69-5ca9-888f-b5248175f119"
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "divine ally (blade)"
+        },
+        {
+          "text": "tenets of good"
+        }
+      ]
     }
   },
   {
@@ -45864,7 +49564,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -45925,6 +49633,35 @@
               "text": "expert in Crafting; Snare Crafting"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 2]
+          },
+          "feat:snare-crafting"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Snare Crafting",
+          "predicate": {
+            "nodes": ["feat:snare-crafting"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -46033,7 +49770,11 @@
           ]
         }
       ],
-      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79"
+      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79",
+      "prerequisitePredicate": {
+        "nodes": ["feat:rogue-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -46079,7 +49820,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -46223,7 +49972,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-shape"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -46494,7 +50247,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:incredible-companion-druid",
+          "feat:incredible-companion-ranger",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -46540,7 +50303,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:incredible-companion-druid",
+          "feat:incredible-companion-ranger",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -46782,7 +50555,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -46966,6 +50747,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:spirit-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -47052,6 +50837,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:spirit-instinct"],
+        "roots": [0]
       }
     }
   },
@@ -47452,7 +51241,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -47505,6 +51302,26 @@
               "text": "Camouflage; an animal companion"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:camouflage", "self:companion:animal-companion"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Camouflage",
+          "predicate": {
+            "nodes": ["feat:camouflage"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "an animal companion",
+          "predicate": {
+            "nodes": ["self:companion:animal-companion"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -47802,7 +51619,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:storm-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -47921,7 +51742,19 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "storm order",
+          "predicate": {
+            "nodes": ["feature:storm-order"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "tempest surge order spell"
+        }
+      ]
     }
   },
   {
@@ -47967,7 +51800,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:society:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -48084,7 +51925,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:religion:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -48129,6 +51978,35 @@
               "text": "enigma muse; legendary in Occultism"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:enigma",
+          {
+            "gte": ["skill:occultism:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "enigma muse",
+          "predicate": {
+            "nodes": ["feature:enigma"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Occultism",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -48229,7 +52107,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:flurry-of-blows",
+          "feat:monks-flurry",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -48275,7 +52163,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:thievery:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -48451,7 +52347,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -48640,7 +52540,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -48863,7 +52771,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -48934,6 +52850,35 @@
               "text": "expert in Survival; Experienced Tracker"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 2]
+          },
+          "feat:experienced-tracker"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Survival",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:survival:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Experienced Tracker",
+          "predicate": {
+            "nodes": ["feat:experienced-tracker"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -49019,7 +52964,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:harmonize"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -49135,6 +53084,39 @@
             }
           ]
         }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:scoundrel",
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "scoundrel racket",
+          "predicate": {
+            "nodes": ["feature:scoundrel"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Debilitating Strike",
+          "predicate": {
+            "nodes": [
+              "feature:debilitating-strike",
+              "feature:debilitating-strikes",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        }
       ]
     }
   },
@@ -49212,6 +53194,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:tangled-forest-stance"],
+        "roots": [0]
       }
     }
   },
@@ -49352,6 +53338,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:hunters-aim"],
+        "roots": [0]
       }
     }
   },
@@ -49416,7 +53406,15 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -49469,6 +53467,35 @@
               "text": "master in Survival; Favored Terrain"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 3]
+          },
+          "feat:favored-terrain"
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "master in Survival",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:survival:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Favored Terrain",
+          "predicate": {
+            "nodes": ["feat:favored-terrain"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -49596,7 +53623,15 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -49650,7 +53685,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -49707,6 +53750,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:intimidating-glare"],
+        "roots": [0]
       }
     }
   },
@@ -49770,7 +53817,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-shape"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -49952,6 +54003,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:tiger-stance"],
+        "roots": [0]
       }
     }
   },
@@ -50272,7 +54327,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -50334,6 +54397,26 @@
               "text": "giant instinct; Giant's Stature"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:giant-instinct", "feat:giants-stature"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "giant instinct",
+          "predicate": {
+            "nodes": ["feature:giant-instinct"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Giant's Stature",
+          "predicate": {
+            "nodes": ["feat:giants-stature"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -50407,7 +54490,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:survival:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -50557,7 +54648,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:nature:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -50741,6 +54840,26 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 1]
+          },
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:occultism:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "or": [0, 1, 2, 3]
+          }
+        ],
+        "roots": [4]
       }
     }
   },
@@ -50816,7 +54935,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:double-shot"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -50917,7 +55040,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:shared-prey"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -51073,6 +55200,10 @@
       ],
       "action": {
         "cost": "free"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:greater-debilitating-bomb"],
+        "roots": [0]
       }
     }
   },
@@ -51119,7 +55250,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:enigma"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -51184,7 +55319,27 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:dragon-shape", "feat:wild-shape"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Dragon Shape",
+          "predicate": {
+            "nodes": ["feat:dragon-shape"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Wild Shape",
+          "predicate": {
+            "nodes": ["feat:wild-shape"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -51574,6 +55729,10 @@
           }
         ],
         "selfEffect": "8935e15c-7703-5d07-9730-170f560fd635"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:twin-parry"],
+        "roots": [0]
       }
     }
   },
@@ -51776,7 +55935,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:snare-specialist"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -51847,7 +56010,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mercy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -51893,7 +56060,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-stride"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -51947,7 +56118,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:thief"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -52063,7 +56238,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:far-lobber"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -52123,7 +56302,11 @@
           ]
         }
       ],
-      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79"
+      "archetype": "04ce3272-5a65-5985-9592-f1a15f39da79",
+      "prerequisitePredicate": {
+        "nodes": ["feat:rogue-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -52175,6 +56358,18 @@
               "text": "Unconventional Weaponry; trained in the weapon you chose for Unconventional Weaponry"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Unconventional Weaponry",
+          "predicate": {
+            "nodes": ["feat:unconventional-weaponry"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "trained in the weapon you chose for Unconventional Weaponry"
         }
       ]
     }
@@ -52263,7 +56458,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -52344,7 +56547,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:arcana:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -52398,7 +56609,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:liberator"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -52483,6 +56698,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:expert-longevity"],
+        "roots": [0]
       }
     }
   },
@@ -52527,6 +56746,18 @@
               "text": "universalist wizard; Hand of the Apprentice"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "universalist wizard"
+        },
+        {
+          "text": "Hand of the Apprentice",
+          "predicate": {
+            "nodes": ["feat:hand-of-the-apprentice"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -52607,7 +56838,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -52868,6 +57107,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:polymath"],
+        "roots": [0]
       }
     }
   },
@@ -53088,7 +57331,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:paladin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -53198,6 +57445,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:come-and-get-me"],
+        "roots": [0]
       }
     }
   },
@@ -53282,7 +57533,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:leaf-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -53344,6 +57599,24 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "harmful font or healing font",
+          "predicate": {
+            "nodes": [
+              "divine-font:harm",
+              "divine-font:heal",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        },
+        {
+          "text": "deity that allows clerics to have both fonts"
+        }
       ]
     }
   },
@@ -53390,7 +57663,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:polymath"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -53436,7 +57713,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:polymath"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -53517,7 +57798,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:very-sneaky"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -53641,6 +57926,39 @@
               "text": "ruffian racket; Debilitating Strike"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:ruffian",
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "ruffian racket",
+          "predicate": {
+            "nodes": ["feature:ruffian"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Debilitating Strike",
+          "predicate": {
+            "nodes": [
+              "feature:debilitating-strike",
+              "feature:debilitating-strikes",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ]
     }
@@ -53810,7 +58128,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:performance:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -53924,7 +58250,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -54042,7 +58376,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -54251,7 +58593,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -54311,7 +58661,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:thievery:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -54586,7 +58944,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:redeemer"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -54835,7 +59197,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ki-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -54940,7 +59306,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:wild-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -55034,6 +59404,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:wild-winds-initiate"],
+        "roots": [0]
       }
     }
   },
@@ -55097,7 +59471,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ki-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -55151,7 +59529,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:storm-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -55204,7 +59586,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ki-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -55377,7 +59763,15 @@
           ]
         }
       ],
-      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57"
+      "archetype": "25f2e47e-e8a1-53f4-a729-dc1383947d57",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["attribute:int:mod", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -55501,6 +59895,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:wolf-stance"],
+        "roots": [0]
       }
     }
   },
@@ -55623,7 +60021,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:leaf-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -55859,6 +60261,14 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   }

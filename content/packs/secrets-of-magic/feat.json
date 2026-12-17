@@ -208,7 +208,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-martial-magic"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -270,7 +274,11 @@
         }
       ],
       "maxTakable": "unlimited",
-      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc"
+      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:summoner-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -415,7 +423,11 @@
         }
       ],
       "maxTakable": 2,
-      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7"
+      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:embed-aeon-stone"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -461,7 +473,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:glider-form"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -744,7 +760,40 @@
           "max": 1,
           "per": "turn"
         }
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:arcane-cascade",
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade",
+          "predicate": {
+            "nodes": ["feature:arcane-cascade"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Spellstrike",
+          "predicate": {
+            "nodes": [
+              "feature:spellstrike",
+              "feat:spellstriker",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        }
+      ]
     }
   },
   {
@@ -812,7 +861,16 @@
           }
         }
       ],
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:geomancer-dedication",
+          {
+            "gte": ["skill:nature:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -975,7 +1033,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": ["feat:geomancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1023,7 +1085,11 @@
           ]
         }
       ],
-      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b"
+      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cathartic-mage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1070,7 +1136,11 @@
           ]
         }
       ],
-      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:magus-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1117,7 +1187,11 @@
           ]
         }
       ],
-      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:magus-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1164,7 +1238,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:cantrip-casting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1217,7 +1295,11 @@
           ]
         }
       ],
-      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc"
+      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:summoner-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1264,7 +1346,11 @@
           ]
         }
       ],
-      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc"
+      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:summoner-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1342,6 +1428,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:stoked-flame-stance"],
+        "roots": [0]
       }
     }
   },
@@ -1441,6 +1531,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:bloodletting-claws"],
+        "roots": [0]
       }
     }
   },
@@ -1734,6 +1828,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-cascade"],
+        "roots": [0]
       }
     }
   },
@@ -1795,6 +1893,18 @@
               "text": "Arcane Cascade; focus pool"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade",
+          "predicate": {
+            "nodes": ["feature:arcane-cascade"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "focus pool"
         }
       ]
     }
@@ -1882,6 +1992,16 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -1938,7 +2058,11 @@
           ]
         }
       ],
-      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b"
+      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cathartic-mage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2220,7 +2344,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:conflux-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2284,7 +2412,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:conflux-focus"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2595,7 +2727,27 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-cascade", "feature:sparkling-targe"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade",
+          "predicate": {
+            "nodes": ["feature:arcane-cascade"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "sparkling targe hybrid study",
+          "predicate": {
+            "nodes": ["feature:sparkling-targe"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -2710,7 +2862,48 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:arcane-cascade",
+          "feature:inexorable-iron",
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [2, 3]
+          }
+        ],
+        "roots": [0, 1, 4]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade",
+          "predicate": {
+            "nodes": ["feature:arcane-cascade"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "inexorable iron hybrid study",
+          "predicate": {
+            "nodes": ["feature:inexorable-iron"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Spellstrike",
+          "predicate": {
+            "nodes": [
+              "feature:spellstrike",
+              "feat:spellstriker",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        }
+      ]
     }
   },
   {
@@ -2808,6 +3001,18 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "dimensional assault focus spell"
+        },
+        {
+          "text": "laughing shadow hybrid study",
+          "predicate": {
+            "nodes": ["feature:laughing-shadow"],
+            "roots": [0]
+          }
+        }
       ]
     }
   },
@@ -2864,7 +3069,11 @@
           ]
         }
       ],
-      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676"
+      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676",
+      "prerequisitePredicate": {
+        "nodes": ["feat:shadowcaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2950,6 +3159,16 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -3044,7 +3263,40 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:laughing-shadow",
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "laughing shadow hybrid study",
+          "predicate": {
+            "nodes": ["feature:laughing-shadow"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "Spellstrike",
+          "predicate": {
+            "nodes": [
+              "feature:spellstrike",
+              "feat:spellstriker",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        }
+      ]
     }
   },
   {
@@ -3144,7 +3396,16 @@
         ],
         "selfEffect": "29afb619-525f-5c1e-a143-a1ce7dafeeac"
       },
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:geomancer-dedication",
+          {
+            "gte": ["skill:nature:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -3190,7 +3451,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:energy-heart"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3468,7 +3733,36 @@
           ]
         }
       ],
-      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7"
+      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:runelord-dedication",
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Runelord Dedication",
+          "predicate": {
+            "nodes": ["feat:runelord-dedication"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "trained in Crafting",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -3587,6 +3881,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:sparkling-targe"],
+        "roots": [0]
       }
     }
   },
@@ -3677,7 +3975,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:energy-heart"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3974,7 +4276,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -4028,7 +4340,11 @@
           ]
         }
       ],
-      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b"
+      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:basic-cathartic-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4075,7 +4391,11 @@
           ]
         }
       ],
-      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc"
+      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:summoner-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4128,7 +4448,36 @@
           ]
         }
       ],
-      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:basic-magus-spellcasting",
+          {
+            "gte": ["skill:arcana:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Magus Spellcasting",
+          "predicate": {
+            "nodes": ["feat:basic-magus-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in Arcana",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -4181,7 +4530,19 @@
           ]
         }
       ],
-      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc"
+      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc",
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Summoner Spellcasting",
+          "predicate": {
+            "nodes": ["feat:basic-summoner-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "master in the skill associated with your eidolon's tradition"
+        }
+      ]
     }
   },
   {
@@ -4548,7 +4909,11 @@
           ]
         }
       ],
-      "archetype": "0d2ad056-6c92-5677-96d6-14b337f03538"
+      "archetype": "0d2ad056-6c92-5677-96d6-14b337f03538",
+      "prerequisitePredicate": {
+        "nodes": ["feature:flexible-spell-preparation"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4730,7 +5095,11 @@
           }
         ]
       },
-      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7"
+      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:runelord-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4812,7 +5181,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -5843,7 +6222,11 @@
           ]
         }
       ],
-      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:magus-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5899,7 +6282,11 @@
           ]
         }
       ],
-      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b"
+      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cathartic-mage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5946,7 +6333,11 @@
           ]
         }
       ],
-      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc"
+      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc",
+      "prerequisitePredicate": {
+        "nodes": ["feat:summoner-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6015,7 +6406,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:stoked-flame-stance"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6145,7 +6540,11 @@
           }
         ]
       },
-      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796"
+      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wellspring-mage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6244,7 +6643,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:master-summoner"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6342,7 +6745,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:link-spells"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6396,7 +6803,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:link-focus"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6482,7 +6893,40 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          },
+          "feature:twisting-tree"
+        ],
+        "roots": [2, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Spellstrike",
+          "predicate": {
+            "nodes": [
+              "feature:spellstrike",
+              "feat:spellstriker",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        },
+        {
+          "text": "twisting tree hybrid study",
+          "predicate": {
+            "nodes": ["feature:twisting-tree"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -6606,7 +7050,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:magical-understudy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6661,7 +7109,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:magical-adept"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6834,6 +7286,16 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -6888,7 +7350,11 @@
           ]
         }
       ],
-      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b"
+      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:expert-cathartic-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6941,7 +7407,36 @@
           ]
         }
       ],
-      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:expert-magus-spellcasting",
+          {
+            "gte": ["skill:arcana:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Magus Spellcasting",
+          "predicate": {
+            "nodes": ["feat:expert-magus-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in Arcana",
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -6994,7 +7489,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:expert-spellcasting"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7076,7 +7575,19 @@
           ]
         }
       ],
-      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc"
+      "archetype": "2b0b9541-ad0d-5e77-97f4-5e81ca11f4bc",
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Summoner Spellcasting",
+          "predicate": {
+            "nodes": ["feat:expert-summoner-spellcasting"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "legendary in the skill associated with your eidolon's tradition"
+        }
+      ]
     }
   },
   {
@@ -7280,7 +7791,40 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          },
+          "feature:starlit-span"
+        ],
+        "roots": [2, 3]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Spellstrike",
+          "predicate": {
+            "nodes": [
+              "feature:spellstrike",
+              "feat:spellstriker",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
+        },
+        {
+          "text": "starlit span hybrid study",
+          "predicate": {
+            "nodes": ["feature:starlit-span"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -7326,7 +7870,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:shrink-down"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7562,6 +8110,16 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -7698,7 +8256,11 @@
           ]
         }
       ],
-      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7"
+      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:runelord-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7800,6 +8362,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:spell-parry"],
+        "roots": [0]
       }
     }
   },
@@ -8212,7 +8778,16 @@
           "per": "day"
         }
       },
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:geomancer-dedication",
+          {
+            "gte": ["skill:nature:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -8417,7 +8992,11 @@
           }
         ]
       },
-      "archetype": "6df49d91-16f3-58b2-95b6-6c4d0584dd74"
+      "archetype": "6df49d91-16f3-58b2-95b6-6c4d0584dd74",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soulforger-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8487,6 +9066,16 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -8624,7 +9213,16 @@
           }
         }
       ],
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:geomancer-dedication",
+          {
+            "gte": ["skill:nature:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -8923,6 +9521,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-cascade"],
+        "roots": [0]
       }
     }
   },
@@ -9102,6 +9704,29 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          },
+          {
+            "gte": ["skill:arcana:rank", 1]
+          },
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:occultism:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "or": [1, 2, 3, 4]
+          }
+        ],
+        "roots": [0, 5]
       }
     }
   },
@@ -9220,6 +9845,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:reflective-ripple-stance"],
+        "roots": [0]
       }
     }
   },
@@ -9329,7 +9958,16 @@
         ],
         "selfEffect": "549f2912-d468-52ac-8f64-31a8edfa4003"
       },
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:geomancer-dedication",
+          {
+            "gte": ["skill:nature:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -9393,7 +10031,11 @@
           ]
         }
       ],
-      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7"
+      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7",
+      "prerequisitePredicate": {
+        "nodes": ["feature:runelord-specialization"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9501,7 +10143,42 @@
           ]
         }
       ],
-      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7"
+      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:counterspell-prepared",
+          "feat:counterspell-sorcerer",
+          "feat:counterspell-spontaneous",
+          {
+            "or": [0, 1, 2]
+          },
+          "feat:runelord-dedication"
+        ],
+        "roots": [3, 4]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Counterspell",
+          "predicate": {
+            "nodes": [
+              "feat:counterspell-prepared",
+              "feat:counterspell-sorcerer",
+              "feat:counterspell-spontaneous",
+              {
+                "or": [0, 1, 2]
+              }
+            ],
+            "roots": [3]
+          }
+        },
+        {
+          "text": "Runelord Dedication",
+          "predicate": {
+            "nodes": ["feat:runelord-dedication"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -9565,7 +10242,19 @@
           }
         }
       ],
-      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:counterspell-prepared",
+          "feat:counterspell-sorcerer",
+          "feat:counterspell-spontaneous",
+          {
+            "or": [0, 1, 2]
+          },
+          "feat:runelord-dedication"
+        ],
+        "roots": [3, 4]
+      }
     }
   },
   {
@@ -9622,7 +10311,11 @@
           ]
         }
       ],
-      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676"
+      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676",
+      "prerequisitePredicate": {
+        "nodes": ["feat:shadow-reservoir"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9787,7 +10480,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676"
+      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676",
+      "prerequisitePredicate": {
+        "nodes": ["feat:shadowcaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9883,7 +10580,11 @@
           ]
         }
       ],
-      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676"
+      "archetype": "55620003-99ce-52f6-8a51-478bd8d17676",
+      "prerequisitePredicate": {
+        "nodes": ["feat:shadowcaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10027,7 +10728,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:magical-understudy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10075,7 +10780,11 @@
           ]
         }
       ],
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": ["feat:geomancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10246,7 +10955,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:raise-a-tome"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10447,7 +11160,16 @@
           }
         ]
       },
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:rough-terrain-stance",
+          {
+            "gte": ["skill:nature:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -10519,7 +11241,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:wave-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10714,7 +11440,11 @@
           ]
         }
       ],
-      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7"
+      "archetype": "2e8c479c-332b-5629-9622-2c27469c56c7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:runelord-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10832,7 +11562,11 @@
         }
       ],
       "maxTakable": 2,
-      "archetype": "6df49d91-16f3-58b2-95b6-6c4d0584dd74"
+      "archetype": "6df49d91-16f3-58b2-95b6-6c4d0584dd74",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soulforger-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10944,7 +11678,11 @@
           }
         ]
       },
-      "archetype": "6df49d91-16f3-58b2-95b6-6c4d0584dd74"
+      "archetype": "6df49d91-16f3-58b2-95b6-6c4d0584dd74",
+      "prerequisitePredicate": {
+        "nodes": ["feat:soulforger-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11680,6 +12418,16 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -11735,7 +12483,11 @@
           ]
         }
       ],
-      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:magus-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11850,7 +12602,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -11949,6 +12711,26 @@
               "text": "Arcane Cascade; starlit span hybrid study"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-cascade", "feature:starlit-span"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade",
+          "predicate": {
+            "nodes": ["feature:arcane-cascade"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "starlit span hybrid study",
+          "predicate": {
+            "nodes": ["feature:starlit-span"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -12270,7 +13052,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -12349,6 +13141,26 @@
               "text": "Arcane Cascade; twisting tree hybrid study"
             }
           ]
+        }
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-cascade", "feature:twisting-tree"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade",
+          "predicate": {
+            "nodes": ["feature:arcane-cascade"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "twisting tree hybrid study",
+          "predicate": {
+            "nodes": ["feature:twisting-tree"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -12607,7 +13419,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -12735,7 +13557,27 @@
             ]
           }
         ]
-      }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-cascade", "feature:inexorable-iron"],
+        "roots": [0, 1]
+      },
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade",
+          "predicate": {
+            "nodes": ["feature:arcane-cascade"],
+            "roots": [0]
+          }
+        },
+        {
+          "text": "inexorable iron hybrid study",
+          "predicate": {
+            "nodes": ["feature:inexorable-iron"],
+            "roots": [0]
+          }
+        }
+      ]
     }
   },
   {
@@ -12891,7 +13733,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13042,7 +13892,16 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
+      "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:geomancer-dedication",
+          {
+            "gte": ["skill:nature:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -13088,7 +13947,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:hulking-size"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13511,7 +14374,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796"
+      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wellspring-mage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13575,7 +14442,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -13747,6 +14624,10 @@
           "max": 1,
           "per": "minute"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:reflective-ripple-stance"],
+        "roots": [0]
       }
     }
   },
@@ -13838,7 +14719,11 @@
           ]
         }
       ],
-      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796"
+      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wellspring-mage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13900,7 +14785,11 @@
           ]
         }
       ],
-      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796"
+      "archetype": "d37be825-a2ba-5c06-a9e6-f1dfb288a796",
+      "prerequisitePredicate": {
+        "nodes": ["feature:wellspring-magic"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -14003,6 +14892,16 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -14098,7 +14997,11 @@
           }
         ]
       },
-      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b"
+      "archetype": "8ef61781-d691-5880-8225-9b4071016b4b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cathartic-mage-dedication"],
+        "roots": [0]
+      }
     }
   }
 ]

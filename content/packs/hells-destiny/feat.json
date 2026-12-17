@@ -526,7 +526,11 @@
           ]
         }
       ],
-      "archetype": "035a2ac1-8d34-5cd3-8e4d-1bfa0404e186"
+      "archetype": "035a2ac1-8d34-5cd3-8e4d-1bfa0404e186",
+      "prerequisitePredicate": {
+        "nodes": ["feat:chelaxian-scion-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -590,7 +594,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:games:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1396,6 +1408,14 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:warfare:rank", 3]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -1565,7 +1585,11 @@
           }
         ]
       },
-      "archetype": "035a2ac1-8d34-5cd3-8e4d-1bfa0404e186"
+      "archetype": "035a2ac1-8d34-5cd3-8e4d-1bfa0404e186",
+      "prerequisitePredicate": {
+        "nodes": ["feat:chelaxian-scion-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1855,7 +1879,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:warfare:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     }
   }
 ]

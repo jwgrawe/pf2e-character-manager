@@ -1685,7 +1685,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-school"],
+        "roots": [0]
+      }
     },
     "supersedes": ["b3f05334-8cdd-56a5-b28f-f398089e160c"]
   },
@@ -4151,7 +4155,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:archwizards-spellcraft"],
+        "roots": [0]
+      }
     },
     "supersedes": ["ec59a937-a686-59bd-a9a8-e5a6c8b6a9de"]
   },
@@ -4355,7 +4363,63 @@
           ]
         }
       ],
-      "maxTakable": "unlimited"
+      "maxTakable": "unlimited",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 1]
+          },
+          {
+            "gte": ["skill:arcana:rank", 1]
+          },
+          {
+            "gte": ["skill:athletics:rank", 1]
+          },
+          {
+            "gte": ["skill:crafting:rank", 1]
+          },
+          {
+            "gte": ["skill:deception:rank", 1]
+          },
+          {
+            "gte": ["skill:diplomacy:rank", 1]
+          },
+          {
+            "gte": ["skill:intimidation:rank", 1]
+          },
+          {
+            "gte": ["skill:medicine:rank", 1]
+          },
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:occultism:rank", 1]
+          },
+          {
+            "gte": ["skill:performance:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          },
+          {
+            "gte": ["skill:society:rank", 1]
+          },
+          {
+            "gte": ["skill:stealth:rank", 1]
+          },
+          {
+            "gte": ["skill:survival:rank", 1]
+          },
+          {
+            "gte": ["skill:thievery:rank", 1]
+          },
+          {
+            "or": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+          }
+        ],
+        "roots": [16]
+      }
     },
     "supersedes": ["20591311-60e3-57be-ae27-394762027774"]
   },
@@ -7701,7 +7765,20 @@
         {
           "text": "Debilitating Strike"
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 1]
+          },
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     },
     "supersedes": ["791ab23f-f4b9-55a8-8d01-58520f4450bb"]
   },
@@ -7836,6 +7913,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond"],
+        "roots": [0]
       }
     },
     "supersedes": ["aa2b6b8e-7549-5f5a-88c5-b175aa659893"]
@@ -7974,7 +8055,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond"],
+        "roots": [0]
+      }
     },
     "supersedes": ["21724152-cdf2-5d61-8413-cbacd87e512f"]
   },
@@ -8502,7 +8587,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:ruffian"],
+        "roots": [0]
+      }
     },
     "supersedes": ["b0bceab8-4de0-518f-bede-fe16294f3fe7"]
   },
@@ -9144,6 +9233,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond"],
+        "roots": [0]
       }
     },
     "supersedes": ["766460f5-e3ae-553d-8aa6-430d1669cb33"]
@@ -9745,6 +9838,16 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "divine-font:harm",
+          "divine-font:heal",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     },
     "supersedes": ["aa6462f4-5439-5904-b64f-03726e8d55a3"]
@@ -11290,6 +11393,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:mastermind"],
+        "roots": [0]
       }
     },
     "supersedes": ["d251c246-3aea-50d7-ab5e-6ad56919c1ae"]
@@ -13907,7 +14014,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     },
     "supersedes": ["13758a3a-e4d2-55fb-a092-901bf20bea82"]
   },
@@ -14821,6 +14938,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:weapon-specialization"],
+        "roots": [0]
       }
     },
     "supersedes": ["b608f444-3c7f-588a-b4f0-f9506d204575"]
@@ -15442,7 +15563,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:darkvision"],
+        "roots": [0]
+      }
     },
     "supersedes": ["fb35305b-23f2-592d-b1af-13b3828bb229"]
   },
@@ -16801,7 +16926,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:scoundrel"],
+        "roots": [0]
+      }
     },
     "supersedes": ["1427145b-f608-5f36-b20c-1f6864f5ccd8"]
   },
@@ -22382,7 +22511,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["self:companion:familiar"],
+        "roots": [0]
+      }
     },
     "supersedes": ["b65af817-de99-5868-8678-805c42d0dbaa"]
   },
@@ -23077,7 +23210,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["41e50d42-0104-5743-9cd1-733d89c7eb8b"]
   },
@@ -24282,7 +24423,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["self:companion:familiar"],
+        "roots": [0]
+      }
     },
     "supersedes": ["82237e08-5ad2-5b9b-8724-65789457d157"]
   },
@@ -24616,7 +24761,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "divine-font:harm",
+          "divine-font:heal",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     },
     "supersedes": ["cbeae9c1-ddcb-5857-b313-253cbdf92ab4"]
   },
@@ -30038,7 +30193,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["divine-font:harm"],
+        "roots": [0]
+      }
     },
     "supersedes": ["4c061e9d-8154-5d8a-88af-9e9218ee1386"]
   },
@@ -30483,7 +30642,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["divine-font:heal"],
+        "roots": [0]
+      }
     },
     "supersedes": ["8bccace8-72ab-5669-9621-50385f8a6c3b"]
   },
@@ -30876,6 +31039,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["divine-font:heal"],
+        "roots": [0]
       }
     },
     "supersedes": ["8a922078-35e8-5f37-802e-a332c74687bf"]
@@ -36063,7 +36230,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:rank", 4]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["10ede9a6-7f80-5055-b82c-6446e1ef8243"]
   },
@@ -36140,7 +36315,17 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:masterful-hunter",
+          {
+            "gte": ["perception:rank", 4]
+          },
+          "feat:far-shot"
+        ],
+        "roots": [0, 1, 2]
+      }
     },
     "supersedes": ["64e3191f-88c0-5de0-ab90-c2286450b121"]
   },
@@ -38283,7 +38468,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:miraculous-spell"],
+        "roots": [0]
+      }
     },
     "supersedes": ["cf49cf32-cff2-5589-b257-194a97d1f7fd"]
   },
@@ -38355,7 +38544,11 @@
         {
           "text": "masterful hunter"
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:hunters-edge", "feature:masterful-hunter"],
+        "roots": [0, 1]
+      }
     },
     "supersedes": ["d2f5d54d-6487-544f-b52b-042f47256eaf"]
   },
@@ -38654,6 +38847,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:divine-font"],
+        "roots": [0]
       }
     },
     "supersedes": ["406ce20b-18dc-5ede-aad9-da2ba1f625be"]
@@ -39604,7 +39801,19 @@
             "roots": [2]
           }
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:masterful-hunter",
+          "feat:animal-companion",
+          "feat:animal-companion-ranger",
+          "feat:animal-companion-druid",
+          {
+            "or": [1, 2, 3]
+          }
+        ],
+        "roots": [0, 4]
+      }
     },
     "supersedes": ["55713a9a-3337-5330-964d-dcdff6d44087"]
   },
@@ -40104,7 +40313,18 @@
         {
           "text": "Debilitating Strike"
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:mastermind",
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     },
     "supersedes": ["20e2a358-0c91-5e94-872f-48f2bee8edd0"]
   },
@@ -42041,7 +42261,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:low-light-vision"],
+        "roots": [0]
+      }
     },
     "supersedes": ["acf3a6fa-3a92-5eef-8011-986e89c48950", "60c6752c-d8c3-5b01-8a57-945d71273202"]
   },
@@ -43598,7 +43822,11 @@
           ]
         }
       ],
-      "onlyLevel1": true
+      "onlyLevel1": true,
+      "prerequisitePredicate": {
+        "nodes": ["feature:low-light-vision"],
+        "roots": [0]
+      }
     },
     "supersedes": ["3ffff4bb-bb62-56db-82f9-979bd5014d8a"]
   },
@@ -45042,7 +45270,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:patrons-gift"],
+        "roots": [0]
+      }
     },
     "supersedes": ["254814c0-a4cc-59df-9632-0f6537ceed66"]
   },
@@ -45393,7 +45625,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:magnum-opus"],
+        "roots": [0]
+      }
     },
     "supersedes": ["4f8a473e-60b6-53e3-a658-12024ec24292"]
   },
@@ -47326,7 +47562,18 @@
         {
           "text": "Debilitating Strike"
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:thief",
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     },
     "supersedes": ["c598e776-e8b4-5f9b-80ff-aeecd5bddcc7"]
   },
@@ -52263,7 +52510,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:bravery"],
+        "roots": [0]
+      }
     },
     "supersedes": ["e854d9cb-bc9c-5f5c-860b-e43bcf9f42bc"]
   },
@@ -52443,7 +52694,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["divine-font:heal"],
+        "roots": [0]
+      }
     },
     "supersedes": ["a8f2ff08-e8c5-570c-9597-1592df536164"]
   },
@@ -53906,6 +54161,16 @@
           "max": 1,
           "per": "ten-minutes"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "divine-font:harm",
+          "divine-font:heal",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -58744,7 +59009,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:sneak-attack"],
+        "roots": [0]
+      }
     },
     "supersedes": ["153b45a3-fa1f-5db3-8fd2-b50f654a1803"]
   },
@@ -62888,7 +63157,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-bond"],
+        "roots": [0]
+      }
     },
     "supersedes": ["e36764ca-bae5-575a-963e-66317b629f70"]
   },
@@ -64084,7 +64357,18 @@
         {
           "text": "Debilitating Strike"
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:scoundrel",
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     },
     "supersedes": ["f2374098-0247-542d-b517-5fd2539b05a5"]
   },
@@ -67162,7 +67446,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:improved-flexibility"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -67261,7 +67549,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:unimpeded-journey"],
+        "roots": [0]
+      }
     },
     "supersedes": ["461256a2-0798-5050-8f53-261bbce6eee5"]
   },
@@ -67317,7 +67609,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:thief"],
+        "roots": [0]
+      }
     },
     "supersedes": ["3c732281-70ed-50da-bc73-510fe3426496"]
   },
@@ -68214,7 +68510,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:lore:rank", 2]
+          }
+        ],
+        "roots": [0]
+      }
     },
     "supersedes": ["647b1964-351a-524e-949b-b9ec00c6cb7d"]
   },
@@ -69599,7 +69903,18 @@
         {
           "text": "Debilitating Strike"
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:ruffian",
+          "feature:debilitating-strike",
+          "feature:debilitating-strikes",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     },
     "supersedes": ["0dcb4029-ca2b-5e85-8609-1daa34eb674c"]
   },
@@ -70489,7 +70804,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:warden-spells"],
+        "roots": [0]
+      }
     },
     "supersedes": ["b6a46240-6457-58f4-9f76-b2293af79be0", "22e127fa-69f7-54a6-a0e3-89b26136dc68"]
   },
@@ -70732,7 +71051,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:warpriest"],
+        "roots": [0]
+      }
     }
   },
   {

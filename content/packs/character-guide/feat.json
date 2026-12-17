@@ -153,7 +153,11 @@
           ]
         }
       ],
-      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3"
+      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:mask-familiar"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -343,7 +347,17 @@
           }
         ]
       },
-      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
+      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:knight-vigilant-dedication",
+          "feat:shield-block",
+          {
+            "gte": ["skill:religion:rank", 3]
+          }
+        ],
+        "roots": [0, 1, 2]
+      }
     }
   },
   {
@@ -437,6 +451,16 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:fang-sharpener",
+          "heritage:razortooth-goblin",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -711,7 +735,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 3]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -778,7 +810,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78"
+      "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78",
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-reclaimant-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -900,7 +936,25 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e"
+      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 2]
+          },
+          {
+            "gte": ["skill:diplomacy:rank", 2]
+          },
+          {
+            "gte": ["skill:intimidation:rank", 2]
+          },
+          {
+            "or": [0, 1, 2]
+          },
+          "feat:firebrand-braggart-dedication"
+        ],
+        "roots": [3, 4]
+      }
     }
   },
   {
@@ -963,7 +1017,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:unbreakable-goblin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1101,7 +1159,16 @@
           }
         ]
       },
-      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e"
+      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 2]
+          },
+          "feat:firebrand-braggart-dedication"
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -1393,7 +1460,11 @@
           ]
         }
       ],
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:persistent-creation"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1468,7 +1539,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["deity:primary:lamashtu"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1846,7 +1921,11 @@
           ]
         }
       ],
-      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e"
+      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:daring-act"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1947,7 +2026,22 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e"
+      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:acrobatics:rank", 1]
+          },
+          {
+            "gte": ["skill:athletics:rank", 1]
+          },
+          {
+            "or": [0, 1]
+          },
+          "feat:firebrand-braggart-dedication"
+        ],
+        "roots": [2, 3]
+      }
     }
   },
   {
@@ -2011,7 +2105,11 @@
           ]
         }
       ],
-      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e"
+      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:daring-act"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2067,7 +2165,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:gloomseer"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2164,7 +2266,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "6cc87da1-d8a0-5b42-997e-ddfe09b5163f"
+      "archetype": "6cc87da1-d8a0-5b42-997e-ddfe09b5163f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:swordmaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2297,7 +2403,11 @@
           ]
         }
       ],
-      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e"
+      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:boasters-challenge"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2463,7 +2573,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:dragon-spit"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2585,7 +2699,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:halcyon-speaker-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2725,6 +2843,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:gnome-obsession"],
+        "roots": [0]
       }
     }
   },
@@ -3414,7 +3536,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:elemental-heart-dwarf"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3547,7 +3673,16 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 3]
+          },
+          "feat:hobnobber"
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -3710,6 +3845,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:everstand-stance"],
+        "roots": [0]
       }
     }
   },
@@ -3912,7 +4051,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:easily-dismissed"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4004,7 +4147,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:irongut-goblin",
+          "heritage:razortooth-goblin",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -4146,7 +4299,11 @@
           ]
         }
       ],
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:halcyon-spellcasting-initiate"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4202,7 +4359,11 @@
           ]
         }
       ],
-      "archetype": "20f6409b-7442-51c7-8a8c-f535a12dbd2d"
+      "archetype": "20f6409b-7442-51c7-8a8c-f535a12dbd2d",
+      "prerequisitePredicate": {
+        "nodes": ["feat:scrollmaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4385,6 +4546,14 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:stealth:rank", 2]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -4501,7 +4670,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:formation-training"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4650,7 +4823,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:unexpected-shift"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4809,6 +4986,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:snow-goblin"],
+        "roots": [0]
       }
     }
   },
@@ -4857,7 +5038,11 @@
           ]
         }
       ],
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:dualistic-synergy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5026,7 +5211,16 @@
           }
         }
       ],
-      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e"
+      "archetype": "9fffcb72-e729-52f0-b132-fb104001380e",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:firebrand-braggart-dedication",
+          {
+            "gte": ["attribute:cha:mod", 3]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -5094,7 +5288,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:umbral-gnome"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5277,7 +5475,11 @@
           ]
         }
       ],
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:halcyon-speaker-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5390,7 +5592,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:halfling-luck"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5453,7 +5659,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:tailed-goblin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5549,7 +5759,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "6cc87da1-d8a0-5b42-997e-ddfe09b5163f"
+      "archetype": "6cc87da1-d8a0-5b42-997e-ddfe09b5163f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:swordmaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5596,7 +5810,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:saoc-astrology"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5824,7 +6042,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:fang-sharpener"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5883,6 +6105,10 @@
       "action": {
         "cost": "one",
         "selfEffect": "c90f1c76-ee77-5b6c-ba6f-5d9eeaddef85"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:reactive-strike"],
+        "roots": [0]
       }
     }
   },
@@ -5947,7 +6173,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:halfling-luck"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6206,6 +6436,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:illusion-sense"],
+        "roots": [0]
       }
     }
   },
@@ -6266,6 +6500,14 @@
       "action": {
         "cost": "three",
         "selfEffect": "cbfcd383-a62a-5ed2-b763-7c0124f62c8d"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -6328,7 +6570,11 @@
           ]
         }
       ],
-      "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78"
+      "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78",
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-reclaimant-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6632,7 +6878,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:ancient-blooded-dwarf"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7186,7 +7436,11 @@
           ]
         }
       ],
-      "archetype": "20f6409b-7442-51c7-8a8c-f535a12dbd2d"
+      "archetype": "20f6409b-7442-51c7-8a8c-f535a12dbd2d",
+      "prerequisitePredicate": {
+        "nodes": ["feat:scrollmaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7367,7 +7621,11 @@
           ]
         }
       ],
-      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3"
+      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:magaambyan-attendant-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7483,7 +7741,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:illusion-sense"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7566,7 +7828,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:arcane-tattoos"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7691,7 +7957,11 @@
           ]
         }
       ],
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:halcyon-speaker-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7780,7 +8050,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:clans-edge"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8350,6 +8624,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:unbreakable-goblin", "feat:bouncy-goblin"],
+        "roots": [0, 1]
       }
     }
   },
@@ -8586,7 +8864,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:torch-goblin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8744,7 +9026,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:share-thoughts"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8948,7 +9234,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:halfling-luck"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8996,7 +9286,11 @@
           ]
         }
       ],
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:dualistic-synergy"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9202,7 +9496,11 @@
           }
         ]
       },
-      "archetype": "6cc87da1-d8a0-5b42-997e-ddfe09b5163f"
+      "archetype": "6cc87da1-d8a0-5b42-997e-ddfe09b5163f",
+      "prerequisitePredicate": {
+        "nodes": ["feat:swordmaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9463,7 +9761,11 @@
           ]
         }
       ],
-      "archetype": "2a174477-b57c-5d57-bfbd-d2702c86bbc6"
+      "archetype": "2a174477-b57c-5d57-bfbd-d2702c86bbc6",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spellmaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9665,7 +9967,11 @@
           ]
         }
       ],
-      "archetype": "2a174477-b57c-5d57-bfbd-d2702c86bbc6"
+      "archetype": "2a174477-b57c-5d57-bfbd-d2702c86bbc6",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spellmaster-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9733,7 +10039,11 @@
           ]
         }
       ],
-      "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78"
+      "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78",
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-reclaimant-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9938,7 +10248,20 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:halcyon-spellcasting-initiate",
+          "feat:fulminating-synergy",
+          {
+            "gte": ["skill:arcana:rank", 4]
+          },
+          {
+            "gte": ["skill:nature:rank", 4]
+          }
+        ],
+        "roots": [0, 1, 2, 3]
+      }
     }
   },
   {
@@ -10022,6 +10345,10 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:tailed-goblin", "feat:hard-tail"],
+        "roots": [0, 1]
       }
     }
   },
@@ -10164,7 +10491,11 @@
           }
         ]
       },
-      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3"
+      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:tempest-sun-redirection"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10335,7 +10666,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:death-warden-dwarf"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10430,6 +10765,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:charhide-goblin"],
+        "roots": [0]
       }
     }
   },
@@ -10485,7 +10824,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:tailed-goblin",
+          "heritage:treedweller-goblin",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -10743,7 +11092,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:unbreakable-goblin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11208,6 +11561,10 @@
           "max": 1,
           "per": "ten-minutes"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:chameleon-gnome"],
+        "roots": [0]
       }
     }
   },
@@ -11336,7 +11693,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:ornate-tattoo"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11508,7 +11869,18 @@
           }
         ]
       },
-      "archetype": "2a174477-b57c-5d57-bfbd-d2702c86bbc6"
+      "archetype": "2a174477-b57c-5d57-bfbd-d2702c86bbc6",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:spellmaster-dedication",
+          "feat:steady-spellcasting",
+          "feat:steady-spellcasting-magus",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     }
   },
   {
@@ -11692,7 +12064,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:wildborn-magic"],
+        "roots": [0]
+      }
     }
   },
   {

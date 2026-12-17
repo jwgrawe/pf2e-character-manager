@@ -1,7 +1,8 @@
 import { kindOption } from '@pioneer/rules/grants';
 import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import { ContentKind, slugName } from '@pioneer/rules/sdk';
-import type { RollOption } from '@pioneer/rules/sdk';
+import type { ContentId, RollOption } from '@pioneer/rules/sdk';
 
 /**
  * The kinds a prerequisite names by their name: other feats, ancestry features, ancestries, heritages, classes and
@@ -34,6 +35,19 @@ const RANKED_SELECTOR = /^(?:skill:|perception$)/u;
 /** A name with a class in brackets: "incredible companion (druid)". */
 const VARIANT_NAME = /^(?<base>.+) \([^()]+\)$/u;
 
+/**
+ * The kinds whose `GrantItem` of an action says the character has that action: a feat, a feature, an ancestry, heritage
+ * or class. An effect or an item that grants one for a while is no prerequisite.
+ */
+const GRANTER_KINDS: ReadonlySet<ContentKind> = new Set([
+  ContentKind.Feat,
+  ContentKind.ClassFeature,
+  ContentKind.AncestryFeature,
+  ContentKind.Ancestry,
+  ContentKind.Heritage,
+  ContentKind.Class,
+]);
+
 /** An entry a prerequisite can name: its kind and the option its kind sets on the character. */
 export interface NamedEntry {
   readonly kind: ContentKind;
@@ -49,6 +63,14 @@ export interface PrerequisiteNames {
    */
   readonly variants: ReadonlyMap<string, ReadonlyArray<NamedEntry>>;
   readonly statistics: ReadonlyMap<string, string>;
+  /**
+   * Class features and actions by name, with the options that say a character has one: a class feature's own
+   * `feature:<slug>`, and for an action (Spellstrike, Envenom) the option of each feat or feature that grants it
+   * (Spellstriker, Innate Venom). A feature a class offers as a pick is named with its kind too: "ruffian racket",
+   * "sparkling targe hybrid study", "paladin cause", from its tag (`rogue-racket`). Read only where no feat, ancestry,
+   * heritage, class or deity has the name (E24).
+   */
+  readonly features: ReadonlyMap<string, ReadonlyArray<RollOption>>;
 }
 
 /** Lowercase, straight apostrophes, single spaces, no closing full stop. */
@@ -99,6 +121,72 @@ interface NameIndex {
   readonly statistics: Map<string, string>;
 }
 
+/** The static ids `entry`'s `GrantItem`s give; a granted choice names no entry of its own. */
+function grantedIds(entry: ContentEntry): ReadonlyArray<ContentId> {
+  return entry.rules.flatMap((element) =>
+    element.key === RuleElementKey.GrantItem && typeof element.item === 'string' ? [element.item] : [],
+  );
+}
+
+/**
+ * The words a tag adds after a feature's name, for a tag of the form `<class>-<kind>`: `racket` for `rogue-racket`,
+ * `hybrid study` for `magus-hybrid-study`. Undefined for a tag that names no class.
+ */
+function tagKindWords(tag: string, classes: ReadonlySet<string>): string | undefined {
+  const split = tag.indexOf('-');
+
+  return split > 0 && classes.has(tag.slice(0, split)) ? tag.slice(split + 1).replaceAll('-', ' ') : undefined;
+}
+
+/** Adds `option` under `name`, once. */
+function addOption(names: Map<string, Array<RollOption>>, name: string, option: RollOption): void {
+  const known = names.get(name) ?? [];
+
+  if (!known.includes(option)) {
+    names.set(name, [...known, option]);
+  }
+}
+
+/** Class features and actions by name, with the options that say a character has one (`PrerequisiteNames.features`). */
+function featureNames(entries: ReadonlyArray<ContentEntry>): ReadonlyMap<string, ReadonlyArray<RollOption>> {
+  const classes = new Set(
+    entries.flatMap((entry) => (entry.kind === ContentKind.Class ? [String(slugName(entry.slug))] : [])),
+  );
+  const actions = new Map(
+    entries.flatMap((entry) => (entry.kind === ContentKind.Action ? [[entry.id, normalise(entry.name)] as const] : [])),
+  );
+  const features = new Map<string, Array<RollOption>>();
+
+  for (const entry of entries) {
+    if (entry.kind === ContentKind.ClassFeature) {
+      const option = kindOption(entry.kind, slugName(entry.slug));
+      const name = normalise(entry.name);
+
+      if (option !== undefined) {
+        addOption(features, name, option);
+
+        for (const words of (entry.data.tags ?? []).flatMap((tag) => tagKindWords(tag, classes) ?? [])) {
+          if (!name.endsWith(` ${words}`)) {
+            addOption(features, `${name} ${words}`, option);
+          }
+        }
+      }
+    }
+
+    const granter = GRANTER_KINDS.has(entry.kind) ? kindOption(entry.kind, slugName(entry.slug)) : undefined;
+
+    for (const id of granter === undefined ? [] : grantedIds(entry)) {
+      const action = actions.get(id);
+
+      if (action !== undefined && granter !== undefined) {
+        addOption(features, action, granter);
+      }
+    }
+  }
+
+  return features;
+}
+
 /** Adds `named` under the name of `entry`, and of a muse under "warrior muse" too. */
 function addNamedKind(names: Map<string, Array<NamedEntry>>, entry: ContentEntry, named: NamedEntry): void {
   const name = normalise(entry.name);
@@ -140,5 +228,5 @@ export function prerequisiteNames(entries: ReadonlyArray<ContentEntry>): Prerequ
     index(names, entry);
   }
 
-  return names;
+  return { ...names, features: featureNames(entries) };
 }

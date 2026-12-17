@@ -14,17 +14,12 @@ const TIMEOUT = 180_000;
 
 const engine = new DesktopEngine(catalogFetcher);
 
-/**
- * Picks `label` in slot `key`. With `unchecked`, a feat whose prerequisites the builder can't check is picked too, as an
- * import or a golden would: the basic spellcasting feats name their dedication in prose the content has no predicate
- * for yet (docs/engine-backlog.md, E24).
- */
-async function choose(id: string, key: string | undefined, label: string, unchecked = false): Promise<void> {
+/** Picks `label` in slot `key`; it must be available, its prerequisites checked and met (E24). */
+async function choose(id: string, key: string | undefined, label: string): Promise<void> {
   const options = await engine.options(id, key ?? '');
   const option = options.find((each) => each.label === label);
-  const allowed = option !== undefined && (option.available || (unchecked && (option.note ?? '').startsWith("Prerequisites can't be checked")));
 
-  if (option === undefined || !allowed) {
+  if (option === undefined || !option.available) {
     throw new Error(`${key} does not offer ${label}: ${options.map((each) => `${each.label}${each.available ? '' : ` (${each.note})`}`).join(', ')}`);
   }
 
@@ -65,7 +60,7 @@ async function fighter(dedication: string, basic: string | undefined, attribute:
   await fill(id, 'feats');
 
   if (basic !== undefined) {
-    await choose(id, await fighterFeat(4), basic, true);
+    await choose(id, await fighterFeat(4), basic);
   }
 
   return id;

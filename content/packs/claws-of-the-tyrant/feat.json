@@ -134,7 +134,11 @@
           }
         ]
       },
-      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
+      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133",
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -545,6 +549,15 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:mask-familiar",
+          {
+            "gte": ["skill:stealth:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
       }
     }
   },
@@ -749,7 +762,11 @@
           ]
         }
       ],
-      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3"
+      "archetype": "cd4f145c-8a1f-5824-934f-acc915f668c3",
+      "prerequisitePredicate": {
+        "nodes": ["feat:magaambyan-attendant-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -807,6 +824,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:reaper-of-repose"],
+        "roots": [0]
       }
     }
   },
@@ -937,7 +958,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:reclaimant-plea"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1059,7 +1084,16 @@
           }
         }
       ],
-      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
+      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:knight-vigilant-dedication",
+          {
+            "gte": ["skill:crafting:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -1119,7 +1153,11 @@
           "text": "Lead the Way"
         }
       ],
-      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
+      "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133",
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication", "feat:lead-the-way"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -1183,7 +1221,11 @@
           }
         }
       ],
-      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
+      "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69",
+      "prerequisitePredicate": {
+        "nodes": ["feat:halcyon-speaker-dedication", "feat:cascade-bearers-spellcasting"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -1448,7 +1490,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:no-stranger-to-death"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1539,7 +1585,17 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:dualistic-synergy",
+          "feat:shattered-sacrament",
+          {
+            "gte": ["skill:religion:rank", 3]
+          }
+        ],
+        "roots": [0, 1, 2]
+      }
     }
   },
   {
@@ -1702,7 +1758,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:halcyon-spellcasting-adept"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1749,7 +1809,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:persistent-creation"],
+        "roots": [0]
+      }
     }
   }
 ]

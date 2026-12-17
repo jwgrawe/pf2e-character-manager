@@ -64,6 +64,11 @@ export interface OptionView {
   readonly detail?: string;
   /** Whether it is the slot's current pick. */
   readonly current?: boolean;
+  /**
+   * A feat whose prerequisites can't be checked (free text, E24): not offered as available, but the player may pick
+   * it once they confirm they meet them. Nothing else stands in its way.
+   */
+  readonly unchecked?: boolean;
 }
 
 const ATTRIBUTE_NAMES: Readonly<Record<string, string>> = {
@@ -460,6 +465,7 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
       const prerequisites = option.prerequisites === undefined ? undefined : plainText(option.prerequisites);
       const unmetClauses = (option.clauses ?? []).filter((clause) => clause.status !== 'met').map((clause) => `${String(clause.text)} (${clause.status})`);
       let note: string | undefined;
+      let unchecked = false;
 
       if (refused !== undefined) {
         note = refused;
@@ -469,7 +475,10 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
         } else if (option.status === 'unmet') {
           note = `Prerequisites not met${unmetClauses.length > 0 ? `: ${unmetClauses.join('; ')}` : prerequisites === undefined ? '' : `: ${prerequisites}`}`;
         } else if (option.status === 'unknown') {
-          note = `Prerequisites can't be checked automatically${prerequisites === undefined ? '' : `: ${prerequisites}`}`;
+          const unknownClauses = (option.clauses ?? []).filter((clause) => clause.status === 'unknown').map((clause) => String(clause.text));
+          const text = unknownClauses.length > 0 ? unknownClauses.join('; ') : prerequisites;
+          note = `Prerequisites not checked${text === undefined ? '' : `: ${text}`}. Pick it if you meet them.`;
+          unchecked = true;
         } else {
           note = 'Already taken or granted another way';
         }
@@ -482,6 +491,7 @@ export function slotOptions(document: CharacterDocument, key: string, context: B
         level: Number(option.level),
         ...(note === undefined ? {} : { note }),
         ...(prerequisites === undefined ? {} : { prerequisites }),
+        ...(unchecked ? { unchecked: true } : {}),
         ...entryFacts(context, value),
         ...sourceOf(context, value),
         ...isCurrent(value),

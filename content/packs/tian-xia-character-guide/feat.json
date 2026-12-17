@@ -197,7 +197,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -277,7 +285,11 @@
         ],
         "selfEffect": "88909864-56eb-527c-b0a8-d0da923662f9"
       },
-      "archetype": "58dbf486-cd2f-5622-833b-142bcf68a0f5"
+      "archetype": "58dbf486-cd2f-5622-833b-142bcf68a0f5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:martial-artist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -434,7 +446,22 @@
         }
       ],
       "maxTakable": 3,
-      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8"
+      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:wandering-chef-dedication",
+          {
+            "gte": ["skill:crafting:rank", 2]
+          },
+          {
+            "gte": ["skill:lore:cooking:rank", 2]
+          },
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     }
   },
   {
@@ -494,7 +521,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:monastic-weaponry"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -970,6 +1001,16 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:bakuwa-lizardfolk",
+          "heritage:makari-lizardfolk",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
       }
     }
   },
@@ -1076,7 +1117,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:folk-healer"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1155,7 +1200,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:all-this-will-happen-again"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1454,7 +1503,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:tsukumogami-poppet"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -1702,7 +1755,11 @@
         "cost": "one",
         "selfEffect": "d846852d-4589-5bd3-85c6-dd8c0637fd98"
       },
-      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44"
+      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44",
+      "prerequisitePredicate": {
+        "nodes": ["feat:starlit-sentinel-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2106,7 +2163,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:kijimuna-gnome"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2268,6 +2329,10 @@
       ],
       "action": {
         "cost": "three"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:weapon-innovation"],
+        "roots": [0]
       }
     }
   },
@@ -2378,7 +2443,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:chrysanthemum-leshy",
+          "heritage:peachchild-leshy",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -2462,7 +2537,16 @@
           }
         }
       ],
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:fan-dancer-dedication",
+          {
+            "gte": ["skill:performance:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -2819,7 +2903,11 @@
           "per": "day"
         }
       },
-      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8"
+      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wandering-chef-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2874,7 +2962,17 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:born-of-animal",
+          "heritage:born-of-celestial",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -2939,7 +3037,17 @@
           ]
         }
       ],
-      "onlyLevel1": true
+      "onlyLevel1": true,
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:bakuwa-lizardfolk",
+          "heritage:makari-lizardfolk",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      }
     }
   },
   {
@@ -3080,7 +3188,15 @@
           ]
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:occultism:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3144,7 +3260,11 @@
           ]
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cultivator-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3236,7 +3356,11 @@
           ]
         }
       ],
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -3820,7 +3944,11 @@
           ]
         }
       ],
-      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44"
+      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44",
+      "prerequisitePredicate": {
+        "nodes": ["feat:starlit-sentinel-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4155,6 +4283,17 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:aloof-firmament",
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
       }
     }
   },
@@ -4266,7 +4405,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication", "feat:twirling-strike"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -4439,7 +4582,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:dokkaebi-goblin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4518,7 +4665,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4681,6 +4832,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:construct-innovation"],
+        "roots": [0]
       }
     }
   },
@@ -4803,7 +4958,11 @@
           "per": "minute"
         }
       },
-      "archetype": "58dbf486-cd2f-5622-833b-142bcf68a0f5"
+      "archetype": "58dbf486-cd2f-5622-833b-142bcf68a0f5",
+      "prerequisitePredicate": {
+        "nodes": ["feat:martial-artist-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4979,7 +5138,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:sprites-spark"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5098,6 +5261,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:brilliant-vision"],
+        "roots": [0]
       }
     }
   },
@@ -5218,7 +5385,16 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:prepare-elemental-medicine",
+          {
+            "gte": ["skill:occultism:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -5360,7 +5536,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:everyday-form"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5597,7 +5777,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5671,7 +5855,15 @@
           ]
         }
       ],
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:performance:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5730,7 +5922,11 @@
           ]
         }
       ],
-      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8"
+      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wandering-chef-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5924,6 +6120,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:river-adaptation"],
+        "roots": [0]
       }
     }
   },
@@ -6084,6 +6284,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:kijimuna-gnome"],
+        "roots": [0]
       }
     }
   },
@@ -6287,7 +6491,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7"
+      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:induce-imbalance"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6477,6 +6685,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:rushing-goat-stance"],
+        "roots": [0]
       }
     }
   },
@@ -6773,7 +6985,11 @@
           ]
         }
       ],
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6886,7 +7102,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -6976,7 +7196,11 @@
           ]
         }
       ],
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7112,7 +7336,11 @@
           ]
         }
       ],
-      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8"
+      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:morning-side-dishes"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7159,7 +7387,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:among-humanity"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7398,7 +7630,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1",
+      "prerequisitePredicate": {
+        "nodes": ["feat:marshal-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7563,7 +7799,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:foxfire"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7680,7 +7920,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:heavenscribe-kobold"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7767,7 +8011,22 @@
           }
         }
       ],
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:familiar-sage-dedication",
+          {
+            "gte": ["skill:occultism:rank", 2]
+          },
+          {
+            "gte": ["skill:religion:rank", 2]
+          },
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     }
   },
   {
@@ -7859,7 +8118,11 @@
       "action": {
         "cost": "three"
       },
-      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1",
+      "prerequisitePredicate": {
+        "nodes": ["feat:marshal-dedication", "feat:strategist-stance"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -8043,6 +8306,10 @@
           }
         ],
         "selfEffect": "db8d86b7-c931-585d-86cf-6cf0e7cf8223"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:armor-innovation"],
+        "roots": [0]
       }
     }
   },
@@ -8201,7 +8468,17 @@
           "text": "you aren't holy"
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:cultivator-dedication",
+          "self:trait:holy",
+          {
+            "not": 1
+          }
+        ],
+        "roots": [0, 2]
+      }
     }
   },
   {
@@ -8332,6 +8609,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:dokkaebi-goblin"],
+        "roots": [0]
       }
     }
   },
@@ -8430,6 +8711,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:dokkaebi-goblin"],
+        "roots": [0]
       }
     }
   },
@@ -8510,7 +8795,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8612,7 +8901,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8659,7 +8952,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:oni-form"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -8924,6 +9221,17 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:armor-innovation",
+          "feature:construct-innovation",
+          "feature:weapon-innovation",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
       }
     }
   },
@@ -9107,7 +9415,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feature:unfurling-brocade"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9388,7 +9700,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:hypnotic-lure"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9510,7 +9826,18 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:born-of-item",
+          "heritage:born-of-elements",
+          "heritage:born-of-vegetation",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
+      }
     }
   },
   {
@@ -9566,7 +9893,11 @@
           ]
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cultivator-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9831,7 +10162,16 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "heritage:heavenscribe-kobold",
+          {
+            "gte": ["skill:crafting:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -9883,7 +10223,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:signature-weapon"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -9991,7 +10335,11 @@
           }
         ]
       },
-      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7"
+      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:five-breath-vanguard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10431,6 +10779,14 @@
           }
         ],
         "selfEffect": "5c13ed18-fd52-598f-827b-19db47336912"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -10503,7 +10859,11 @@
           ]
         }
       ],
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -10758,7 +11118,11 @@
           ]
         }
       ],
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11082,7 +11446,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:mightyfall-kobold"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11253,7 +11621,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:yaoguai-historian"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11531,7 +11903,11 @@
           }
         ]
       },
-      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1",
+      "prerequisitePredicate": {
+        "nodes": ["feat:marshal-dedication", "feat:strategist-stance"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -11784,7 +12160,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:shifting-faces"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11976,7 +12356,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:unleash-yaoguai-might"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12178,7 +12562,11 @@
           ]
         }
       ],
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12250,7 +12638,11 @@
           }
         }
       ],
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication", "feat:lightning-rings-intervention"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -12312,7 +12704,11 @@
           ]
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:immortal-lightness"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12494,7 +12890,11 @@
           ]
         }
       ],
-      "onlyLevel1": true
+      "onlyLevel1": true,
+      "prerequisitePredicate": {
+        "nodes": ["heritage:tsukumogami-poppet"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12614,7 +13014,11 @@
           }
         ]
       },
-      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44"
+      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44",
+      "prerequisitePredicate": {
+        "nodes": ["feat:starlit-sentinel-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12708,6 +13112,10 @@
           "max": 3,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:everyday-form"],
+        "roots": [0]
       }
     }
   },
@@ -12755,7 +13163,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:shifting-faces"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13044,7 +13456,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:memory-of-skill"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13356,6 +13772,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:rushing-goat-stance"],
+        "roots": [0]
       }
     }
   },
@@ -13440,7 +13860,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:bakuwa-lizardfolk"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -13488,7 +13912,11 @@
           ]
         }
       ],
-      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8"
+      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:wandering-chef-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -14082,7 +14510,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:tsukumogami-poppet"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -14592,6 +15024,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:armor-innovation"],
+        "roots": [0]
       }
     }
   },
@@ -15039,7 +15475,22 @@
           }
         }
       ],
-      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8"
+      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:wandering-chef-dedication",
+          {
+            "gte": ["skill:crafting:rank", 2]
+          },
+          {
+            "gte": ["skill:lore:cooking:rank", 2]
+          },
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     }
   },
   {
@@ -15398,7 +15849,25 @@
             "roots": [3]
           }
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:prepare-elemental-medicine",
+          {
+            "gte": ["skill:crafting:rank", 2]
+          },
+          {
+            "gte": ["skill:lore:herbalism:rank", 2]
+          },
+          {
+            "gte": ["skill:medicine:rank", 2]
+          },
+          {
+            "or": [1, 2, 3]
+          }
+        ],
+        "roots": [0, 4]
+      }
     }
   },
   {
@@ -15622,7 +16091,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -15713,7 +16186,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:glorious-gamtu"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -15780,7 +16257,11 @@
           ]
         }
       ],
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -15953,6 +16434,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:phantom-visage"],
+        "roots": [0]
       }
     }
   },
@@ -16011,6 +16496,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:dokkaebi-goblin"],
+        "roots": [0]
       }
     }
   },
@@ -16105,7 +16594,11 @@
           }
         ]
       },
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -16350,6 +16843,10 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:ponpoko"],
+        "roots": [0]
       }
     }
   },
@@ -16541,7 +17038,24 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          },
+          {
+            "gte": ["skill:lore:herbalism:rank", 1]
+          },
+          {
+            "gte": ["skill:medicine:rank", 1]
+          },
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
+      }
     }
   },
   {
@@ -16654,7 +17168,11 @@
         ],
         "selfEffect": "7fdd0c0f-87b6-5484-a407-a967a1c70f06"
       },
-      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7"
+      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:five-breath-vanguard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -16764,6 +17282,14 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:medicine:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -16860,7 +17386,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17194,7 +17724,11 @@
           ]
         }
       ],
-      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8"
+      "archetype": "e3172aa9-a3fe-5cb7-a28a-1c21602c37a8",
+      "prerequisitePredicate": {
+        "nodes": ["feat:morning-side-dishes"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17395,6 +17929,10 @@
           "max": 1,
           "per": "day"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:star-orb"],
+        "roots": [0]
       }
     }
   },
@@ -17521,7 +18059,11 @@
           ]
         }
       ],
-      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7"
+      "archetype": "916a0323-b2a9-5b1d-b9fd-d8ae086d08f7",
+      "prerequisitePredicate": {
+        "nodes": ["feat:five-breath-vanguard-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17647,7 +18189,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:makari-lizardfolk"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -17741,6 +18287,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:teakettle-form"],
+        "roots": [0]
       }
     }
   },
@@ -17841,7 +18391,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:inherit-the-dreaming-heirloom"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18006,7 +18560,11 @@
           ]
         }
       ],
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18532,7 +19090,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:kijimuna-gnome"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -18709,6 +19271,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:twisting-petal-stance"],
+        "roots": [0]
       }
     }
   },
@@ -18865,7 +19431,11 @@
           }
         ]
       },
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication", "feat:golden-dragons-bounty"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -18997,7 +19567,11 @@
           ]
         }
       ],
-      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44"
+      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44",
+      "prerequisitePredicate": {
+        "nodes": ["feat:starlit-sentinel-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19066,7 +19640,15 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:performance:rank", 1]
+          }
+        ],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19199,7 +19781,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:inherit-the-dreaming-heirloom"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19486,7 +20072,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19792,6 +20382,17 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:armor-innovation",
+          "feature:construct-innovation",
+          "feature:weapon-innovation",
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
       }
     }
   },
@@ -19883,7 +20484,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:new-moon-sarangay"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -19993,6 +20598,10 @@
           "max": 1,
           "per": "ten-minutes"
         }
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:tsukumogami-poppet"],
+        "roots": [0]
       }
     }
   },
@@ -20084,7 +20693,16 @@
           }
         }
       ],
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:fan-dancer-dedication",
+          {
+            "gte": ["skill:performance:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -20403,7 +21021,11 @@
         }
       ],
       "maxTakable": 2,
-      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44"
+      "archetype": "4f68cb8c-c413-5a3a-a542-bca756f8bd44",
+      "prerequisitePredicate": {
+        "nodes": ["feat:starlit-sentinel-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -20567,7 +21189,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -20961,7 +21587,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:awakened-jewel"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -21045,7 +21675,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-coffin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -21311,7 +21945,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:teakettle-form"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -21631,7 +22269,22 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:marshal-dedication",
+          {
+            "gte": ["skill:society:rank", 1]
+          },
+          {
+            "gte": ["skill:lore:warfare:rank", 1]
+          },
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      }
     }
   },
   {
@@ -21800,6 +22453,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["heritage:tsukumogami-poppet"],
+        "roots": [0]
       }
     }
   },
@@ -21920,7 +22577,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22022,7 +22683,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication", "feat:sweeping-fan-block"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -22093,7 +22758,11 @@
       "action": {
         "cost": "two"
       },
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22168,7 +22837,11 @@
           ]
         }
       ],
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22579,7 +23252,24 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 3]
+          },
+          {
+            "gte": ["skill:lore:herbalism:rank", 3]
+          },
+          {
+            "gte": ["skill:medicine:rank", 3]
+          },
+          {
+            "or": [0, 1, 2]
+          }
+        ],
+        "roots": [3]
+      }
     }
   },
   {
@@ -22665,7 +23355,11 @@
           }
         ]
       },
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22764,7 +23458,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:storming-gaze"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -22838,7 +23536,11 @@
           ]
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:ghost-path-epiphany"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23035,7 +23737,11 @@
           ]
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:three-pecks-of-dew"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23185,7 +23891,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:and-will-do-so-once-more"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23415,7 +24125,16 @@
           }
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:cultivator-dedication",
+          {
+            "gte": ["attribute:con:mod", 2]
+          }
+        ],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -23514,7 +24233,17 @@
           "text": "you aren't unholy"
         }
       ],
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:cultivator-dedication",
+          "self:trait:unholy",
+          {
+            "not": 1
+          }
+        ],
+        "roots": [0, 2]
+      }
     }
   },
   {
@@ -23873,7 +24602,11 @@
           "per": "ten-minutes"
         }
       },
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -23944,7 +24677,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:half-moon-sarangay"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24042,7 +24779,11 @@
           ]
         }
       ],
-      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e"
+      "archetype": "de521924-cd9e-5ec1-83b4-0690e044531e",
+      "prerequisitePredicate": {
+        "nodes": ["feat:spirit-warrior-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24161,7 +24902,11 @@
           ]
         }
       ],
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -24272,7 +25017,11 @@
           }
         ]
       },
-      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c"
+      "archetype": "00779c35-fc85-5141-80c9-c1f9156f762c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:fan-dancer-dedication", "feat:twirl-through"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -24367,6 +25116,14 @@
           }
         ],
         "selfEffect": "8109397e-2955-5444-844e-2f09a62ca58d"
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:deception:rank", 1]
+          }
+        ],
+        "roots": [0]
       }
     }
   },
@@ -25105,6 +25862,17 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": [
+          "feature:aloof-firmament",
+          "feature:spellstrike",
+          "feat:spellstriker",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
       }
     }
   },
@@ -25343,6 +26111,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:arcane-cascade", "feature:unfurling-brocade"],
+        "roots": [0, 1]
       }
     }
   },
@@ -25467,7 +26239,11 @@
       "action": {
         "cost": "one"
       },
-      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c"
+      "archetype": "fc909ccd-e281-5dc5-bba5-1ca3b43c423c",
+      "prerequisitePredicate": {
+        "nodes": ["feat:familiar-sage-dedication", "feat:tempest-clouds-speed"],
+        "roots": [0, 1]
+      }
     }
   },
   {
@@ -25687,6 +26463,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:kaiju-stance"],
+        "roots": [0]
       }
     }
   },
@@ -26298,6 +27078,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:twisting-petal-stance"],
+        "roots": [0]
       }
     }
   },
@@ -26404,7 +27188,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["heritage:dokkaebi-goblin"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -26560,7 +27348,11 @@
           "per": "hour"
         }
       },
-      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b"
+      "archetype": "03e1cd50-133d-5774-8441-65a0fafe201b",
+      "prerequisitePredicate": {
+        "nodes": ["feat:cultivator-dedication"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -26846,6 +27638,10 @@
             ]
           }
         ]
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:kaiju-stance"],
+        "roots": [0]
       }
     }
   },
@@ -26952,7 +27748,11 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": {
+        "nodes": ["feat:meticulous-restorer"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -27019,6 +27819,10 @@
       ],
       "action": {
         "cost": "one"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feature:weapon-innovation"],
+        "roots": [0]
       }
     }
   },
@@ -27165,6 +27969,10 @@
       ],
       "action": {
         "cost": "two"
+      },
+      "prerequisitePredicate": {
+        "nodes": ["feat:diving-armor"],
+        "roots": [0]
       }
     }
   },
