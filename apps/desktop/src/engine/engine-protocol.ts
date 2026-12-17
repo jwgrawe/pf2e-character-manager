@@ -2,7 +2,24 @@
 import type { DesktopEngine } from './desktop-engine';
 
 /** The engine methods the UI may call. */
-export type EngineMethod = 'configure' | 'hydrate' | 'generate' | 'importFile' | 'sheet';
+export type EngineMethod =
+  | 'configure'
+  | 'hydrate'
+  | 'generate'
+  | 'importFile'
+  | 'sheet'
+  | 'createDraft'
+  | 'duplicate'
+  | 'reload'
+  | 'discard'
+  | 'fileText'
+  | 'edit'
+  | 'playEdit'
+  | 'setHomebrew'
+  | 'build'
+  | 'options'
+  | 'detail'
+  | 'shop';
 
 export type EngineCalls = {
   readonly [M in EngineMethod]: DesktopEngine[M];

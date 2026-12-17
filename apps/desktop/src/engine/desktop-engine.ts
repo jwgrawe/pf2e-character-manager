@@ -2,6 +2,10 @@
  * The desktop app's engine host: content, an in-memory character repository and the character application services,
  * answering in plain serialisable data. It runs inside the engine Web Worker (`engine.worker.ts`) and directly in
  * tests. It does no file I/O: the UI reads and writes the library through a `StorageAdapter` and hands file text here.
+ *
+ * Content is per character: the enabled books, the books its file names, and the homebrew packs enabled for it
+ * (`document.packs`). Builder views (`build`, `options`, `detail`), the sheet's inventory and modes, and every edit go
+ * through the character domain, so the app offers and accepts exactly what the engine does.
  */
 import {
   CharacterService,
@@ -9,35 +13,52 @@ import {
   InMemoryCharacterRepository,
   InMemoryEmbeddedHomebrew,
   PioneerFileService,
+  PlayService,
 } from '@pioneer/character/application';
 import type { CharacterContentSource } from '@pioneer/character/application';
 import {
   ANCESTRY_SLOT,
   BACKGROUND_SLOT,
+  Character,
+  CharacterCommand,
   CharacterId,
+  CharacterName,
+  CharacterPatchSchema,
   characterStatisticInputs,
   characterStatistics,
   characterStrikeRules,
   CLASS_SLOT,
+  currentHitPoints,
   HERITAGE_SLOT,
+  itemContent,
+  PlayCommandSchema,
   slotContent,
 } from '@pioneer/character/domain';
-import type { Character, CharacterDocument, GenerateCharacterBody } from '@pioneer/character/domain';
-import { ContentReference } from '@pioneer/interop/pioneer';
+import type { CharacterDocument, CharacterPatch, GenerateCharacterBody, PlayCommand } from '@pioneer/character/domain';
+import { ContentReference, readPioneerCharacter } from '@pioneer/interop/pioneer';
 import { deriveStrikes } from '@pioneer/rules/engine';
-import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentId, PackId } from '@pioneer/rules/sdk';
 import type { Selector } from '@pioneer/rules/sdk';
-import { systemClock, UserId } from '@pioneer/shared/kernel';
+import { newId, systemClock, UserId } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import { buildSlots, entryPackIndex, slotOptions } from './build-view';
+import type { BuildContext, OptionView, SlotView } from './build-view';
 import { BundledContent } from './content-loader';
-import type { BundleFetcher, ContentIssue, HomebrewFile, LoadTiming } from './content-loader';
+import type { BundleFetcher, ContentIssue, LoadTiming } from './content-loader';
 import type { BundleIndex } from './content-index';
+import type { HomebrewItem, HomebrewPackStatus } from './homebrew-sources';
+import { inventoryView, shopItems, spellListViews, toggleViews } from './inventory-view';
+import type { InventoryView, ShopItemView, SpellListView, ToggleView } from './inventory-view';
+import { englishMessage } from './messages';
+import { richTextView } from './rich-text-view';
+import type { BlockView } from './rich-text-view';
 import {
   attributeViews,
   failedStatistics,
-  messageText,
+  humanise,
   nameIndex,
   skillViews,
   statView,
@@ -56,8 +77,10 @@ export interface CharacterSummary {
   readonly heritage: string | undefined;
   readonly background: string | undefined;
   readonly className: string | undefined;
-  /** The official packs the character's file names content from. */
+  /** The packs the character's file names content from (official books and homebrew). */
   readonly packs: ReadonlyArray<string>;
+  /** The homebrew packs enabled for the character. */
+  readonly homebrew: ReadonlyArray<string>;
 }
 
 /** A character file the library holds. */
@@ -73,20 +96,32 @@ export interface FileIssue {
 
 export interface ConfigureRequest {
   readonly books: ReadonlyArray<string>;
-  readonly homebrew: ReadonlyArray<HomebrewFile>;
+  readonly homebrew: ReadonlyArray<HomebrewItem>;
 }
 
 export interface ConfigureResult {
   readonly index: BundleIndex;
   readonly issues: ReadonlyArray<ContentIssue>;
+  /** Every homebrew pack the library holds, loaded or not, with its problems. */
+  readonly homebrew: ReadonlyArray<HomebrewPackStatus>;
 }
 
 export interface HydrateResult {
   /** Each loaded character with the file it came from. */
   readonly characters: ReadonlyArray<{ readonly fileName: string; readonly summary: CharacterSummary }>;
   readonly issues: ReadonlyArray<FileIssue>;
-  /** How the content for the library's books and characters loaded. */
+  /** How the content for the library's books loaded. */
   readonly timing: LoadTiming;
+}
+
+/** A homebrew pack a character file carries, which the library does not have. */
+export interface EmbeddedPackOffer {
+  readonly id: string;
+  readonly title: string;
+  readonly entries: number;
+  /** The pack as a library file (`homebrew/<id>.json`). */
+  readonly fileName: string;
+  readonly text: string;
 }
 
 /** A new character and the file text to save for it. */
@@ -95,6 +130,15 @@ export interface SavedCharacter {
   readonly text: string;
   /** Warnings about the import: content the file names that no loaded pack has, embedded homebrew. */
   readonly warnings: ReadonlyArray<string>;
+  /** Embedded homebrew packs the library lacks, offered for saving into `homebrew/`. */
+  readonly embedded: ReadonlyArray<EmbeddedPackOffer>;
+}
+
+/** What an edit did: the character's new summary and file text, and the picks it cleared downstream. */
+export interface EditResult {
+  readonly summary: CharacterSummary;
+  readonly text: string;
+  readonly cleared: ReadonlyArray<string>;
 }
 
 export interface GenerateRequest {
@@ -112,9 +156,42 @@ export interface SheetResult {
   readonly view: SheetView;
   readonly timing: SheetTiming;
   readonly contentIssues: ReadonlyArray<ContentIssue>;
+  readonly hitPoints: { readonly current: number | undefined; readonly max: number | undefined; readonly temp: number };
+  readonly inventory: InventoryView;
+  readonly toggles: ReadonlyArray<ToggleView>;
+  readonly spells: ReadonlyArray<SpellListView>;
 }
 
-/** The official pack ids a Pioneer character file names content from (`{ "source": <pack>, "slug": … }`). */
+export interface BuildView {
+  readonly id: string;
+  readonly name: string;
+  readonly level: number;
+  /** Every slot from 1st to 20th level, each at the level it opens. */
+  readonly slots: ReadonlyArray<SlotView>;
+  /** Picks kept for slots the character no longer has. */
+  readonly hidden: ReadonlyArray<SlotView>;
+  /** Open slots at or below the character's level, and picks that need re-selection. */
+  readonly open: number;
+  readonly invalid: number;
+  /** The homebrew packs enabled for the character, and those the library could add. */
+  readonly homebrew: { readonly enabled: ReadonlyArray<string>; readonly available: ReadonlyArray<{ readonly id: string; readonly title: string }> };
+  readonly issues: ReadonlyArray<string>;
+}
+
+export interface EntryDetailView {
+  readonly id: string;
+  readonly name: string;
+  readonly kind: string;
+  readonly level: number | undefined;
+  readonly rarity: string | undefined;
+  readonly traits: ReadonlyArray<string>;
+  readonly source: string | undefined;
+  readonly homebrew: boolean;
+  readonly facts: ReadonlyArray<{ readonly label: string; readonly value: string }>;
+  readonly description: ReadonlyArray<BlockView>;
+}
+
+/** The pack ids a Pioneer character file names content from (`{ "source": <pack>, "slug": … }`). */
 export function referencedPacks(json: unknown): Set<string> {
   const packs = new Set<string>();
   const visit = (value: unknown): void => {
@@ -131,7 +208,7 @@ export function referencedPacks(json: unknown): Set<string> {
     }
   };
 
-  visit(json);
+  visit((json as { readonly character?: unknown } | undefined)?.character ?? json);
 
   return packs;
 }
@@ -144,22 +221,38 @@ function messageOf(error: unknown): string {
   if (error !== null && typeof error === 'object' && 'issues' in error && Array.isArray(error.issues)) {
     // The kernel's ValidationError: field issues carrying message descriptors.
     return (error.issues as ReadonlyArray<{ readonly message?: { readonly key: string; readonly params?: never } }>)
-      .map((issue) => (issue.message === undefined ? 'invalid' : messageText(issue.message)))
+      .map((issue) => (issue.message === undefined ? 'invalid' : englishMessage(issue.message)))
       .join('; ');
   }
 
   return error instanceof Error ? error.message : String(error);
 }
 
+type Loaded = Awaited<ReturnType<BundledContent['registry']>>;
+
+const ATTRIBUTE_NAMES: Readonly<Record<string, string>> = {
+  str: 'Strength',
+  dex: 'Dexterity',
+  con: 'Constitution',
+  int: 'Intelligence',
+  wis: 'Wisdom',
+  cha: 'Charisma',
+};
+
+/** The most registries kept: one per distinct content set (characters with the same books and homebrew share one). */
+const REGISTRY_CACHE = 8;
+
 export class DesktopEngine {
   readonly #content: BundledContent;
   readonly #clock: Clock;
   readonly #repository = new InMemoryCharacterRepository();
   readonly #homebrewStore = new InMemoryEmbeddedHomebrew();
-  /** Official packs each character's file names. */
+  /** Packs each character's file names (official and homebrew), as read. */
   readonly #characterPacks = new Map<string, ReadonlySet<string>>();
   #books: ReadonlyArray<string> = [];
-  #registry: { key: string; pending: Promise<Awaited<ReturnType<BundledContent['registry']>>> } | undefined;
+  #official = new Set<string>();
+  #homebrew: ReadonlyArray<HomebrewPackStatus> = [];
+  readonly #registries = new Map<string, Promise<Loaded>>();
   #nameCache: { registry: ContentRegistry; names: ReadonlyMap<string, string> } | undefined;
 
   public constructor(fetcher: BundleFetcher, clock: Clock = systemClock) {
@@ -167,49 +260,70 @@ export class DesktopEngine {
     this.#clock = clock;
   }
 
-  /** Sets the enabled books and the library's homebrew packs. */
+  /** Sets the enabled books and loads the library's homebrew (compiled packs and sources). */
   public async configure({ books, homebrew }: ConfigureRequest): Promise<ConfigureResult> {
     const index = await this.#content.index();
-    const known = new Set(index.packs.map((pack) => pack.id));
+    this.#official = new Set(index.packs.map((pack) => pack.id));
     const issues: Array<ContentIssue> = books
-      .filter((book) => !known.has(book))
+      .filter((book) => !this.#official.has(book))
       .map((book) => ({ source: book, message: 'Enabled in settings, but this build has no such book' }));
 
-    this.#books = books.filter((book) => known.has(book));
-    issues.push(...this.#content.setHomebrew(homebrew));
-    this.#registry = undefined;
+    this.#books = books.filter((book) => this.#official.has(book));
+    this.#homebrew = await this.#content.loadHomebrew(homebrew);
+    this.#registries.clear();
 
-    return { index, issues };
-  }
-
-  /** The packs the registry must hold: enabled books plus every book a loaded character names content from. */
-  #wantedPacks(extra: Iterable<string> = []): Array<string> {
-    const wanted = new Set([...this.#books, ...extra]);
-
-    for (const packs of this.#characterPacks.values()) {
-      for (const pack of packs) {
-        wanted.add(pack);
+    for (const status of this.#homebrew) {
+      for (const problem of status.problems) {
+        issues.push({
+          source: problem.file,
+          message: [problem.entry, problem.path].filter((part) => part !== undefined && part !== '').join(' › ') + (problem.entry === undefined && problem.path === undefined ? problem.message : `: ${problem.message}`),
+        });
       }
     }
 
-    return [...wanted].toSorted();
+    return { index, issues, homebrew: this.#homebrew };
   }
 
-  async #load(extra: Iterable<string> = []): Promise<Awaited<ReturnType<BundledContent['registry']>>> {
-    const index = await this.#content.index();
-    const known = new Set(index.packs.map((pack) => pack.id));
-    const wanted = this.#wantedPacks(extra).filter((pack) => known.has(pack));
-    const key = `${wanted.join(',')}|${this.#content.homebrewPacks().length}`;
+  /** The homebrew pack ids that loaded. */
+  #loadedHomebrew(): Set<string> {
+    return new Set(this.#content.homebrewPacks().map((pack) => String(pack.id)));
+  }
 
-    if (this.#registry?.key !== key) {
-      this.#registry = { key, pending: this.#content.registry(wanted) };
+  /** A registry over the official packs `official` names and the homebrew packs `homebrew` names, cached. */
+  async #registry(official: Iterable<string>, homebrew: Iterable<string>): Promise<Loaded> {
+    const books = [...new Set(official)].filter((id) => this.#official.has(id)).toSorted();
+    const loaded = this.#loadedHomebrew();
+    const brewed = [...new Set(homebrew)].filter((id) => loaded.has(id)).toSorted();
+    const key = `${books.join(',')}|${brewed.join(',')}`;
+    let pending = this.#registries.get(key);
+
+    if (pending === undefined) {
+      pending = this.#content.registry(books, new Set(brewed));
+      this.#registries.set(key, pending);
+      pending.catch(() => this.#registries.delete(key));
+
+      if (this.#registries.size > REGISTRY_CACHE) {
+        const [oldest] = this.#registries.keys();
+
+        if (oldest !== undefined && oldest !== key) {
+          this.#registries.delete(oldest);
+        }
+      }
     }
 
-    return this.#registry.pending;
+    return pending;
   }
 
-  async #registryNow(): Promise<ContentRegistry> {
-    return (await this.#load()).registry;
+  /** The content for no character in particular: the enabled books and every loaded homebrew pack. */
+  async #base(extra: Iterable<string> = []): Promise<Loaded> {
+    return this.#registry([...this.#books, ...extra], this.#loadedHomebrew());
+  }
+
+  /** The content one character is worked out over: the enabled books, the packs its file names, its homebrew. */
+  async #forCharacter(document: CharacterDocument): Promise<Loaded> {
+    const named = this.#characterPacks.get(String(document.id)) ?? new Set<string>();
+
+    return this.#registry([...this.#books, ...named], [...named, ...document.packs.map(String)]);
   }
 
   #names(registry: ContentRegistry): ReadonlyMap<string, string> {
@@ -220,13 +334,19 @@ export class DesktopEngine {
     return this.#nameCache.names;
   }
 
-  /** The content the services read: one registry over the enabled books and the books the characters use. */
+  /** The content the services read: the base registry, and per character its own. */
   #source(): CharacterContentSource {
-    return { registry: async () => this.#registryNow() };
+    return {
+      registry: async () => (await this.#base()).registry,
+      forCharacter: (character: Character): ContentSource => ({
+        registry: async () => (await this.#forCharacter(character.document)).registry,
+      }),
+    };
   }
 
-  #services(): { characters: CharacterService; files: PioneerFileService; generator: GenerateCharacterService } {
+  #services(): { characters: CharacterService; files: PioneerFileService; generator: GenerateCharacterService; play: PlayService } {
     const content = this.#source();
+    const books: ContentSource = { registry: async () => (await this.#registry(this.#books, [])).registry };
 
     return {
       characters: new CharacterService(this.#repository, content, this.#clock),
@@ -236,8 +356,13 @@ export class DesktopEngine {
         clock: this.#clock,
         homebrew: this.#homebrewStore,
       }),
-      generator: new GenerateCharacterService(this.#repository, content, this.#clock),
+      generator: new GenerateCharacterService(this.#repository, books, this.#clock),
+      play: new PlayService(this.#repository, content, this.#clock),
     };
+  }
+
+  async #character(id: string): Promise<Character> {
+    return this.#services().characters.get(LOCAL_USER, CharacterId.parse(id));
   }
 
   #summary(character: Character, registry: ContentRegistry): CharacterSummary {
@@ -258,18 +383,46 @@ export class DesktopEngine {
       background: name(BACKGROUND_SLOT),
       className: name(CLASS_SLOT),
       packs: [...(this.#characterPacks.get(String(character.id)) ?? [])].toSorted(),
+      homebrew: character.document.packs.map(String),
     };
   }
 
+  async #summaryOf(character: Character): Promise<CharacterSummary> {
+    return this.#summary(character, (await this.#forCharacter(character.document)).registry);
+  }
+
+  /** Pack titles by id, and which are homebrew, over `registry`. */
+  #packInfo(registry: ContentRegistry): Map<string, { title: string; homebrew: boolean }> {
+    return new Map(
+      registry.packs.map((pack) => [String(pack.id), { title: String(pack.manifest.title), homebrew: String(pack.manifest.license) === 'homebrew' }]),
+    );
+  }
+
+  /** The embedded homebrew packs of a file that the library's homebrew does not have, as library files. */
+  #embeddedOffers(raw: unknown): Array<EmbeddedPackOffer> {
+    const embedded = (raw as { readonly homebrew?: ReadonlyArray<{ readonly pack: { readonly id: string; readonly title?: string }; readonly entries: ReadonlyArray<unknown> }> }).homebrew ?? [];
+    const library = new Set(this.#homebrew.flatMap((status) => (status.id === undefined ? [] : [status.id])));
+
+    return embedded
+      .filter(({ pack }) => !library.has(pack.id))
+      .map(({ pack, entries }) => ({
+        id: pack.id,
+        title: pack.title ?? pack.id,
+        entries: entries.length,
+        fileName: `${pack.id}.json`,
+        text: `${JSON.stringify({ pack, entries }, null, 2)}\n`,
+      }));
+  }
+
   /** Reads a Pioneer character file into the repository as a new character, with what it warns about. */
-  async #importText(text: string): Promise<{ character: Character; warnings: Array<string> }> {
+  async #importText(text: string): Promise<{ character: Character; warnings: Array<string>; embedded: Array<EmbeddedPackOffer> }> {
     const raw: unknown = JSON.parse(text);
     const packs = referencedPacks(raw);
     const { files } = this.#services();
     const json = z.json().parse(raw);
 
     // Load the books the file names before reading it, so its content resolves.
-    await this.#load(packs);
+    await this.#base(packs);
 
     const preview = await files.preview(LOCAL_USER, json);
     const character = await files.import(LOCAL_USER, json);
@@ -282,44 +435,51 @@ export class DesktopEngine {
           .map((entry) => `${entry.source}/${entry.slug}`)
           .join(', ')}`,
     );
+    const embedded = this.#embeddedOffers(raw);
 
-    if (preview.homebrew.length > 0) {
-      warnings.push('The file embeds homebrew; it is used for this session only. Save the pack in the library\'s homebrew folder to keep it.');
+    if (embedded.length > 0) {
+      warnings.push(
+        `The file carries homebrew the library lacks (${embedded.map((pack) => pack.title).join(', ')}); save it into the homebrew folder to use it.`,
+      );
     }
 
-    return { character, warnings };
+    return { character, warnings, embedded };
   }
 
   /** Loads the library's character files. A file that cannot be read is reported and skipped; the rest still load. */
   public async hydrate(files: ReadonlyArray<CharacterFileText>): Promise<HydrateResult> {
     const characters: Array<{ fileName: string; summary: CharacterSummary }> = [];
     const issues: Array<FileIssue> = [];
-    const loaded: Array<{ fileName: string; character: Character }> = [];
 
     for (const { fileName, text } of files) {
       try {
         const { character, warnings } = await this.#importText(text);
-        loaded.push({ fileName, character });
+        characters.push({ fileName, summary: await this.#summaryOf(character) });
         issues.push(...warnings.map((message) => ({ fileName, message })));
       } catch (error) {
         issues.push({ fileName, message: messageOf(error) });
       }
     }
 
-    const { registry, timing } = await this.#load();
-
-    for (const { fileName, character } of loaded) {
-      characters.push({ fileName, summary: this.#summary(character, registry) });
-    }
+    const { timing } = await this.#base();
 
     return { characters, issues, timing };
   }
 
   /** A character's file text: the Pioneer character format, content named by pack and slug. */
   async #fileText(id: CharacterId): Promise<string> {
-    const file = await this.#services().files.export(LOCAL_USER, id);
+    const named = this.#characterPacks.get(String(id)) ?? new Set<string>();
+    // Named against every loaded pack, not only the character's: a pick from a homebrew pack it no longer uses is
+    // kept in the file (and flagged on the sheet), never lost.
+    const content: ContentSource = { registry: async () => (await this.#base(named)).registry };
+    const files = new PioneerFileService({ repository: this.#repository, content, clock: this.#clock, homebrew: this.#homebrewStore });
+    const file = await files.export(LOCAL_USER, id);
 
     return `${JSON.stringify(file, null, 2)}\n`;
+  }
+
+  async #saved(character: Character, cleared: ReadonlyArray<string> = []): Promise<EditResult> {
+    return { summary: await this.#summaryOf(character), text: await this.#fileText(character.id), cleared };
   }
 
   /** A new level-1 character made by the character generator from the enabled books. */
@@ -335,33 +495,341 @@ export class DesktopEngine {
 
     this.#characterPacks.set(String(character.id), referencedPacks(JSON.parse(text)));
 
-    return { summary: this.#summary(character, await this.#registryNow()), text, warnings: [] };
+    return { summary: await this.#summaryOf(character), text, warnings: [], embedded: [] };
+  }
+
+  /**
+   * A new, empty level-1 character for the creation wizard: named, with nothing picked (not even an ancestry) and at
+   * full Hit Points (no damage taken). It lives in the engine only until the wizard saves its file.
+   */
+  public async createDraft(name: string): Promise<EditResult> {
+    const { registry } = await this.#base();
+    const [ancestry] = registry.ancestries();
+
+    if (ancestry === undefined) {
+      throw new Error('No ancestry is loaded: enable a book with ancestries in Settings');
+    }
+
+    const now = this.#clock.now();
+    const created = Character.create({
+      id: CharacterId.parse(newId()),
+      ownerId: LOCAL_USER,
+      name: CharacterName.parse(name.trim() === '' ? 'New character' : name.trim()),
+      ancestry: AncestryId.parse(ancestry.id),
+      now,
+    }).apply({ field: 'clearSlot', slot: ANCESTRY_SLOT } as CharacterPatch, now);
+    const character = await this.#repository.insert(created, { actor: LOCAL_USER, command: CharacterCommand.CreateCharacter });
+    this.#characterPacks.set(String(character.id), new Set());
+
+    return this.#saved(character);
   }
 
   /** A character from a Pioneer character file the user picked; the returned text is what the library saves. */
   public async importFile(text: string): Promise<SavedCharacter> {
-    const { character, warnings } = await this.#importText(text);
+    const { character, warnings, embedded } = await this.#importText(text);
+
+    return { summary: await this.#summaryOf(character), text: await this.#fileText(character.id), warnings, embedded };
+  }
+
+  /** A copy of a character as a new one, named `name`. */
+  public async duplicate(id: string, name: string): Promise<SavedCharacter> {
+    const text = await this.#fileText(CharacterId.parse(id));
+    const copy = await this.importFile(text);
+    const renamed = await this.edit(copy.summary.id, { field: 'name', value: name } as CharacterPatch);
+
+    return { ...copy, summary: renamed.summary, text: renamed.text };
+  }
+
+  /** Puts a character back as its saved file has it: unsaved edits are dropped. */
+  public async reload(id: string, text: string): Promise<CharacterSummary> {
+    const current = await this.#character(id);
+    const read = readPioneerCharacter(JSON.parse(text), { id: current.id, ownerId: LOCAL_USER });
+
+    if (!read.ok) {
+      throw new Error(`The saved file can no longer be read (${read.problem})`);
+    }
+
+    const document = read.character;
+    const now = this.#clock.now();
+    const replaced = new Character({ document, version: current.version, createdAt: current.createdAt, updatedAt: now });
+    const saved = await this.#repository.update(replaced, current.version, { actor: LOCAL_USER, command: CharacterCommand.ImportPioneer });
+    const play = await this.#repository.findPlay(current.id);
+
+    if (play !== undefined) {
+      await this.#repository.updatePlay({
+        id: current.id,
+        play: document.play,
+        expectedRevision: play.revision,
+        audit: { actor: LOCAL_USER, command: CharacterCommand.ImportPioneer },
+        now,
+      });
+    }
+
+    this.#characterPacks.set(id, referencedPacks(JSON.parse(text)));
+
+    return this.#summaryOf(saved);
+  }
+
+  /** Forgets a character (a draft the wizard cancelled, or one deleted from the library). */
+  public async discard(id: string): Promise<void> {
+    await this.#repository.archive(CharacterId.parse(id), this.#clock.now(), { actor: LOCAL_USER, command: CharacterCommand.ArchiveCharacter });
+    this.#characterPacks.delete(id);
+  }
+
+  /** The file text of a character as it is now. */
+  public async fileText(id: string): Promise<string> {
+    return this.#fileText(CharacterId.parse(id));
+  }
+
+  /**
+   * One build or inventory edit through the character service: refused with the engine's reason when it is not
+   * allowed. A pick that leaves picks within it unoffered clears them, and says which.
+   */
+  public async edit(id: string, patch: CharacterPatch): Promise<EditResult> {
+    const parsed = CharacterPatchSchema.safeParse(patch);
+
+    if (!parsed.success) {
+      throw new Error(`Not an edit the engine knows: ${messageOf(parsed.error)}`);
+    }
+
+    const current = await this.#character(id);
+
+    try {
+      const { character, cleared } = await this.#services().characters.patch(LOCAL_USER, current.id, {
+        expectedVersion: current.version,
+        patch: parsed.data,
+      });
+      const { registry } = await this.#forCharacter(character.document);
+      const names = this.#names(registry);
+
+      return this.#saved(
+        character,
+        cleared.map((pick) => {
+          const { slot, selection } = pick as unknown as { readonly slot: string; readonly selection: string };
+
+          return `${names.get(String(selection)) ?? humanise(String(selection))} (${humanise(String(slot).split(':')[0] ?? String(slot))})`;
+        }),
+      );
+    } catch (error) {
+      throw new Error(messageOf(error), { cause: error });
+    }
+  }
+
+  /** One play edit (a toggle's state: an item's daily mode) through the play service. */
+  public async playEdit(id: string, command: PlayCommand): Promise<EditResult> {
+    const parsed = PlayCommandSchema.safeParse(command);
+
+    if (!parsed.success) {
+      throw new Error(`Not a play edit the engine knows: ${messageOf(parsed.error)}`);
+    }
+
+    const characterId = CharacterId.parse(id);
+    const { play } = this.#services();
+
+    try {
+      const { revision } = await play.get(LOCAL_USER, characterId);
+      await play.patch(LOCAL_USER, characterId, { expectedRevision: revision, command: parsed.data });
+    } catch (error) {
+      throw new Error(messageOf(error), { cause: error });
+    }
+
+    return this.#saved(await this.#character(id));
+  }
+
+  /** Sets the homebrew packs a character uses. Picks from a pack taken away stay, flagged as content not loaded. */
+  public async setHomebrew(id: string, packs: ReadonlyArray<string>): Promise<EditResult> {
+    const current = await this.#character(id);
+    const loaded = this.#loadedHomebrew();
+    const unknown = packs.filter((pack) => !loaded.has(pack));
+
+    if (unknown.length > 0) {
+      throw new Error(`Not a loaded homebrew pack: ${unknown.join(', ')}`);
+    }
+
+    const document: CharacterDocument = { ...current.document, packs: [...new Set(packs)].toSorted().map((pack) => PackId.parse(pack)) };
+    const next = new Character({ document, version: current.version, createdAt: current.createdAt, updatedAt: this.#clock.now() });
+    const saved = await this.#repository.update(next, current.version, { actor: LOCAL_USER, command: CharacterCommand.SetLevel });
+
+    return this.#saved(saved);
+  }
+
+  async #buildContext(document: CharacterDocument): Promise<BuildContext & { loaded: Loaded }> {
+    const loaded = await this.#forCharacter(document);
+    const { registry } = loaded;
+
+    return { registry, slots: slotContent(registry), names: this.#names(registry), packs: this.#packInfo(registry), entryPacks: entryPackIndex(registry), loaded };
+  }
+
+  /** Every choice slot of the character from 1st to 20th level, with status, for the wizard and level-up. */
+  public async build(id: string): Promise<BuildView> {
+    const { document } = await this.#character(id);
+    const context = await this.#buildContext(document);
+    const { slots, hidden } = buildSlots(document, context);
+    const level = Number(document.level);
+    const issues = context.loaded.issues.map((issue) => `${issue.source}: ${issue.message}`);
 
     return {
-      summary: this.#summary(character, await this.#registryNow()),
-      text: await this.#fileText(character.id),
-      warnings,
+      id,
+      name: String(document.name),
+      level,
+      slots,
+      hidden,
+      open: slots.filter((slot) => slot.status === 'open' && slot.level <= level).length,
+      invalid: slots.filter((slot) => slot.status === 'invalid' && slot.level <= level).length,
+      homebrew: {
+        enabled: document.packs.map(String),
+        available: this.#homebrew.filter((status) => status.ok && status.id !== undefined).map((status) => ({ id: status.id ?? '', title: status.title ?? status.id ?? '' })),
+      },
+      issues,
     };
   }
 
-  /** The full sheet of one character, with every number's breakdown. */
+  /** What one slot offers, with prerequisites and why an option is not available. */
+  public async options(id: string, slot: string): Promise<ReadonlyArray<OptionView>> {
+    const { document } = await this.#character(id);
+    const context = await this.#buildContext(document);
+    const view = buildSlots(document, context).slots.find((each) => each.key === slot);
+
+    return slotOptions(document, slot, context, view?.level ?? Number(document.level));
+  }
+
+  /** One content entry in full: its facts and description, for the option the user is looking at. */
+  public async detail(id: string, value: string): Promise<EntryDetailView | undefined> {
+    const { document } = await this.#character(id);
+    const { registry, names, packs } = await this.#buildContext(document);
+    const parsed = ContentId.safeParse(value);
+
+    if (!parsed.success) {
+      return undefined;
+    }
+
+    const ancestry = registry.ancestry(AncestryId.parse(parsed.data));
+
+    if (ancestry !== undefined) {
+      const definition = ancestry.definition as unknown as {
+        readonly name: string;
+        readonly hitPoints?: number;
+        readonly speed?: number;
+        readonly size?: string;
+        readonly boosts?: ReadonlyArray<ReadonlyArray<string>>;
+        readonly flaws?: ReadonlyArray<string>;
+        readonly traits?: ReadonlyArray<string>;
+        readonly rarity?: string;
+        readonly description?: unknown;
+      };
+      const pack = packs.get(String(ancestry.pack.id));
+      const boost = (options: ReadonlyArray<string>): string => (options.length === 1 ? (ATTRIBUTE_NAMES[options[0] ?? ''] ?? options[0] ?? '') : 'Free');
+
+      return {
+        id: value,
+        name: definition.name,
+        kind: 'ancestry',
+        level: undefined,
+        rarity: definition.rarity,
+        traits: definition.traits ?? [],
+        source: pack?.title,
+        homebrew: pack?.homebrew ?? false,
+        facts: [
+          ...(definition.hitPoints === undefined ? [] : [{ label: 'Hit Points', value: String(definition.hitPoints) }]),
+          ...(definition.size === undefined ? [] : [{ label: 'Size', value: humanise(definition.size) }]),
+          ...(definition.speed === undefined ? [] : [{ label: 'Speed', value: `${definition.speed} feet` }]),
+          ...(definition.boosts === undefined ? [] : [{ label: 'Attribute boosts', value: definition.boosts.map(boost).join(', ') }]),
+          ...(definition.flaws === undefined || definition.flaws.length === 0 ? [] : [{ label: 'Attribute flaw', value: definition.flaws.map((flaw) => ATTRIBUTE_NAMES[flaw] ?? flaw).join(', ') }]),
+        ],
+        description: richTextView(definition.description, names),
+      };
+    }
+
+    const entry = registry.packs.flatMap((pack) => pack.otherEntries).find((each) => String(each.id) === value);
+
+    if (entry === undefined) {
+      return undefined;
+    }
+
+    const data = (entry as { readonly data?: Record<string, unknown> }).data ?? {};
+    const facts: Array<{ label: string; value: string }> = [];
+    const prerequisites = data['prerequisites'];
+
+    if (prerequisites !== undefined) {
+      const text = JSON.stringify(prerequisites).match(/"text":"([^"]*)"/gu)?.map((match) => match.slice(8, -1)).join('') ?? '';
+
+      if (text !== '') {
+        facts.push({ label: 'Prerequisites', value: text });
+      }
+    }
+
+    if (entry.kind === 'background' && Array.isArray(data['boosts'])) {
+      facts.push({
+        label: 'Attribute boosts',
+        value: (data['boosts'] as ReadonlyArray<ReadonlyArray<string>>).map((options) => (options.length >= 6 ? 'Free' : options.map((option) => ATTRIBUTE_NAMES[option] ?? option).join(' or '))).join(', '),
+      });
+    }
+
+    if (entry.kind === 'class') {
+      const key = data['keyAttribute'];
+      const hp = data['hp'];
+
+      if (Array.isArray(key)) facts.push({ label: 'Key attribute', value: key.map((option: string) => ATTRIBUTE_NAMES[option] ?? option).join(' or ') });
+      if (typeof hp === 'number') facts.push({ label: 'Hit Points', value: `${hp} + Constitution modifier per level` });
+    }
+
+    if (entry.kind === 'spell') {
+      const rank = data['rank'];
+
+      if (rank !== undefined) facts.push({ label: 'Rank', value: String(rank) });
+    }
+
+    const pack = packs.get(String(entry.pack));
+
+    return {
+      id: value,
+      name: String(entry.name),
+      kind: entry.kind,
+      level: 'level' in entry && typeof entry.level === 'number' ? entry.level : undefined,
+      rarity: entry.rarity === undefined ? undefined : String(entry.rarity),
+      traits: (entry.traits ?? []).map(String),
+      source: pack?.title,
+      homebrew: pack?.homebrew ?? false,
+      facts,
+      description: richTextView(entry.description, names),
+    };
+  }
+
+  /** Items and kits the character's content offers, for adding to the inventory. */
+  public async shop(id: string, query: string, maxLevel?: number): Promise<{ items: ReadonlyArray<ShopItemView>; total: number }> {
+    const { document } = await this.#character(id);
+    const { registry, packs } = await this.#buildContext(document);
+
+    return shopItems(registry, { query, maxLevel, limit: 150, packs });
+  }
+
+  /** The full sheet of one character, with every number's breakdown, its inventory, modes and spells. */
   public async sheet(id: string): Promise<SheetResult> {
-    const characterId = CharacterId.parse(id);
-    const character = await this.#services().characters.get(LOCAL_USER, characterId);
-    const loaded = await this.#load();
+    const character = await this.#character(id);
+    const { document } = character;
+    const loaded = await this.#forCharacter(document);
     const { registry } = loaded;
     const started = performance.now();
-    const view = sheetView(character.document, registry, this.#names(registry), String(characterId));
+    const names = this.#names(registry);
+    const view = sheetView(document, registry, names, id);
+    const deriveMs = performance.now() - started;
+    const slots = slotContent(registry);
+    const strength = view.attributes.find((attribute) => attribute.key === 'attribute:str')?.total ?? 0;
+    const homebrewPacks = new Set(registry.packs.filter((pack) => String(pack.manifest.license) === 'homebrew').map((pack) => String(pack.id)));
+    const max = view.hp.total;
 
     return {
       view,
-      timing: { load: loaded.timing, deriveMs: performance.now() - started },
+      timing: { load: loaded.timing, deriveMs },
       contentIssues: loaded.issues,
+      hitPoints: {
+        current: max === undefined ? undefined : Number(currentHitPoints(document.play.hp, max as never)),
+        max,
+        temp: Number(document.play.hp.temp),
+      },
+      inventory: inventoryView(document, registry, { strength, homebrewPacks }),
+      toggles: toggleViews(document, itemContent(registry), slots),
+      spells: spellListViews(document, registry, slots),
     };
   }
 }

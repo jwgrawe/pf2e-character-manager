@@ -69,7 +69,7 @@ describe('DesktopEngine', () => {
   test('reports a homebrew pack that fails validation', async () => {
     const { issues } = await engine.configure({
       books: [...DEFAULT_BOOKS],
-      homebrew: [{ fileName: 'bad.json', text: JSON.stringify({ pack: { id: 'x' }, entries: [{}] }) }],
+      homebrew: [{ kind: 'pack', fileName: 'bad.json', text: JSON.stringify({ pack: { id: 'x' }, entries: [{}] }) }],
     });
 
     expect(issues.map((issue) => issue.source)).toEqual(['homebrew/bad.json']);

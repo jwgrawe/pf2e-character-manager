@@ -1,0 +1,41 @@
+/**
+ * English wording for the engine's message keys the builder shows most. Keys without wording here are still shown,
+ * readably, by `messageText` (never dropped).
+ */
+import type { MessageDescriptor } from '@pioneer/shared/kernel';
+
+import { messageText } from './sheet-view';
+
+const WORDING: Readonly<Record<string, string>> = {
+  'rules.choices.invalid.notOffered': 'This slot no longer offers it',
+  'rules.choices.invalid.contentNotLoaded': 'Its content is not loaded (a book or homebrew pack that is not enabled)',
+  'rules.choices.invalid.boostTaken': 'Another boost of the same set already raises this attribute',
+  'rules.choices.invalid.flawTaken': 'Another flaw already lowers this attribute',
+  'rules.choices.invalid.skillTrained': 'The skill is already trained from another source',
+  'rules.choices.invalid.skillRankCapped': 'The skill cannot be raised to that rank at this level',
+  'rules.choices.invalid.languageKnown': 'The language is already known',
+  'rules.choices.invalid.spellNoAccess': 'The character has no access to this uncommon or rare spell',
+  'rules.choices.invalid.spellUnfit': 'The spell does not fit this slot',
+  'rules.choices.invalid.spellNotInPool': 'The spell is not in this pool',
+  'rules.choices.invalid.spellNotInRepertoire': 'The spell is not in the repertoire',
+  'rules.choices.invalid.prerequisitesNotMet': 'Its prerequisites are no longer met',
+  'rules.choices.invalid.dedicationLocked': 'Another dedication needs more of its archetype feats first',
+  'rules.choices.invalid.noSlot': 'The character no longer has this slot',
+  'rules.choices.invalid.noHeritageSlot': 'The ancestry offers no heritage slot',
+  'rules.choices.invalid.noLanguageSlot': 'There is no language slot for it',
+  'rules.choices.invalid.noSpellSlot': 'There is no spell slot for it',
+  'character.validation.slotNotOpen': 'That slot is not open at this level',
+  'character.validation.notOffered': 'That choice is not offered here',
+  'character.validation.skillTrained': 'That skill is already trained',
+  'character.validation.skillRankCapped': 'That skill cannot be raised further at this level',
+  'character.validation.languageKnown': 'That language is already known',
+  'character.validation.spellNoAccess': 'The character has no access to that uncommon or rare spell',
+  'character.validation.prerequisitesNotMet': "The feat's prerequisites are not met",
+  'character.validation.insufficientCoins': 'Not enough coins',
+  'character.validation.investedLimit': 'Already at the investiture limit (10 invested items)',
+  'character.validation.unknownAncestry': 'That ancestry is not loaded',
+};
+
+export function englishMessage(descriptor: MessageDescriptor): string {
+  return WORDING[descriptor.key] ?? messageText(descriptor);
+}

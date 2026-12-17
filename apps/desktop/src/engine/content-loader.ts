@@ -2,42 +2,27 @@
  * Lazy, per-book content loading for the engine worker (engine backlog P1).
  *
  * Official packs arrive as build-time bundles (`scripts/bundle-content.ts`) that were validated when they were
- * written, so they are registered through the engine's trusted path. Homebrew packs come from the library's
- * `homebrew/` folder at runtime and are always fully validated; a pack that fails is reported, never dropped silently.
+ * written, so they are registered through the engine's trusted path. Homebrew comes from the library's `homebrew/`
+ * folder at runtime, as compiled packs or as sources compiled here (`homebrew-sources.ts`), and is always fully
+ * validated; a pack that fails is reported, never dropped silently.
  */
-import {
-  ContentRegistry,
-  contentPackFromContents,
-  contentPackFromKindEntries,
-  ContentEntry,
-  packContentsFromFiles,
-} from '@pioneer/rules/rule-elements';
+import { ContentRegistry, contentPackFromKindEntries, ContentEntry } from '@pioneer/rules/rule-elements';
 import type { ContentPack } from '@pioneer/rules/rule-elements';
 import type { JsonValue } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { BUNDLE_FORMAT, CORE_RULES_PACK } from './content-index';
 import type { BundleIndex, PackBundle } from './content-index';
+import { compileSourceDirectory, loadPackFile, sourceReferencedPacks } from './homebrew-sources';
+import type { HomebrewItem, HomebrewPackStatus } from './homebrew-sources';
 
 /** Fetches a bundle file (`index.json` or `<pack>.json`) as parsed JSON. */
 export type BundleFetcher = (file: string) => Promise<unknown>;
-
-/** A homebrew pack file as the library holds it: `{ "pack": <manifest>, "entries": [...] }`. */
-export const HomebrewPackFile = z.strictObject({
-  pack: z.record(z.string(), z.json()),
-  entries: z.array(z.json()).min(1),
-});
 
 /** A problem found while loading content, shown to the user. */
 export interface ContentIssue {
   readonly source: string;
   readonly message: string;
-}
-
-/** A homebrew file as read from the library. */
-export interface HomebrewFile {
-  readonly fileName: string;
-  readonly text: string;
 }
 
 /** Timing of one registry build, for the time-to-first-sheet measurement. */
@@ -114,42 +99,97 @@ export class BundledContent {
   }
 
   /**
-   * Replaces the homebrew packs with those in `files`. Each is fully validated; a file that fails is reported and
-   * left out, the others still load.
+   * Replaces the homebrew packs with what the library's `homebrew/` folder holds: compiled pack files, fully validated,
+   * and source directories, compiled against the official packs they reference (and the homebrew loaded before them).
+   * A pack that fails is reported with every problem and left out; the others still load.
    */
-  public setHomebrew(files: ReadonlyArray<HomebrewFile>): ReadonlyArray<ContentIssue> {
-    const issues: Array<ContentIssue> = [];
+  public async loadHomebrew(items: ReadonlyArray<HomebrewItem>): Promise<ReadonlyArray<HomebrewPackStatus>> {
+    const statuses: Array<HomebrewPackStatus> = [];
     const packs: Array<ContentPack> = [];
+    const index = await this.index();
+    const known = new Set(index.packs.map((pack) => pack.id));
+    const add = (pack: ContentPack | undefined, status: HomebrewPackStatus): void => {
+      if (pack !== undefined && packs.some((other) => String(other.id) === String(pack.id))) {
+        statuses.push({
+          ...status,
+          ok: false,
+          problems: [{ file: status.location, message: `another homebrew pack in the library already has the id "${String(pack.id)}"` }],
+        });
 
-    for (const { fileName, text } of files) {
-      try {
-        const file = HomebrewPackFile.parse(JSON.parse(text));
-        const contents = packContentsFromFiles(file.pack as JsonValue, [file.entries as JsonValue]);
+        return;
+      }
 
-        if (contents.file.license !== 'homebrew') {
-          throw new Error(`a pack in homebrew/ must have licence "homebrew", not "${contents.file.license}"`);
+      if (pack !== undefined && known.has(String(pack.id))) {
+        statuses.push({
+          ...status,
+          ok: false,
+          problems: [{ file: status.location, message: `"${String(pack.id)}" is the id of an official pack; give the homebrew pack another id` }],
+        });
+
+        return;
+      }
+
+      statuses.push(status);
+
+      if (pack !== undefined) {
+        packs.push(pack);
+      }
+    };
+
+    // Compiled packs first, so sources may build on them.
+    for (const item of items) {
+      if (item.kind === 'pack') {
+        const { pack, status } = loadPackFile(item.fileName, item.text);
+        add(pack, status);
+      }
+    }
+
+    for (const item of items) {
+      if (item.kind === 'source') {
+        const referenced = sourceReferencedPacks(item.files).filter((id) => known.has(id));
+        const base = await this.#officialRegistry(referenced);
+
+        for (const pack of packs) {
+          try {
+            base.register(pack);
+          } catch {
+            // A homebrew pack that cannot sit beside these official ones is reported when the registry is built.
+          }
         }
 
-        packs.push(contentPackFromContents(contents));
-      } catch (error) {
-        issues.push({ source: `homebrew/${fileName}`, message: messageOf(error) });
+        const { pack, status } = compileSourceDirectory(item.directory, item.files, base);
+        add(pack, status);
       }
     }
 
     this.#homebrew = packs;
 
-    return issues;
+    return statuses;
   }
 
   public homebrewPacks(): ReadonlyArray<ContentPack> {
     return this.#homebrew;
   }
 
+  /** A registry over core-rules and the official packs in `ids`. */
+  async #officialRegistry(ids: ReadonlyArray<string>): Promise<ContentRegistry> {
+    const index = await this.index();
+    const wanted = new Set([CORE_RULES_PACK, ...ids]);
+    const registry = new ContentRegistry();
+
+    for (const id of index.packs.map((pack) => pack.id).filter((each) => wanted.has(each))) {
+      registry.register(await this.pack(id));
+    }
+
+    return registry;
+  }
+
   /**
    * A registry over core-rules, the official packs in `ids` (in the index's order, so packs come after the packs they
-   * build on) and every homebrew pack. Unknown ids are reported, not ignored.
+   * build on) and the homebrew packs `homebrew` names (every loaded one when undefined). Unknown ids are reported, not
+   * ignored.
    */
-  public async registry(ids: Iterable<string>): Promise<{
+  public async registry(ids: Iterable<string>, homebrew?: ReadonlySet<string>): Promise<{
     registry: ContentRegistry;
     timing: LoadTiming;
     issues: ReadonlyArray<ContentIssue>;
@@ -170,7 +210,9 @@ export class BundledContent {
     const registerStart = performance.now();
     const registry = new ContentRegistry();
 
-    for (const pack of [...packs, ...this.#homebrew]) {
+    const brewed = homebrew === undefined ? this.#homebrew : this.#homebrew.filter((pack) => homebrew.has(String(pack.id)));
+
+    for (const pack of [...packs, ...brewed]) {
       try {
         registry.register(pack);
       } catch (error) {

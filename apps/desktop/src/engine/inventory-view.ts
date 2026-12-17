@@ -1,0 +1,314 @@
+/**
+ * The sheet's inventory, modes and spells, as plain data: items with how they are carried and invested, Bulk against
+ * the character's limits, coins, the toggles (item modes) the character can switch, and the spells it has prepared or
+ * innately. Read from the character domain; pure, runs in the engine worker and in tests.
+ */
+import {
+  characterGrants,
+  characterInnate,
+  characterSpellcasting,
+  coinsValue,
+  equippedRules,
+  INVESTED_MAX,
+  investedCount,
+  inventoryBulk,
+  isInvestable,
+  isWearable,
+  itemContent,
+  preparedReads,
+  preparedSlots,
+  purchaseCost,
+  spellContent,
+} from '@pioneer/character/domain';
+import type { CharacterDocument, ItemContent, ItemEntry, SlotContent } from '@pioneer/character/domain';
+import type { ToggleSlot } from '@pioneer/rules/grants';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+
+import { humanise } from './sheet-view';
+
+export interface ItemLineView {
+  readonly id: string;
+  readonly item: string;
+  readonly name: string;
+  readonly kind: string;
+  readonly level: number;
+  readonly quantity: number;
+  /** One item's Bulk as printed: `1`, `L`, `—`. */
+  readonly bulk: string;
+  readonly carry: 'worn' | 'held' | 'stowed' | 'dropped';
+  readonly hands?: number;
+  readonly invested: boolean;
+  /** Whether it works only while invested (the invested trait, or runed armour). */
+  readonly investable: boolean;
+  /** Whether it is worn (armour, worn items) rather than held. */
+  readonly wearable: boolean;
+  readonly container?: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly homebrew: boolean;
+  /** The price of one, in copper (0 when it has none). */
+  readonly price: number;
+}
+
+export interface ToggleView {
+  readonly key: string;
+  /** The toggle's label, else the name of the entry that has it. */
+  readonly label: string;
+  readonly entryName: string;
+  readonly on: boolean;
+  readonly suboptions: ReadonlyArray<{ readonly value: string; readonly label: string }>;
+  readonly suboption: string | undefined;
+  /** Whether an item (as opposed to the build) gives it. */
+  readonly fromItem: boolean;
+}
+
+export interface CoinsView {
+  readonly pp: number;
+  readonly gp: number;
+  readonly sp: number;
+  readonly cp: number;
+  /** The whole purse in copper. */
+  readonly value: number;
+}
+
+export interface InventoryView {
+  readonly items: ReadonlyArray<ItemLineView>;
+  /** Items an import kept by name (no content matched). */
+  readonly customItems: ReadonlyArray<{ readonly id: string; readonly name: string; readonly quantity: number }>;
+  readonly coins: CoinsView;
+  readonly bulk: { readonly carried: string; readonly encumberedAfter: number; readonly maximum: number; readonly encumbrance: string };
+  readonly invested: { readonly count: number; readonly max: number };
+}
+
+export interface SpellListView {
+  readonly entry: string;
+  readonly tradition: string;
+  readonly kind: 'prepared' | 'innate';
+  readonly spells: ReadonlyArray<{ readonly slot: string; readonly rank: string; readonly name: string | undefined; readonly castRank?: number }>;
+}
+
+/** Light Bulk in tenths, as the sheet prints it: `2`, `2; 3L`, `L`, `—`. */
+export function bulkText(light: number): string {
+  if (light <= 0) {
+    return '—';
+  }
+
+  const whole = Math.floor(light / 10);
+  const lights = light % 10;
+
+  if (whole === 0) {
+    return lights === 1 ? 'L' : `${lights}L`;
+  }
+
+  return lights === 0 ? String(whole) : `${whole}; ${lights}L`;
+}
+
+function itemBulk(entry: ItemEntry | undefined): string {
+  const bulk = (entry?.data as { readonly bulk?: unknown } | undefined)?.bulk;
+
+  if (bulk === 'light') {
+    return 'L';
+  }
+
+  if (bulk === 'negligible' || bulk === undefined || bulk === 0) {
+    return '—';
+  }
+
+  return String(bulk);
+}
+
+/** Copper as `3 gp 5 sp`. */
+export function priceText(copper: number): string {
+  if (copper === 0) {
+    return '—';
+  }
+
+  const parts: Array<string> = [];
+  const gp = Math.floor(copper / 100);
+  const sp = Math.floor((copper % 100) / 10);
+  const cp = copper % 10;
+
+  if (gp > 0) parts.push(`${gp} gp`);
+  if (sp > 0) parts.push(`${sp} sp`);
+  if (cp > 0) parts.push(`${cp} cp`);
+
+  return parts.join(' ');
+}
+
+export function inventoryView(
+  document: CharacterDocument,
+  registry: ContentRegistry,
+  { strength, homebrewPacks }: { readonly strength: number; readonly homebrewPacks: ReadonlySet<string> },
+): InventoryView {
+  const content = itemContent(registry);
+  const { inventory } = document;
+  const bulk = inventoryBulk(inventory, content, strength as never);
+  const names = new Map(inventory.items.map((line) => [String(line.id), String(line.name ?? content.get(line.item)?.name ?? 'Unknown item')]));
+
+  return {
+    items: inventory.items.map((line): ItemLineView => {
+      const entry = content.get(line.item);
+
+      return {
+        id: String(line.id),
+        item: String(line.item),
+        name: names.get(String(line.id)) ?? 'Unknown item',
+        kind: entry?.kind ?? 'unknown',
+        level: Number(entry?.level ?? 0),
+        quantity: Number(line.quantity),
+        bulk: itemBulk(entry),
+        carry: line.carry.state,
+        ...(line.carry.state === 'held' ? { hands: Number(line.carry.hands) } : {}),
+        invested: line.invested === true,
+        investable: isInvestable(line, entry),
+        wearable: entry !== undefined && isWearable(entry),
+        ...(line.container === undefined ? {} : { container: names.get(String(line.container)) ?? 'a container' }),
+        traits: (entry?.traits ?? []).map(String),
+        homebrew: entry !== undefined && homebrewPacks.has(String(entry.pack)),
+        price: entry === undefined ? 0 : Number(purchaseCost((entry.data as unknown as { readonly price?: never }).price, 1 as never)),
+      };
+    }),
+    customItems: inventory.customItems.map((line) => ({ id: String(line.id), name: String(line.name), quantity: Number(line.quantity) })),
+    coins: {
+      pp: Number(inventory.coins.pp),
+      gp: Number(inventory.coins.gp),
+      sp: Number(inventory.coins.sp),
+      cp: Number(inventory.coins.cp),
+      value: Number(coinsValue(inventory.coins)),
+    },
+    bulk: {
+      carried: bulkText(Number(bulk.carried)),
+      encumberedAfter: Number(bulk.encumberedAfter),
+      maximum: Number(bulk.maximum),
+      encumbrance: bulk.encumbrance,
+    },
+    invested: { count: Number(investedCount(inventory.items)), max: Number(INVESTED_MAX) },
+  };
+}
+
+function toggleView(toggle: ToggleSlot, slots: SlotContent, fromItem: boolean): ToggleView {
+  const entry = slots.lookup.entry(toggle.origin.entry);
+  const element = entry?.rules[Number(toggle.rule)] as
+    | { readonly display?: { readonly label?: string }; readonly suboptions?: ReadonlyArray<{ readonly value: string; readonly label: string }> }
+    | undefined;
+  const entryName = String(entry?.name ?? 'Unknown entry');
+  const labels = new Map((element?.suboptions ?? []).map((option) => [String(option.value), String(option.label)]));
+
+  return {
+    key: String(toggle.key),
+    label: element?.display?.label ?? `${entryName}: ${humanise(String(toggle.option).split(':').at(-1) ?? '')}`,
+    entryName,
+    on: toggle.on,
+    suboptions: toggle.suboptions.map((value) => ({ value: String(value), label: labels.get(String(value)) ?? humanise(String(value)) })),
+    suboption: toggle.suboption === undefined ? undefined : String(toggle.suboption),
+    fromItem,
+  };
+}
+
+/** Every toggle the character can switch: the build's, then its items' (an invested item's daily mode). */
+export function toggleViews(document: CharacterDocument, items: ItemContent, slots: SlotContent): Array<ToggleView> {
+  const build = characterGrants(document, slots).toggles.map((toggle) => toggleView(toggle, slots, false));
+  const equipped = equippedRules(document, items, slots).toggles.map((toggle) => toggleView(toggle, slots, true));
+  const seen = new Set<string>();
+
+  return [...build, ...equipped].filter((toggle) => {
+    const fresh = !seen.has(toggle.key);
+    seen.add(toggle.key);
+
+    return fresh;
+  });
+}
+
+/** The spells the character has prepared (or in its repertoire) and innately, by entry. */
+export function spellListViews(document: CharacterDocument, registry: ContentRegistry, slots: SlotContent): Array<SpellListView> {
+  const prepared = preparedSlots(document, preparedReads(document, slots));
+  const byEntry = new Map<string, Array<(typeof prepared)[number]>>();
+
+  for (const slot of prepared) {
+    const list = byEntry.get(String(slot.entry)) ?? [];
+    list.push(slot);
+    byEntry.set(String(slot.entry), list);
+  }
+
+  const lists: Array<SpellListView> = [...byEntry].map(([entry, entrySlots]) => ({
+    entry: humanise(entry),
+    tradition: String(entrySlots[0]?.tradition ?? ''),
+    kind: 'prepared',
+    spells: entrySlots.map((slot) => ({
+      slot: String(slot.key),
+      rank: String(slot.rank),
+      name: slot.pick === undefined ? undefined : String(slot.pick.name),
+      castRank: Number(slot.castRank),
+    })),
+  }));
+
+  const entries = characterSpellcasting(characterGrants(document, slots));
+  const innate = characterInnate(entries, spellContent(registry), document.level);
+
+  for (const { entry, spells } of innate) {
+    lists.push({
+      entry: humanise(String(entry.slug)),
+      tradition: String(entry.tradition),
+      kind: 'innate',
+      spells: spells.map((spell, index) => ({ slot: `${String(entry.slug)}:${index}`, rank: String(spell.rank), name: String(spell.spell.name) })),
+    });
+  }
+
+  return lists;
+}
+
+export interface ShopItemView {
+  readonly id: string;
+  readonly name: string;
+  readonly kind: string;
+  readonly level: number;
+  readonly rarity: string;
+  /** Price of one, in copper, and as printed. */
+  readonly price: number;
+  readonly priceText: string;
+  readonly bulk: string;
+  readonly source: string;
+  readonly homebrew: boolean;
+  readonly traits: ReadonlyArray<string>;
+}
+
+/** Items (and kits) the character's content offers, matching `query`, cheapest-level first; at most `limit`. */
+function levelOf(entry: object): number {
+  return 'level' in entry && typeof entry.level === 'number' ? entry.level : 0;
+}
+
+export function shopItems(
+  registry: ContentRegistry,
+  { query, maxLevel, limit, packs }: { readonly query: string; readonly maxLevel: number | undefined; readonly limit: number; readonly packs: ReadonlyMap<string, { readonly title: string; readonly homebrew: boolean }> },
+): { items: Array<ShopItemView>; total: number } {
+  const needle = query.trim().toLowerCase();
+  const content = itemContent(registry);
+  const kits = registry.packs.flatMap((pack) => pack.otherEntries.filter((entry) => entry.kind === 'kit'));
+  const candidates = [...content.values(), ...kits].filter(
+    (entry) =>
+      (needle === '' || String(entry.name).toLowerCase().includes(needle)) &&
+      (maxLevel === undefined || levelOf(entry) <= maxLevel),
+  );
+  const sorted = candidates.toSorted((left, right) => levelOf(left) - levelOf(right) || String(left.name).localeCompare(String(right.name)));
+
+  return {
+    total: sorted.length,
+    items: sorted.slice(0, limit).map((entry) => {
+      const price = Number(purchaseCost((entry.data as unknown as { readonly price?: never }).price, 1 as never));
+      const pack = packs.get(String(entry.pack));
+
+      return {
+        id: String(entry.id),
+        name: String(entry.name),
+        kind: entry.kind,
+        level: levelOf(entry),
+        rarity: String(entry.rarity ?? 'common'),
+        price,
+        priceText: priceText(price),
+        bulk: entry.kind === 'kit' ? '—' : itemBulk(entry as ItemEntry),
+        source: pack?.title ?? String(entry.pack),
+        homebrew: pack?.homebrew ?? false,
+        traits: (entry.traits ?? []).map(String),
+      };
+    }),
+  };
+}

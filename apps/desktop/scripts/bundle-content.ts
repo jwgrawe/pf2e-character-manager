@@ -9,8 +9,11 @@
  *
  * Usage: `bun scripts/bundle-content.ts [--force] [--only=player-core,gm-core]`
  * A bundle is rebuilt only when its pack directory changed since it was written, unless `--force` is given.
+ *
+ * It also writes `public/content/samples/our-campaign.json`: the owner's campaign homebrew sources
+ * (`content/homebrew-examples/our-campaign`), which the Homebrew page offers to copy into a library as a sample.
  */
-import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,6 +31,21 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../../..');
 const packsDir = join(repoRoot, 'content/packs');
 const outDir = resolve(here, '../public/content');
+const samplesDir = join(repoRoot, 'content/homebrew-examples');
+const SAMPLES = ['our-campaign'];
+
+/** Copies the sample homebrew sources into one JSON file per sample: `{ directory, files: [{ name, text }] }`. */
+async function writeSamples(): Promise<void> {
+  await mkdir(join(outDir, 'samples'), { recursive: true });
+
+  for (const sample of SAMPLES) {
+    const dir = join(samplesDir, sample);
+    const names = (await readdir(dir)).filter((name) => /\.(?:ya?ml|json)$/u.test(name)).toSorted();
+    const files = await Promise.all(names.map(async (name) => ({ name, text: await readFile(join(dir, name), 'utf8') })));
+    await writeFile(join(outDir, 'samples', `${sample}.json`), `${JSON.stringify({ directory: sample, files }, null, 2)}\n`);
+    console.log(`  sample homebrew ${sample}: ${files.length} files`);
+  }
+}
 
 const args = new Set(process.argv.slice(2));
 const force = args.has('--force');
@@ -142,6 +160,7 @@ async function main(): Promise<void> {
   const index: BundleIndex = { format: BUNDLE_FORMAT, defaultBooks: [...DEFAULT_BOOKS], packs };
   await writeFile(join(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
 
+  await writeSamples();
   const total = packs.reduce((sum, pack) => sum + pack.bytes, 0);
   console.log(`Done: ${packs.length} packs, ${(total / 1e6).toFixed(1)} MB in ${((performance.now() - started) / 1000).toFixed(1)} s`);
 }
