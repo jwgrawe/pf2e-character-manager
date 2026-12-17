@@ -9,6 +9,7 @@ import {
   environmentGroups,
   isBreathCommand,
   isEnvironmentCommand,
+  isPreparedCast,
   isShieldCommand,
   isTurnCommand,
   isWandCommand,
@@ -77,6 +78,7 @@ import { NO_MAX_HIT_POINTS, NO_REST, NO_VALUED, turnLimits } from './play-defaul
 import type { RestContent } from './play-defaults';
 import { derivedMaxHitPoints, withHealingFloor, withHitPointLoss } from './play-hit-points';
 import { changesInventory, inventoryAfter } from './play-inventory';
+import { checkPreparedCast } from './prepared-cast-check';
 import { shieldsOf } from './play-shield';
 import { checkShift } from './play-shift';
 import { shiftsForm, spendLimits } from './play-spend';
@@ -260,6 +262,10 @@ export class PlayService {
     checkEffect(play, command, effects);
     const { healing, recovery } = needsRestContent(command) ? await this.#rest(character) : NO_REST;
     const registry = await this.#contentOf(character).registry();
+
+    if (isPreparedCast(command)) {
+      checkPreparedCast(play, command, { character, slots: await slotsOf(this.#content, character, registry), counted });
+    }
 
     const limits: PlayLimits = {
       hitPoints,

@@ -74,7 +74,9 @@ export function needsMaxHitPoints(command: PlayCommand): boolean {
     case PlayCommandField.CastWand:
     case PlayCommandField.OverchargeWand:
     case PlayCommandField.CastStaff:
-    case PlayCommandField.UncastStaff: {
+    case PlayCommandField.UncastStaff:
+    case PlayCommandField.CastPrepared:
+    case PlayCommandField.UncastPrepared: {
       return false;
     }
 
@@ -118,7 +120,9 @@ export function needsResourceMaxima(command: PlayCommand): boolean {
     case PlayCommandField.OverchargeWand:
     case PlayCommandField.UseConsumable:
     case PlayCommandField.CastStaff:
-    case PlayCommandField.UncastStaff: {
+    case PlayCommandField.UncastStaff:
+    case PlayCommandField.CastPrepared:
+    case PlayCommandField.UncastPrepared: {
       return true;
     }
 
@@ -196,7 +200,9 @@ export function needsConditionContent(command: PlayCommand): boolean {
     case PlayCommandField.CastWand:
     case PlayCommandField.OverchargeWand:
     case PlayCommandField.CastStaff:
-    case PlayCommandField.UncastStaff: {
+    case PlayCommandField.UncastStaff:
+    case PlayCommandField.CastPrepared:
+    case PlayCommandField.UncastPrepared: {
       return false;
     }
 

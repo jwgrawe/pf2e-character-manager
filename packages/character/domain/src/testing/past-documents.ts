@@ -253,6 +253,13 @@ const VERSION_30 = {
   schemaVersion: 30,
 };
 
+/** Version 31, before prepared casts were recorded (ADR 0013): `play` had no `expended`. */
+const VERSION_31 = {
+  ...VERSION_30,
+  schemaVersion: 31,
+  storage: [],
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -288,4 +295,5 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_28.schemaVersion), VERSION_28],
   [CharacterSchemaVersion.parse(VERSION_29.schemaVersion), VERSION_29],
   [CharacterSchemaVersion.parse(VERSION_30.schemaVersion), VERSION_30],
+  [CharacterSchemaVersion.parse(VERSION_31.schemaVersion), VERSION_31],
 ]);

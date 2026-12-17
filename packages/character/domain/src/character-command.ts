@@ -144,6 +144,8 @@ export const CharacterCommand = {
   RemoveStorageLocation: 'removeStorageLocation',
   RelocateItem: 'relocateItem',
   RelocateCoins: 'relocateCoins',
+  CastPrepared: 'castPrepared',
+  UncastPrepared: 'uncastPrepared',
 } as const;
 
 export type CharacterCommand = ValueOf<typeof CharacterCommand>;
@@ -237,6 +239,8 @@ export const PLAY_COMMANDS = {
   [PlayCommandField.OverchargeWand]: CharacterCommand.OverchargeWand,
   [PlayCommandField.CastStaff]: CharacterCommand.CastStaff,
   [PlayCommandField.UncastStaff]: CharacterCommand.UncastStaff,
+  [PlayCommandField.CastPrepared]: CharacterCommand.CastPrepared,
+  [PlayCommandField.UncastPrepared]: CharacterCommand.UncastPrepared,
   [PlayCommandField.AddCondition]: CharacterCommand.AddCondition,
   [PlayCommandField.SetConditionValue]: CharacterCommand.SetConditionValue,
   [PlayCommandField.RemoveCondition]: CharacterCommand.RemoveCondition,

@@ -5,6 +5,8 @@ import { CountDelta, SlotCountKey, spentAfter, UseCountKey } from './counted-res
 import type { CountedMaxima } from './counted-resources';
 import { stabilised } from './death-track';
 import type { DeathTrack } from './death-track';
+import { afterPreparedCast, PreparedCastField, PreparedCastSchema } from './prepared-casts';
+import type { Expended } from './prepared-casts';
 import { heldIn, regainPoints, Resource, ResourceCount, ResourceSchema, setPoints, spendPoints } from './resources';
 import type { Pools, ResourceMaxima, ResourcesSpent } from './resources';
 import { isStaffCommand, StaffCommandField, StaffCommandSchema, staffResourcesAfter } from './staff-commands';
@@ -34,6 +36,8 @@ export const ResourceCommandField = {
   ...WandCommandField,
   /** A spell cast from a held staff, or such a cast taken back (`staff-commands.ts`). */
   ...StaffCommandField,
+  /** The spell prepared in one slot cast, or such a cast taken back (`prepared-casts.ts`). */
+  ...PreparedCastField,
 } as const;
 
 export type ResourceCommandField = ValueOf<typeof ResourceCommandField>;
@@ -49,12 +53,13 @@ export const ResourceCommandSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(ResourceCommandField.ResetUse), use: UseCountKey }),
   ...WandCommandSchema.options,
   ...StaffCommandSchema.options,
+  ...PreparedCastSchema.options,
 ]);
 
 export type ResourceCommand = z.infer<typeof ResourceCommandSchema>;
 
 /** The part of a play state a pool edit reads and writes: the points spent, and the death track Heroic Recovery ends. */
-export type ResourcePlay = DeathTrack & { readonly resources: ResourcesSpent };
+export type ResourcePlay = DeathTrack & { readonly resources: ResourcesSpent; readonly expended?: Expended };
 
 const SPEND = CountDelta.parse(1);
 const REFUND = CountDelta.parse(-1);
@@ -180,6 +185,11 @@ export function applyResourceCommand(
     case ResourceCommandField.CastStaff:
     case ResourceCommandField.UncastStaff: {
       return applyItemCommand(play, command, { counted, staffCost });
+    }
+
+    case ResourceCommandField.CastPrepared:
+    case ResourceCommandField.UncastPrepared: {
+      return afterPreparedCast({ ...play, expended: play.expended ?? [] }, command, counted);
     }
 
     default: {

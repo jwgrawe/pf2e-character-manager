@@ -42,6 +42,7 @@ import { ExposureSchema } from './environment-exposure';
 import { ActiveEnvironmentsSchema, EnvironmentCommandField, EnvironmentCommandSchema } from './environments';
 import { ExplorationActivitySchema, ExplorationCommandField, ExplorationCommandSchema } from './exploration-commands';
 import { afterDamage, afterHealing, afterSetting, trackOf, withTempHitPoints, withTrack } from './hit-point-edits';
+import { expendedWithin, ExpendedSchema } from './prepared-casts';
 import { ResourceCommandField, ResourceCommandSchema } from './resource-commands';
 import { ResourcesSpentSchema } from './resources';
 import { RestCommandField, RestCommandSchema } from './rest-types';
@@ -111,6 +112,8 @@ export const PlayStateSchema = z.strictObject({
   companions: CompanionsPlaySchema,
   /** Extra resources the player tracks (Stamina, a house rule's pool); what is spent of each is in `resources.uses`. */
   trackers: TrackersSchema,
+  /** The prepared slots whose spell has been cast since daily preparations, by slot key (ADR 0013). */
+  expended: ExpendedSchema.default([]),
   ...DeathTrackSchema.shape,
 });
 
@@ -251,10 +254,20 @@ export function applyPlayCommand(play: PlayState, command: PlayCommand, limits: 
   }
 
   if (isCountingCommand(command)) {
-    return afterSustain(play, applyCountingCommand(play, command, limits), { command, limits });
+    return withExpendedWithin(afterSustain(play, applyCountingCommand(play, command, limits), { command, limits }));
   }
 
   return applyHitPointsEdit(play, command, limits);
+}
+
+/**
+ * `play` with no more prepared slots expended under each slot count than are spent there: a refund by hand or daily
+ * preparations gives the spells back.
+ */
+function withExpendedWithin(play: PlayState): PlayState {
+  const expended = expendedWithin(play.expended, play.resources.slots);
+
+  return expended === play.expended ? play : { ...play, expended };
 }
 
 /** The edit that was applied, and what it was applied within. */

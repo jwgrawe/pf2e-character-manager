@@ -127,6 +127,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   withoutPortrait,
   /** 30 → 31: storage locations (ADR 0013). A version 30 document keeps nothing in storage, which reads as none. */
   (document) => document,
+  /** 31 → 32: which prepared slots were cast (ADR 0013). A version 31 `play` names none, which reads as no prepared spell cast. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

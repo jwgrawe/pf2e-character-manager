@@ -1391,3 +1391,18 @@ export {
 } from './storage-locations';
 
 export { isStoragePatch, storageEdit, type StoragePatch, StoragePatchField, withStorageEdit } from './storage-patch';
+
+export {
+  afterPreparedCast,
+  type Expended,
+  EXPENDED_MAX,
+  ExpendedSchema,
+  expendedWithin,
+  isPreparedCast,
+  type PreparedCast,
+  PreparedCastField,
+  PreparedCastProblem,
+  preparedCastProblem,
+  PreparedCastSchema,
+  preparedCountKey,
+} from './prepared-casts';
