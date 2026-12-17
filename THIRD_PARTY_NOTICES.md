@@ -38,3 +38,38 @@ SOFTWARE.
   licence; it is used under Paizo's Community Use Policy and, for remastered
   mechanics, the ORC License. See NOTICE.md.
 ```
+
+## Open Character Format (development-only reference oracle)
+
+- **Upstream:** https://github.com/pixelqueue/opencharacter (https://opencharacterformat.org)
+- **Used by:** `tools/oracle/` only, as npm `devDependencies`. These packages are a test reference: they are never imported by `apps/`, never bundled and never shipped with the application.
+- **Packages:**
+  - `@opencharacter/engine` 0.4.1: Apache-2.0.
+  - `@opencharacter/spec` 0.4.1 (a dependency of the engine): Apache-2.0.
+  - `@opencharacter/orc-2e` 0.4.1: the ORC License (see below).
+- **Vendored files:** `tools/oracle/characters/ocf-examples/orc-*.yaml`, 17 example characters copied unmodified from the repository's `examples/characters/` at commit `1e3d85410e5d525e892564a610fbd3eac4f6753f` (2026-12-09). Apache-2.0, © the Open Character Format contributors. The licence text is at https://www.apache.org/licenses/LICENSE-2.0.
+- **Modified:** no. The engine is used unpatched; `tools/oracle/ocf-sheet.ts` documents which engine paths it avoids instead.
+
+The `orc-2e` pack's notices, as its LICENSE requires (ORC License, Article III):
+
+```
+ORC Notice: This product is licensed under the ORC License located at the
+Library of Congress at TX 9-307-067 and available online at various locations
+including paizo.com/orclicense, azoralaw.com/orclicense, and others. All
+warranties are disclaimed as set forth therein.
+
+Attribution: This product is based on the following Licensed Material:
+Pathfinder Player Core © 2023 Paizo Inc.; Pathfinder GM Core © 2023 Paizo Inc.;
+Pathfinder Player Core 2 © 2024, Paizo Inc. (full author lists in the pack's
+LICENSE). Open Character Format, orc-2e pack, © 2026 the Open Character Format
+contributors.
+
+Reserved Material: Reserved Material elements in this product include all
+elements designated as Reserved Material under the ORC License.
+
+Expressly Designated Licensed Material: This product contains no Expressly
+Designated Licensed Material.
+
+Pathfinder and Paizo are trademarks of Paizo Inc. This pack is not affiliated
+with or endorsed by Paizo Inc.
+```

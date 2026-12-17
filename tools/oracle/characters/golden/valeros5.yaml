@@ -1,0 +1,83 @@
+# Golden Valeros at level 5 (packages/character/domain/src/golden/valeros.golden.test.ts), as an OCF
+# character: the same picks and gear.
+specVersion: 0.4.1
+id: valeros-5
+packs:
+  - { id: orc-2e, version: 0.4.1 }
+values:
+  orc-2e:level: 5
+  orc-2e:skills.athletics.increases: 1
+  orc-2e:skills.crafting.increases: 1
+features:
+  - id: ancestry
+    item: orc-2e:ancestries.human
+    choices:
+      heritage:
+        - option: orc-2e:heritages.skilled-human
+          choices:
+            skill:
+              - option: skill.intimidation
+      boosts:
+        - option: orc-2e:boosts.str
+        - option: orc-2e:boosts.dex
+  - id: background
+    item: orc-2e:backgrounds.farmhand
+    choices:
+      boost:
+        - option: orc-2e:boosts.con
+      free-boost:
+        - option: orc-2e:boosts.str
+  - id: class
+    item: orc-2e:classes.fighter
+    choices:
+      key-attribute:
+        - option: str
+      class-skill:
+        - option: skill.acrobatics
+      skills:
+        - option: skill.crafting
+        - option: skill.diplomacy
+        - option: skill.occultism
+        - option: skill.lore.warfare
+      class-feat-1:
+        - option: orc-2e:feats.fighter.double-slice
+      class-feat-2:
+        - option: orc-2e:feats.fighter.aggressive-block
+      class-feat-4:
+        - option: orc-2e:feats.fighter.powerful-shove
+      skill-feat-2:
+        - option: orc-2e:feats.skill.combat-climber
+      skill-feat-4:
+        - option: orc-2e:feats.skill.powerful-leap
+      orc-2e:features.fighter.weapon-mastery/group:
+        - option: group.sword
+inventory:
+  - { id: longsword, item: orc-2e:weapons.longsword, equipped: true, templates: [orc-2e:runes.weapon-potency-1, orc-2e:runes.striking] }
+  - { id: shortbow, item: orc-2e:weapons.shortbow }
+  - { id: armor, item: orc-2e:armor.half-plate, equipped: true }
+  - { id: shield, item: orc-2e:shields.steel-shield, equipped: true }
+  - { id: rings, item: orc-2e:worn.doubling-rings, equipped: true, state: { invested: true } }
+  - { id: pendant, item: orc-2e:worn.pendant-of-the-occult, equipped: true, state: { invested: true } }
+choices:
+  free-boosts:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.dex
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.int
+  boosts-5:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.wis
+    - option: orc-2e:boosts.cha
+  ancestry-feat-1:
+    - option: orc-2e:feats.ancestry.natural-ambition
+      choices:
+        feat:
+          - option: orc-2e:feats.fighter.reactive-shield
+  ancestry-feat-5:
+    - option: orc-2e:feats.ancestry.haughty-obstinacy
+  general-feat-3:
+    - option: orc-2e:feats.general.toughness
+  languages:
+    - option: orc-2e:languages.dwarven
+    - option: orc-2e:languages.elven

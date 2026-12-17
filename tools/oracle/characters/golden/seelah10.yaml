@@ -1,0 +1,111 @@
+# Golden Seelah at level 10 (packages/character/domain/src/golden/champion.golden.test.ts), as an OCF
+# character: the same picks and gear. OCF's champion also asks for the tenets of a deity (font,
+# sanctification, divine skill, favoured weapon), which our golden build leaves to its cause; they
+# are picked so as to change no compared number (Religion, which the acolyte already trains).
+specVersion: 0.4.1
+id: seelah-10
+packs:
+  - { id: orc-2e, version: 0.4.1 }
+values:
+  orc-2e:level: 10
+  orc-2e:skills.athletics.increases: 2
+  orc-2e:skills.religion.increases: 1
+  orc-2e:skills.medicine.increases: 1
+features:
+  - id: ancestry
+    item: orc-2e:ancestries.human
+    choices:
+      heritage:
+        - option: orc-2e:heritages.skilled-human
+          choices:
+            skill:
+              - option: skill.diplomacy
+      boosts:
+        - option: orc-2e:boosts.str
+        - option: orc-2e:boosts.cha
+  - id: background
+    item: orc-2e:backgrounds.acolyte
+    choices:
+      boost:
+        - option: orc-2e:boosts.wis
+      free-boost:
+        - option: orc-2e:boosts.str
+  - id: class
+    item: orc-2e:classes.champion
+    choices:
+      key-attribute:
+        - option: str
+      divine-font:
+        - option: heal
+      sanctification:
+        - option: holy
+      divine-skill:
+        - option: skill.religion
+      favored-weapon-category:
+        - option: martial
+      favored-weapon:
+        - option: orc-2e:weapons.longsword
+      cause:
+        - option: orc-2e:classes.champion.causes.justice
+      devotion-spell:
+        - option: lay-on-hands
+      skills:
+        - option: skill.athletics
+        - option: skill.medicine
+        - option: skill.intimidation
+      class-feat-1:
+        - option: orc-2e:feats.champion.defensive-advance
+      class-feat-2:
+        - option: orc-2e:feats.champion.divine-grace
+      class-feat-4:
+        - option: orc-2e:feats.champion.desperate-prayer
+      class-feat-6:
+        - option: orc-2e:feats.champion.reactive-strike
+      class-feat-8:
+        - option: orc-2e:feats.champion.quick-shield-block
+      class-feat-10:
+        - option: orc-2e:feats.champion.smite
+      skill-feat-2:
+        - option: orc-2e:feats.skill.intimidating-glare
+      skill-feat-4:
+        - option: orc-2e:feats.skill.battle-medicine
+      skill-feat-6:
+        - option: orc-2e:feats.skill.titan-wrestler
+      skill-feat-8:
+        - option: orc-2e:feats.skill.quick-jump
+      skill-feat-10:
+        - option: orc-2e:feats.skill.combat-climber
+      orc-2e:features.champion.blessing-of-the-devoted/blessing:
+        - option: shield
+inventory:
+  - { id: longsword, item: orc-2e:weapons.longsword, equipped: true, templates: [orc-2e:runes.weapon-potency-2, orc-2e:runes.striking] }
+  - { id: armor, item: orc-2e:armor.full-plate, equipped: true, state: { invested: true }, templates: [orc-2e:runes.armor-potency-1, orc-2e:runes.resilient] }
+  - { id: shield, item: orc-2e:shields.steel-shield, equipped: true }
+choices:
+  free-boosts:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.cha
+    - option: orc-2e:boosts.wis
+  boosts-5:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.cha
+    - option: orc-2e:boosts.dex
+  boosts-10:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.cha
+    - option: orc-2e:boosts.wis
+  ancestry-feat-1:
+    - option: orc-2e:feats.ancestry.cooperative-nature
+  ancestry-feat-5:
+    - option: orc-2e:feats.ancestry.sense-allies
+  ancestry-feat-9:
+    - option: orc-2e:feats.ancestry.cooperative-soul
+  general-feat-3:
+    - option: orc-2e:feats.general.toughness
+  general-feat-7:
+    - option: orc-2e:feats.general.fleet
+  languages:
+    - option: orc-2e:languages.elven

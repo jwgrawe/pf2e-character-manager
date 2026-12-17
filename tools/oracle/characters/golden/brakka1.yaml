@@ -1,0 +1,49 @@
+# Golden Brakka at level 1 (packages/character/domain/src/golden/dwarf-fighter.golden.test.ts), as an
+# OCF character: the same picks and gear.
+specVersion: 0.4.1
+id: brakka-1
+packs:
+  - { id: orc-2e, version: 0.4.1 }
+features:
+  - id: ancestry
+    item: orc-2e:ancestries.dwarf
+    choices:
+      heritage:
+        - option: orc-2e:heritages.rock-dwarf
+      boosts:
+        - option: standard
+          choices:
+            free:
+              - option: orc-2e:boosts.str
+  - id: background
+    item: orc-2e:backgrounds.warrior
+    choices:
+      boost:
+        - option: orc-2e:boosts.str
+      free-boost:
+        - option: orc-2e:boosts.dex
+  - id: class
+    item: orc-2e:classes.fighter
+    choices:
+      key-attribute:
+        - option: str
+      class-skill:
+        - option: skill.athletics
+      skills:
+        - option: skill.medicine
+        - option: skill.survival
+        - option: skill.crafting
+      class-feat-1:
+        - option: orc-2e:feats.fighter.sudden-charge
+inventory:
+  - { id: axe, item: orc-2e:weapons.dwarven-waraxe, equipped: true }
+  - { id: armor, item: orc-2e:armor.scale-mail, equipped: true }
+  - { id: shield, item: orc-2e:shields.wooden-shield, equipped: true }
+choices:
+  free-boosts:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.dex
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.wis
+  ancestry-feat-1:
+    - option: orc-2e:feats.ancestry.dwarven-weapon-familiarity

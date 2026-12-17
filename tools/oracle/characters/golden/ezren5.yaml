@@ -1,0 +1,78 @@
+# Golden Ezren at level 5 (packages/character/domain/src/golden/wizard.golden.test.ts), as an OCF
+# character: the same picks and gear. Spells are not picked; no compared number reads them.
+specVersion: 0.4.1
+id: ezren-5
+packs:
+  - { id: orc-2e, version: 0.4.1 }
+values:
+  orc-2e:level: 5
+  orc-2e:skills.arcana.increases: 1
+  orc-2e:skills.occultism.increases: 1
+features:
+  - id: ancestry
+    item: orc-2e:ancestries.human
+    choices:
+      heritage:
+        - option: orc-2e:heritages.versatile-human
+          choices:
+            feat:
+              - option: orc-2e:feats.general.fleet
+      boosts:
+        - option: orc-2e:boosts.int
+        - option: orc-2e:boosts.dex
+  - id: background
+    item: orc-2e:backgrounds.scholar
+    choices:
+      boost:
+        - option: orc-2e:boosts.int
+      free-boost:
+        - option: orc-2e:boosts.wis
+      skill:
+        - option: occultism
+  - id: class
+    item: orc-2e:classes.wizard
+    choices:
+      school:
+        - option: orc-2e:classes.wizard.schools.battle-magic
+      thesis:
+        - option: orc-2e:classes.wizard.theses.staff-nexus
+      skills:
+        - option: skill.crafting
+        - option: skill.diplomacy
+        - option: skill.medicine
+        - option: skill.nature
+        - option: skill.religion
+        - option: skill.society
+      class-feat-2:
+        - option: orc-2e:feats.wizard.conceal-spell
+      class-feat-4:
+        - option: orc-2e:feats.wizard.energy-ablation
+      skill-feat-2:
+        - option: orc-2e:feats.skill.recognize-spell
+      skill-feat-4:
+        - option: orc-2e:feats.skill.trick-magic-item
+inventory:
+  - { id: staff, item: orc-2e:weapons.staff, equipped: true }
+choices:
+  free-boosts:
+    - option: orc-2e:boosts.int
+    - option: orc-2e:boosts.dex
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.wis
+  boosts-5:
+    - option: orc-2e:boosts.int
+    - option: orc-2e:boosts.dex
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.wis
+  ancestry-feat-1:
+    - option: orc-2e:feats.ancestry.cooperative-nature
+  ancestry-feat-5:
+    - option: orc-2e:feats.ancestry.sense-allies
+  general-feat-3:
+    - option: orc-2e:feats.general.toughness
+  languages:
+    - option: orc-2e:languages.draconic
+    - option: orc-2e:languages.dwarven
+    - option: orc-2e:languages.elven
+    - option: orc-2e:languages.gnomish
+    - option: orc-2e:languages.jotun

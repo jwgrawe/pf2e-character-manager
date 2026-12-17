@@ -1,0 +1,92 @@
+# Golden Merisiel at level 5 (packages/character/domain/src/golden/merisiel.golden.test.ts), as an OCF
+# character: the same picks and gear. Nature stands in for the Stealth her background and class both train.
+specVersion: 0.4.1
+id: merisiel-5
+packs:
+  - { id: orc-2e, version: 0.4.1 }
+values:
+  orc-2e:level: 5
+  orc-2e:skills.acrobatics.increases: 1
+  orc-2e:skills.deception.increases: 1
+  orc-2e:skills.stealth.increases: 1
+  orc-2e:skills.thievery.increases: 1
+features:
+  - id: ancestry
+    item: orc-2e:ancestries.elf
+    choices:
+      heritage:
+        - option: orc-2e:heritages.whisper-elf
+      boosts:
+        - option: standard
+          choices:
+            free:
+              - option: orc-2e:boosts.con
+  - id: background
+    item: orc-2e:backgrounds.criminal
+    choices:
+      boost:
+        - option: orc-2e:boosts.dex
+      free-boost:
+        - option: orc-2e:boosts.wis
+  - id: class
+    item: orc-2e:classes.rogue
+    choices:
+      racket:
+        - option: orc-2e:classes.rogue.rackets.thief
+      key-attribute:
+        - option: dex
+      skills:
+        - option: skill.acrobatics
+        - option: skill.athletics
+        - option: skill.crafting
+        - option: skill.deception
+        - option: skill.intimidation
+        - option: skill.medicine
+        - option: skill.society
+        - option: skill.survival
+        - option: skill.nature
+      class-feat-1:
+        - option: orc-2e:feats.rogue.trap-finder
+      class-feat-2:
+        - option: orc-2e:feats.ranger.quick-draw
+      class-feat-4:
+        - option: orc-2e:feats.ranger.scouts-warning
+      skill-feat-1:
+        - option: orc-2e:feats.skill.cat-fall
+      skill-feat-2:
+        - option: orc-2e:feats.skill.streetwise
+      skill-feat-3:
+        - option: orc-2e:feats.skill.wary-disarmament
+      skill-feat-4:
+        - option: orc-2e:feats.skill.nimble-crawl
+      skill-feat-5:
+        - option: orc-2e:feats.skill.terrain-stalker
+          choices:
+            terrain:
+              - option: rubble
+inventory:
+  - { id: rapier, item: orc-2e:weapons.rapier, equipped: true, templates: [orc-2e:runes.weapon-potency-1, orc-2e:runes.striking] }
+  - { id: shortbow, item: orc-2e:weapons.shortbow, equipped: true, templates: [orc-2e:runes.weapon-potency-1] }
+  - { id: dagger, item: orc-2e:weapons.dagger, quantity: 9 }
+  - { id: armor, item: orc-2e:armor.leather-armor, equipped: true }
+  - { id: bracelet, item: orc-2e:worn.bracelet-of-dashing, equipped: true, state: { invested: true } }
+  - { id: rings, item: orc-2e:worn.doubling-rings, equipped: true, state: { invested: true } }
+choices:
+  free-boosts:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.dex
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.wis
+  boosts-5:
+    - option: orc-2e:boosts.str
+    - option: orc-2e:boosts.dex
+    - option: orc-2e:boosts.con
+    - option: orc-2e:boosts.wis
+  ancestry-feat-1:
+    - option: orc-2e:feats.ancestry.forlorn
+  ancestry-feat-5:
+    - option: orc-2e:feats.ancestry.ageless-patience
+  general-feat-3:
+    - option: orc-2e:feats.general.fleet
+  languages:
+    - option: orc-2e:languages.gnomish
