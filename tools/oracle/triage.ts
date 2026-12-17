@@ -35,38 +35,6 @@ export const TRIAGE: Readonly<Record<string, Triage>> = {
     verdict: Verdict.Ours,
     why: "Player Core's Scout trains a Lore for one terrain; our scout background has no such choice (Foundry carries none), so Forest Lore cannot be picked. Backlog.",
   },
-  'ocf-examples/orc-corvin/skill:deception': {
-    verdict: Verdict.Ours,
-    why: "Clever Improviser grants Untrained Improvisation (level - 1 to untrained checks at 5th and 6th); our Untrained Improvisation has no rule, as Foundry's proficiency-typed modifier with a clamp formula is still in the import backlog.",
-  },
-  'ocf-examples/orc-corvin/skill:nature': {
-    verdict: Verdict.Ours,
-    why: "Clever Improviser grants Untrained Improvisation (level - 1 to untrained checks at 5th and 6th); our Untrained Improvisation has no rule, as Foundry's proficiency-typed modifier with a clamp formula is still in the import backlog.",
-  },
-  'ocf-examples/orc-corvin/skill:occultism': {
-    verdict: Verdict.Ours,
-    why: "Clever Improviser grants Untrained Improvisation (level - 1 to untrained checks at 5th and 6th); our Untrained Improvisation has no rule, as Foundry's proficiency-typed modifier with a clamp formula is still in the import backlog.",
-  },
-  'ocf-examples/orc-corvin/skill:performance': {
-    verdict: Verdict.Ours,
-    why: "Clever Improviser grants Untrained Improvisation (level - 1 to untrained checks at 5th and 6th); our Untrained Improvisation has no rule, as Foundry's proficiency-typed modifier with a clamp formula is still in the import backlog.",
-  },
-  'ocf-examples/orc-corvin/skill:religion': {
-    verdict: Verdict.Ours,
-    why: "Clever Improviser grants Untrained Improvisation (level - 1 to untrained checks at 5th and 6th); our Untrained Improvisation has no rule, as Foundry's proficiency-typed modifier with a clamp formula is still in the import backlog.",
-  },
-  'ocf-examples/orc-corvin/skill:stealth': {
-    verdict: Verdict.Ours,
-    why: "Clever Improviser grants Untrained Improvisation (level - 1 to untrained checks at 5th and 6th); our Untrained Improvisation has no rule, as Foundry's proficiency-typed modifier with a clamp formula is still in the import backlog.",
-  },
-  'ocf-examples/orc-corvin/skill:thievery': {
-    verdict: Verdict.Ours,
-    why: "Clever Improviser grants Untrained Improvisation (level - 1 to untrained checks at 5th and 6th); our Untrained Improvisation has no rule, as Foundry's proficiency-typed modifier with a clamp formula is still in the import backlog.",
-  },
-  'ocf-examples/orc-fenn/skill:society': {
-    verdict: Verdict.Ours,
-    why: "Ancestral Longevity trains a skill of the day's choice; our entry has no rule (Foundry's RollOption suboptions and ActiveEffectLike are in the backlog), so the slot offers nothing.",
-  },
   'ocf-examples/orc-ines/strike:dagger:damage': {
     verdict: Verdict.Ocf,
     why: "OCF adds the swashbuckler's Precise Strike (+2 precision) to every agile or finesse melee Strike; Player Core 2 gives it only while she has panache, which our Strike leaves to the panache toggle.",
@@ -82,9 +50,5 @@ export const TRIAGE: Readonly<Record<string, Triage>> = {
   'ocf-examples/orc-oriel/skill:medicine': {
     verdict: Verdict.Build,
     why: "The cleric's deity (OCF's own, with Medicine as divine skill) has no counterpart the translation can pick, so neither the divine skill nor Healing Hands through Natural Ambition is placed.",
-  },
-  'ocf-examples/orc-ren/strike:fist:damage': {
-    verdict: Verdict.Ours,
-    why: 'Powerful Fist raises the fist to 1d6 with an ItemAlteration on damage-dice-faces, which our item alterations cannot express (die sizes are no item number). Backlog.',
   },
 };

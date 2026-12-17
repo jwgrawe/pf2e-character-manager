@@ -1504,58 +1504,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "class-feature:sneak-attack",
-      "foundry": "Compendium.pf2e.classfeatures.Item.j1JE61quDxdge4mg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
-            "path": "flags.system.sneakAttackDamage.number",
-            "predicate": ["class:rogue"],
-            "value": "ternary(lt(@actor.level, 5), 1, ternary(lt(@actor.level, 11), 2, ternary(lt(@actor.level, 17), 3, 4)))"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
-            "path": "flags.system.sneakAttackDamage.faces",
-            "predicate": ["class:rogue"],
-            "value": 6
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
-            "option": "target:condition:off-guard",
-            "toggleable": "totm"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "precision",
-            "diceNumber": "@actor.flags.system.sneakAttackDamage.number",
-            "dieSize": "d{actor|flags.system.sneakAttackDamage.faces}",
-            "key": "DamageDice",
-            "predicate": ["item:tag:sneak-attack", "target:condition:off-guard"],
-            "selector": "strike-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "class-feature:spell-repertoire",
       "foundry": "Compendium.pf2e.classfeatures.Item.1RfnAiyQ5FR7vnuH",
       "gaps": [
@@ -5518,41 +5466,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:ancestral-longevity",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WoLh16gyDp8y9WOZ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "alwaysActive": true,
-            "key": "RollOption",
-            "option": "ancestral-longevity",
-            "phase": "beforeDerived",
-            "suboptions": {
-              "config": "skills",
-              "predicate": ["skill:{choice|value}:rank:0"]
-            },
-            "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "upgrade",
-            "path": "system.skills.{item|flags.system.rulesSelections.ancestralLongevity}.rank",
-            "phase": "beforeDerived",
-            "priority": 60,
-            "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:ancestral-paragon",
       "foundry": "Compendium.pf2e.feats-srd.Item.m7KjpkAAh9PptJsY",
       "gaps": [
@@ -8748,34 +8661,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:sneak-attacker",
-      "foundry": "Compendium.pf2e.feats-srd.Item.bCAvo59b5RyW12iI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
-            "path": "flags.system.sneakAttackDamage.number",
-            "value": 1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
-            "path": "flags.system.sneakAttackDamage.faces",
-            "value": "ternary(lt(@actor.level, 6), 4, 6)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:soaring-shape",
       "foundry": "Compendium.pf2e.feats-srd.Item.wNHUryoRzlfDCFAd",
       "gaps": [
@@ -9162,24 +9047,6 @@
                 "value": "Compendium.pf2e.spell-effects.Item.Spell Effect: Animal Form (Snake)"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:untrained-improvisation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9jGaBxLUtevZYcZO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "selector": "skill-check",
-            "type": "proficiency",
-            "value": "@actor.level + clamp(-2,floor((@actor.level - 7) / 2),0)"
           }
         }
       ]

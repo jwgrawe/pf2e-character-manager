@@ -18743,6 +18743,16 @@
       {
         "key": "Strike",
         "fist": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:slug:fist"],
+          "roots": [0]
+        },
+        "property": "damage-dice-faces",
+        "mode": "upgrade",
+        "value": 6
       }
     ],
     "externalIds": {
@@ -20400,7 +20410,45 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:trait:agile",
+            "item:trait:finesse",
+            "item:ranged",
+            "item:thrown-melee",
+            {
+              "not": 4
+            },
+            {
+              "and": [3, 5]
+            },
+            {
+              "or": [1, 2, 6]
+            }
+          ],
+          "roots": [0, 7]
+        },
+        "property": "other-tags",
+        "mode": "add",
+        "value": "sneak-attack"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "slug": "sneak-attack",
+        "diceNumber": "ternary(lt(@level, 5), 1, ternary(lt(@level, 11), 2, ternary(lt(@level, 17), 3, 4)))",
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": {
+          "nodes": ["class:rogue", "item:tag:sneak-attack", "target:condition:off-guard"],
+          "roots": [0, 1, 2]
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.j1JE61quDxdge4mg"
     },

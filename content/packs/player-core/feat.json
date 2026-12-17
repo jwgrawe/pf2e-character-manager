@@ -2802,7 +2802,151 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": {
+          "choice": "ancestral-longevity",
+          "prefix": "skill"
+        },
+        "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestral-longevity",
+        "prompt": "Select a skill to be trained in until your next daily preparations.",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": {
+              "nodes": ["skill:acrobatics:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "arcana",
+            "label": "Arcana",
+            "predicate": {
+              "nodes": ["skill:arcana:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": {
+              "nodes": ["skill:athletics:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "crafting",
+            "label": "Crafting",
+            "predicate": {
+              "nodes": ["skill:crafting:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "deception",
+            "label": "Deception",
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy",
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation",
+            "predicate": {
+              "nodes": ["skill:intimidation:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "medicine",
+            "label": "Medicine",
+            "predicate": {
+              "nodes": ["skill:medicine:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "nature",
+            "label": "Nature",
+            "predicate": {
+              "nodes": ["skill:nature:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism",
+            "predicate": {
+              "nodes": ["skill:occultism:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "performance",
+            "label": "Performance",
+            "predicate": {
+              "nodes": ["skill:performance:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "religion",
+            "label": "Religion",
+            "predicate": {
+              "nodes": ["skill:religion:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "society",
+            "label": "Society",
+            "predicate": {
+              "nodes": ["skill:society:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": {
+              "nodes": ["skill:stealth:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "survival",
+            "label": "Survival",
+            "predicate": {
+              "nodes": ["skill:survival:rank:0"],
+              "roots": [0]
+            }
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery",
+            "predicate": {
+              "nodes": ["skill:thievery:rank:0"],
+              "roots": [0]
+            }
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.WoLh16gyDp8y9WOZ"
     },
@@ -58760,6 +58904,53 @@
       {
         "key": "GrantItem",
         "item": "4002ee58-c0ce-505b-a450-26505397453f"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "slug": "sneak-attack",
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "category": "precision",
+        "predicate": {
+          "nodes": [
+            "class:rogue",
+            {
+              "not": 0
+            },
+            "item:tag:sneak-attack",
+            "target:condition:off-guard",
+            {
+              "gte": ["self:level", 6]
+            },
+            {
+              "not": 4
+            }
+          ],
+          "roots": [1, 2, 3, 5]
+        }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "slug": "sneak-attack",
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": {
+          "nodes": [
+            "class:rogue",
+            {
+              "not": 0
+            },
+            "item:tag:sneak-attack",
+            "target:condition:off-guard",
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [1, 2, 3, 4]
+        }
       }
     ],
     "externalIds": {
@@ -67987,7 +68178,184 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:acrobatics"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:acrobatics:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:arcana"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:arcana:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:athletics:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:crafting"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:crafting:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:deception:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:diplomacy"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:diplomacy:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:intimidation"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:intimidation:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:medicine"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:medicine:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:nature"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:nature:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:occultism"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:occultism:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:performance"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:performance:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:religion"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:religion:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:society"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:society:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:stealth:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:survival"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:survival:rank:0"],
+          "roots": [0]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:thievery"],
+        "type": "proficiency",
+        "value": "ternary(gte(@level, 7), @level, ternary(gte(@level, 5), @level - 1, @level - 2))",
+        "slug": "untrained-improvisation",
+        "predicate": {
+          "nodes": ["skill:thievery:rank:0"],
+          "roots": [0]
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9jGaBxLUtevZYcZO"
     },

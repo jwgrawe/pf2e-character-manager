@@ -15002,6 +15002,18 @@
         "property": "other-tags",
         "mode": "add",
         "value": "sneak-attack"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "slug": "sneak-attack",
+        "diceNumber": "ternary(lt(@level, 5), 1, ternary(lt(@level, 11), 2, ternary(lt(@level, 17), 3, 4)))",
+        "dieSize": "d6",
+        "category": "precision",
+        "predicate": {
+          "nodes": ["class:rogue", "item:tag:sneak-attack", "target:condition:off-guard"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {

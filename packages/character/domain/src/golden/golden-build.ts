@@ -4,7 +4,8 @@
  * builder. Picks name content by slug (`feat:toughness`), by name (`Toughness`), by skill selector (`skill:athletics`)
  * or, for a boost, by attribute (`str`). Test support only; nothing here is part of the app.
  */
-import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { AncestryId, ContentId } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
@@ -19,6 +20,8 @@ import type { CharacterDocument } from '../character-document';
 import { InventoryItemSchema } from '../inventory';
 import type { InventoryItem } from '../inventory';
 import { itemContent } from '../inventory-content';
+import { featSlots } from '../feat-slots';
+import { PrerequisiteStatus } from '../prerequisite-status';
 import { slotCandidates } from '../slot-candidates';
 import { slotContent } from '../slot-reads';
 import type { SlotContent } from '../slot-reads';
@@ -111,7 +114,20 @@ function candidateNames(candidate: ChoiceValue, content: SlotContent): ReadonlyA
   return names.map((name) => name.toLowerCase());
 }
 
-/** The pick `value` names among `slot`'s candidates, if it offers it. */
+/**
+ * A feat slot's feats whose prerequisites can't be checked (Ancestral Longevity's "at least 100 years old"): the
+ * engine accepts them, though the builder only offers those it can check, so a spec that names one, as an imported
+ * build holds it, places it.
+ */
+function uncheckedFeats(document: CharacterDocument, content: SlotContent, slot: CharacterSlot): ReadonlyArray<ChoiceValue> {
+  const feat = featSlots(document, content).find(({ key }) => key === slot.key);
+
+  return (feat?.options ?? [])
+    .filter((option) => option.status === PrerequisiteStatus.Unknown && option.locked === undefined)
+    .map((option) => ChoiceValue.parse(option.value));
+}
+
+/** The pick `value` names among `slot`'s candidates, if it offers it, or among its feats no prerequisite check settles. */
 function offered(
   document: CharacterDocument,
   content: SlotContent,
@@ -121,12 +137,13 @@ function offered(
   const wanted = value.toLowerCase();
   // An entry's slug in the grant lookup has no kind (`toughness`); a spec may name it with one (`feat:toughness`).
   const bare = wanted.replace(/^[a-z-]+:(?=[a-z0-9-]+$)/u, '');
-
-  return slotCandidates(document, content, slot).find((candidate) => {
+  const named = (candidate: ChoiceValue): boolean => {
     const names = candidateNames(candidate, content);
 
     return names.includes(wanted) || names.includes(bare);
-  });
+  };
+
+  return slotCandidates(document, content, slot).find(named) ?? uncheckedFeats(document, content, slot).find(named);
 }
 
 function carryOf(carry: GoldenItem['carry']): InventoryItem['carry'] {
