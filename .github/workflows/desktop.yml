@@ -1,6 +1,8 @@
 # Desktop app CI (ADR 0001, docs/desktop.md).
 # - Every push and pull request: `bun run check` on Ubuntu, and Windows NSIS (.exe) + MSI installers built natively
 #   on windows-latest, uploaded as workflow artifacts.
+# - Every push to main: the installers are also published as the rolling "nightly" pre-release
+#   (Releases page → "Nightly build"), replacing the previous one.
 # - A `v*` tag: the same build, attached to a draft GitHub Release.
 name: desktop
 
@@ -34,7 +36,7 @@ jobs:
     name: Windows installers (NSIS + MSI)
     runs-on: windows-latest
     permissions:
-      contents: write # only used to create the draft release on v* tags
+      contents: write # draft release on v* tags; rolling "nightly" pre-release on main
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -60,3 +62,20 @@ jobs:
           releaseBody: 'Unsigned pre-alpha build. Windows SmartScreen will ask you to confirm ("More info" → "Run anyway").'
           releaseDraft: true
           prerelease: true
+      # Rolling pre-release so the latest main build is one click away on the Releases page.
+      - name: Publish nightly pre-release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          bundle=apps/desktop/src-tauri/target/release/bundle
+          ls "$bundle"/nsis/*.exe "$bundle"/msi/*.msi
+          gh release delete nightly --cleanup-tag --yes || true
+          gh release create nightly \
+            --target "${GITHUB_SHA}" \
+            --prerelease \
+            --title "Nightly build ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
+            --notes "Latest build of main (${GITHUB_SHA}). Unsigned pre-alpha: Windows SmartScreen will ask you to confirm (\"More info\" → \"Run anyway\"). Install the -setup.exe; it upgrades an existing install in place." \
+            "$bundle"/nsis/*.exe "$bundle"/msi/*.msi

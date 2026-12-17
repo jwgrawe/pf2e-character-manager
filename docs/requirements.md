@@ -25,7 +25,11 @@ Requirements and decisions agreed with the project owner, December 2026. Where a
 
 ## Should have
 
-- **Campaign profiles.** Enabled books and homebrew packs, rarity overrides and hidden content, variant packs (extra feat slots or grants), patch packs that modify official content, and a list of active house rules. Driven by the owner's Vendrith setting; see [campaign-vendrith.md](campaign-vendrith.md).
+- **Free-text notes and custom entries everywhere** (character, feats, items, spells, features), plus labelled manual adjustments. See [ux-direction.md](ux-direction.md). *(Owner: high priority; covers most odd homebrew.)*
+- **Separate Build and Play modes**, a levelling timeline, a denser sheet layout, and dark mode on by default. See [ux-direction.md](ux-direction.md).
+
+- **Campaign profiles** (one profile has many characters; each character has exactly one profile). A profile holds enabled books and homebrew packs, optional and variant rules (general ones first), rarity overrides and hidden content, and house-rule notes. Profiles can be duplicated. Changing a profile that has characters runs an impact check with warnings; the fallback is locking. See [ux-direction.md](ux-direction.md).
+- **Keep it general.** Setting-specific needs (e.g. [Vendrith](campaign-vendrith.md)) are met with general mechanisms only. The owner's Vendrith campaign uses **no optional house rules**, but the app should offer optional-rule toggles in general.
 - **Homebrew that extends existing choices.** For example a new Magus hybrid study or a deity option, and patches to official entries.
 - **Extra tracked resources in play state.** For example Stamina, or per-day item uses.
 

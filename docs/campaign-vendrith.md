@@ -4,6 +4,8 @@ The owner's campaign setting has a public wiki at <https://ilija-the.github.io/v
 
 This page summarises what the wiki implies for the app. It was surveyed on 2026-12-17 from the [Houserules & Homebrew](https://ilija-the.github.io/vendrithvault/Admin/Houserules--and--Homebrew), [Ancestries](https://ilija-the.github.io/vendrithvault/Society/Ancestries) and [Campaigns](https://ilija-the.github.io/vendrithvault/Campaigns/Campaigns) pages. None of the campaign pages says which optional house rules a given campaign uses.
 
+> **Owner guidance (2026-12-17):** keep the app general; don't let one setting shape it. The owner's current Vendrith campaign uses **no optional house rules**. The table below is reference material for general features (profiles, optional-rule toggles, free text). It is not a to-do list.
+
 ## What it means for the engine and app
 
 | Wiki item | Kind | What the app needs |
