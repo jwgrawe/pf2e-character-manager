@@ -41,7 +41,8 @@ more information about Paizo Inc. and Paizo products, visit
 The remastered rules (Player Core, GM Core, Monster Core, and later books) are
 published under the [ORC License](https://paizo.com/orclicense), which covers
 their game mechanics and rules text but not Reserved Material (trade dress,
-art, and the setting names Paizo reserves). Content packs declare their licence
+art, and the setting names Paizo reserves). The ORC Notice, attribution notice, Reserved Material and
+Expressly Designated Licensed Material statements are in [licenses/ORC.md](licenses/ORC.md). Content packs declare their licence
 in their manifest (`ContentLicense.Orc`, `PaizoCommunityUse` or `Homebrew`).
 ORC packs include rules text, shown with attribution to the source book. Every
 entry carries a source reference: book and page, an Archives of Nethys URL, or
@@ -51,12 +52,12 @@ both.
 
 A few things the remastered books still point at, such as the Goloma ancestry, exist only in pre-remaster books
 published under the [Open Game License
-1.0a](https://github.com/foundryvtt/pf2e/blob/pf2e-8.6.0/static/licenses/OpenGameLicense.md). Pioneer imports those
+1.0a](licenses/OGL-1.0a.md). Pioneer imports those
 books whole (`mwangi-expanse`, `secrets-of-magic`, `rage-of-elements`, `character-guide`, `impossible-lands`,
 `ancestry-guide`, `book-of-the-dead`, `knights-of-lastwall`, `absalom-city-of-lost-omens`, `the-grand-bazaar`,
 `gamemastery-guide`, `dark-archive`, `bestiary-1`, `bestiary-2`, `bestiary-3`)
 and declares them `OGL` in the book registry and pack manifest. Only Open Game Content is used; Product Identity is
-not. Section 15 of the licence is reproduced on the Legal page for each such book. Flagging a book `legacy: whole` in
+not. The full licence text and its Section 15 list are in [licenses/OGL-1.0a.md](licenses/OGL-1.0a.md). Flagging a book `legacy: whole` in
 the book registry means adding its Section 15 notice there too.
 
 A few items in an ORC book are still Open Game Content, reprinted from a pre-remaster work: Treasure Vault's Atlatl,

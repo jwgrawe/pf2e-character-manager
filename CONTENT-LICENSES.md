@@ -14,14 +14,14 @@ The MIT licence in [LICENSE](LICENSE) covers this project's **source code only**
 
 ## Current state
 
-The repository includes content packs converted from Foundry VTT pf2e data, inherited from the vendored Pioneer engine (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). [content/NOTICE.md](content/NOTICE.md) covers that content: the Paizo Community Use Policy notice, ORC and OGL usage, and Foundry pf2e attribution. The remaining gaps are listed below.
+The repository includes content packs converted from Foundry VTT pf2e data, inherited from the vendored Pioneer engine (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). [content/NOTICE.md](content/NOTICE.md) covers that content: the Paizo Community Use Policy notice, ORC and OGL usage, and Foundry pf2e attribution. The checklist below tracks what is in place.
 
 Each pack also records its source book and licence. The repository is private. Before any public release, the app must show these notices on an About/Licences screen.
 
 ## Notices (checklist before any public release)
 
-- [ ] ORC Notice: exact wording, plus Reserved Material and Expressly Designated statements. content/NOTICE.md describes ORC but does not yet quote the required notice text.
+- [x] ORC Notice: exact wording, attribution notice, Reserved Material and Expressly Designated statements ([content/licenses/ORC.md](content/licenses/ORC.md))
 - [x] Upstream attributions (Paizo books; Foundry VTT pf2e system)
-- [ ] OGL 1.0a full text and Section 15 list. content/NOTICE.md links to the text and lists the books; the full text must be included before publishing.
+- [x] OGL 1.0a full text and Section 15 list ([content/licenses/OGL-1.0a.md](content/licenses/OGL-1.0a.md))
 - [x] Paizo Community Use Policy notice (in content/NOTICE.md)
 - [x] Notices shown in the app's About/Licences screen (full Community Use notice on the About and first-run screens; a summary in every footer)
