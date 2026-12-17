@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import type { CharacterSummary, EmbeddedPackOffer } from '../engine/desktop-engine';
 import { useApp } from '../state/app-store';
+import { HistoryModal } from './HistoryModal';
 import { IssuesAlert } from './IssuesAlert';
 import { NewCharacterModal } from './NewCharacterModal';
 
@@ -142,6 +143,7 @@ export function CharactersPage() {
   const [random, setRandom] = useState(false);
   const [renaming, setRenaming] = useState<CharacterSummary>();
   const [deleting, setDeleting] = useState<{ summary: CharacterSummary; fileName: string }>();
+  const [history, setHistory] = useState<{ summary: CharacterSummary; fileName: string }>();
   const [importResult, setImportResult] = useState<ImportResult>();
   const [error, setError] = useState<string>();
 
@@ -237,6 +239,7 @@ export function CharactersPage() {
                         <Menu.Item onClick={() => openBuild(summary.id)}>Level up / edit build</Menu.Item>
                         <Menu.Item onClick={() => setRenaming(summary)}>Rename…</Menu.Item>
                         <Menu.Item onClick={() => run(() => duplicateCharacter(summary.id))}>Duplicate</Menu.Item>
+                        <Menu.Item onClick={() => setHistory({ summary, fileName })}>History…</Menu.Item>
                         <Menu.Divider />
                         <Menu.Item color="red" onClick={() => setDeleting({ summary, fileName })}>
                           Delete…
@@ -266,6 +269,7 @@ export function CharactersPage() {
       <NewCharacterModal opened={random} onClose={() => setRandom(false)} />
       {renaming !== undefined && <RenameModal summary={renaming} onClose={() => setRenaming(undefined)} />}
       {deleting !== undefined && <DeleteModal summary={deleting.summary} fileName={deleting.fileName} onClose={() => setDeleting(undefined)} />}
+      {history !== undefined && <HistoryModal summary={history.summary} fileName={history.fileName} onClose={() => setHistory(undefined)} />}
     </Stack>
   );
 }

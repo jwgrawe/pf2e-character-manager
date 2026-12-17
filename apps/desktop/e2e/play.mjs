@@ -2,7 +2,8 @@
  * Play mode end to end, in the production build with the browser library kept in localStorage (`?persist`), so a
  * reload is a restart: import the sample homebrew and a Gnome Wizard wearing the HB-3 slime, take fire damage (the
  * slime's weakness applies), add frightened 2 and see AC and Will drop, cast a spell from a slot, spend focus and
- * hero points, Rest, do daily preparations switching the slime's mode, then reload and check it was all kept.
+ * hero points, Rest, do daily preparations switching the slime's mode, then reload and check it was all kept, and
+ * restore the imported version from the character's history.
  * Saves screenshots 13–14.
  *
  *   bun run build && node e2e/play.mjs
@@ -144,6 +145,24 @@ try {
   await page.getByTestId('sheet-mode').getByText('Sheet').click();
   await page.getByTestId('modes').locator('input[value="sticky"]').waitFor({ state: 'attached', timeout: 30000 });
   check(await page.getByTestId('modes').locator('input[value="sticky"]').isChecked(), 'the slime is still in Sticky Skin');
+
+  // History: the file as imported (full Hit Points, no conditions) was kept when play was first saved; restore it.
+  await page.getByRole('button', { name: '← Characters' }).click();
+  await page.getByRole('button', { name: 'Actions for Tilly Brightwhistle', exact: true }).click();
+  await page.getByRole('menu').getByRole('menuitem', { name: 'History…' }).click();
+  const history = page.getByRole('dialog', { name: 'History of Tilly Brightwhistle' });
+  const rows = history.locator('tr[data-version]');
+  await rows.first().waitFor({ timeout: 30000 });
+  const versions = await rows.count();
+  await rows.last().getByRole('button', { name: 'Restore' }).click();
+  await history.getByText(/^Restored the version/u).waitFor({ timeout: 30000 });
+  await until(async () => (await rows.count()) === Math.min(versions + 1, 10), 'the replaced file is kept as a version');
+  await history.getByRole('button', { name: 'Close' }).click();
+  await page.locator('.mantine-Card-root', { hasText: 'Tilly Brightwhistle' }).getByRole('button', { name: 'Open sheet' }).click();
+  await page.getByTestId('sheet-mode').getByText('Play').click();
+  await play().waitFor({ timeout: 30000 });
+  await until(async () => (await page.locator('[data-condition]').count()) === 0, 'the restored version has no conditions');
+  check((await hp()) === max, `restoring the imported version puts Hit Points back to ${max} (${versions} versions kept)`);
 
   console.log('play edits (click → repainted):', timings.map(([label, ms]) => `${label} ${ms} ms`).join(', '));
   log('done');

@@ -159,6 +159,8 @@ interface AppState {
   flushSaves(): Promise<void>;
   /** The saved versions of a character's file, oldest first. */
   historyOf(id: string): Promise<ReadonlyArray<string>>;
+  /** The text of a kept version of a character's file. */
+  readVersion(id: string, version: string): Promise<string>;
   /** Puts an earlier version back; the current text goes into the history first, so this can be undone. */
   restoreVersion(id: string, version: string): Promise<void>;
   /** The homebrew packs a character uses. */
@@ -717,6 +719,16 @@ export const useApp = create<AppState>()((set, get) => {
       const fileName = fileOf(id);
 
       return fileName === undefined ? [] : requireLibrary().historyOf(fileName);
+    },
+
+    async readVersion(id, version) {
+      const fileName = fileOf(id);
+
+      if (fileName === undefined) {
+        throw new Error('The character is not in the library');
+      }
+
+      return requireLibrary().readHistory(fileName, version);
     },
 
     async restoreVersion(id, version) {
