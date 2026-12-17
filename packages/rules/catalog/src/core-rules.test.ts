@@ -97,14 +97,26 @@ function bonusTo(target: string): RuleInPlay {
   });
 }
 
-/** Which of `statistics` a +1 to `target` raises, sorted. */
+/** How many breakdown lines each statistic has, by selector; none for one that failed. */
+function lineCounts(results: ReturnType<typeof deriveStatistics>): Record<string, number> {
+  return Object.fromEntries(
+    [...results].map(([selector, result]) => [String(selector), result.ok ? result.lines.length : 0]),
+  );
+}
+
+/**
+ * Which of `statistics` a +1 to `target` reaches, sorted: its total rises, or its breakdown gains the line (a Speed the
+ * character lacks stays 0 whatever modifies it, E15, but the bonus is still routed to it).
+ */
 function reachedBy(target: string, content = core, character = fighter): ReadonlyArray<string> {
-  const without = totals(deriveStatistics(content, character));
+  const plain = deriveStatistics(content, character);
   const facts = noFacts();
-  const withBonus = totals(deriveStatistics(content, character, { rules: [bonusTo(target)], facts }));
+  const bonused = deriveStatistics(content, character, { rules: [bonusTo(target)], facts });
+  const [without, withBonus] = [totals(plain), totals(bonused)];
+  const [linesWithout, linesWith] = [lineCounts(plain), lineCounts(bonused)];
 
   return Object.keys(without)
-    .filter((selector) => withBonus[selector] !== without[selector])
+    .filter((selector) => withBonus[selector] !== without[selector] || linesWith[selector] !== linesWithout[selector])
     .toSorted();
 }
 
