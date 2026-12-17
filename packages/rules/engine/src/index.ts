@@ -67,7 +67,7 @@ export {
 
 export { martialSelectorsOf } from './martial-proficiencies';
 
-export { ranksInPlay } from './ranks-in-play';
+export { ranksInPlay, withRanksInPlay } from './ranks-in-play';
 
 export { type ResolvedDamageNode, resolveDamageNode } from './inline-damage';
 

@@ -6,6 +6,7 @@ import { Proficiency, Selector } from '@pioneer/rules/sdk';
 import { attackProficienciesInPlay, martialSelector } from './martial-proficiencies';
 import type { ModifierInputs } from './rule-in-play';
 import { truthOf } from './rule-value';
+import type { StatisticInputs } from './statistic-inputs';
 
 const RANK_ORDER: ReadonlyArray<Proficiency> = Object.values(Proficiency);
 
@@ -99,4 +100,27 @@ export function ranksInPlay(inputs: ModifierInputs): ReadonlyMap<Selector, Profi
   }
 
   return ranks;
+}
+
+/**
+ * `inputs` with every rank the elements in play raise beyond what `inputs` already holds (`ranksInPlay`): an invested
+ * item or an effect whose `Proficiency` element makes the character trained in Deception while it holds, or an armour
+ * proficiency a condition grants. The higher of the two ranks wins for each selector, so a build's own ranks (which
+ * `inputs` carries, skill increases included) are never lowered, and an element whose predicate depends on the
+ * situation raises nothing. Inputs no element raises come back as they were.
+ */
+export function withRanksInPlay(inputs: StatisticInputs, modifiers: ModifierInputs): StatisticInputs {
+  const raised = ranksInPlay(modifiers);
+  let ranks: Map<Selector, Proficiency> | undefined;
+
+  for (const [selector, rank] of raised) {
+    const held = inputs.ranks.get(selector);
+
+    if (higher(held, rank) !== held) {
+      ranks ??= new Map(inputs.ranks);
+      ranks.set(selector, rank);
+    }
+  }
+
+  return ranks === undefined ? inputs : { ...inputs, ranks };
 }

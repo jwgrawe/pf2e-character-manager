@@ -1,11 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
+import { RollOption, Selector, StatisticDefinition, StatisticKind } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonValue, RuleJson } from '@pioneer/rules/sdk/testing';
 
-import { ranksInPlay } from './ranks-in-play';
+import { deriveStatistics } from './derive-statistics';
+import { ranksInPlay, withRanksInPlay } from './ranks-in-play';
+import type { ModifierInputs } from './rule-in-play';
+import { StatisticInputsJson } from './statistic-inputs';
 import { inPlay } from './testing';
 
 const proficiency = (selector: string, rank: string, predicate?: ReadonlyArray<JsonValue>): RuleJson => {
@@ -99,5 +102,61 @@ describe('ranksInPlay', () => {
     };
 
     expect(ranksOf([entry], ['class:cleric'])).toEqual({});
+  });
+});
+
+/** A level 5 character trained in Diplomacy and expert in Will by its build, as `StatisticInputs` carry them. */
+const built = StatisticInputsJson.parse({
+  level: 5,
+  attributes: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 2 },
+  ranks: { 'skill:diplomacy': 'trained', 'save:will': 'expert' },
+});
+
+function modifiersOf(elements: ReadonlyArray<RuleJson>, options: ReadonlyArray<string> = []): ModifierInputs {
+  const rules = elements.map((element, rule) => inPlay(element, 'gloam', { rule }));
+  const facts = new PredicateFacts(
+    options.map((option) => RollOption.parse(option)),
+    CORE_NAMESPACES,
+  );
+
+  return { rules, facts };
+}
+
+describe('withRanksInPlay (E3: proficiency from items and effects)', () => {
+  test("an item's Proficiency element raises a rank the build left untrained, while its predicate holds", () => {
+    const raise = proficiency('skill:deception', 'trained', ['self:effect:mirror']);
+    const deception = Selector.parse('skill:deception');
+
+    expect(withRanksInPlay(built, modifiersOf([raise], ['self:effect:mirror'])).ranks.get(deception)).toBe('trained');
+    expect(withRanksInPlay(built, modifiersOf([raise])).ranks.get(deception)).toBeUndefined();
+  });
+
+  test("never lowers the build's own rank, and returns the inputs unchanged when nothing is raised", () => {
+    const modifiers = modifiersOf([proficiency('save:will', 'trained'), proficiency('skill:diplomacy', 'trained')]);
+
+    expect(withRanksInPlay(built, modifiers)).toBe(built);
+  });
+
+  test('deriveStatistics reads the raised rank, so the proficiency bonus joins the total', () => {
+    const deception = StatisticDefinition.parse({
+      slug: 'statistic:skill-deception',
+      name: 'Deception',
+      selector: 'skill:deception',
+      domains: [],
+      base: '@attr.cha + @prof.skill.deception',
+      kind: StatisticKind.Check,
+    });
+
+    const content = { definitions: [deception], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS };
+    const total = (options: ReadonlyArray<string>): unknown => {
+      const raise = proficiency('skill:deception', 'trained', ['self:effect:mirror']);
+      const derived = deriveStatistics(content, built, modifiersOf([raise], options));
+      const result = derived.get(Selector.parse('skill:deception'));
+
+      return result?.ok === true ? result.total : result;
+    };
+
+    expect(total(['self:effect:mirror'])).toBe(2 + 2 + 5);
+    expect(total([])).toBe(2);
   });
 });

@@ -1,5 +1,11 @@
 // oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
-import { deriveStatistics, NO_SITUATION, variantRulesInPlay, vitalsInPlay } from '@pioneer/rules/engine';
+import {
+  deriveStatistics,
+  NO_SITUATION,
+  variantRulesInPlay,
+  vitalsInPlay,
+  withRanksInPlay,
+} from '@pioneer/rules/engine';
 import type {
   RollContext,
   RuleId,
@@ -92,7 +98,8 @@ export interface StatisticInputContent {
 }
 
 /**
- * What the engine reads of a character so far: level, its boosts, ranks, ancestry and class, the spellcasting entries
+ * What the engine reads of a character so far: level, its boosts, ranks (its build's, raised by the `Proficiency`
+ * elements of the gear, effects and conditions in play), ancestry and class, the spellcasting entries
  * its spell attacks and DCs are derived for, its worn armour and held weapons (a shifted weapon as its new shape) when
  * the registry holds the item kinds, and the Strikes its features give (a fist). The rune grades of its items are read
  * after the alterations of the `variants` in force (Automatic Bonus Progression).
@@ -113,7 +120,7 @@ export function characterStatisticInputs(
   const held = new Set(equipped.weapons.map(({ slug }) => slug));
   const granted = grantedStrikes(grants, favored, rules).filter(({ slug }) => !held.has(slug));
 
-  return {
+  const inputs: StatisticInputs = {
     level: document.level,
     attributes: attributeModifiers(document, slots.boosts),
     ranks: buildRanks(document, slots),
@@ -123,6 +130,9 @@ export function characterStatisticInputs(
     ...equipped,
     weapons: [...equipped.weapons, ...granted],
   };
+
+  // An invested item, an effect or a condition may raise a rank while it holds (a slime's mode training Deception).
+  return withRanksInPlay(inputs, rules());
 }
 
 /**
