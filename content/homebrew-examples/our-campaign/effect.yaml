@@ -1,0 +1,29 @@
+# HB-4: the deity's blessing, a situational +1 to downtime checks. The owner chose a status bonus (like bless); change
+# "type" to circumstance or untyped to stack it differently.
+- name: Blessing of the Quiet Harvest
+  level: 1
+  rarity: unique
+  description: |
+    The Quiet Harvest favours your work: +1 status bonus to checks you make as part of downtime activities.
+  rules:
+    - bonus: 1
+      type: status
+      to: [skill-check, perception]
+      when: [action:trait:downtime]
+      label: Blessing of the Quiet Harvest (downtime)
+  data:
+    category: other
+    duration:
+      type: unlimited
+
+# HB-5: a purely narrative blessing: text, no mechanics.
+- name: "Blessing: Last Words"
+  slug: last-words
+  level: 1
+  rarity: unique
+  description: |
+    Should you die, you may speak a few last words before your spirit departs.
+  data:
+    category: other
+    duration:
+      type: unlimited

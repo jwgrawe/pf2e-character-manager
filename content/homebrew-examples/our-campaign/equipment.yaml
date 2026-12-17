@@ -1,0 +1,38 @@
+# HB-3: an invested "pet slime" with a drawback and two daily modes. The +1 bonuses are placeholders.
+- name: Gloam (Pet Slime)
+  level: 3
+  rarity: unique
+  traits: [invested, magical]
+  description: |
+    A small pet slime that clings to you, attuned (invested) like a magic item. Its body makes you weak to fire.
+
+    During your daily preparations, choose its mode for the day:
+
+    - **Mirror Skin:** +1 item bonus to Will saves against mental effects, and you are trained in Deception.
+    - **Sticky Skin:** +1 item bonus to saves against being grabbed or restrained.
+  rules:
+    - key: Weakness
+      type: [fire]
+      value: 1
+    - mode: gloam-mode
+      label: "Gloam: daily mode"
+      choices:
+        mirror: Mirror Skin
+        sticky: Sticky Skin
+    - bonus: 1
+      type: item
+      to: save:will
+      when: [option:gloam-mode:mirror, option:mental]
+      label: Gloam (Mirror Skin) against mental effects
+    - proficiency: skill:deception
+      rank: trained
+      when: [option:gloam-mode:mirror]
+    - bonus: 1
+      type: item
+      to: saving-throw
+      when: [option:gloam-mode:sticky, { or: [inflicts:grabbed, inflicts:restrained] }]
+      label: Gloam (Sticky Skin) against being grabbed or restrained
+  data:
+    bulk: negligible
+    usage:
+      type: worn

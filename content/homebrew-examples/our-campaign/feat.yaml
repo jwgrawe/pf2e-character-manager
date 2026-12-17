@@ -1,0 +1,34 @@
+# HB-1: an ancestry feat that grants an existing spell as an innate cantrip.
+- name: Spark of the First World
+  level: 1
+  traits: [gnome]
+  description: |
+    You can cast [[player-core/spell:electric-arc|electric arc]] as a primal innate cantrip. Like other cantrips,
+    it is heightened to half your level, rounded up.
+  rules:
+    - key: SpellcastingEntry
+      slug: spark-first-world
+      tradition: primal
+      attribute: cha
+      preparation: innate
+    - key: InnateSpells
+      entry: spark-first-world
+      spells:
+        - rank: cantrip
+          spell: "@ref player-core/spell:electric-arc"
+  data:
+    category: ancestry
+
+# HB-2: an ancestry feat that adds a homebrew spell to the wizard's spellbook (ListSpells, F1).
+- name: Frostbreath Lineage
+  level: 5
+  traits: [gnome]
+  description: |
+    Your ancestors breathed the winter's chill. You add [[spell:breathe-frost]] to your spellbook, and can
+    prepare it in your wizard spell slots like any other spell you know.
+  rules:
+    - key: ListSpells
+      entry: wizard
+      spells: ["@ref spell:breathe-frost"]
+  data:
+    category: ancestry
