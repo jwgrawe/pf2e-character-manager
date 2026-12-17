@@ -263,3 +263,7 @@ export { contentBundles } from './content-bundle-write';
 export type { ContentBundles, EntryTexts, LocaleTexts } from './content-bundle-write';
 
 export { putUnsupportedPacks, unsupportedPacksOf } from './unsupported-packs';
+
+export { rollOptionIssues } from './roll-option-check';
+
+export type { RollOptionIssue } from './roll-option-check';

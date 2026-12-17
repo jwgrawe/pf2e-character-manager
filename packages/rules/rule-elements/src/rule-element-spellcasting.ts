@@ -114,14 +114,15 @@ export type DeitySpellsElement = z.infer<typeof DeitySpellsElement>;
 const LIST_SPELLS_MAX = 16;
 
 /**
- * Adds spells to a prepared or spontaneous entry's spell list (F1), as if they were spells of its tradition: an ancestry
- * feat that puts a homebrew spell in a wizard's spellbook, an item that teaches a sorcerer an uncommon spell. Each goes
- * in the entry's own slots like any spell of its list, a cantrip in a cantrip slot and any other spell in a slot of its
- * rank or higher, heightened; whatever its tradition or rarity, since the feature grants the access. It names the entry
- * by `entry`, or every prepared and spontaneous entry of `tradition` by that (one of the two, never both). Those of every
- * element in play add up, each spell once; one naming no entry in play, or only innate or focus entries, adds nothing.
- * The spellbook a wizard keeps is the arcane list (ADR-0044), so this is how a spell joins it. A Pioneer element with no
- * Foundry counterpart: Foundry's spellbook is spells the player adds by hand.
+ * Adds spells to a prepared or spontaneous entry's spell list (F1), as if they were spells of its tradition: an
+ * ancestry feat that puts a homebrew spell in a wizard's spellbook, a feat that teaches a sorcerer an uncommon spell.
+ * Each goes in the entry's own slots like any spell of its list, a cantrip in a cantrip slot and any other spell in a
+ * slot of its rank or higher, heightened; whatever its tradition or rarity, since the feature grants the access. It
+ * names the entry by `entry`, or every prepared and spontaneous entry of `tradition` (one of the two, never both).
+ * Those of every element in play add up, each spell once; one naming no entry in play, or only innate or focus
+ * entries, adds nothing. A wizard's spellbook is the arcane list (ADR-0044), so this is how a spell joins it. Like the
+ * other spellcasting elements it is read from the build (feats, features, heritage), not from items. A Pioneer element
+ * with no Foundry counterpart: Foundry's spellbook is spells the player adds by hand.
  */
 export const ListSpellsElement = z
   .strictObject({

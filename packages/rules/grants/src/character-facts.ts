@@ -81,7 +81,10 @@ const KIND_NAMESPACES: Readonly<Record<ContentKind, RollOptionNamespace | undefi
 export interface FactState {
   /** Sorted, each once. */
   readonly options: ReadonlyArray<RollOption>;
-  /** The namespaces the character's `ChoiceSet`s write their picks to, known rather than situational. Sorted. */
+  /**
+   * The namespaces the character's `ChoiceSet`s write their picks to, and the options of its toggles on with a
+   * suboption, known rather than situational. Sorted.
+   */
   readonly known: ReadonlyArray<RollOptionNamespace>;
 }
 
@@ -171,6 +174,19 @@ function pickNamespaces(entry: GrantEntry): Array<RollOptionNamespace> {
   );
 }
 
+/**
+ * The options of the toggles that are on with a suboption in force (F2): while one is picked, `<option>:<other>` is
+ * known to be false rather than unknown, so a line of a mode the player didn't pick (a pet slime's other daily mode)
+ * is off, not conditional. A toggle that is off leaves its suboptions to the situation, as a roll may still turn it on.
+ */
+function modeNamespaces(toggles: ReadonlyArray<ToggleSlot>): Array<RollOptionNamespace> {
+  return toggles.flatMap(({ on, suboption, option }): Array<RollOptionNamespace> => {
+    const namespace = on && suboption !== undefined ? RollOptionNamespace.safeParse(option) : undefined;
+
+    return namespace?.success === true ? [namespace.data] : [];
+  });
+}
+
 /** Records that `by` (none for the level) sets `option`. */
 function tally(setBy: Map<RollOption, Array<ContentId>>, option: RollOption, by: ContentId | undefined): void {
   const setters = setBy.get(option) ?? [];
@@ -226,7 +242,7 @@ class FactCollector {
 
     this.#toggles.push(...set.toggles);
 
-    for (const namespace of pickNamespaces(entry)) {
+    for (const namespace of [...pickNamespaces(entry), ...modeNamespaces(set.toggles)]) {
       this.#known.add(namespace);
     }
 
@@ -303,7 +319,7 @@ class FactCollector {
 /**
  * The roll options the character has once `walk`'s set is on it: its level, the option each entry's kind sets, the
  * options its `RollOption` elements set (toggles while on) and its picks' `rollOption`s; and the namespaces those
- * picks write, as known. A copy granted with `allowDuplicate` adds nothing new.
+ * picks write, and those of the toggles on with a suboption in force, as known. A copy granted with `allowDuplicate` adds nothing new.
  *
  * A condition put on with a value (_frightened 2_), or a valued condition granted by another entry (at the grant's
  * value, else 1), also sets `self:condition:<slug>:<value>`. One that arrives twice keeps its highest value alone, as

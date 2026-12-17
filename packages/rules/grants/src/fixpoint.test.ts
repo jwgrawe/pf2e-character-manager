@@ -262,6 +262,29 @@ describe('roll options from the set', () => {
     expect(toggle?.suboption).toBe(Slug.parse('fire'));
   });
 
+  test('while a toggle is on, the suboptions not in force are known false; while it is off they are unknown (F2)', () => {
+    const suboptions = [
+      { value: 'mirror', label: 'Mirror Skin' },
+      { value: 'sticky', label: 'Sticky Skin' },
+    ];
+
+    const content = [entry('slime', [rollOption('option:gloam-mode', { toggleable: true, value: true, suboptions })])];
+    const roots = [picked('slime')];
+    const key = toggleOf('slime', 0);
+    const sticky = RollOption.parse('option:gloam-mode:sticky');
+    const mirror = RollOption.parse('option:gloam-mode:mirror');
+
+    const on = resolve(content, roots).facts;
+    expect([on.has(mirror), on.isKnown(sticky), on.has(sticky)]).toEqual([true, true, false]);
+
+    const off = resolve(content, roots, { toggles: new Map([[key, { on: false, suboption: undefined }]]) }).facts;
+    expect([off.isKnown(mirror), off.isKnown(sticky)]).toEqual([false, false]);
+
+    const switched = new Map([[key, { on: true, suboption: Slug.parse('sticky') }]]);
+    const other = resolve(content, roots, { toggles: switched }).facts;
+    expect([other.has(sticky), other.isKnown(mirror), other.has(mirror)]).toEqual([true, true, false]);
+  });
+
   test('a pick sets its rollOption, and its namespace is known, so other values read false', () => {
     const content = [
       entry('fighter', [

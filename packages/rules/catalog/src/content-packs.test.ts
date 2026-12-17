@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentRegistry, rollOptionIssues } from '@pioneer/rules/rule-elements';
 import type { ContentEntry } from '@pioneer/rules/rule-elements';
 import { ContentKind, spellEffectId } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
@@ -56,10 +56,23 @@ const PINNED_IDS = {
   'player-core/ancestry:orc': '27e47483-e581-53af-992f-7b19ac052ab4',
 };
 
+let loaded: Promise<ContentRegistry> | undefined;
+
+/** Every official pack, loaded once for the tests that read them all. */
+async function officialRegistry(): Promise<ContentRegistry> {
+  loaded ??= (async (): Promise<ContentRegistry> => {
+    const registry = new ContentRegistry();
+    await Promise.all(contentCatalog.map(async (loader) => registry.load(loader)));
+
+    return registry;
+  })();
+
+  return loaded;
+}
+
 /** Every entry the registry serves, by `<pack>/<slug>`. */
 async function registryIds(): Promise<Record<string, string>> {
-  const registry = new ContentRegistry();
-  await Promise.all(contentCatalog.map(async (loader) => registry.load(loader)));
+  const registry = await officialRegistry();
 
   const entries = [
     ...registry.ancestries(),
@@ -132,6 +145,12 @@ describe('content packs', () => {
   test('every pinned id is unchanged', async () => {
     const ids = await registryIds();
     expect(ids).toMatchObject(PINNED_IDS);
+  }, 30_000);
+
+  test('no predicate reads a suboption its toggle lacks, or an own known option nothing sets (F2)', async () => {
+    const { packs } = await officialRegistry();
+    const issues = packs.flatMap((pack) => rollOptionIssues(pack, packs).map((issue) => `${pack.id}/${issue.entry}`));
+    expect(issues).toStrictEqual([]);
   }, 30_000);
 
   test('every language and vision an ancestry names is a core rules entry of that kind', async () => {

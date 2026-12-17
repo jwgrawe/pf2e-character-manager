@@ -100,7 +100,10 @@ function gatherRepertoire({ grantedSpells, repertoireCounts, deityRepertoire }: 
   }
 }
 
-/** Adds the spells an element names an entry: its pool spells, deity spells, listed spells, signature spells or focus spells. */
+/**
+ * Adds the spells an element names an entry: its pool spells, deity spells, listed spells, signature spells or focus
+ * spells.
+ */
 export function gatherSpells(gathered: Gathered, element: RuleElement): void {
   if (element.key === RuleElementKey.PoolSpells) {
     addPoolSpells(gathered, element);

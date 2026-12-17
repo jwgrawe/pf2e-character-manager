@@ -5,6 +5,8 @@ export const RulesMessage = {
   SaveSelector: 'rules.selector.save',
   RollOptionFormat: 'rules.rollOption.format',
   NamespaceConflict: 'rules.rollOption.namespaceConflict',
+  RollOptionUnknownSuboption: 'rules.rollOption.unknownSuboption',
+  RollOptionNeverSet: 'rules.rollOption.neverSet',
   PredicateTooDeep: 'rules.predicate.tooDeep',
   PredicateTable: 'rules.predicate.table',
   AonUrl: 'rules.source.aonUrl',
