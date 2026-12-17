@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import type { InventoryView, ItemLineView } from '../../engine/inventory-view';
 import { useApp } from '../../state/app-store';
+import { EntryNoteButton } from '../notes/EntryNote';
 import { ShopPanel } from './ShopPanel';
 
 const CARRY_OPTIONS = [
@@ -66,7 +67,20 @@ function CoinsModal({ id, inventory, onClose }: { readonly id: string; readonly 
  * The inventory on the sheet: carry state (worn, held, stowed), investing (against the limit of 10), removing, Bulk
  * against the Strength-based limits, and coins. Each change is saved at once.
  */
-export function InventoryCard({ id, inventory, level, revision }: { readonly id: string; readonly inventory: InventoryView; readonly level: number; readonly revision: unknown }) {
+export function InventoryCard({
+  id,
+  inventory,
+  level,
+  revision,
+  notes,
+}: {
+  readonly id: string;
+  readonly inventory: InventoryView;
+  readonly level: number;
+  readonly revision: unknown;
+  /** Notes on inventory lines, by `item:<line id>`. */
+  readonly notes?: Readonly<Record<string, string>> | undefined;
+}) {
   const edit = useApp((state) => state.edit);
   const [error, setError] = useState<string>();
   const [adding, setAdding] = useState(false);
@@ -130,7 +144,13 @@ export function InventoryCard({ id, inventory, level, revision }: { readonly id:
                         HB
                       </Badge>
                     )}
+                    {notes !== undefined && <EntryNoteButton characterId={id} noteKey={`item:${item.id}`} note={notes[`item:${item.id}`]} subject={item.name} />}
                   </Group>
+                  {notes?.[`item:${item.id}`] !== undefined && (
+                    <Text size="xs" c="yellow.7" lineClamp={2}>
+                      {notes[`item:${item.id}`]}
+                    </Text>
+                  )}
                   {item.container !== undefined && (
                     <Text size="xs" c="dimmed">
                       in {item.container}

@@ -188,6 +188,8 @@ export function BuildPage({ id }: { readonly id: string }) {
             save={false}
             emptyText={`Nothing to choose at level ${shownLevel}.`}
             listHeight={400}
+            notes={view.entryNotes}
+            notesDisabled={unsaved ? 'Save or discard the build changes first: a note is saved to the file at once' : undefined}
           />
         </div>
       </Group>

@@ -5,6 +5,7 @@ import type { KeyboardEvent } from 'react';
 import type { OptionView, SlotView } from '../../engine/build-view';
 import type { EntryDetailView } from '../../engine/desktop-engine';
 import { engineClient, useApp } from '../../state/app-store';
+import { EntryNoteButton } from '../notes/EntryNote';
 import { RichText } from '../RichText';
 
 const STATUS_COLORS: Readonly<Record<SlotView['status'], string>> = {
@@ -177,13 +178,17 @@ export interface SlotPickerProps {
   readonly save: boolean;
   readonly emptyText?: string;
   readonly listHeight?: number;
+  /** Notes on picks by `slot:<key>`; with it, a chosen slot gets a note button. */
+  readonly notes?: Readonly<Record<string, string>> | undefined;
+  /** Why notes can't be edited right now (unsaved build edits). */
+  readonly notesDisabled?: string | undefined;
 }
 
 /**
  * The builder's core: a list of slots, what the selected slot offers (with prerequisites and why an option is not
  * available), and the highlighted option's full text. Keyboard: type to filter, ↑/↓ to move, Enter to choose.
  */
-export function SlotPicker({ characterId, slots, revision, save, emptyText, listHeight = 440 }: SlotPickerProps) {
+export function SlotPicker({ characterId, slots, revision, save, emptyText, listHeight = 440, notes, notesDisabled }: SlotPickerProps) {
   const edit = useApp((state) => state.edit);
   const [selectedKey, setSelectedKey] = useState<string | undefined>(undefined);
   const [options, setOptions] = useState<ReadonlyArray<OptionView>>();
@@ -373,9 +378,20 @@ export function SlotPicker({ characterId, slots, revision, save, emptyText, list
               {selected?.status === 'planned' ? ` (opens at level ${selected.level})` : ''}
             </Text>
             {selected !== undefined && selected.selection !== undefined && (
-              <Button size="compact-xs" variant="subtle" color="red" onClick={() => void clear()}>
-                Clear
-              </Button>
+              <Group gap={4} wrap="nowrap">
+                {notes !== undefined && (
+                  <EntryNoteButton
+                    characterId={characterId}
+                    noteKey={`slot:${selected.key}`}
+                    note={notes[`slot:${selected.key}`]}
+                    subject={selected.selectionName ?? selected.label}
+                    disabled={notesDisabled}
+                  />
+                )}
+                <Button size="compact-xs" variant="subtle" color="red" onClick={() => void clear()}>
+                  Clear
+                </Button>
+              </Group>
             )}
           </Group>
           <TextInput

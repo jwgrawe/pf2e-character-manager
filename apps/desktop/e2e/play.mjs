@@ -65,6 +65,11 @@ try {
   await page.getByRole('button', { name: 'Homebrew' }).click();
   await page.getByRole('button', { name: 'Import sample (Our Campaign Homebrew)' }).click();
   await page.locator('[data-pack="our-campaign"]', { hasText: 'loaded' }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'Profiles' }).click();
+  await page.getByRole('tab', { name: /^Homebrew/u }).click();
+  await page.getByLabel('Our Campaign Homebrew').click();
+  await page.getByTestId('save-profile').click();
+  await page.getByText('Saved "Default".').waitFor({ timeout: 30000 });
   await page.getByRole('button', { name: 'Characters' }).click();
   await page.locator('input[type="file"]').setInputFiles(fixture);
   await page.getByText('Import complete').waitFor({ timeout: 30000 });

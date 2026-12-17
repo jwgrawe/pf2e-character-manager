@@ -1,11 +1,14 @@
-import { ActionIcon, Alert, Badge, Button, Card, FileButton, Group, List, Menu, Modal, SimpleGrid, Stack, Text, TextInput, Title } from '@mantine/core';
-import { useState } from 'react';
+import { ActionIcon, Alert, Anchor, Badge, Button, Card, FileButton, Group, List, Menu, Modal, Select, SimpleGrid, Stack, Text, TextInput, Title } from '@mantine/core';
+import { useMemo, useState } from 'react';
 
-import type { CharacterSummary, EmbeddedPackOffer } from '../engine/desktop-engine';
+import type { CharacterSummary, EmbeddedPackOffer, ProfileImpact } from '../engine/desktop-engine';
+import { OPTIONAL_RULES } from '../engine/profile';
+import type { CampaignProfile } from '../engine/profile';
 import { useApp } from '../state/app-store';
 import { HistoryModal } from './HistoryModal';
 import { IssuesAlert } from './IssuesAlert';
 import { NewCharacterModal } from './NewCharacterModal';
+import { ImpactModal } from './profiles/ImpactReport';
 
 function describe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -131,6 +134,119 @@ function DeleteModal({ summary, fileName, onClose }: { readonly summary: Charact
   );
 }
 
+/** Moving a character to another profile: what changes for it is shown first, then it moves and is saved. */
+function MoveModal({ summary, onClose }: { readonly summary: CharacterSummary; readonly onClose: () => void }) {
+  const profiles = useApp((state) => state.settings.profiles);
+  const moveImpact = useApp((state) => state.moveImpact);
+  const moveCharacter = useApp((state) => state.moveCharacter);
+  const others = profiles.filter((profile) => profile.id !== summary.profile);
+  const [target, setTarget] = useState<string | null>(others[0]?.id ?? null);
+  const [impact, setImpact] = useState<ProfileImpact>();
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState<string>();
+  const targetName = profiles.find((profile) => profile.id === target)?.name ?? target ?? '';
+
+  const check = async (): Promise<void> => {
+    if (target === null) {
+      return;
+    }
+
+    setWorking(true);
+    setError(undefined);
+
+    try {
+      setImpact(await moveImpact(summary.id, target));
+    } catch (caught) {
+      setError(describe(caught));
+    } finally {
+      setWorking(false);
+    }
+  };
+
+  const move = async (): Promise<void> => {
+    if (target === null) {
+      return;
+    }
+
+    setWorking(true);
+
+    try {
+      await moveCharacter(summary.id, target);
+      onClose();
+    } catch (caught) {
+      setImpact(undefined);
+      setError(describe(caught));
+      setWorking(false);
+    }
+  };
+
+  if (impact !== undefined) {
+    return (
+      <ImpactModal
+        title={`Moving ${summary.name} to "${targetName}"`}
+        impact={impact}
+        confirmLabel="Move and save"
+        working={working}
+        onConfirm={() => void move()}
+        onCancel={onClose}
+      />
+    );
+  }
+
+  return (
+    <Modal opened onClose={onClose} title={`Move ${summary.name} to another profile`} centered size="sm">
+      <Stack>
+        {others.length === 0 ? (
+          <Text size="sm">This library has one profile. Create another on the Profiles page first.</Text>
+        ) : (
+          <Select label="Profile" data={others.map((profile) => ({ value: profile.id, label: profile.name }))} value={target} onChange={setTarget} allowDeselect={false} data-testid="move-target" />
+        )}
+        <Text size="xs" c="dimmed">
+          The character is worked out under the other profile first, so you can see what would change before it moves.
+        </Text>
+        {error !== undefined && <Alert color="red">{error}</Alert>}
+        <Group justify="flex-end">
+          <Button variant="default" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button onClick={() => void check()} loading={working} disabled={target === null}>
+            Check…
+          </Button>
+        </Group>
+      </Stack>
+    </Modal>
+  );
+}
+
+function ProfileHeading({ id, profile, count }: { readonly id: string; readonly profile: CampaignProfile | undefined; readonly count: number }) {
+  const navigate = useApp((state) => state.navigate);
+
+  return (
+    <Group gap="xs" mt="sm" data-profile-group={id}>
+      <Title order={4}>{profile === undefined ? `Profile not found: ${id}` : profile.name}</Title>
+      <Text size="sm" c="dimmed">
+        {count} character{count === 1 ? '' : 's'}
+      </Text>
+      {profile?.locked === true && (
+        <Badge size="xs" color="gray">
+          locked
+        </Badge>
+      )}
+      {profile !== undefined &&
+        OPTIONAL_RULES.filter((rule) => profile.rules[rule.id]).map((rule) => (
+          <Badge key={rule.id} size="xs" variant="light" color="grape">
+            {rule.name}
+          </Badge>
+        ))}
+      {profile !== undefined && (
+        <Anchor size="sm" onClick={() => navigate({ name: 'profiles', id })}>
+          Edit profile
+        </Anchor>
+      )}
+    </Group>
+  );
+}
+
 export function CharactersPage() {
   const characters = useApp((state) => state.characters);
   const draft = useApp((state) => state.draft);
@@ -140,6 +256,9 @@ export function CharactersPage() {
   const importCharacter = useApp((state) => state.importCharacter);
   const duplicateCharacter = useApp((state) => state.duplicateCharacter);
   const busy = useApp((state) => state.busy);
+  const settings = useApp((state) => state.settings);
+  const [filter, setFilter] = useState<string>('all');
+  const [moving, setMoving] = useState<CharacterSummary>();
   const [random, setRandom] = useState(false);
   const [renaming, setRenaming] = useState<CharacterSummary>();
   const [deleting, setDeleting] = useState<{ summary: CharacterSummary; fileName: string }>();
@@ -153,12 +272,29 @@ export function CharactersPage() {
     }
 
     try {
-      const { warnings, embedded } = await importCharacter(await file.text());
+      const { warnings, embedded } = await importCharacter(await file.text(), chosen);
       setImportResult({ ok: true, text: `Imported ${file.name} into the library.`, warnings, embedded });
     } catch (caught) {
       setImportResult({ ok: false, text: `${file.name}: ${describe(caught)}`, warnings: [], embedded: [] });
     }
   };
+
+  /** New and imported characters go to the profile shown, or to the default one. */
+  const chosen = filter === 'all' ? undefined : filter;
+  const profileName = (id: string): string => settings.profiles.find((profile) => profile.id === id)?.name ?? id;
+  const groups = useMemo(() => {
+    const ids = [...settings.profiles.map((profile) => profile.id), ...characters.map((character) => character.summary.profile)];
+
+    return [...new Set(ids)]
+      .filter((id) => filter === 'all' || id === filter)
+      .map((id) => ({
+        id,
+        profile: settings.profiles.find((profile) => profile.id === id),
+        characters: characters.filter((character) => character.summary.profile === id),
+      }))
+      .filter((group) => group.characters.length > 0 || filter !== 'all');
+  }, [characters, filter, settings.profiles]);
+  const grouped = settings.profiles.length > 1 || groups.some((group) => group.profile === undefined);
 
   const run = (task: () => Promise<unknown>): void => {
     setError(undefined);
@@ -168,7 +304,19 @@ export function CharactersPage() {
   return (
     <Stack>
       <Group justify="space-between">
-        <Title order={2}>Characters</Title>
+        <Group gap="sm">
+          <Title order={2}>Characters</Title>
+          <Select
+            size="xs"
+            aria-label="Show profile"
+            data-testid="profile-filter"
+            data={[{ value: 'all', label: 'All profiles' }, ...settings.profiles.map((profile) => ({ value: profile.id, label: profile.name }))]}
+            value={filter}
+            onChange={(value) => setFilter(value ?? 'all')}
+            allowDeselect={false}
+            w={200}
+          />
+        </Group>
         <Group>
           <FileButton onChange={(file) => void onImport(file)} accept="application/json,.json">
             {(props) => (
@@ -180,7 +328,7 @@ export function CharactersPage() {
           <Button variant="default" onClick={() => setRandom(true)}>
             Random character…
           </Button>
-          <Button onClick={() => run(() => startWizard())} loading={busy === 'Starting a new character…'}>
+          <Button onClick={() => run(() => startWizard(chosen))} loading={busy === 'Starting a new character…'}>
             {draft === undefined ? 'New character' : 'Continue new character'}
           </Button>
         </Group>
@@ -219,54 +367,75 @@ export function CharactersPage() {
           </Stack>
         </Card>
       ) : (
-        <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }}>
-          {characters.map(({ fileName, summary }) => (
-            <Card key={summary.id} withBorder shadow="xs" padding="md" data-character={summary.name}>
-              <Stack gap={6}>
-                <Group justify="space-between" wrap="nowrap">
-                  <Title order={4} lineClamp={1}>
-                    {summary.name}
-                  </Title>
-                  <Group gap={4} wrap="nowrap">
-                    <Badge variant="light">Level {summary.level}</Badge>
-                    <Menu position="bottom-end" withinPortal>
-                      <Menu.Target>
-                        <ActionIcon variant="subtle" aria-label={`Actions for ${summary.name}`}>
-                          ⋯
-                        </ActionIcon>
-                      </Menu.Target>
-                      <Menu.Dropdown>
-                        <Menu.Item onClick={() => openBuild(summary.id)}>Level up / edit build</Menu.Item>
-                        <Menu.Item onClick={() => setRenaming(summary)}>Rename…</Menu.Item>
-                        <Menu.Item onClick={() => run(() => duplicateCharacter(summary.id))}>Duplicate</Menu.Item>
-                        <Menu.Item onClick={() => setHistory({ summary, fileName })}>History…</Menu.Item>
-                        <Menu.Divider />
-                        <Menu.Item color="red" onClick={() => setDeleting({ summary, fileName })}>
-                          Delete…
-                        </Menu.Item>
-                      </Menu.Dropdown>
-                    </Menu>
-                  </Group>
-                </Group>
-                <Text size="sm">
-                  {[summary.ancestry, summary.className].filter((part) => part !== undefined).join(' ') || 'No ancestry or class yet'}
-                </Text>
-                <Text size="xs" c="dimmed">
-                  {[summary.heritage, summary.background].filter((part) => part !== undefined).join(' · ')}
-                  {summary.homebrew.length > 0 ? ` · homebrew: ${summary.homebrew.join(', ')}` : ''}
-                </Text>
-                <Text size="xs" c="dimmed" ff="monospace">
-                  characters/{fileName}
-                </Text>
-                <Button variant="light" mt="xs" onClick={() => openSheet(summary.id)}>
-                  Open sheet
-                </Button>
-              </Stack>
-            </Card>
-          ))}
-        </SimpleGrid>
+        groups.map((group) => (
+          <Stack key={group.id} gap="xs">
+            {grouped && <ProfileHeading id={group.id} profile={group.profile} count={group.characters.length} />}
+            {group.characters.length === 0 && (
+              <Text size="sm" c="dimmed">
+                No characters in this profile yet.
+              </Text>
+            )}
+            <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }}>
+              {group.characters.map(({ fileName, summary }) => (
+                <Card key={summary.id} withBorder shadow="xs" padding="md" data-character={summary.name}>
+                  <Stack gap={6}>
+                    <Group justify="space-between" wrap="nowrap">
+                      <Title order={4} lineClamp={1}>
+                        {summary.name}
+                      </Title>
+                      <Group gap={4} wrap="nowrap">
+                        <Badge variant="light">Level {summary.level}</Badge>
+                        <Menu position="bottom-end" withinPortal>
+                          <Menu.Target>
+                            <ActionIcon variant="subtle" aria-label={`Actions for ${summary.name}`}>
+                              ⋯
+                            </ActionIcon>
+                          </Menu.Target>
+                          <Menu.Dropdown>
+                            <Menu.Item onClick={() => openBuild(summary.id)}>Level up / edit build</Menu.Item>
+                            <Menu.Item onClick={() => setRenaming(summary)}>Rename…</Menu.Item>
+                            <Menu.Item onClick={() => run(() => duplicateCharacter(summary.id))}>Duplicate</Menu.Item>
+                            <Menu.Item onClick={() => setMoving(summary)}>Move to profile…</Menu.Item>
+                            <Menu.Item onClick={() => setHistory({ summary, fileName })}>History…</Menu.Item>
+                            <Menu.Divider />
+                            <Menu.Item color="red" onClick={() => setDeleting({ summary, fileName })}>
+                              Delete…
+                            </Menu.Item>
+                          </Menu.Dropdown>
+                        </Menu>
+                      </Group>
+                    </Group>
+                    <Text size="sm">
+                      {[summary.ancestry, summary.className].filter((part) => part !== undefined).join(' ') || 'No ancestry or class yet'}
+                    </Text>
+                    <Text size="xs" c="dimmed">
+                      {[summary.heritage, summary.background].filter((part) => part !== undefined).join(' · ')}
+                    </Text>
+                    <Group gap={4}>
+                      <Badge size="xs" variant="outline" color={settings.profiles.some((profile) => profile.id === summary.profile) ? 'blue' : 'red'} data-testid="character-profile">
+                        {profileName(summary.profile)}
+                      </Badge>
+                      {summary.homebrew.length > 0 && (
+                        <Badge size="xs" variant="light" color="orange">
+                          homebrew: {summary.homebrew.join(', ')}
+                        </Badge>
+                      )}
+                    </Group>
+                    <Text size="xs" c="dimmed" ff="monospace">
+                      characters/{fileName}
+                    </Text>
+                    <Button variant="light" mt="xs" onClick={() => openSheet(summary.id)}>
+                      Open sheet
+                    </Button>
+                  </Stack>
+                </Card>
+              ))}
+            </SimpleGrid>
+          </Stack>
+        ))
       )}
-      <NewCharacterModal opened={random} onClose={() => setRandom(false)} />
+      {moving !== undefined && <MoveModal summary={moving} onClose={() => setMoving(undefined)} />}
+      <NewCharacterModal profile={chosen} opened={random} onClose={() => setRandom(false)} />
       {renaming !== undefined && <RenameModal summary={renaming} onClose={() => setRenaming(undefined)} />}
       {deleting !== undefined && <DeleteModal summary={deleting.summary} fileName={deleting.fileName} onClose={() => setDeleting(undefined)} />}
       {history !== undefined && <HistoryModal summary={history.summary} fileName={history.fileName} onClose={() => setHistory(undefined)} />}

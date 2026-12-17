@@ -125,12 +125,19 @@ try {
   log('sample homebrew loaded');
   await shot('12-homebrew.png');
 
+  // Homebrew is allowed per campaign profile: allow it in the default one.
+  await page.getByRole('button', { name: 'Profiles' }).click();
+  await page.getByRole('tab', { name: /^Homebrew/u }).click();
+  await page.getByLabel('Our Campaign Homebrew').click();
+  await page.getByTestId('save-profile').click();
+  await page.getByText('Saved "Default".').waitFor({ timeout: 30000 });
+  log('homebrew allowed in the default profile');
+
   // The creation wizard.
   await page.getByRole('button', { name: 'Characters' }).click();
   await page.getByRole('button', { name: 'New character' }).click();
   await page.getByTestId('step-ancestry').waitFor({ timeout: 30000 });
-  await page.getByLabel('Our Campaign Homebrew').click();
-  await until(() => page.getByLabel('Our Campaign Homebrew').isChecked(), 'the homebrew is enabled for the draft');
+  await page.getByTestId('wizard-profile').getByText('Our Campaign Homebrew').waitFor();
   await page.locator('.option-row[data-option="Gnome"]').waitFor();
   await pick('ancestry', 'Gnome');
   await fillOpen();

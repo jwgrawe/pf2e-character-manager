@@ -6,6 +6,7 @@ import type { SheetView } from '../engine/sheet-view';
 import { useApp } from '../state/app-store';
 import { InventoryCard } from './sheet/InventoryCard';
 import { ModesCard, SpellsCard } from './sheet/PlayCards';
+import { NotesView } from './notes/NotesView';
 import { PlayMode } from './sheet/PlayMode';
 import { Row, Skills, Strikes } from './sheet/StatBlocks';
 import { Vitals } from './sheet/Vitals';
@@ -87,7 +88,7 @@ export function Sheet({
         </Grid.Col>
         {play !== undefined && result !== undefined && (
           <Grid.Col span={12}>
-            <InventoryCard id={play.id} inventory={result.inventory} level={view.level} revision={play.revision} />
+            <InventoryCard id={play.id} inventory={result.inventory} level={view.level} revision={play.revision} notes={result.extras.entryNotes} />
           </Grid.Col>
         )}
       </Grid>
@@ -97,11 +98,13 @@ export function Sheet({
 
 const SHEET_MODE_KEY = 'pf2e-cm.sheet-mode';
 
-type SheetMode = 'sheet' | 'play';
+type SheetMode = 'sheet' | 'play' | 'notes';
 
 function storedMode(): SheetMode {
   try {
-    return globalThis.localStorage?.getItem(SHEET_MODE_KEY) === 'play' ? 'play' : 'sheet';
+    const stored = globalThis.localStorage?.getItem(SHEET_MODE_KEY);
+
+    return stored === 'play' || stored === 'notes' ? stored : 'sheet';
   } catch {
     return 'sheet';
   }
@@ -145,12 +148,13 @@ export function SheetPage({ id }: { readonly id: string }) {
         <SegmentedControl
           size="xs"
           value={mode}
-          onChange={(value) => setMode(value === 'play' ? 'play' : 'sheet')}
+          onChange={(value) => setMode(value === 'play' || value === 'notes' ? value : 'sheet')}
           data={[
             { value: 'sheet', label: 'Sheet' },
             { value: 'play', label: 'Play' },
+            { value: 'notes', label: 'Notes' },
           ]}
-          aria-label="Sheet or play mode"
+          aria-label="Sheet, play mode or notes"
           data-testid="sheet-mode"
         />
         <Button variant="subtle" size="xs" onClick={() => navigate({ name: 'characters' })}>
@@ -176,6 +180,7 @@ export function SheetPage({ id }: { readonly id: string }) {
         </Alert>
       )}
       {sheet?.result !== undefined && mode === 'play' && <PlayMode id={id} result={sheet.result} />}
+      {sheet?.result !== undefined && mode === 'notes' && <NotesView id={id} result={sheet.result} />}
       {sheet?.result !== undefined && mode === 'sheet' && (
         <Sheet view={sheet.result.view} result={sheet.result} play={{ id, revision: sheet.result, onPrepare: () => openBuild(id) }} />
       )}

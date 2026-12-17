@@ -19,7 +19,7 @@
 import type { CharacterPatch, PlayCommand, Tracker } from '@pioneer/character/domain';
 import { create } from 'zustand';
 
-import type { AdjustmentInput } from '../engine/adjustments';
+import type { AdjustmentInput, AdjustmentTarget } from '../engine/adjustments';
 import type { CustomEntry, NoteSection } from '../engine/character-extras';
 import type { BundleIndex } from '../engine/content-index';
 import type { ContentIssue } from '../engine/content-loader';
@@ -160,6 +160,8 @@ interface AppState {
   setEntryNote(id: string, key: string, text: string): Promise<void>;
   /** Sets a character's custom entries; written at once. */
   setCustomEntries(id: string, entries: ReadonlyArray<CustomEntry>): Promise<void>;
+  /** What a manual adjustment can target on this character's sheet. */
+  adjustmentTargets(id: string): Promise<ReadonlyArray<AdjustmentTarget>>;
   /** Labelled manual adjustments; written at once. */
   addAdjustment(id: string, input: AdjustmentInput): Promise<void>;
   toggleAdjustment(id: string, adjustment: string, enabled: boolean): Promise<void>;
@@ -731,6 +733,10 @@ export const useApp = create<AppState>()((set, get) => {
 
     async setCustomEntries(id, entries) {
       await serial(async () => applied(id, await deps().engine.call('setCustomEntries', id, entries), true));
+    },
+
+    async adjustmentTargets(id) {
+      return serial(async () => deps().engine.call('adjustmentTargets', id));
     },
 
     async addAdjustment(id, input) {

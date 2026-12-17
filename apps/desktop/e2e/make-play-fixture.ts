@@ -8,6 +8,7 @@ import path from 'node:path';
 
 import { DEFAULT_BOOKS } from '../src/engine/content-index';
 import { DesktopEngine } from '../src/engine/desktop-engine';
+import { newProfile } from '../src/engine/profile';
 import { catalogFetcher } from '../src/engine/testing/catalog-fetcher';
 
 const out = process.argv[2] ?? 'play-wizard.json';
@@ -15,7 +16,8 @@ const examples = path.join(import.meta.dir, '../../../content/homebrew-examples/
 const names = (await readdir(examples)).filter((name) => name.endsWith('.yaml'));
 const engine = new DesktopEngine(catalogFetcher);
 await engine.configure({
-  books: [...DEFAULT_BOOKS],
+  profiles: [{ ...newProfile('default', 'Default', DEFAULT_BOOKS), homebrew: ['our-campaign'] }],
+  defaultProfile: 'default',
   homebrew: [
     {
       kind: 'source',
@@ -26,7 +28,6 @@ await engine.configure({
 });
 
 const id = (await engine.createDraft('Tilly Brightwhistle')).summary.id;
-await engine.setHomebrew(id, ['our-campaign']);
 
 async function pick(key: string, label: string): Promise<void> {
   const option = (await engine.options(id, key)).find((each) => each.label === label);
