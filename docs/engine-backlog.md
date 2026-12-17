@@ -67,6 +67,14 @@ All three are done; see [homebrew-format.md](homebrew-format.md) and [ADR 0008](
 |---|---|---|
 | P1 | Validated load of all packs: 15 s / 1.1 GB | Build-time bundles plus lazy per-book loading; under 2 s to first sheet |
 | P2 | Full sheet pass about 160 ms at level 10 | Fine with memoisation or a worker; optimise later |
+| P3 | A campaign profile's impact check works out every character in full under the proposed profile: about 150 ms per character in the browser worker (8 characters 1.2–1.3 s, 20 characters 2.8–3.3 s; ADR 0012) | Fine for an occasional, confirmed action. If profiles grow large: show progress per character, skip characters a change can't affect, or reuse the cached derivation for the "before" side |
+
+## Optional rules (ADR 0012)
+
+All six GM Core optional rules (Free Archetype, ABP, PWoL, Gradual Ability Boosts, Dual Class, Ancestry Paragon) work through Pioneer's variant rules, and `apps/desktop/src/engine/optional-rules.test.ts` asserts each one's numbers or slots on its own. None is disabled in the app. Still untested:
+
+- Dual Class with two spellcasting classes (two spellcasting entries, two key attributes).
+- Rules in combination, in particular ABP with PWoL, and Free Archetype with Dual Class.
 
 ## Content gaps against Foundry 8.7.2
 

@@ -9,7 +9,7 @@ Effort figures are rough judgement in "agent-days": one focused day of AI agent 
 | **2. Content pipeline** | Foundry → our-format converter pinned to a release; overlays for known gaps (spellcasting tables, spell grants, archetypes); licence metadata and notices | Every Remaster class and ancestry builds to level 20 without errors |
 | **3. Desktop app: roster and builder** *(feature-complete; see [desktop.md](desktop.md))* | Tauri shell; library folder; character list; creation flow; level-up; choices; inventory and Bulk; sheet with breakdowns | The owner can rebuild their level-3 character |
 | **4. Live tracking** *(feature-complete; see below)* | HP and temp HP, conditions, spell slots, focus and hero points, daily preparations (including item modes) | Usable during a session |
-| **5. Homebrew editor** | Form-based editor for feats, items, spells, ancestries, heritages, backgrounds and deities; clone-and-modify; live preview; pack export/import | HB-1 to HB-5 authored entirely in the UI |
+| **5. Campaigns and homebrew editor** *(part 1 done: profiles, optional rules, timeline, free text)* | Part 1: campaign profiles (books, legacy content, homebrew, optional rules, lock) with an impact check; the GM Core optional rules; a levels 1–20 timeline; notes, custom entries and labelled manual adjustments. Part 2: form-based editor for feats, items, spells, ancestries, heritages, backgrounds and deities; clone-and-modify; live preview; pack export/import | HB-1 to HB-5 authored entirely in the UI |
 | **6. Breadth and polish** | Legacy module; deities, companions, familiars; Windows installer via CI; macOS/Linux builds; optional Pathbuilder import; optional Markdown export | Ongoing |
 
 ### Phase 3 status
@@ -41,3 +41,17 @@ Effort figures are rough judgement in "agent-days": one focused day of AI agent 
 | Builder picks under 200 ms | Median 145 ms; p90 230 ms |
 | Exit criterion: usable during a session | Waiting on the owner |
 | Which prepared spell was expended (slots are counted per rank and pool) | Open |
+
+### Phase 5 part 1 status
+
+| Item | Status |
+|---|---|
+| Campaign profiles in `library.json` v2 (books by name with descriptions, Remaster and legacy apart, legacy content off by default, homebrew with compile errors, house-rule notes); create, rename, duplicate, delete with reassign, default profile, lock | Done ([ADR 0012](decisions/0012-campaign-profiles.md)) |
+| Characters migrate into a Default profile (library.json v1 → v2, character file `manager` member v0 → v1), tested | Done |
+| Character list grouped or filtered by profile; move a character to another profile | Done |
+| Impact check before changing a profile with characters (numbers before → after, picks that need re-selection, choices gained and lost, new problems) | Done: 8 characters in 1.2–1.3 s, 20 in 2.8–3.3 s in the browser worker |
+| Optional rules: Free Archetype, Automatic Bonus Progression, Proficiency without Level, Gradual Ability Boosts, Dual Class, Ancestry Paragon | Done, all six, with tests that assert numbers and slots |
+| Levels 1–20 timeline on the build page (choices by kind, filled / open / invalid / planned, class features, current level) | Done |
+| Notes in named sections, notes on picks and items, custom entries | Done |
+| Labelled manual adjustments as typed modifiers (stacking, breakdowns, on/off, target validation) | Done |
+| Dual Class with two spellcasting classes; optional rules in combination | Untested |
