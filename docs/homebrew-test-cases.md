@@ -37,7 +37,7 @@ The bonus size is to be supplied by the owner; use +1 in tests.
 
 - A homebrew deity exists as content (name, and optionally edicts/anathema).
 - Its blessing grants **+1 to all checks made as part of downtime activities**.
-- **Expected:** the bonus is shown as a conditional/situational modifier (for example "+1 for downtime activity checks") on skills. It is not silently added to every skill total. The bonus type (circumstance, status or untyped) must be choosable by the author.
+- **Expected:** the bonus is shown as a conditional/situational modifier (for example "+1 for downtime activity checks") on skills. It is not silently added to every skill total. The owner chose a **status** bonus, like the *bless* spell, so it does not stack with other status bonuses. The bonus type must still be selectable by homebrew authors.
 
 ## HB-5: Narrative blessing: "last words"
 
