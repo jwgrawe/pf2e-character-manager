@@ -5,7 +5,7 @@
  * saved; and the character's menu (open at start-up, rename, move, history).
  */
 import { ActionIcon, Alert, Anchor, Badge, Button, Group, Menu, Paper, SegmentedControl, Stack, Tabs, Text, Title, Tooltip } from '@mantine/core';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { OPTIONAL_RULES } from '../../engine/profile';
 import { useApp } from '../../state/app-store';
@@ -53,6 +53,9 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
   const startCharacter = useApp((state) => state.settings.startCharacter);
   const creating = useApp((state) => state.creating === id);
   const log = useApp((state) => state.sheets[id]?.result?.log);
+  const required = useApp((state) => state.builds[id]?.view?.required);
+  const buildLoaded = useApp((state) => state.builds[id] !== undefined);
+  const loadBuild = useApp((state) => state.loadBuild);
   const save = useApp((state) => state.saves[id]);
   const openCharacter = useApp((state) => state.openCharacter);
   const openMode = useApp((state) => state.openMode);
@@ -62,6 +65,13 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
   const setStartCharacter = useApp((state) => state.setStartCharacter);
   const [error, setError] = useState<string>();
   const [dialog, setDialog] = useState<'rename' | 'move' | 'history'>();
+
+  // The Build button counts the required choices left (ADR 0018), so Play reads the build too.
+  useEffect(() => {
+    if (!buildLoaded) {
+      void loadBuild(id);
+    }
+  }, [buildLoaded, id, loadBuild]);
 
   if (character === undefined) {
     return null;
@@ -113,7 +123,20 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
             value={mode}
             color={current?.color ?? 'teal'}
             onChange={(value) => openMode(id, value === 'build' ? 'build' : 'play')}
-            data={MODES.map((each) => ({ value: each.value, label: each.label }))}
+            data={MODES.map((each) => ({
+              value: each.value,
+              label:
+                each.value === 'build' && mode === 'play' && required !== undefined && required > 0 ? (
+                  <span data-testid="build-count" data-count={required} title={`${required} required choice${required === 1 ? '' : 's'} left`}>
+                    <span>{each.label}</span>
+                    <Badge size="sm" circle={required < 10} color="orange" variant="filled" className="mode-count">
+                      {required}
+                    </Badge>
+                  </span>
+                ) : (
+                  each.label
+                ),
+            }))}
             aria-label="Build or Play"
             data-testid="character-mode"
             className="mode-control"

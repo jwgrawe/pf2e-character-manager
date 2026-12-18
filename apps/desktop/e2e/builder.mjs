@@ -1,21 +1,22 @@
 /**
  * The builder end to end, in the production build with the in-memory library: import the sample homebrew, create a
- * level-1 Gnome Wizard in the creation wizard, level it to 5, take the HB-2 feat and prepare its spell, add and invest
- * the HB-3 slime, switch its mode, and check the sheet's numbers follow. Saves screenshots 09–12.
+ * level-1 Gnome Wizard on the creation page (origin cards, the boost table, the shared picker), level it to 5 from the
+ * timeline's ghost level, take the HB-2 feat and prepare its spell, add and invest the HB-3 slime, switch its mode,
+ * and check the sheet's numbers follow. Saves screenshots 09–12.
  *
  *   bun run build && node e2e/builder.mjs
  */
+import { builder } from './build.mjs';
 import { launch, switchMode } from './harness.mjs';
 
 const { base, page, errors, shot: take, close } = await launch();
 
 /** A screenshot once nothing is loading and transitions have ended. */
 async function shot(name) {
-  await page.locator('[data-loading="true"]').first().waitFor({ state: 'detached', timeout: 30000 }).catch(async () => {
-    await until(async () => (await page.locator('[data-loading="true"]').count()) === 0, 'the picker settles');
-  });
+  await until(async () => (await page.locator('[data-loading="true"]').count()) === 0, 'the picker settles');
   await page.mouse.move(0, 0);
-  await page.waitForTimeout(500);
+  // The summary strip's highlight of a changed attribute fades in about a second.
+  await page.waitForTimeout(1200);
   await take(name);
 }
 const log = (text) => console.log(`${((Date.now() - started) / 1000).toFixed(1)}s ${text}`);
@@ -26,63 +27,7 @@ function check(condition, message) {
   log(`ok: ${message}`);
 }
 
-/** Double-click to the slot showing the pick, and click on a slot to its options listed, per slot. */
-const pickTimes = [];
-const optionTimes = [];
-
-/** The picker's options are loaded for `key` and no pick is in flight. */
-async function settled(key) {
-  await page.locator(`[data-options-for="${key}"][data-loading="false"]`).waitFor({ timeout: 30000 });
-}
-
-function summary(times) {
-  const sorted = times.map(([, ms]) => ms).toSorted((a, b) => a - b);
-  const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
-  const worst = times.toSorted((a, b) => b[1] - a[1]).slice(0, 3).map(([key, ms]) => `${key} ${ms} ms`);
-  return `${times.length} · median ${at(0.5)} ms · p90 ${at(0.9)} ms · max ${sorted.at(-1)} ms (${worst.join(', ')})`;
-}
-
-/** Picks `label` (or, without one, the first available option) for the slot `key`. */
-async function pick(key, label) {
-  const t = performance.now();
-  await page.locator(`.slot-row[data-slot="${key}"]`).click();
-  await settled(key);
-  optionTimes.push([key, Math.round(performance.now() - t)]);
-  const option =
-    label === undefined
-      ? page.locator('.option-row:not(.unavailable)').first()
-      : page.locator(`.option-row:not(.unavailable)[data-option="${label}"]`);
-  if ((await option.count()) === 0) throw new Error(`${key}: no available option ${label ?? ''}`);
-  const chosen = label ?? (await option.first().getAttribute('data-option'));
-  const value = await option.first().getAttribute('data-value');
-  const clicked = performance.now();
-  await option.first().dblclick();
-  await page
-    .locator(`.slot-row[data-slot="${key}"][data-selection="${value}"]:not([data-status="open"]):not([data-status="invalid"])`)
-    .waitFor({ timeout: 30000 });
-  pickTimes.push([key, Math.round(performance.now() - clicked)]);
-  return chosen;
-}
-
-/** Fills every open slot the picker shows, preferring the labels given (first available otherwise). */
-async function fillOpen(prefer = []) {
-  for (let round = 0; round < 60; round += 1) {
-    const open = page.locator('.slot-row[data-status="open"], .slot-row[data-status="invalid"]');
-    if ((await open.count()) === 0) return;
-    const key = await open.first().getAttribute('data-slot');
-    await page.locator(`.slot-row[data-slot="${key}"]`).click();
-    await settled(key);
-    let label;
-    for (const candidate of prefer) {
-      if ((await page.locator(`.option-row:not(.unavailable)[data-option="${candidate}"]`).count()) > 0) {
-        label = candidate;
-        break;
-      }
-    }
-    log(`  ${key} → ${await pick(key, label)}`);
-  }
-  throw new Error('fillOpen: too many rounds');
-}
+const build = builder(page, log);
 
 /** Waits for an async condition (the UI updates after the engine answers). */
 async function until(condition, message, ms = 30000) {
@@ -100,17 +45,13 @@ async function statTotal(key) {
 
 /** Skills to train and raise; Deception stays untrained so the slime's Mirror Skin shows on it. */
 const SKILLS = ['Arcana', 'Crafting', 'Society', 'Occultism', 'Medicine', 'Nature', 'Religion', 'Thievery', 'Stealth', 'Acrobatics', 'Athletics'];
-const ATTRIBUTES = ['Intelligence', 'Dexterity', 'Constitution', 'Wisdom'];
+const ATTRIBUTES = ['int', 'dex', 'con', 'wis'];
 
 /** Opens a character card's menu and picks an item, once the previous menu has closed. */
 async function cardAction(name, item) {
   await page.getByRole('menu').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: `Actions for ${name}`, exact: true }).click();
   await page.getByRole('menu').getByRole('menuitem', { name: item }).click();
-}
-
-async function step(label) {
-  await page.locator('.mantine-Stepper-step', { hasText: label }).first().click();
 }
 
 try {
@@ -131,47 +72,42 @@ try {
   await shot('12-homebrew.png');
   log('homebrew allowed in the default profile');
 
-  // The creation wizard.
+  // Character creation, on one page: origin cards, the boost table, then the rest of 1st level.
   await page.getByRole('button', { name: 'Characters', exact: true }).click();
   await page.getByRole('button', { name: 'New character' }).click();
-  await page.getByTestId('step-ancestry').waitFor({ timeout: 30000 });
+  await page.getByTestId('create-page').waitFor({ timeout: 30000 });
   await page.getByTestId('wizard-profile').getByText('Our Campaign Homebrew').waitFor();
-  await page.locator('.option-row[data-option="Gnome"]').waitFor();
-  await pick('ancestry', 'Gnome');
-  await fillOpen();
+  const checklist = page.getByTestId('creation-checklist');
+  check((await checklist.locator('[data-check="ancestry"][data-state="open"]').count()) === 1, 'the checklist starts with the ancestry open');
+  const origins = page.getByTestId('step-origins');
+  await build.pick('ancestry', 'Gnome');
+  await build.pick('heritage', 'Chameleon Gnome');
+  await build.pick('background', 'Scholar');
+  await build.pick('class', 'Wizard');
+  await build.fillOpen(origins, ['Arcana']);
+  check((await checklist.locator('[data-check="class"][data-state="done"]').count()) === 1, 'the checklist marks the class done');
 
-  await step('Heritage');
-  await page.locator('.slot-row[data-slot="heritage"]').waitFor();
-  await pick('heritage', 'Chameleon Gnome');
-  await fillOpen();
-
-  await step('Background');
-  await pick('background', 'Scholar');
-  await fillOpen(['Arcana']);
-
-  await step('Class');
-  await pick('class', 'Wizard');
-  await fillOpen(['School of Battle Magic', 'Spell Blending', 'Staff Nexus']);
-
-  await step('Attributes');
-  await fillOpen(ATTRIBUTES);
+  const attributes = page.getByTestId('step-attributes');
+  await build.fillBoosts(attributes, ATTRIBUTES);
+  check((await attributes.locator('[data-boost-cell="1:class:int"][aria-pressed="true"]').count()) === 1, "the Wizard's key boost is Intelligence");
+  check((await page.locator('.strip-attribute.key[data-attribute="int"]').count()) === 1, 'the summary strip marks Intelligence as the key attribute');
+  check((await checklist.locator('[data-check="attributes"][data-state="done"]').count()) === 1, 'the checklist marks the attributes done');
+  await attributes.scrollIntoViewIfNeeded();
   await shot('09-wizard-attributes.png');
 
-  await step('Skills');
-  await fillOpen(SKILLS);
-  await step('Feats');
-  await fillOpen(['Spark of the First World']);
-  await step('Spells');
-  await fillOpen();
+  const firstLevel = page.getByTestId('step-level-1');
+  check((await firstLevel.locator('[data-category="features"] .feature .choice-cell').count()) > 0, "the Wizard's class feature choices sit under their features");
+  await build.fillOpen(firstLevel, ['School of Battle Magic', 'Spell Blending', 'Staff Nexus', ...SKILLS, 'Spark of the First World']);
+  check((await checklist.locator('[data-check="feats"][data-state="done"]').count()) === 1, 'the checklist marks the feats done');
 
-  await step('Equipment');
+  const equipment = page.getByTestId('step-equipment');
+  await equipment.scrollIntoViewIfNeeded();
   await page.getByTestId('purse').filter({ hasText: '15 gp' }).waitFor({ timeout: 30000 });
   await page.getByLabel('Search items').fill('staff');
   await page.getByRole('button', { name: 'Buy Staff', exact: true }).click();
   await page.locator('td', { hasText: /^Staff$/ }).first().waitFor({ timeout: 30000 });
   log('bought a Staff from the starting 15 gp');
 
-  await step('Details');
   await page.getByLabel('Name').fill('Fizzwick');
   await page.getByText('Every 1st-level choice is made and legal.').waitFor({ timeout: 30000 });
   await page.getByRole('button', { name: 'Finish', exact: true }).click();
@@ -181,22 +117,27 @@ try {
   const [current, max] = hp.match(/\d+/gu) ?? [];
   check(current !== undefined && current === max, `a new character starts at full HP (${current}/${max})`);
 
-  // Level up to 5, filling each level's choices; the HB-2 feat at 5 and its spell prepared.
-  // Every change is saved as it is made (ADR 0017): no Save button anywhere.
+  // Level up to 5 from the ghost level at the top of the timeline, filling each level's choices; the HB-2 feat at 5
+  // and its spell prepared. Every change is saved as it is made (ADR 0017): no Save button anywhere.
   await switchMode(page, 'Build');
   for (let level = 2; level <= 5; level += 1) {
     await page.getByTestId('level-up').click();
     await page.getByTestId('character-level').filter({ hasText: `Level ${level} ` }).waitFor({ timeout: 30000 });
-    await page.locator(`[data-level="${level}"]`).click();
+    const section = page.getByTestId(`level-${level}`);
+    await section.locator('.level-body').waitFor({ timeout: 30000 });
     if (level === 5) {
-      const gnomeFeat = page.locator('.slot-row[data-status="open"]', { hasText: 'Gnome feat' });
-      await pick(await gnomeFeat.getAttribute('data-slot'), 'Frostbreath Lineage');
+      const gnomeFeat = section.getByRole('button', { name: /^Level 5 Gnome feat, not chosen/u });
+      await build.pick(await gnomeFeat.getAttribute('data-slot'), 'Frostbreath Lineage');
     }
-    await fillOpen([...ATTRIBUTES, ...SKILLS]);
-    log(`level ${level} filled`);
+    await build.fillBoosts(section, ATTRIBUTES);
+    await build.fillOpen(section, SKILLS);
+    check((await page.getByTestId('open-choices').getAttribute('data-count')) === '0', `level ${level} filled: no required choice left`);
   }
-  await page.locator('[data-level="1"]').click();
-  await pick('prepared:wizard:1:0', 'Breathe Frost');
+  await page.getByTestId('level-toggle-1').click();
+  const levelOne = page.getByTestId('level-1');
+  if ((await levelOne.getByTestId('show-spells').count()) > 0) await levelOne.getByTestId('show-spells').click();
+  await build.pick('prepared:wizard:1:0', 'Breathe Frost');
+  await page.getByTestId('level-5').scrollIntoViewIfNeeded();
   await shot('10-level-up.png');
   await page.locator('[data-testid="save-status"][data-status="saved"]').waitFor({ timeout: 30000 });
   log('build saved by itself');
@@ -247,8 +188,7 @@ try {
   await page.getByRole('heading', { name: 'Fizzwick', exact: true }).waitFor();
   check(true, 'duplicate, rename and delete');
 
-  console.log(`picks (double-click → slot shows it): ${summary(pickTimes)}`);
-  console.log(`options (click a slot → its options listed): ${summary(optionTimes)}`);
+  build.report();
   log('done');
   if (errors.length > 0) {
     console.log('page errors:', errors);

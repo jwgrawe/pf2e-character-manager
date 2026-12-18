@@ -572,7 +572,7 @@ export function PlayMode({ id, result }: { readonly id: string; readonly result:
         </Grid.Col>
         <Grid.Col span={{ base: 12, sm: 6, lg: 4 }}>
           <Stack gap="sm">
-            <Strikes view={view} />
+            <Strikes view={view} characterId={id} />
             <ModesCard id={id} toggles={result.toggles} />
             <UsesCard id={id} play={play} run={run} />
           </Stack>

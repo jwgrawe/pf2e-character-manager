@@ -5,6 +5,7 @@ import type { SheetResult } from '../engine/desktop-engine';
 import type { SheetView } from '../engine/sheet-view';
 import { useApp } from '../state/app-store';
 import { AbilitiesCard } from './sheet/AbilitiesCard';
+import { FeaturesCard } from './sheet/FeaturesCard';
 import { InventoryCard } from './sheet/InventoryCard';
 import { ModesCard, SpellsCard } from './sheet/PlayCards';
 import { NotesView } from './notes/NotesView';
@@ -15,7 +16,7 @@ import { Vitals } from './sheet/Vitals';
 
 /**
  * The character sheet. With `play`, the inventory, modes and spells cards are shown and edit the character (saved at
- * once); without it (the wizard's live preview) the sheet is read-only.
+ * once); without it (Build's "Sheet" peek) the sheet is read-only.
  */
 export function Sheet({
   view,
@@ -74,7 +75,7 @@ export function Sheet({
         </Grid.Col>
         <Grid.Col span={{ base: 12, sm: 7, lg: 4 }}>
           <Stack gap="sm">
-            <Strikes view={view} />
+            <Strikes view={view} {...(play === undefined ? {} : { characterId: play.id })} />
             {view.spellcasting.length > 0 && result === undefined && (
               <Card withBorder p="sm">
                 <Text className="card-title" mb={6}>
@@ -99,6 +100,11 @@ export function Sheet({
           {result !== undefined && play !== undefined && <SpellcastingCard id={play.id} play={result.play} {...(play.onPrepare === undefined ? {} : { onPrepare: play.onPrepare })} />}
           {result !== undefined && play === undefined && <SpellsCard spells={result.spells} />}
         </Grid.Col>
+        {play !== undefined && (
+          <Grid.Col span={12}>
+            <FeaturesCard id={play.id} revision={play.revision} />
+          </Grid.Col>
+        )}
         {play !== undefined && result !== undefined && (
           <Grid.Col span={12}>
             <InventoryCard id={play.id} inventory={result.inventory} level={view.level} revision={play.revision} notes={result.extras.entryNotes} />

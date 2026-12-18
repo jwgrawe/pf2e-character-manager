@@ -504,14 +504,22 @@ export const useApp = create<AppState>()((set, get) => {
   /** Works out the sheet and build again for `id`, where they are shown. */
   async function refresh(id: string): Promise<void> {
     const { sheets, builds, route } = get();
+    const build = builds[id] !== undefined;
+    const sheet = sheets[id] !== undefined || (route.name === 'sheet' && route.id === id) || route.name === 'create' || route.name === 'build';
+    // The worker answers in order. In Build, the build first, so a pick shows in its cell before the sheet is worked
+    // out; in Play, the sheet first, and the build after it only for the Build button's count of open choices.
+    const playing = route.name === 'sheet';
     const wanted: Array<Promise<void>> = [];
 
-    // The worker answers in order: the build first, so a pick shows in its slot before the sheet is worked out.
-    if (builds[id] !== undefined) {
+    if (playing && sheet) {
+      wanted.push(get().loadSheet(id));
+    }
+
+    if (build) {
       wanted.push(get().loadBuild(id));
     }
 
-    if (sheets[id] !== undefined || (route.name === 'sheet' && route.id === id) || route.name === 'create' || route.name === 'build') {
+    if (!playing && sheet) {
       wanted.push(get().loadSheet(id));
     }
 

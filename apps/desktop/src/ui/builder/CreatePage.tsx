@@ -1,56 +1,25 @@
-import { Alert, Badge, Button, Card, Center, Checkbox, Chip, Group, List, Loader, Modal, Select, Stack, Stepper, Table, Text, TextInput } from '@mantine/core';
-import { useEffect, useMemo, useState } from 'react';
+import { Alert, Badge, Button, Card, Center, Group, List, Loader, Modal, Select, Stack, Table, Text, TextInput, UnstyledButton } from '@mantine/core';
+import { useCallback, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 
 import type { BuildView } from '../../engine/desktop-engine';
-import type { SlotGroup, SlotView } from '../../engine/build-view';
 import type { InventoryView } from '../../engine/inventory-view';
 import { useApp } from '../../state/app-store';
 import { coinsText } from '../sheet/InventoryCard';
 import { ShopPanel } from '../sheet/ShopPanel';
-import { LiveStrip } from './LiveStrip';
-import { SlotPicker } from './SlotPicker';
+import { AttributeBoostTable } from './AttributeBoostTable';
+import { creationChecklist, needsReselection, PickerContext } from './build-ui';
+import type { CheckItem, PickerRequest } from './build-ui';
+import { BuildSummaryStrip } from './BuildSummaryStrip';
+import { LevelSection } from './LevelSection';
+import { OriginsBlock } from './OriginsBlock';
+import { Picker } from './Picker';
 
 /** Starting wealth at 1st level (Player Core): 15 gp. */
 export const STARTING_GOLD_CP = 1500;
 
-interface Step {
-  readonly key: string;
-  readonly label: string;
-  readonly groups: ReadonlyArray<SlotGroup>;
-  readonly hint: string;
-}
-
-const SLOT_STEPS: ReadonlyArray<Step> = [
-  { key: 'ancestry', label: 'Ancestry', groups: ['ancestry'], hint: 'Your ancestry sets your Hit Points, size, Speed, languages and attribute boosts.' },
-  { key: 'heritage', label: 'Heritage', groups: ['heritage'], hint: 'A heritage, and any choices your ancestry asks for.' },
-  { key: 'background', label: 'Background', groups: ['background'], hint: 'Two attribute boosts, a trained skill and a skill feat.' },
-  { key: 'class', label: 'Class', groups: ['class'], hint: 'Your class, and the choices it asks for at 1st level (a school, a deity, an instinct…).' },
-  { key: 'attributes', label: 'Attributes', groups: ['attributes'], hint: '' },
-  { key: 'skills', label: 'Skills', groups: ['skills'], hint: 'Trained skills from your class and Intelligence, and languages.' },
-  { key: 'feats', label: 'Feats', groups: ['feats'], hint: 'Ancestry, class, skill and general feats. Prerequisites are checked; unmet ones are listed but not offered.' },
-  { key: 'spells', label: 'Spells', groups: ['spells'], hint: 'Cantrips and spells to prepare (you can change them every day).' },
-];
-
-const ATTRIBUTES: ReadonlyArray<{ readonly value: string; readonly label: string }> = [
-  { value: 'str', label: 'Strength' },
-  { value: 'dex', label: 'Dexterity' },
-  { value: 'con', label: 'Constitution' },
-  { value: 'int', label: 'Intelligence' },
-  { value: 'wis', label: 'Wisdom' },
-  { value: 'cha', label: 'Charisma' },
-];
-
 function describe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
-}
-
-function needsWork(slots: ReadonlyArray<SlotView>): number {
-  return slots.filter((slot) => slot.status === 'open' || slot.status === 'invalid').length;
-}
-
-/** First-level slots of the given groups. */
-function stepSlots(build: BuildView, step: Step): ReadonlyArray<SlotView> {
-  return build.slots.filter((slot) => slot.level <= 1 && step.groups.includes(slot.group) && !slot.key.startsWith('flaw:') && slot.key !== ALTERNATE_BOOSTS_SLOT);
 }
 
 function coinsFrom(copper: number): { pp: number; gp: number; sp: number; cp: number } {
@@ -106,116 +75,6 @@ function ProfileChoice({ id, build }: { readonly id: string; readonly build: Bui
           )}
         </Group>
       </Group>
-      {error !== undefined && (
-        <Text size="xs" c="red">
-          {error}
-        </Text>
-      )}
-    </Card>
-  );
-}
-
-/** Voluntary flaws (Player Core): optional, any attribute the ancestry doesn't flaw already. */
-function VoluntaryFlaws({ id, build }: { readonly id: string; readonly build: BuildView }) {
-  const edit = useApp((state) => state.edit);
-  const [error, setError] = useState<string>();
-  const taken = build.slots.filter((slot) => slot.key.startsWith('flaw:') && slot.selection !== undefined);
-  const ancestryChosen = build.slots.some((slot) => slot.key === 'ancestry' && slot.selection !== undefined);
-
-  const toggle = async (attribute: string, on: boolean): Promise<void> => {
-    setError(undefined);
-
-    try {
-      if (on) {
-        const used = new Set(taken.map((slot) => slot.key));
-        let index = 0;
-
-        while (used.has(`flaw:1:ancestry:${index}`)) {
-          index += 1;
-        }
-
-        await edit(id, { field: 'selectSlot', slot: `flaw:1:ancestry:${index}`, selection: attribute } as never);
-      } else {
-        const slot = taken.find((each) => each.selection === attribute);
-
-        if (slot !== undefined) {
-          await edit(id, { field: 'clearSlot', slot: slot.key } as never);
-        }
-      }
-    } catch (caught) {
-      setError(describe(caught));
-    }
-  };
-
-  return (
-    <Card withBorder p="xs">
-      <Group gap="sm">
-        <Text size="sm" fw={600} title="Optional. A flaw lowers the attribute by 1; it gives nothing in return.">
-          Voluntary flaws (optional):
-        </Text>
-        {ATTRIBUTES.map((attribute) => (
-          <Chip
-            key={attribute.value}
-            size="xs"
-            color="red"
-            disabled={!ancestryChosen}
-            checked={taken.some((slot) => slot.selection === attribute.value)}
-            onChange={(checked) => void toggle(attribute.value, checked)}
-          >
-            {attribute.label}
-          </Chip>
-        ))}
-      </Group>
-      {error !== undefined && (
-        <Text size="xs" c="red">
-          {error}
-        </Text>
-      )}
-    </Card>
-  );
-}
-
-/** The slot that, filled, swaps the ancestry's boosts and flaws for two free boosts (Player Core). */
-const ALTERNATE_BOOSTS_SLOT = 'alternate-boosts:1:ancestry';
-
-/**
- * Alternate ancestry boosts (Player Core): two free boosts in place of the ancestry's boosts and flaws. Switching
- * clears the ancestry boosts already picked, since the slots they were in change.
- */
-function AlternateBoosts({ id, build }: { readonly id: string; readonly build: BuildView }) {
-  const edit = useApp((state) => state.edit);
-  const [error, setError] = useState<string>();
-  const [working, setWorking] = useState(false);
-  const on = build.slots.some((slot) => slot.key === ALTERNATE_BOOSTS_SLOT && slot.selection !== undefined);
-  const ancestryChosen = build.slots.some((slot) => slot.key === 'ancestry' && slot.selection !== undefined);
-
-  const toggle = async (next: boolean): Promise<void> => {
-    setError(undefined);
-    setWorking(true);
-
-    try {
-      for (const slot of build.slots.filter((each) => each.key.startsWith('boost:1:ancestry:') && each.selection !== undefined)) {
-        await edit(id, { field: 'clearSlot', slot: slot.key } as never);
-      }
-
-      await edit(id, next ? ({ field: 'selectSlot', slot: ALTERNATE_BOOSTS_SLOT, selection: 'alternate' } as never) : ({ field: 'clearSlot', slot: ALTERNATE_BOOSTS_SLOT } as never));
-    } catch (caught) {
-      setError(describe(caught));
-    } finally {
-      setWorking(false);
-    }
-  };
-
-  return (
-    <Card withBorder p="xs">
-      <Checkbox
-        size="xs"
-        label="Alternate ancestry boosts: two free boosts instead of the ancestry's boosts and flaw"
-        checked={on}
-        disabled={!ancestryChosen || working}
-        onChange={(event) => void toggle(event.currentTarget.checked)}
-        data-testid="alternate-boosts"
-      />
       {error !== undefined && (
         <Text size="xs" c="red">
           {error}
@@ -316,8 +175,8 @@ function Details({ id, build, onFinish }: { readonly id: string; readonly build:
   const [name, setName] = useState(current === undefined || current === 'New character' ? '' : current);
   const [error, setError] = useState<string>();
   const firstLevel = build.slots.filter((slot) => slot.level <= 1);
-  const open = firstLevel.filter((slot) => slot.status === 'open');
-  const invalid = firstLevel.filter((slot) => slot.status === 'invalid');
+  const open = firstLevel.filter((slot) => slot.required && slot.status === 'open');
+  const invalid = firstLevel.filter(needsReselection);
   const missingRoots = ['ancestry', 'background', 'class'].filter((key) => !firstLevel.some((slot) => slot.key === key && slot.selection !== undefined));
 
   const saveName = async (): Promise<boolean> => {
@@ -351,7 +210,6 @@ function Details({ id, build, onFinish }: { readonly id: string; readonly build:
         value={name}
         onChange={(event) => setName(event.currentTarget.value)}
         onBlur={() => name.trim() !== '' && void saveName()}
-        data-autofocus
       />
       {error !== undefined && <Alert color="red">{error}</Alert>}
       {missingRoots.length > 0 && (
@@ -392,21 +250,84 @@ function Details({ id, build, onFinish }: { readonly id: string; readonly build:
   );
 }
 
+const CHECK_MARKS: Readonly<Record<CheckItem['state'], string>> = { done: '✓', open: '○', invalid: '⚠', optional: '·' };
+
+/** The sections the checklist's items scroll to. */
+const ANCHORS: Readonly<Record<string, string>> = {
+  ancestry: 'origins',
+  heritage: 'origins',
+  background: 'origins',
+  class: 'origins',
+  deity: 'origins',
+  attributes: 'attributes',
+  skills: 'level-1',
+  feats: 'level-1',
+  spells: 'level-1',
+  equipment: 'equipment',
+  details: 'details',
+};
+
 /**
- * The creation wizard: ancestry → heritage → background → class → attributes → skills → feats → (spells) → equipment
- * → details. Every step offers what the engine says the slot takes, from the enabled books and the character's
- * homebrew; the live strip and drawer show the sheet as it is built. The character is in the library from the start and
- * every choice is saved as it is made (ADR 0017); Finish opens its sheet, and Delete removes it.
+ * A compact sticky checklist of character creation (ADR 0018, after the design brief's R4): each item one click to its
+ * section, marked done, open (with how many) or needing re-selection. It replaces the ten-step stepper: every section
+ * is on one page.
+ */
+function CreationChecklist({ items }: { readonly items: ReadonlyArray<CheckItem> }) {
+  const go = (key: string): void => {
+    const anchor = ANCHORS[key] ?? key;
+    const target = document.querySelector(key === anchor ? `[data-section="${anchor}"]` : `[data-origin="${key}"]`) ?? document.querySelector(`[data-section="${anchor}"]`);
+    target?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+
+  return (
+    <nav className="creation-checklist" aria-label="Creation checklist" data-testid="creation-checklist">
+      {items.map((item) => (
+        <UnstyledButton key={item.key} className="check-item" data-check={item.key} data-state={item.state} onClick={() => go(item.key)} aria-label={`${item.label}: ${item.state === 'open' ? `${item.open} to choose` : item.state}`}>
+          <span className="check-mark" aria-hidden="true">
+            {CHECK_MARKS[item.state]}
+          </span>
+          {item.label}
+          {item.state === 'open' && item.open > 1 ? <span className="check-count">{item.open}</span> : null}
+        </UnstyledButton>
+      ))}
+    </nav>
+  );
+}
+
+function Section({ name, title, hint, children }: { readonly name: string; readonly title: string; readonly hint?: string; readonly children: ReactNode }) {
+  return (
+    <section className="create-section" data-section={name} data-testid={`step-${name}`}>
+      <Group gap="sm" align="baseline" mb={6}>
+        <Text fw={700}>{title}</Text>
+        {hint !== undefined && (
+          <Text size="xs" c="dimmed">
+            {hint}
+          </Text>
+        )}
+      </Group>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * Character creation on one page (ADR 0018): the campaign profile, the origin cards (ancestry, heritage, background,
+ * class, deity) with what each grants, one table of every attribute boost, the rest of 1st level's choices in the
+ * Build timeline's rows, starting equipment and the name. A sticky checklist says what is left and jumps to it; every
+ * choice opens the shared picker. The character is in the library from the start and every choice is saved as it is
+ * made (ADR 0017); Finish opens its sheet, and Delete removes it.
  */
 export function CreatePage({ id }: { readonly id: string }) {
   const build = useApp((state) => state.builds[id]);
   const sheet = useApp((state) => state.sheets[id]);
+  const name = useApp((state) => state.characters.find((character) => character.summary.id === id)?.summary.name);
   const loadBuild = useApp((state) => state.loadBuild);
   const finishWizard = useApp((state) => state.finishWizard);
   const cancelWizard = useApp((state) => state.cancelWizard);
-  const [active, setActive] = useState(0);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [error, setError] = useState<string>();
+  const [picker, setPicker] = useState<PickerRequest>();
+  const openPicker = useCallback((request: PickerRequest) => setPicker(request), []);
 
   useEffect(() => {
     if (build === undefined) {
@@ -415,15 +336,6 @@ export function CreatePage({ id }: { readonly id: string }) {
   }, [build, id, loadBuild]);
 
   const view = build?.view;
-  const steps = useMemo(() => {
-    if (view === undefined) {
-      return [];
-    }
-
-    const slotSteps = SLOT_STEPS.filter((step) => step.key !== 'spells' || stepSlots(view, step).length > 0).map((step) => ({ ...step, slots: stepSlots(view, step) }));
-
-    return [...slotSteps, { key: 'equipment', label: 'Equipment', groups: [], hint: '', slots: [] }, { key: 'details', label: 'Details', groups: [], hint: '', slots: [] }];
-  }, [view]);
 
   if (view === undefined) {
     return (
@@ -439,7 +351,6 @@ export function CreatePage({ id }: { readonly id: string }) {
     );
   }
 
-  const step = steps[Math.min(active, steps.length - 1)];
   const finish = async (): Promise<void> => {
     try {
       await finishWizard();
@@ -448,90 +359,64 @@ export function CreatePage({ id }: { readonly id: string }) {
     }
   };
 
-  return (
-    <Stack gap="sm">
-      <Group justify="space-between">
-        <Text size="sm" c="dimmed">
-          A new character, step by step. Every choice is saved as you make it; you can stop and come back in Build mode.
-        </Text>
-        <Button variant="subtle" color="red" size="xs" onClick={() => setConfirmCancel(true)}>
-          Delete this character…
-        </Button>
-      </Group>
-      <LiveStrip id={id} />
-      <Stepper active={active} onStepClick={setActive} size="xs" iconSize={26} allowNextStepsSelect styles={{ separator: { marginInline: 6 } }}>
-        {steps.map((each) => {
-          const count = needsWork(each.slots);
+  const first = view.slots.filter((slot) => slot.level === 1);
+  const summary = view.timeline[0];
+  const items = creationChecklist(view.slots, name !== undefined && name !== 'New character', (sheet?.result?.inventory.items.length ?? 0) > 0);
+  const ancestryChosen = first.some((slot) => slot.key === 'ancestry' && slot.selection !== undefined);
 
-          return (
-            <Stepper.Step
-              key={each.key}
-              label={each.label}
-              description={count > 0 ? `${count} to choose` : ''}
-              {...(each.slots.some((slot) => slot.status === 'invalid') ? { color: 'red' } : {})}
-              data-step={each.key}
-            />
-          );
-        })}
-      </Stepper>
-      {error !== undefined && (
-        <Alert color="red" withCloseButton onClose={() => setError(undefined)}>
-          {error}
-        </Alert>
-      )}
-      {step !== undefined && (
-        <Stack gap="xs" data-testid={`step-${step.key}`}>
-          {step.hint !== '' && (
-            <Text size="sm" c="dimmed">
-              {step.hint}
-            </Text>
-          )}
-          {step.key === 'ancestry' && <ProfileChoice id={id} build={view} />}
-          {step.key === 'attributes' && (
-            <>
-              <Text size="sm" c="dimmed">
-                Boosts from your ancestry, background and class, then four free boosts. Each boost raises an attribute
-                modifier by 1 (a partial boost at +4 and above: two partial boosts make +1). One set can't boost the same
-                attribute twice.
-              </Text>
-              <AlternateBoosts id={id} build={view} />
-              <VoluntaryFlaws id={id} build={view} />
-            </>
-          )}
-          {step.key === 'equipment' && sheet?.result !== undefined && <Equipment id={id} inventory={sheet.result.inventory} level={1} />}
-          {step.key === 'details' && <Details id={id} build={view} onFinish={() => void finish()} />}
-          {step.groups.length > 0 && (
-            <SlotPicker
-              key={step.key}
-              characterId={id}
-              slots={step.slots}
-              revision={view}
-              save={false}
-              emptyText={step.key === 'heritage' ? 'Choose an ancestry first.' : 'Nothing to choose here for this character.'}
-              listHeight={380}
-            />
-          )}
-        </Stack>
-      )}
-      <Group justify="space-between">
-        <Button variant="default" disabled={active === 0} onClick={() => setActive(active - 1)}>
-          Back
-        </Button>
-        {active < steps.length - 1 && <Button onClick={() => setActive(active + 1)}>Next: {steps[active + 1]?.label}</Button>}
-      </Group>
-      <Modal opened={confirmCancel} onClose={() => setConfirmCancel(false)} title="Delete this character?" centered size="sm">
-        <Stack>
-          <Text size="sm">The new character is removed from the library. A last copy is kept in characters/.history/.</Text>
-          <Group justify="flex-end">
-            <Button variant="default" onClick={() => setConfirmCancel(false)}>
-              Keep building
-            </Button>
-            <Button color="red" onClick={() => void cancelWizard().catch((caught: unknown) => setError(describe(caught)))}>
-              Delete
-            </Button>
-          </Group>
-        </Stack>
-      </Modal>
-    </Stack>
+  return (
+    <PickerContext.Provider value={openPicker}>
+      <Stack gap="sm" data-testid="create-page">
+        <Group justify="space-between">
+          <Text size="sm" c="dimmed">
+            A new character. Every choice is saved as you make it; you can stop and come back in Build mode.
+          </Text>
+          <Button variant="subtle" color="red" size="xs" onClick={() => setConfirmCancel(true)}>
+            Delete this character…
+          </Button>
+        </Group>
+        <CreationChecklist items={items} />
+        <BuildSummaryStrip id={id} />
+        {error !== undefined && (
+          <Alert color="red" withCloseButton onClose={() => setError(undefined)}>
+            {error}
+          </Alert>
+        )}
+        <Section name="profile" title="Campaign profile" hint="Its books, homebrew and optional rules decide what every choice offers.">
+          <ProfileChoice id={id} build={view} />
+        </Section>
+        <Section name="origins" title="Origins" hint="Ancestry, heritage, background and class: each card says what it grants. The choices a pick asks for appear under it.">
+          <OriginsBlock characterId={id} slots={first} />
+        </Section>
+        <Section name="attributes" title="Attributes" hint="Click a cell to place a boost. Later levels' boosts are shown muted: a plan.">
+          <AttributeBoostTable id={id} table={view.boosts} full ancestryChosen={ancestryChosen} />
+        </Section>
+        {summary !== undefined && (
+          <Section name="level-1" title="Skills, feats and spells" hint="The rest of 1st level's choices. Prerequisites are checked; ones you can't take are listed with why.">
+            <LevelSection characterId={id} summary={summary} slots={first} boosts={view.boosts} current={view.level} expanded onToggle={() => undefined} without={['origins', 'boosts']} />
+          </Section>
+        )}
+        <Section name="equipment" title="Equipment" hint="Optional: 15 gp to spend, or add items free.">
+          {sheet?.result !== undefined ? <Equipment id={id} inventory={sheet.result.inventory} level={1} /> : <Loader size="sm" />}
+        </Section>
+        <Section name="details" title="Details">
+          <Details id={id} build={view} onFinish={() => void finish()} />
+        </Section>
+        <Modal opened={confirmCancel} onClose={() => setConfirmCancel(false)} title="Delete this character?" centered size="sm">
+          <Stack>
+            <Text size="sm">The new character is removed from the library. A last copy is kept in characters/.history/.</Text>
+            <Group justify="flex-end">
+              <Button variant="default" onClick={() => setConfirmCancel(false)}>
+                Keep building
+              </Button>
+              <Button color="red" onClick={() => void cancelWizard().catch((caught: unknown) => setError(describe(caught)))}>
+                Delete
+              </Button>
+            </Group>
+          </Stack>
+        </Modal>
+      </Stack>
+      {picker !== undefined && <Picker key={picker.slotKey} characterId={id} slotKey={picker.slotKey} {...(picker.queue === undefined ? {} : { queue: picker.queue })} onClose={() => setPicker(undefined)} />}
+    </PickerContext.Provider>
   );
 }

@@ -3,6 +3,7 @@ import { Badge, Card, Group, Stack, Text } from '@mantine/core';
 
 import { rankLetter, signed } from '../../engine/sheet-view';
 import type { SheetView, StatView } from '../../engine/sheet-view';
+import { EntryName } from '../EntryDetail';
 import { StatNumber } from '../StatNumber';
 
 /**
@@ -29,7 +30,8 @@ export function Row({ stat, rank = true }: { readonly stat: StatView; readonly r
   );
 }
 
-export function Strikes({ view }: { readonly view: SheetView }) {
+/** The Strikes; with `characterId`, a weapon's name opens its rules text (ADR 0018). */
+export function Strikes({ view, characterId }: { readonly view: SheetView; readonly characterId?: string }) {
   return (
     <Card withBorder p="sm" data-testid="strikes">
       <Text className="card-title" mb={6}>
@@ -44,9 +46,13 @@ export function Strikes({ view }: { readonly view: SheetView }) {
           {view.strikes.map((strike) => (
             <Stack key={strike.key} gap={2}>
               <Group justify="space-between" wrap="nowrap">
-                <Text size="sm" fw={600}>
-                  {strike.name}
-                </Text>
+                {characterId !== undefined && strike.entry !== undefined ? (
+                  <EntryName characterId={characterId} contentId={strike.entry} name={strike.name} fw={600} />
+                ) : (
+                  <Text size="sm" fw={600}>
+                    {strike.name}
+                  </Text>
+                )}
                 <Group gap={6} wrap="nowrap">
                   <StatNumber stat={strike.attack} />
                   <Text size="xs" c="dimmed" title="Multiple attack penalty">

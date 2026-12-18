@@ -42,7 +42,7 @@ export const HELP = {
     line: 'A locked profile can’t be changed until it is unlocked, so a running campaign isn’t changed by accident.',
   },
   buildMode: {
-    line: 'Build: ancestry, background, class, and the choices at every level. Changes are saved as you make them.',
+    line: 'Build: every level, newest at the top. Click a choice to open the picker; plan levels ahead. Changes are saved as you make them.',
   },
   sheetMode: {
     line: 'Sheet: every number with its breakdown (hover or click one), inventory, spells and abilities.',

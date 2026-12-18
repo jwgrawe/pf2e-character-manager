@@ -14,7 +14,7 @@ const ROLES = [
 
 /**
  * A random character: the engine's character generator fills every level-1 choice from the profile's books. The
- * step-by-step creation wizard (route `create`) is the main way to make one.
+ * creation page (route `create`, ADR 0018) is the main way to make one.
  */
 export function NewCharacterModal({ opened, onClose, profile }: { readonly opened: boolean; readonly onClose: () => void; readonly profile?: string | undefined }) {
   const createCharacter = useApp((state) => state.createCharacter);

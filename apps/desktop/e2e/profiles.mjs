@@ -135,18 +135,23 @@ try {
   check((await page.getByTestId('header-profile').textContent())?.includes('Default') === true, 'the character header names its campaign profile');
   await sheetView('Build');
   await page.getByTestId('level-timeline').waitFor({ timeout: 30000 });
-  check((await page.locator('[data-level="2"]', { hasText: 'Free archetype feat' }).count()) === 1, 'the timeline shows a free archetype feat at level 2');
-  await page.locator('[data-level="4"]').click();
-  const freeArchetype = page.locator('.slot-row[data-slot]', { hasText: 'Free archetype feat' }).first();
+  // New free archetype slots are open required choices: their levels open by themselves, and the notice lists them.
+  check((await page.getByRole('button', { name: /^Level 2 Free archetype feat/u }).count()) === 1, 'the timeline shows a free archetype feat at level 2');
+  check(/Free archetype feat/u.test((await page.getByTestId('open-choices').textContent()) ?? ''), 'the open-choices line lists the free archetype feats');
+  const freeArchetype = page.getByRole('button', { name: /^Level 4 Free archetype feat/u });
   await freeArchetype.waitFor();
-  // The slot's options load in the worker; the shot waits for them (an earlier shot caught the spinner and "0 available").
+  // The slot's options load in the worker; the shot waits for them.
   const faKey = await freeArchetype.getAttribute('data-slot');
   const faStarted = Date.now();
   await freeArchetype.click();
-  await page.locator(`[data-options-for="${faKey}"][data-loading="false"] .option-row`).first().waitFor({ timeout: 60000 });
-  const faAvailable = Number(/(\d+) available/u.exec((await page.locator(`[data-options-for="${faKey}"]`).textContent()) ?? '')?.[1] ?? 0);
+  await page.locator(`[data-testid="picker"][data-options-for="${faKey}"][data-loading="false"]`).waitFor({ timeout: 60000 });
+  const faAvailable = Number(/(\d+) eligible/u.exec((await page.getByTestId('picker-counts').textContent()) ?? '')?.[1] ?? 0);
   check(faAvailable > 0, `the level-4 free archetype slot offers ${faAvailable} feats (${Date.now() - faStarted} ms click → options)`);
+  await page.keyboard.press('Escape');
+  await page.getByTestId('picker').waitFor({ state: 'detached' });
+  await page.getByTestId('level-4').scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
   await shot('18-timeline.png');
 
   // Lock: nothing can be changed until it is unlocked.
