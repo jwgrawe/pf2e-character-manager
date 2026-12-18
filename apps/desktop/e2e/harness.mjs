@@ -78,11 +78,22 @@ export async function launch({ port = 4173 } = {}) {
   return { base, page, errors, shot, close };
 }
 
-/** Switches an open character to Build, Sheet, Play or Notes with the header's mode control, and waits for it. */
+/**
+ * Switches an open character to Build, or to one of Play's tabs (Play, Sheet, Notes), with the header's Build | Play
+ * switch and Play's tab row, and waits for it.
+ */
 export async function switchMode(page, name) {
-  const control = page.getByTestId('sheet-mode');
-  await control.getByText(name, { exact: true }).click();
-  await control.locator('label[data-active]', { hasText: name }).waitFor();
-  // The highlight slides over in 200 ms; screenshots wait for it.
-  await page.waitForTimeout(250);
+  const control = page.getByTestId('character-mode');
+  const mode = name === 'Build' ? 'Build' : 'Play';
+  if ((await control.locator('label[data-active]', { hasText: mode }).count()) === 0) {
+    await control.getByText(mode, { exact: true }).click();
+    await control.locator('label[data-active]', { hasText: mode }).waitFor();
+    // The highlight slides over in 200 ms; screenshots wait for it.
+    await page.waitForTimeout(250);
+  }
+  if (mode === 'Play') {
+    const tab = page.getByTestId('play-tabs').getByRole('tab', { name, exact: true });
+    if ((await tab.getAttribute('aria-selected')) !== 'true') await tab.click();
+    await page.getByTestId('play-tabs').locator('[role="tab"][aria-selected="true"]', { hasText: name }).waitFor();
+  }
 }

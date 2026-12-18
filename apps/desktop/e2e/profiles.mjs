@@ -198,8 +198,11 @@ try {
   await openSheet('Alder Venn');
   await sheetView('Sheet');
   const acPlain = await ac();
-  await sheetView('Notes');
+  // The header's Notes button opens Notes from Build too (as Play's Notes tab).
+  await sheetView('Build');
+  await page.getByTestId('open-notes').click();
   await page.getByTestId('notes-view').waitFor();
+  check((await page.getByTestId('play-tabs').locator('[role="tab"][aria-selected="true"]').textContent()) === 'Notes', "the Notes button opens Play's Notes tab from Build");
   const backstory = page.getByRole('textbox', { name: 'Backstory' });
   await backstory.fill('Raised by the lighthouse keepers of Otari.');
   await page.getByRole('heading', { name: 'Custom entries' }).click();
@@ -253,7 +256,8 @@ try {
   await page.reload();
   await page.getByTestId('character-name').filter({ hasText: 'Alder Venn' }).waitFor({ timeout: 30000 });
   await page.getByTestId('vitals').waitFor({ timeout: 30000 });
-  check((await page.getByTestId('sheet-mode').locator('label[data-active]').textContent()) === 'Sheet', 'the start-up character opens by itself, in the view last used');
+  check((await page.getByTestId('character-mode').locator('label[data-active]').textContent()) === 'Play', 'the start-up character opens by itself, in the mode last used');
+  check((await page.getByTestId('play-tabs').locator('[role="tab"][aria-selected="true"]').textContent()) === 'Sheet', "and in Play's tab last used (Sheet)");
   await sheetView('Notes');
   check((await page.getByRole('textbox', { name: 'Backstory' }).inputValue()) === 'Raised by the lighthouse keepers of Otari.', 'the backstory is kept after a restart');
   check((await page.locator('[data-custom-entry="Lighthouse Signal"]').count()) === 1, 'the custom entry is kept');

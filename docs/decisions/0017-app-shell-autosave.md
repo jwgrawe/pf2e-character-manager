@@ -17,8 +17,12 @@ Until now, build edits stayed unsaved until **Save** (with **Discard** and a lea
 
 ## Decision
 
-1. **One header for every open character.** Build, Sheet, Play and Notes (and the creation wizard) share `CharacterHeader`. It shows **← Characters**, the name with "Level N · Ancestry Class", and a large four-way **Build | Sheet | Play | Notes** control in the middle. The header's top edge takes the mode's colour, and a line says what the mode is for. Undo, Redo, the save status and a ⋯ menu (start-up, rename, move, history) are on the right. The second row is "Campaign profile <name>": a link to the profile in the editor, with its optional rules as badges.
-   - *Why four segments, not two:* Sheet and Notes are views of the same character, as Play is. Putting them in the same control keeps one place to switch, and Build stays visibly apart through its colour (grape). A two-way Build/Play toggle would have needed a second control for Sheet and Notes.
+1. **One header for every open character, with two modes: Build | Play** (the owner's decision, 2026-12-18; [ux-direction.md](../ux-direction.md), "Owner decisions"). Build and Play, and the creation wizard, share `CharacterHeader`.
+   - It shows **← Characters**, the name with "Level N · Ancestry Class", and in the middle a large two-way **Build | Play** switch. Each mode has its own colour, Build grape and Play teal; the switch and the header's top edge take it, so the colour alone says which mode is on.
+   - **Sheet and Notes are tabs inside Play.** In Play mode a tab row, **Play | Sheet | Notes**, sits on the header's bottom edge; Play is the first and the default.
+   - A **Notes** button (a notebook icon) in the header opens Notes from either mode. From Build it switches to Play's Notes tab rather than opening a drawer, so Notes has one place and one layout.
+   - Undo, Redo, the save status, the Notes button and a ⋯ menu (start-up, rename, move, history) are on the right. The second row is "Campaign profile <name>": a link to the profile in the editor, with its optional rules as badges, and a line saying what the mode or tab is for.
+   - *Superseded first version:* the first implementation had a four-way Build | Sheet | Play | Notes control. The owner chose two modes, so the distinction that matters (choosing versus using the character) is the only top-level one.
 2. **Every change is saved as it is made.** There are no Save, Discard or "unsaved" states anywhere.
    - Build edits and play edits are written 0.6 s after the last one (`SAVE_DELAY_MS`). Sheet edits (inventory, coins, modes) are written at once. Notes are written 0.8 s after the last key and on blur. Campaign profile names and house rules are written 0.6 s after the last key. Settings are written at once.
    - The wizard writes the new character when it starts (`new-character.json`). Its name renames the file. **Finish** only flushes and opens the sheet, and **Delete this character…** replaces Cancel.
@@ -31,7 +35,7 @@ Until now, build edits stayed unsaved until **Save** (with **Discard** and a lea
 7. **The start-up character.**
    - `library.json` version 3 adds an optional `startCharacter`: the file name of the character to open at launch. A version 2 file is upgraded on read and written back.
    - One character at most has it. It is set from the card menu or the header menu, follows a rename and is cleared when the character is deleted.
-   - At launch the app opens it **in the view last used** (Play the first time). The view is remembered on the device (`localStorage`), not in the library, because it is about how this person was using the app, not about the character.
+   - At launch the app opens it **in the mode last used**, and in Play **in the tab last used** (Play's own tab the first time). Both are remembered on the device (`localStorage`: `pf2e-cm.character-mode` and `pf2e-cm.play-view`), not in the library, because they are about how this person was using the app, not about the character. The Characters page's **Play** button also opens Play in the tab last used.
    - A `startCharacter` whose file is missing is reported as an issue, and the app starts on the Characters page.
    - The old implicit "reopen the last character" is removed: without a start-up character, the app starts on the Characters page.
 8. **Random character…** moves into a ⋯ menu beside **New character** and **Import**, with a line saying it is mostly for testing. It still works the same, and the e2e uses it.
@@ -45,4 +49,4 @@ Until now, build edits stayed unsaved until **Save** (with **Discard** and a lea
 - The wizard's character is in the library from its first step, so an abandoned wizard leaves a character, shown as **Continue new character** and deletable like any other.
 - `character.packs` is still written when the character's file is next saved, not when its profile changes.
 - `library.json` v3 can't be read by older versions of the app, which refuse a newer version rather than overwrite it.
-- The e2e drivers no longer click Save. They wait for the header's save status and switch modes with the header control (`switchMode` in `e2e/harness.mjs`).
+- The e2e drivers no longer click Save. They wait for the header's save status and switch with the header's Build | Play switch and Play's tabs (`switchMode` in `e2e/harness.mjs`).

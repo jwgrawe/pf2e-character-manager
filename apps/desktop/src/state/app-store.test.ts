@@ -330,7 +330,7 @@ describe('app store', () => {
   );
 
   test(
-    'one character opens when the app starts, in the view used last; the mark follows a rename and goes with a delete',
+    'one character opens when the app starts, in the mode used last (Play in its tab); the mark follows a rename and goes with a delete',
     async () => {
       const gnome = useApp.getState().characters.find((character) => character.summary.name === 'Draft Gnome')?.summary.id ?? '';
       await useApp.getState().setStartCharacter(ezren, true);
@@ -343,17 +343,30 @@ describe('app store', () => {
 
       await useApp.getState().setStartCharacter(ezren, true);
       useApp.getState().openCharacter(ezren, 'notes');
+      // Build and back: Play comes back to the tab it was on.
+      useApp.getState().openMode(ezren, 'build');
+      expect(useApp.getState()).toMatchObject({ route: { name: 'build', id: ezren }, lastMode: 'build', sheetMode: 'notes' });
+      useApp.getState().openMode(ezren, 'play');
+      expect(useApp.getState()).toMatchObject({ route: { name: 'sheet', id: ezren }, lastMode: 'play', sheetMode: 'notes' });
       useApp.getState().navigate({ name: 'characters' });
 
-      // A restart opens it, in Notes.
+      // A restart opens it, in Play's Notes tab.
       await useApp.getState().start();
       const reopened = useApp.getState().characters.find((character) => character.fileName === 'ezren-the-wise.json')?.summary.id ?? '';
       expect(useApp.getState().route).toEqual({ name: 'sheet', id: reopened });
       expect(useApp.getState().sheetMode).toBe('notes');
 
-      await useApp.getState().renameCharacter(reopened, 'Ezren');
+      // Left in Build, it opens in Build.
+      useApp.getState().openMode(reopened, 'build');
+      useApp.getState().navigate({ name: 'characters' });
+      await useApp.getState().start();
+      const again = useApp.getState().characters.find((character) => character.fileName === 'ezren-the-wise.json')?.summary.id ?? '';
+      expect(useApp.getState().route).toEqual({ name: 'build', id: again });
+      useApp.getState().openMode(again, 'play');
+
+      await useApp.getState().renameCharacter(again, 'Ezren');
       expect(useApp.getState().settings.startCharacter).toBe('ezren.json');
-      await useApp.getState().deleteCharacter(reopened);
+      await useApp.getState().deleteCharacter(again);
       expect(JSON.parse((await library.readSettings()) ?? '{}').startCharacter).toBeUndefined();
     },
     TIMEOUT,

@@ -231,14 +231,22 @@
 }
 
 /* The character header's view switch: large, so the current mode is obvious from across the room. */
+/* Build | Play: the header's large switch, each mode in its own colour (ADR 0017). */
 .mode-control {
-  min-width: 360px;
+  min-width: 300px;
   flex: none;
 }
 
 .mode-control .mantine-SegmentedControl-label {
   font-weight: 700;
-  padding-inline: 18px;
+  font-size: var(--mantine-font-size-lg);
+  letter-spacing: 0.02em;
+  padding-inline: 28px;
+}
+
+/* Play's tabs sit on the header's bottom edge. */
+.play-tabs .mantine-Tabs-list::before {
+  display: none;
 }
 
 /*

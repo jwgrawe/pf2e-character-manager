@@ -256,7 +256,7 @@ function ProfileHeading({ id, profile, count }: { readonly id: string; readonly 
 export function CharactersPage() {
   const characters = useApp((state) => state.characters);
   const creating = useApp((state) => state.creating);
-  const openCharacter = useApp((state) => state.openCharacter);
+  const openMode = useApp((state) => state.openMode);
   const setStartCharacter = useApp((state) => state.setStartCharacter);
   const startWizard = useApp((state) => state.startWizard);
   const importCharacter = useApp((state) => state.importCharacter);
@@ -470,10 +470,10 @@ export function CharactersPage() {
                       )}
                     </dl>
                     <Group grow gap="xs" mt="xs">
-                      <Button variant="default" onClick={() => openCharacter(summary.id, 'build')} title={HELP.buildMode.line}>
+                      <Button variant="default" onClick={() => openMode(summary.id, 'build')} title={HELP.buildMode.line}>
                         Build
                       </Button>
-                      <Button variant="light" onClick={() => openCharacter(summary.id, 'play')} title={HELP.playMode.line}>
+                      <Button variant="light" onClick={() => openMode(summary.id, 'play')} title={HELP.playMode.line}>
                         Play
                       </Button>
                     </Group>

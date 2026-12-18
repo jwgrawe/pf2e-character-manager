@@ -1,35 +1,46 @@
 /**
- * The bar above every view of an open character (Build, Sheet, Play, Notes): which view is shown and a one-click
- * switch between them, the character's name and campaign profile, Undo / Redo for the session's changes, whether
- * everything is saved, and the character's menu (open at start-up, rename, move, history).
+ * The bar above an open character: its two modes, **Build | Play**, as one large switch (ADR 0017, the owner's
+ * decision), with Play's tabs (Play, Sheet, Notes) under it in Play mode; the character's name and campaign profile;
+ * a Notes button that opens Notes from either mode; Undo / Redo for the session's changes; whether everything is
+ * saved; and the character's menu (open at start-up, rename, move, history).
  */
-import { ActionIcon, Alert, Anchor, Badge, Button, Group, Menu, Paper, SegmentedControl, Stack, Text, Title, Tooltip } from '@mantine/core';
+import { ActionIcon, Alert, Anchor, Badge, Button, Group, Menu, Paper, SegmentedControl, Stack, Tabs, Text, Title, Tooltip } from '@mantine/core';
 import { useState } from 'react';
 
 import { OPTIONAL_RULES } from '../../engine/profile';
 import { useApp } from '../../state/app-store';
-import type { CharacterView } from '../../state/app-store';
+import type { CharacterMode, CharacterView, SheetMode } from '../../state/app-store';
 import { MoveModal, RenameModal } from '../CharactersPage';
 import { HELP } from '../help';
 import { HistoryModal } from '../HistoryModal';
 import { SaveStatus } from '../SaveStatus';
 
-/** Each view's label, colour and help key: Build and Play are the two modes, Sheet and Notes views beside them. */
-interface ViewInfo {
-  readonly value: CharacterView;
-  readonly label: string;
-  readonly color: 'grape' | 'blue' | 'teal' | 'yellow';
-  readonly help: 'buildMode' | 'sheetMode' | 'playMode' | 'notesMode';
+/** Each mode's label and colour: the colour marks the header and the switch, so it alone says which mode is on. */
+const MODES: ReadonlyArray<{ readonly value: CharacterMode; readonly label: string; readonly color: 'grape' | 'teal' }> = [
+  { value: 'build', label: 'Build', color: 'grape' },
+  { value: 'play', label: 'Play', color: 'teal' },
+];
+
+/** Play's tabs, with the help line each shows. */
+const TABS: ReadonlyArray<{ readonly value: SheetMode; readonly label: string; readonly help: 'playMode' | 'sheetMode' | 'notesMode' }> = [
+  { value: 'play', label: 'Play', help: 'playMode' },
+  { value: 'sheet', label: 'Sheet', help: 'sheetMode' },
+  { value: 'notes', label: 'Notes', help: 'notesMode' },
+];
+
+function isTab(value: string | null): value is SheetMode {
+  return TABS.some((tab) => tab.value === value);
 }
 
-const PLAY: ViewInfo = { value: 'play', label: 'Play', color: 'teal', help: 'playMode' };
-
-const VIEWS: ReadonlyArray<ViewInfo> = [
-  { value: 'build', label: 'Build', color: 'grape', help: 'buildMode' },
-  { value: 'sheet', label: 'Sheet', color: 'blue', help: 'sheetMode' },
-  PLAY,
-  { value: 'notes', label: 'Notes', color: 'yellow', help: 'notesMode' },
-];
+/** A notebook, for the Notes button. */
+function NotesIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z" />
+      <path d="M6 3v18M4 7h4M4 12h4M4 17h4M10 8h6M10 12h6" />
+    </svg>
+  );
+}
 
 
 function describe(error: unknown): string {
@@ -44,6 +55,7 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
   const log = useApp((state) => state.sheets[id]?.result?.log);
   const save = useApp((state) => state.saves[id]);
   const openCharacter = useApp((state) => state.openCharacter);
+  const openMode = useApp((state) => state.openMode);
   const navigate = useApp((state) => state.navigate);
   const undo = useApp((state) => state.undo);
   const redo = useApp((state) => state.redo);
@@ -59,7 +71,9 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
   const profile = profiles.find((each) => each.id === summary.profile);
   const rules = profile === undefined ? [] : OPTIONAL_RULES.filter((rule) => profile.rules[rule.id]);
   const opensAtStart = startCharacter === fileName;
-  const current = VIEWS.find((each) => each.value === view) ?? PLAY;
+  const mode: CharacterMode = view === 'build' ? 'build' : 'play';
+  const current = MODES.find((each) => each.value === mode) ?? MODES[1];
+  const help = view === 'build' ? HELP.buildMode : HELP[TABS.find((tab) => tab.value === view)?.help ?? 'playMode'];
   const identity = [summary.ancestry, summary.className].filter((part) => part !== undefined).join(' ') || 'No ancestry or class yet';
 
   const run = (task: () => Promise<unknown>): void => {
@@ -68,7 +82,17 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
   };
 
   return (
-    <Paper withBorder px="sm" py={8} mb="sm" className="character-header" data-view={view} style={{ borderTop: `4px solid var(--mantine-color-${current.color}-filled)` }}>
+    <Paper
+      withBorder
+      px="sm"
+      pt={8}
+      pb={mode === 'play' ? 0 : 8}
+      mb="sm"
+      className="character-header"
+      data-view={view}
+      data-mode={mode}
+      style={{ borderTop: `4px solid var(--mantine-color-${current?.color ?? 'teal'}-filled)` }}
+    >
       <Group justify="space-between" wrap="nowrap" align="center" gap="sm">
         <Group gap="xs" wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
           <Button variant="subtle" size="compact-sm" px={6} onClick={() => navigate({ name: 'characters' })}>
@@ -83,16 +107,18 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
             </Text>
           </Stack>
         </Group>
-        <SegmentedControl
-          size="md"
-          value={view}
-          color={current.color}
-          onChange={(value) => openCharacter(id, VIEWS.find((each) => each.value === value)?.value ?? 'play')}
-          data={VIEWS.map((each) => ({ value: each.value, label: each.label }))}
-          aria-label="Build, sheet, play or notes"
-          data-testid="sheet-mode"
-          className="mode-control"
-        />
+        <Tooltip label="Build: the choices at every level. Play: the character at the table, with its full Sheet and Notes as tabs." multiline w={320} openDelay={600}>
+          <SegmentedControl
+            size="lg"
+            value={mode}
+            color={current?.color ?? 'teal'}
+            onChange={(value) => openMode(id, value === 'build' ? 'build' : 'play')}
+            data={MODES.map((each) => ({ value: each.value, label: each.label }))}
+            aria-label="Build or Play"
+            data-testid="character-mode"
+            className="mode-control"
+          />
+        </Tooltip>
         <Group gap="xs" wrap="nowrap" justify="flex-end" style={{ flex: 1 }}>
           <Group gap={4} wrap="nowrap">
             <Button
@@ -115,6 +141,18 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
             </Button>
           </Group>
           <SaveStatus state={save} />
+          <Tooltip label={view === 'notes' ? 'Notes are open' : 'Notes: backstory, session notes, custom entries and manual adjustments'}>
+            <ActionIcon
+              variant={view === 'notes' ? 'filled' : 'default'}
+              color="teal"
+              size="lg"
+              aria-label="Notes"
+              data-testid="open-notes"
+              onClick={() => openCharacter(id, 'notes')}
+            >
+              <NotesIcon />
+            </ActionIcon>
+          </Tooltip>
           <Menu position="bottom-end" withinPortal>
             <Menu.Target>
               <ActionIcon variant="subtle" size="lg" aria-label={`More for ${summary.name}`}>
@@ -167,9 +205,20 @@ export function CharacterHeader({ id, view }: { readonly id: string; readonly vi
           )}
         </Group>
         <Text size="xs" c="dimmed" ta="right" truncate data-testid="mode-help">
-          {HELP[current.help].line}
+          {help.line}
         </Text>
       </Group>
+      {mode === 'play' && (
+        <Tabs value={view} onChange={(value) => isTab(value) && openCharacter(id, value)} color="teal" mt={4} data-testid="play-tabs" className="play-tabs">
+          <Tabs.List>
+            {TABS.map((tab) => (
+              <Tabs.Tab key={tab.value} value={tab.value} fw={600}>
+                {tab.label}
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </Tabs>
+      )}
       {error !== undefined && (
         <Alert color="red" p="xs" mt={6} withCloseButton onClose={() => setError(undefined)}>
           {error}

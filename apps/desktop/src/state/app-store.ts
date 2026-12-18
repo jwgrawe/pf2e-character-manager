@@ -44,11 +44,17 @@ import type { Library, SaveOptions, StorageAdapter } from '../storage/storage-ad
 import { DEFAULT_SETTINGS, readSettingsFile, withCharacterHomebrew, writeSettings } from './library-settings';
 import type { LibrarySettings } from './library-settings';
 
-/** The four views of an open character: building it, its full sheet, playing it, and its notes. */
-export type CharacterView = 'build' | 'sheet' | 'play' | 'notes';
+/**
+ * The two modes of an open character (ADR 0017, the owner's decision): building it, and playing it. Play has three
+ * tabs: Play itself, the full Sheet, and Notes.
+ */
+export type CharacterMode = 'build' | 'play';
 
-/** The views the sheet page shows (Build is its own page). */
-export type SheetMode = Exclude<CharacterView, 'build'>;
+/** Play's tabs (Build is its own page). */
+export type SheetMode = 'play' | 'sheet' | 'notes';
+
+/** Where an open character is shown: Build, or one of Play's tabs. */
+export type CharacterView = 'build' | SheetMode;
 
 export type Route =
   | { readonly name: 'characters' }
@@ -129,10 +135,10 @@ interface AppState {
   readonly saves: Readonly<Record<string, SaveState>>;
   /** The save status of `library.json` (campaign profiles, the start-up character). */
   readonly librarySave: SaveState;
-  /** Which of Sheet, Play and Notes the sheet page shows. */
+  /** Play's tab: Play, Sheet or Notes; kept while in Build, so Play comes back to it. */
   readonly sheetMode: SheetMode;
-  /** The character view used last; a character opened without a view, and the start-up character, open in it. */
-  readonly lastView: CharacterView;
+  /** The mode used last; a character opened without a view, and the start-up character, open in it (Play in its tab). */
+  readonly lastMode: CharacterMode;
   readonly metrics: Metrics;
   readonly busy: string | undefined;
   readonly fatal: string | undefined;
@@ -141,8 +147,10 @@ interface AppState {
   chooseLibrary(): Promise<void>;
   forgetLibrary(): Promise<void>;
   navigate(route: Route): void;
-  /** Opens a character in `view` (the one used last when absent). */
+  /** Opens a character in `view`: Build, or one of Play's tabs; absent, the mode used last (Play in the tab used last). */
   openCharacter(id: string, view?: CharacterView): void;
+  /** Opens a character in a mode: Build, or Play in the tab used last. */
+  openMode(id: string, mode: CharacterMode): void;
   /** Opens a character's sheet page in its current mode (Sheet, Play or Notes). */
   openSheet(id: string): void;
   /** Makes `id` the character opened when the app starts (only one can be), or clears it with `on` false. */
@@ -235,9 +243,11 @@ export type SaveState =
 /** How long after the last build or play edit its file is written. */
 export const SAVE_DELAY_MS = 600;
 
-/** The character view used last (Build, Sheet, Play or Notes); before 0.2 only the sheet page's mode was kept. */
-const VIEW_KEY = 'pf2e-cm.character-view';
-const OLD_SHEET_MODE_KEY = 'pf2e-cm.sheet-mode';
+/** The mode used last (Build or Play) and Play's tab, kept by the webview. */
+const MODE_KEY = 'pf2e-cm.character-mode';
+const PLAY_TAB_KEY = 'pf2e-cm.play-view';
+/** Before the two modes: the view used last (Build, Sheet, Play or Notes), and before that the sheet page's mode. */
+const OLD_VIEW_KEYS = ['pf2e-cm.character-view', 'pf2e-cm.sheet-mode'] as const;
 export const SAMPLE_HOMEBREW_FILE = 'samples/our-campaign.json';
 
 let storage: StorageAdapter | undefined;
@@ -255,26 +265,42 @@ function describe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-function isView(value: unknown): value is CharacterView {
-  return value === 'build' || value === 'sheet' || value === 'play' || value === 'notes';
+function isTab(value: unknown): value is SheetMode {
+  return value === 'sheet' || value === 'play' || value === 'notes';
 }
 
-/** The view used last, kept by the webview; Play the first time. */
-function storedView(): CharacterView {
+function stored(key: string): string | null {
   try {
-    const stored = globalThis.localStorage?.getItem(VIEW_KEY) ?? globalThis.localStorage?.getItem(OLD_SHEET_MODE_KEY);
-
-    return isView(stored) ? stored : 'play';
+    return globalThis.localStorage?.getItem(key) ?? null;
   } catch {
-    return 'play';
+    return null;
   }
 }
 
-function rememberView(view: CharacterView): void {
+/** The view kept by an older version, if any. */
+function oldView(): string | null {
+  return OLD_VIEW_KEYS.map(stored).find((value) => value !== null) ?? null;
+}
+
+/** The mode used last; Play the first time. */
+function storedMode(): CharacterMode {
+  const mode = stored(MODE_KEY) ?? oldView();
+
+  return mode === 'build' ? 'build' : 'play';
+}
+
+/** Play's tab used last; Play the first time. */
+function storedTab(): SheetMode {
+  const tab = stored(PLAY_TAB_KEY) ?? oldView();
+
+  return isTab(tab) ? tab : 'play';
+}
+
+function remember(key: string, value: string): void {
   try {
-    globalThis.localStorage?.setItem(VIEW_KEY, view);
+    globalThis.localStorage?.setItem(key, value);
   } catch {
-    // Remembering the view is a convenience; without storage characters open in Play.
+    // Remembering the mode is a convenience; without storage characters open in Play.
   }
 }
 
@@ -557,12 +583,8 @@ export const useApp = create<AppState>()((set, get) => {
     creating: undefined,
     saves: {},
     librarySave: { status: 'saved' },
-    sheetMode: (() => {
-      const view = storedView();
-
-      return view === 'build' ? 'play' : view;
-    })(),
-    lastView: storedView(),
+    sheetMode: storedTab(),
+    lastMode: storedMode(),
     metrics: {},
     busy: undefined,
     fatal: undefined,
@@ -607,9 +629,14 @@ export const useApp = create<AppState>()((set, get) => {
       set({ route });
     },
 
-    openCharacter(id, view = get().lastView) {
-      rememberView(view);
-      set({ lastView: view });
+    openMode(id, mode) {
+      get().openCharacter(id, mode === 'build' ? 'build' : get().sheetMode);
+    },
+
+    openCharacter(id, view = get().lastMode === 'build' ? 'build' : get().sheetMode) {
+      const mode: CharacterMode = view === 'build' ? 'build' : 'play';
+      remember(MODE_KEY, mode);
+      set({ lastMode: mode });
 
       if (view === 'build') {
         if (get().creating === id) {
@@ -622,6 +649,7 @@ export const useApp = create<AppState>()((set, get) => {
         return;
       }
 
+      remember(PLAY_TAB_KEY, view);
       set({ sheetMode: view });
       get().openSheet(id);
     },

@@ -84,12 +84,12 @@ The owner's second round of feedback ([ux-direction.md](ux-direction.md), "Owner
 | Item | Status |
 |---|---|
 | Top bar: Characters, Campaign profiles, Settings, About & licences; the Homebrew page folded into the profile editor's **Homebrew packs** tab with the folder path and how to add a pack | Done |
-| One header for every open character: a large Build / Sheet / Play / Notes control coloured by mode, the campaign profile as a link next to the name, Undo / Redo, the save status, a ⋯ menu | Done |
+| One header for every open character: a large **Build \| Play** switch, each mode in its own colour; Sheet and Notes as tabs inside Play; a Notes button that opens Notes from either mode; the campaign profile as a link next to the name; Undo / Redo, the save status, a ⋯ menu | Done (the owner's decision on modes, ADR 0017) |
 | No Save or Discard anywhere: build, play, notes, profiles and settings saved as they change (debounced, atomic, flushed on close); build history at most every 5 minutes; undo covers build edits (100 steps); profile content changes with characters wait for **Check and apply…** | Done |
-| Open a character at start-up (`library.json` v3, one character, card and header menus; opens in the view last used, Play the first time) | Done, with a migration test and e2e |
+| Open a character at start-up (`library.json` v3, one character, card and header menus; opens in the mode last used, Play in its tab last used, Play the first time) | Done, with a migration test and e2e |
 | **Random character…** in a ⋯ menu on the Characters page | Done |
 | Badge text centred on its capitals (`text-box-trim`) | Done, checked at 4× zoom in dark and light; engines without text-box support keep Mantine's layout |
 | Compact skills (Play's Skills tab and the Sheet): name, rank and value in fixed columns | Done |
-| Help text for app concepts in one pattern (a line under the title, (i) for more) | Done: campaign profiles, books, legacy, homebrew, each optional rule, house rules, locking, the four modes, manual adjustments, custom entries, notes, history, undo, tracked resources, uses, start-up, storage |
+| Help text for app concepts in one pattern (a line under the title, (i) for more) | Done: campaign profiles, books, legacy, homebrew, each optional rule, house rules, locking, the two modes and Play's tabs, manual adjustments, custom entries, notes, history, undo, tracked resources, uses, start-up, storage |
 | Rules text on click for content | Done for spells, actions, builder options (already), and now items (inventory, Play's Items, the shop), conditions and the spellbook; ancestries now show their text in the builder. **Open:** class features in the build timeline (names only; part of the Build redesign), Strikes (no link from a Strike to its weapon's entry), modes and options (the toggle knows only its entry's name), and a list of the character's feats and features outside Build (the Sheet shows actions only) |
 | Build mode redesign: level timeline newest-first, grouped header strip with attributes prominent, compact checklist, remaining-choices notice, pickers from every choice | Part 2 |

@@ -177,7 +177,10 @@ try {
   await history.getByText(/^Restored the version/u).waitFor({ timeout: 30000 });
   await until(async () => (await rows.count()) === Math.min(versions + 1, 10), 'the replaced file is kept as a version');
   await history.getByRole('button', { name: 'Close' }).click();
+  // Play opens in the tab used last (Sheet); back to Play's own tab.
   await page.locator('[data-character="Tilly Brightwhistle"]').getByRole('button', { name: 'Play', exact: true }).click();
+  await page.getByTestId('play-tabs').locator('[role="tab"][aria-selected="true"]', { hasText: 'Sheet' }).waitFor({ timeout: 30000 });
+  await switchMode(page, 'Play');
   await play().waitFor({ timeout: 30000 });
   await until(async () => (await page.locator('[data-condition]').count()) === 0, 'the restored version has no conditions');
   check((await hp()) === max, `restoring the imported version puts Hit Points back to ${max} (${versions} versions kept)`);

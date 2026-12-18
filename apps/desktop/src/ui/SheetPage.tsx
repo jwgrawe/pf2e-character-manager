@@ -109,7 +109,7 @@ export function Sheet({
   );
 }
 
-/** A character's Sheet, Play or Notes view; the header above it (Build | Sheet | Play | Notes) switches them. */
+/** Play mode's tabs (Play, Sheet, Notes) for a character; the header above it switches Build | Play and the tabs. */
 export function SheetPage({ id }: { readonly id: string }) {
   const mode = useApp((state) => state.sheetMode);
   const sheet = useApp((state) => state.sheets[id]);
