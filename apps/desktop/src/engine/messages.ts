@@ -24,6 +24,7 @@ const WORDING: Readonly<Record<string, string>> = {
   'rules.choices.invalid.noHeritageSlot': 'The ancestry offers no heritage slot',
   'rules.choices.invalid.noLanguageSlot': 'There is no language slot for it',
   'rules.choices.invalid.noSpellSlot': 'There is no spell slot for it',
+  'rules.choices.override.noSlot': 'The character has no such slot at any level, so there is nothing to pick anyway',
   'character.validation.slotNotOpen': 'That slot is not open at this level',
   'character.validation.notOffered': 'That choice is not offered here',
   'character.validation.skillTrained': 'That skill is already trained',

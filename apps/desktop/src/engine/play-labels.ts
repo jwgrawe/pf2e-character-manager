@@ -160,6 +160,10 @@ export function editLabel(patch: CharacterPatch, before: LabelDocument, names: R
       return `Level set to ${Number(patch.value)}`;
     case 'selectSlot':
       return `Chose ${named(patch.selection)}${where(patch.slot)}`;
+    case 'overrideSlot':
+      return before.build.choices[String(patch.slot)] === patch.selection
+        ? `Override note on ${named(patch.selection)}${where(patch.slot)}`
+        : `Chose ${named(patch.selection)} anyway${where(patch.slot)}`;
     case 'clearSlot': {
       const previous = before.build.choices[String(patch.slot)];
 

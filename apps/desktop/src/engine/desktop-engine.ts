@@ -63,7 +63,8 @@ import { newId, systemClock, UserId } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { buildSlots, deitySlotEmpty, emptyDeityMessage, entryPackIndex, levelSummaries, slotOptions } from './build-view';
+import { boostTable, buildSlots, deitySlotEmpty, emptyDeityMessage, entryPackIndex, isOpenRequired, levelSummaries, needsReselection, slotOptions } from './build-view';
+import type { BoostTableView, FeatureEntry } from './build-view';
 import type { BuildContext, LevelSummary, OptionView, SlotView } from './build-view';
 import {
   CharacterExtras,
@@ -356,6 +357,15 @@ export interface BuildView {
   /** Open slots at or below the character's level, and picks that need re-selection. */
   readonly open: number;
   readonly invalid: number;
+  /**
+   * Required choices left open at or below the character's level, and picks needing re-selection (ADR 0018): what the
+   * Build notice lists and the Build button's badge counts. Prepared spells, gear and details never count.
+   */
+  readonly required: number;
+  /** Picks made anyway, past the rules (ADR 0018). */
+  readonly overrides: number;
+  /** Every attribute boost in one table. */
+  readonly boosts: BoostTableView;
   /** The homebrew packs enabled for the character, and those the library could add. */
   readonly homebrew: { readonly enabled: ReadonlyArray<string>; readonly available: ReadonlyArray<{ readonly id: string; readonly title: string }> };
   readonly issues: ReadonlyArray<string>;
@@ -364,6 +374,12 @@ export interface BuildView {
   readonly profile: ProfileStatus;
   /** Notes on picks, by `slot:<key>`. */
   readonly entryNotes: Readonly<Record<string, string>>;
+}
+
+/** The feats and class features the Sheet lists, each an entry whose rules text opens (ADR 0018). */
+export interface CharacterFeaturesView {
+  readonly feats: ReadonlyArray<{ readonly id: string; readonly name: string; readonly slot: string; readonly level: number; readonly override?: boolean; readonly invalid?: boolean }>;
+  readonly features: ReadonlyArray<{ readonly id: string; readonly name: string; readonly level: number }>;
 }
 
 export interface EntryDetailView {
@@ -1288,7 +1304,10 @@ export class DesktopEngine {
       slots,
       hidden,
       open: slots.filter((slot) => slot.status === 'open' && slot.level <= level).length,
-      invalid: slots.filter((slot) => slot.status === 'invalid' && slot.level <= level).length,
+      invalid: slots.filter((slot) => needsReselection(slot) && slot.level <= level).length,
+      required: slots.filter((slot) => isOpenRequired(slot, level)).length,
+      overrides: slots.filter((slot) => slot.override !== undefined).length,
+      boosts: boostTable(document, context, slots),
       homebrew: {
         enabled: [...this.#profileOf(id).homebrew],
         available: this.#homebrew.filter((status) => status.ok && status.id !== undefined).map((status) => ({ id: status.id ?? '', title: status.title ?? status.id ?? '' })),
@@ -1307,6 +1326,33 @@ export class DesktopEngine {
     const view = this.#timeline(id, document, context).slots.find((each) => each.key === slot);
 
     return slotOptions(document, slot, context, view?.level ?? Number(document.level));
+  }
+
+  /**
+   * The character's feats and class features for the Sheet (ADR 0018): each feat picked at or below its level with
+   * the slot it fills, and each class feature by the level it comes at, every one an entry whose rules text opens.
+   */
+  public async features(id: string): Promise<CharacterFeaturesView> {
+    const { document } = await this.#character(id);
+    const context = await this.#buildContext(document);
+    const { slots } = this.#timeline(id, document, context);
+    const level = Number(document.level);
+    const feats = slots
+      .filter((slot) => slot.category === 'feats' && slot.selection !== undefined && slot.level <= level && slot.status !== 'planned' && slot.kind === 'choice')
+      .map((slot) => ({
+        id: slot.selection ?? '',
+        name: slot.selectionName ?? slot.selection ?? '',
+        slot: slot.label,
+        level: slot.level,
+        ...(slot.override === undefined ? {} : { override: true }),
+        ...(needsReselection(slot) ? { invalid: true } : {}),
+      }));
+    const features = [...classFeatureLevels(document, context.registry, context.names)]
+      .filter(([at]) => at <= level)
+      .toSorted(([left], [right]) => left - right)
+      .flatMap(([at, entries]) => entries.map((entry) => ({ ...entry, level: at })));
+
+    return { feats, features };
   }
 
   /** One content entry in full: its facts and description, for the option the user is looking at. */
@@ -1383,10 +1429,19 @@ export class DesktopEngine {
 
     if (entry.kind === 'class') {
       const key = data['keyAttribute'];
-      const hp = data['hp'];
+      const hp = data['hitPoints'] ?? data['hp'];
 
       if (Array.isArray(key)) facts.push({ label: 'Key attribute', value: key.map((option: string) => ATTRIBUTE_NAMES[option] ?? option).join(' or ') });
       if (typeof hp === 'number') facts.push({ label: 'Hit Points', value: `${hp} + Constitution modifier per level` });
+    }
+
+    if (entry.kind === 'class' && typeof data['additionalSkills'] === 'number') {
+      facts.push({ label: 'Trained skills', value: `${data['additionalSkills']} more of your choice, plus your Intelligence modifier` });
+    }
+
+    // A class grants a feature a level: the timeline lists them, so the facts don't.
+    if (entry.kind !== 'class') {
+      facts.push(...grantFacts(entry.rules as unknown, names));
     }
 
     if (entry.kind === 'spell' || entry.kind === 'ritual') {
@@ -1800,11 +1855,43 @@ function importedText(document: CharacterDocument): ImportedText {
 }
 
 /**
+ * What an entry's rule elements give, as facts an origin card or picker shows (ADR 0018): the skills it trains
+ * (`Proficiency` on a skill or Lore, a chosen skill as "a skill you choose") and the entries it grants by name.
+ */
+export function grantFacts(rules: unknown, names: ReadonlyMap<string, string>): Array<{ label: string; value: string }> {
+  const list = Array.isArray(rules) ? (rules as ReadonlyArray<{ readonly key?: unknown; readonly selector?: unknown; readonly rank?: unknown; readonly item?: unknown }>) : [];
+  const trained: Array<string> = [];
+  const grants: Array<string> = [];
+
+  for (const rule of list) {
+    if (rule.key === 'Proficiency' && rule.rank === 'trained') {
+      if (typeof rule.selector === 'string' && rule.selector.startsWith('skill:')) {
+        const skill = rule.selector.slice('skill:'.length);
+        trained.push(skill.startsWith('lore:') ? `${humanise(skill.slice('lore:'.length))} Lore` : humanise(skill));
+      } else if (rule.selector !== null && typeof rule.selector === 'object' && String((rule.selector as { readonly prefix?: unknown }).prefix) === 'skill') {
+        trained.push('a skill you choose');
+      }
+    } else if (rule.key === 'GrantItem' && typeof rule.item === 'string') {
+      const name = names.get(rule.item);
+
+      if (name !== undefined) {
+        grants.push(name);
+      }
+    }
+  }
+
+  return [
+    ...(trained.length === 0 ? [] : [{ label: 'Trained', value: trained.join(', ') }]),
+    ...(grants.length === 0 ? [] : [{ label: 'Grants', value: grants.join(', ') }]),
+  ];
+}
+
+/**
  * The class features each class of the character grants at each level, by name: its `GrantItem`s, at the level their
  * `self:level` predicate opens them (1st without one).
  */
-export function classFeatureLevels(document: CharacterDocument, registry: ContentRegistry, names: ReadonlyMap<string, string>): Map<number, Array<string>> {
-  const levels = new Map<number, Array<string>>();
+export function classFeatureLevels(document: CharacterDocument, registry: ContentRegistry, names: ReadonlyMap<string, string>): Map<number, Array<FeatureEntry>> {
+  const levels = new Map<number, Array<FeatureEntry>>();
   const classes = [CLASS_SLOT, 'second-class'].map((slot) => document.build.choices[slot as keyof typeof document.build.choices]).filter((value) => value !== undefined);
 
   for (const value of classes) {
@@ -1824,7 +1911,7 @@ export function classFeatureLevels(document: CharacterDocument, registry: Conten
 
       const match = /\{"gte":\["self:level",(\d+)\]\}/u.exec(JSON.stringify(rule.predicate ?? {}));
       const level = match === null ? 1 : Number(match[1]);
-      levels.set(level, [...(levels.get(level) ?? []), name]);
+      levels.set(level, [...(levels.get(level) ?? []), { id: rule.item, name }]);
     }
   }
 

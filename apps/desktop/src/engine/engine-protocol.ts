@@ -38,6 +38,7 @@ export type EngineMethod =
   | 'build'
   | 'options'
   | 'detail'
+  | 'features'
   | 'spellbook'
   | 'abilities'
   | 'shop';

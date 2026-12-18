@@ -74,6 +74,8 @@ export interface StatView {
 export interface StrikeView {
   readonly key: string;
   readonly name: string;
+  /** The weapon's content entry, so its name can open its rules text; absent for an unarmed attack no entry gives. */
+  readonly entry?: string;
   readonly traits: ReadonlyArray<string>;
   readonly attack: StatView;
   readonly map: readonly [number, number];
@@ -490,6 +492,7 @@ export function strikeView(strike: Strike, context: ViewContext): StrikeView {
   return {
     key: slug,
     name,
+    ...(entry === undefined || weapon.origin?.entry === undefined ? {} : { entry: String(weapon.origin.entry) }),
     traits: weapon.traits.map((trait) => humanise(String(trait))),
     attack: statView(`strike:${slug}`, `${name} attack`, strike.attack, context, { rankOf: `attack:${weapon.category}` }),
     map: [strike.map.second, strike.map.third],
