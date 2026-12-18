@@ -968,13 +968,19 @@ export const useApp = create<AppState>()((set, get) => {
 
     async renameCharacter(id, name) {
       const trimmed = name.trim();
-      const from = fileOf(id);
 
-      if (trimmed === '' || from === undefined) {
+      if (trimmed === '' || fileOf(id) === undefined) {
         return;
       }
 
       await serial(async () => {
+        // The file name as it is now: a rename queued behind another one starts from the name that one gave.
+        const from = fileOf(id);
+
+        if (from === undefined) {
+          return;
+        }
+
         await flushPending();
         const library = requireLibrary();
         const result = await deps().engine.call('edit', id, { field: 'name', value: trimmed } as CharacterPatch);

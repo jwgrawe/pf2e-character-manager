@@ -106,7 +106,8 @@ describe('app store', () => {
       expect(useApp.getState().builds[id]?.view?.slots.find((slot) => slot.key === 'ancestry')?.status).toBe('filled');
 
       // The name renames the file at once; the picks waiting for their delay are written first.
-      await useApp.getState().renameCharacter(id, 'Draft Gnome');
+      // Two renames queued at once (a blur and a click): the second starts from the file the first one named.
+      await Promise.all([useApp.getState().renameCharacter(id, 'Draft'), useApp.getState().renameCharacter(id, 'Draft Gnome')]);
       expect(fileOf(id)).toBe('draft-gnome.json');
       expect(useApp.getState().characters.find((character) => character.summary.id === id)?.summary.ancestry).toBe('Gnome');
       const file = JSON.parse((await fileText(library, id)) ?? '{}');
