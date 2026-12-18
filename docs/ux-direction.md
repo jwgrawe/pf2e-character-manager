@@ -109,3 +109,46 @@ Characters can have **several inventories (locations)**:
 - **Storage locations** such as a house, a ship, a bank vault or a party stash. These don't count towards Bulk.
 
 Moving items between locations takes one action. Currency can also be split by location. Invested and worn status applies only to items on person.
+
+## Owner feedback, round 2 (2026-12-18, from the screenshot tour of 0.1.15)
+
+The owner reviewed 26 screenshots of nightly 0.1.15. This section is the brief for the next UI iteration. Where it conflicts with the sections above, this section wins.
+
+### General principles (whole app)
+
+- **Pathbuilder is the main UI reference.** Study its screens for layout ideas: level sections, feat and spell pickers, the way choices are listed. Use the ideas; copy no code, art or text (it is proprietary).
+- **Save automatically.** Players should never have to click Save. Every change (build, play, notes, profiles) is written at once, and undo and history make it safe. Remove Save/Discard buttons.
+- **Explain everything.** Nearly every feature and thing should have descriptive text nearby or on demand: game content shows its rules text, and app features (profiles, optional rules, manual adjustments, modes and so on) get short help text we write ourselves.
+- **Pickers are a core component.** Choosing anything (a feat, spell, skill, item, deity…) opens a well-designed picker:
+  - It offers only what the character may take: the rules, level, prerequisites and the profile's books.
+  - It is searchable and filterable.
+  - It shows the selected option's full details beside the list.
+  - It is fast.
+- **Related information stays close together**, and the arrangement must not shift with the content. Avoid wide gaps between a label and its value, as in the Play-mode skills list, which is also far too wide.
+- **Consistent rows and columns.** Prefer lists laid out in fixed rows and columns over horizontal runs of chips or items that may or may not wrap.
+- **Chips and badges:** text inside chips and badges is often not vertically centred, for example "DEFAULT" on the character cards. Fix it everywhere.
+
+### Navigation and shell
+
+- **Top bar.** "Homebrew" is unclear and should go: homebrew settings belong inside the campaign profile editor. Rename "Profiles" to **"Campaign profiles"**. (The profile editor exists, see screenshots 16–17; it should become the obvious place for books, homebrew, optional rules and house rules.)
+- **Build vs Play.** When a character is open, it must be obvious whether you are in Build or Play mode, and switching must be one click. This may deserve two large, highly visible mode buttons at the top of the app.
+- **Campaign profile shown with the character.** In both Build and Play mode, show the character's campaign profile near its name.
+- **Open at start-up.** A per-character option to open that character automatically when the app starts. Only one character can have it.
+- **"Random character…"** is rarely useful to players. Move it out of the main toolbar into a secondary menu; keep it for testing.
+
+### Build mode
+
+- **Header strip.** The strip of attributes, HP, AC and saves still looks too uniform. Redesign it with sub-sections and grouping. In Build mode the **attributes should stand out most**. The strip can be smaller than in Play mode.
+- **Level timeline (main view).**
+  - A **vertical** timeline of what each level gives, with the **newest level at the top**, growing upwards as levels are added, so the current choices never need scrolling.
+  - Each level is a **wide, major section**, spanning the full width or close to it.
+  - Each section lists every change and choice in a standard, tidy layout, sorted into categories: class features, feats by type, skill increases, boosts, spells and so on.
+  - Use expandable parts for bulky detail, such as spell slot changes.
+  - Clicking a choice opens its picker.
+  - With this view, a "Level up to N" button is not needed; adding the next level is part of the timeline.
+- **Creation steps bar.** The horizontal "Ancestry – Heritage – Background – …" bar takes too much space. Keep it as a compact checklist and use the space for content, especially at level 1, where there is the most to choose.
+- **Remaining choices.** A gentle notice at the top when **required** choices are open (feats, skill training, boosts, spells and so on), but not for optional things such as gear or details.
+
+### Play mode
+
+- **Skills** take far too much horizontal space, with a huge gap between name and value. Make the list compact, with values right next to names.
