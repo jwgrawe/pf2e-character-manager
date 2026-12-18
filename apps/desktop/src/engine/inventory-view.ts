@@ -59,6 +59,8 @@ export interface ToggleView {
   /** The toggle's label, else the name of the entry that has it. */
   readonly label: string;
   readonly entryName: string;
+  /** The content entry that has the toggle (a feat, a stance's action, an item), whose name opens its rules text. */
+  readonly entry: string;
   readonly on: boolean;
   readonly suboptions: ReadonlyArray<{ readonly value: string; readonly label: string }>;
   readonly suboption: string | undefined;
@@ -250,6 +252,7 @@ function toggleView(toggle: ToggleSlot, slots: SlotContent, fromItem: boolean): 
     key: String(toggle.key),
     label: element?.display?.label ?? `${entryName}: ${humanise(String(toggle.option).split(':').at(-1) ?? '')}`,
     entryName,
+    entry: String(toggle.origin.entry),
     on: toggle.on,
     suboptions: toggle.suboptions.map((value) => ({ value: String(value), label: labels.get(String(value)) ?? humanise(String(value)) })),
     suboption: toggle.suboption === undefined ? undefined : String(toggle.suboption),

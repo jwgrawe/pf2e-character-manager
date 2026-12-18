@@ -1,16 +1,19 @@
-import { Alert, Badge, Card, Group, SegmentedControl, Stack, Switch, Table, Text, Title } from '@mantine/core';
+import { Alert, Badge, Card, Group, SegmentedControl, Stack, Switch, Table, Text, Title, UnstyledButton } from '@mantine/core';
 import { useState } from 'react';
 
 import type { SpellListView, ToggleView } from '../../engine/inventory-view';
 import { useApp } from '../../state/app-store';
+import { EntryDetailModal } from '../EntryDetail';
 
 /**
  * Modes and options the character's build and gear offer (a feat's stance, an item's daily mode): each toggle is play
- * state, saved at once, and the sheet's numbers follow it.
+ * state, saved at once, and the sheet's numbers follow it. The switch turns it on and off; its name opens the rules
+ * text of the entry that has it, like every other content name.
  */
 export function ModesCard({ id, toggles }: { readonly id: string; readonly toggles: ReadonlyArray<ToggleView> }) {
   const playEdit = useApp((state) => state.playEdit);
   const [error, setError] = useState<string>();
+  const [shown, setShown] = useState<ToggleView>();
 
   if (toggles.length === 0) {
     return null;
@@ -44,13 +47,19 @@ export function ModesCard({ id, toggles }: { readonly id: string; readonly toggl
         {toggles.map((toggle) => (
           <Stack key={toggle.key} gap={4} data-toggle={toggle.label}>
             <Group justify="space-between" wrap="nowrap">
-              <Switch
-                size="xs"
-                label={toggle.label}
-                checked={toggle.on}
-                aria-label={toggle.label}
-                onChange={(event) => void set(toggle, event.currentTarget.checked, toggle.suboption)}
-              />
+              <Group gap={8} wrap="nowrap">
+                <Switch
+                  size="xs"
+                  checked={toggle.on}
+                  aria-label={toggle.label}
+                  onChange={(event) => void set(toggle, event.currentTarget.checked, toggle.suboption)}
+                />
+                <UnstyledButton className="entry-name toggle-name" onClick={() => setShown(toggle)} aria-label={`${toggle.label}: rules text of ${toggle.entryName}`} title={`Rules text: ${toggle.entryName}`}>
+                  <Text size="sm" span>
+                    {toggle.label}
+                  </Text>
+                </UnstyledButton>
+              </Group>
               {toggle.fromItem && (
                 <Badge size="xs" variant="outline" color="gray">
                   item
@@ -70,6 +79,7 @@ export function ModesCard({ id, toggles }: { readonly id: string; readonly toggl
           </Stack>
         ))}
       </Stack>
+      {shown !== undefined && <EntryDetailModal characterId={id} contentId={shown.entry} name={shown.entryName} onClose={() => setShown(undefined)} />}
     </Card>
   );
 }

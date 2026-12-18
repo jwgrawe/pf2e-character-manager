@@ -1,8 +1,9 @@
 /**
- * One quiet line at the top of Build (ADR 0018, after the design brief's R7): the required choices still open (feats,
- * boosts, skills, languages, the spells a spontaneous caster must know; never gear, prepared spells or details) and the
- * picks needing re-selection, each a link to its cell, with "Next" opening the picker on the first. The count is the
- * engine's; the line is gone when nothing is left.
+ * One quiet line at the top of Build (ADR 0018, after the design brief's R7): a small accent dot, the count, the
+ * required choices still open (feats, boosts, skills, languages, the spells a spontaneous caster must know; never gear,
+ * prepared spells or details) and the picks needing re-selection, each a link to its cell, and "Next" opening the
+ * picker on the first. No coloured bar: the owner asked for a gentle notice. The count is the engine's; when nothing is
+ * left the line says so.
  */
 import { Anchor, Button, Group, Text } from '@mantine/core';
 
@@ -27,12 +28,13 @@ export function OpenChoicesBanner({ slots, current, overrides, onFocus }: { read
   const invalid = left.filter(needsReselection).length;
 
   return (
-    <Group gap={6} wrap="nowrap" className="open-choices" data-testid="open-choices" data-count={left.length}>
-      <Text size="xs" fw={700} c={invalid > 0 ? 'red' : 'orange'} style={{ whiteSpace: 'nowrap' }}>
+    <Group gap={8} wrap="nowrap" className="open-choices" data-testid="open-choices" data-count={left.length}>
+      <span className={`open-choices-dot${invalid > 0 ? ' invalid' : ''}`} aria-hidden="true" />
+      <Text size="xs" fw={600} className="open-choices-count">
         {left.length} choice{left.length === 1 ? '' : 's'} left
         {invalid > 0 ? ` (${invalid} to re-select)` : ''}:
       </Text>
-      <Text size="xs" className="open-choices-list" lineClamp={1}>
+      <Text size="xs" c="dimmed" className="open-choices-list" lineClamp={1}>
         {left.slice(0, SHOWN).map((slot, index) => (
           <span key={slot.key}>
             {index > 0 ? ' · ' : ''}
@@ -45,8 +47,8 @@ export function OpenChoicesBanner({ slots, current, overrides, onFocus }: { read
       </Text>
       <Button
         size="compact-xs"
-        variant="light"
-        color="orange"
+        variant="subtle"
+        color="gray"
         style={{ flex: 'none' }}
         onClick={() => {
           const [first] = left;

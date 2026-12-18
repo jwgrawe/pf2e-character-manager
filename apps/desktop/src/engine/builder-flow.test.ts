@@ -249,6 +249,9 @@ describe('creating a gnome wizard and levelling it to 5 with the campaign homebr
       const mode = sheet.toggles.find((toggle) => toggle.label === 'Gloam: daily mode');
       expect(mode).toMatchObject({ on: true, suboption: 'mirror', fromItem: true });
       expect(mode?.suboptions.map((option) => option.label)).toEqual(['Mirror Skin', 'Sticky Skin']);
+      // Its name opens the rules text of the item that has it.
+      expect(mode?.entryName).toBe('Gloam (Pet Slime)');
+      expect((await engine.detail(id, mode?.entry ?? ''))?.name).toBe('Gloam (Pet Slime)');
       const mirror = sheet.view.skills.find((skill) => skill.key === 'skill:deception');
       expect(mirror?.rank).toBe('trained');
       expect(mirror?.total).toBe((deceptionBefore?.total ?? 0) + 2 + 5);

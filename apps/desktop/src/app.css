@@ -399,15 +399,31 @@
 }
 
 /* The one line of required choices left. */
+/* The required choices left: a quiet line, a small accent dot, links and Next; no coloured bar. */
 .open-choices {
-  min-height: 24px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--mantine-color-orange-light);
+  min-height: 22px;
+  padding: 0 2px;
+  align-items: center;
+}
+
+.open-choices-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mantine-color-orange-filled);
+}
+
+.open-choices-dot.invalid {
+  background: var(--mantine-color-red-filled);
+}
+
+.open-choices-count {
+  white-space: nowrap;
+  color: var(--mantine-color-text);
 }
 
 .open-choices.done {
-  background: transparent;
   padding-left: 0;
 }
 
@@ -892,8 +908,31 @@
   overflow-x: auto;
 }
 
-.creation-checklist + .build-strip {
-  top: calc(var(--app-shell-header-offset, 0rem) + 32px);
+/*
+ * The checklist and the summary strip stick together as one opaque block, bleeding into the page's padding so no
+ * content shows beside, between or behind them, with a clean edge below.
+ */
+.create-sticky {
+  position: sticky;
+  top: var(--app-shell-header-offset, 0rem);
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 calc(-1 * var(--mantine-spacing-md));
+  padding: 6px var(--mantine-spacing-md) 8px;
+  background: var(--mantine-color-body);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.45);
+}
+
+[data-mantine-color-scheme='light'] .create-sticky {
+  box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.18);
+}
+
+.create-sticky .creation-checklist,
+.create-sticky .build-strip {
+  position: static;
 }
 
 .check-item {

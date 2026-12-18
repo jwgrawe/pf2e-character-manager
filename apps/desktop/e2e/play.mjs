@@ -106,6 +106,12 @@ try {
   await shot('28-entry-detail.png');
   await page.keyboard.press('Escape');
   await detail.waitFor({ state: 'detached' });
+  // So does a mode's: Gloam's daily mode opens the slime's own entry.
+  await page.getByTestId('modes').getByRole('button', { name: /^Gloam: daily mode: rules text of / }).click();
+  await detail.locator('.rich-text, p').first().waitFor({ timeout: 30000 });
+  check(/Gloam/u.test((await detail.locator('h4').textContent()) ?? ''), "a mode's name opens the rules text of its item");
+  await page.keyboard.press('Escape');
+  await detail.waitFor({ state: 'detached' });
 
   // Cast from a 1st-rank Wizard slot.
   const rank1 = play().locator('[data-entry="wizard"] [data-rank="1"]');

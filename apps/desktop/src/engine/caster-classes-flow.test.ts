@@ -136,6 +136,11 @@ describe('psychic', () => {
       });
       expect(play.focusPoints.max).toBe(2);
       expect(toggles.map((toggle) => toggle.label)).toEqual(expect.arrayContaining(['Unleash Psyche', 'Amp Psi Cantrips']));
+      // A toggle names the entry that has it, whose rules text its name opens.
+      const unleash = toggles.find((toggle) => toggle.label === 'Unleash Psyche');
+      const detail = await engine.detail(id, unleash?.entry ?? '');
+      expect(detail?.name).toBe(unleash?.entryName);
+      expect(detail?.description.length).toBeGreaterThan(0);
       expect(await perDay(id, 'psychic')).toEqual(table(1, 6));
       // Repertoire: three cantrips of choice and three psi cantrips; one 1st-rank spell of choice and Kinetic Ram.
       expect(await places(id, 'psychic')).toEqual([6, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]);

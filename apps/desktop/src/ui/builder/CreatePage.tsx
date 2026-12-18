@@ -375,8 +375,11 @@ export function CreatePage({ id }: { readonly id: string }) {
             Delete this character…
           </Button>
         </Group>
-        <CreationChecklist items={items} />
-        <BuildSummaryStrip id={id} />
+        {/* One opaque sticky block: the checklist and the summary strip, with nothing showing between or behind them. */}
+        <div className="create-sticky" data-testid="create-sticky">
+          <CreationChecklist items={items} />
+          <BuildSummaryStrip id={id} />
+        </div>
         {error !== undefined && (
           <Alert color="red" withCloseButton onClose={() => setError(undefined)}>
             {error}
