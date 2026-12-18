@@ -1,10 +1,11 @@
 /**
- * Build mode end to end (ADR 0018), in the production build with the in-memory library: a random level-1 fighter,
- * levelled from the timeline's ghost level; the open-choices line and the Build button's count in Play; the shared
- * picker's scope tabs, filters and tokens, keyboard choosing, the "Not eligible" group with its reasons and "Pick
- * anyway" with a note (flagged in Build and on the Sheet); planning a level ahead, reaching it, and lowering the level
- * again; class features and Strikes opening their rules text on the Sheet. Prints the picker's open and filter times
- * and the pick times. Saves screenshots 29–34 (dark, 1280×800; one light check of the timeline and the picker).
+ * Build mode end to end (ADR 0018), in the production build with the in-memory library: a random level-1 melee
+ * character (seed 11: a Lizardfolk Barbarian), levelled from the timeline's ghost level; the open-choices line and
+ * the Build button's count in Play; the shared picker's scope tabs, filters and tokens, keyboard choosing, the "Not
+ * eligible" group with its reasons and "Pick anyway" with a note (flagged in Build and on the Sheet); planning a level
+ * ahead, reaching it, and lowering the level again; class features and Strikes opening their rules text on the Sheet.
+ * Prints the picker's open and filter times and the pick times. Saves screenshots 29–34 (dark, 1280×800; one light
+ * check of the timeline and the picker).
  *
  *   bun run build && node e2e/build-mode.mjs
  */

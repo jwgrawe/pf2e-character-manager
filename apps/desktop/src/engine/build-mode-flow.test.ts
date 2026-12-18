@@ -75,7 +75,8 @@ describe('Build view model (ADR 0018)', () => {
       expect(scholarSkill).toMatchObject({ category: 'origins', required: true });
 
       const feats = build.slots.filter((slot) => slot.category === 'feats' && slot.level === 1);
-      expect(feats.length).toBeGreaterThan(0);
+      // A fighter takes a fighter feat at 1st level (Player Core), beside the ancestry feat.
+      expect(feats.map((slot) => slot.label).toSorted()).toEqual(['Fighter feat', 'Human feat']);
       expect(feats.every((slot) => slot.required && slot.parentKey === undefined)).toBe(true);
 
       // Open at 1st level: the feats; nothing above the character's level counts.
