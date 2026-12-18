@@ -33,7 +33,17 @@ export async function launch({ port = 4173 } = {}) {
   let base = process.env.BASE_URL;
   if (base === undefined) {
     base = `http://localhost:${port}/`;
-    server = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort'], { cwd: appDir, stdio: 'ignore' });
+    // A server already on the port would be driven in place of this build: refuse rather than test the wrong thing.
+    if (await fetch(base).then(() => true, () => false)) {
+      throw new Error(`Port ${port} is already in use: stop that server, or set BASE_URL to drive it`);
+    }
+    // Vite itself, in its own process group, so close() stops it and nothing is left listening (through npx, only the
+    // npx wrapper was stopped and the server stayed up).
+    server = spawn(process.execPath, [join(appDir, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort'], {
+      cwd: appDir,
+      stdio: 'ignore',
+      detached: true,
+    });
     await waitFor(base);
   }
 
@@ -58,7 +68,11 @@ export async function launch({ port = 4173 } = {}) {
 
   async function close() {
     await browser.close();
-    server?.kill();
+    if (server?.pid !== undefined) {
+      try {
+        process.kill(-server.pid);
+      } catch {}
+    }
   }
 
   return { base, page, errors, shot, close };
