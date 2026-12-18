@@ -178,3 +178,14 @@
   text-transform: uppercase;
   color: var(--mantine-color-dimmed);
 }
+
+/*
+ * Badges: centre the label on its capital letters. Mantine centres the label's line box, whose ascent and descent are
+ * uneven in most system fonts, so all-caps badge text ("DEFAULT", trait chips, "CHOOSE") sat about 1px high. Trimming
+ * the line box to cap height and baseline (as Mantine's own Chip does) centres the glyphs whatever the font. Engines
+ * without `text-box` (older WebKitGTK) keep Mantine's layout.
+ */
+.mantine-Badge-label {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
