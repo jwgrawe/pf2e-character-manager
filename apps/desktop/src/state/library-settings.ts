@@ -12,17 +12,29 @@ export const LibrarySettingsV1 = z.object({
 
 export type LibrarySettingsV1 = z.infer<typeof LibrarySettingsV1>;
 
-export const CURRENT_SETTINGS_VERSION = 2;
+export const CURRENT_SETTINGS_VERSION = 3;
+
+const settingsFields = {
+  profiles: z.array(CampaignProfile).min(1, 'A library has at least one profile'),
+  defaultProfile: z.string(),
+};
+
+/** `library.json` version 2 (ADR 0012): campaign profiles, before the start-up character. */
+export const LibrarySettingsV2 = z.object({ version: z.literal(2), ...settingsFields });
 
 /**
  * `library.json`: the library's campaign profiles (ADR 0012). Every character belongs to one of them; new characters
- * and characters written before profiles go to `defaultProfile`.
+ * and characters written before profiles go to `defaultProfile`. Version 3 (ADR 0017) adds `startCharacter`: the file
+ * name of the character the app opens when it starts (at most one).
  */
 export const LibrarySettings = z
   .object({
     version: z.literal(CURRENT_SETTINGS_VERSION),
-    profiles: z.array(CampaignProfile).min(1, 'A library has at least one profile'),
-    defaultProfile: z.string(),
+    ...settingsFields,
+    startCharacter: z
+      .string()
+      .regex(/^[^./\\][^/\\]*\.json$/u, 'A character file name in characters/')
+      .optional(),
   })
   .superRefine((settings, context) => {
     const ids = settings.profiles.map((profile) => profile.id);
@@ -38,7 +50,7 @@ export const LibrarySettings = z
 
 export type LibrarySettings = z.infer<typeof LibrarySettings>;
 
-/** Version 1 settings as version 2: one profile, "Default", with the library's books and nothing optional. */
+/** Version 1 settings as the current version: one profile, "Default", with the library's books and nothing optional. */
 export function migrateSettingsV1(v1: LibrarySettingsV1): LibrarySettings {
   return {
     version: CURRENT_SETTINGS_VERSION,
@@ -80,6 +92,23 @@ export function readSettingsFile(text: string | undefined): SettingsRead {
 
   if (typeof version === 'number' && version > CURRENT_SETTINGS_VERSION) {
     throw new Error(`library.json was written by a newer version of this app (version ${version})`);
+  }
+
+  if (version === 2) {
+    // Version 3 only adds the optional start-up character: a version 2 file reads as it is, with none.
+    const v2 = LibrarySettingsV2.safeParse(raw);
+
+    if (!v2.success) {
+      throw new Error(`library.json is invalid: ${issueText(v2.error)}`);
+    }
+
+    const upgraded = LibrarySettings.safeParse({ ...v2.data, version: CURRENT_SETTINGS_VERSION });
+
+    if (!upgraded.success) {
+      throw new Error(`library.json is invalid: ${issueText(upgraded.error)}`);
+    }
+
+    return { settings: upgraded.data, upgradedFrom: 2 };
   }
 
   const parsed = LibrarySettings.safeParse(raw);

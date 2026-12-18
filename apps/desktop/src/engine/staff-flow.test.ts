@@ -105,7 +105,7 @@ describe('S4: a spontaneous caster casts from a staff with a charge and a slot',
       expect(cantrip?.staff?.slotCasts).toBeUndefined();
 
       // Undo gives the charge and the slot back.
-      await engine.undoPlay(id);
+      await engine.undo(id);
       sheet = await engine.sheet(id);
       expect(sheet.play.casting.find((entry) => entry.source === 'staff')?.charges).toEqual({ held: 2, max: 2 });
       expect(sheet.play.casting.find((entry) => entry.entry === 'sorcerer')?.ranks.find((rank) => rank.rank === '2')?.slots?.held).toBe(3);

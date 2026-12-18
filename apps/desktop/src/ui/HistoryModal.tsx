@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 
 import type { CharacterSummary } from '../engine/desktop-engine';
 import { useApp } from '../state/app-store';
+import { HELP } from './help';
 import { historyDate } from '../storage/storage-adapter';
 
 interface VersionRow {
@@ -52,7 +53,6 @@ export function HistoryModal({ summary, fileName, onClose }: { readonly summary:
   const historyOf = useApp((state) => state.historyOf);
   const readVersion = useApp((state) => state.readVersion);
   const restoreVersion = useApp((state) => state.restoreVersion);
-  const unsaved = useApp((state) => state.unsaved[summary.id] === true);
   const [rows, setRows] = useState<ReadonlyArray<VersionRow>>();
   const [error, setError] = useState<string>();
   const [restoring, setRestoring] = useState<string>();
@@ -118,13 +118,11 @@ export function HistoryModal({ summary, fileName, onClose }: { readonly summary:
           <Text span ff="monospace" size="sm">
             characters/.history/
           </Text>{' '}
-          (the last ten). Build saves keep one each; play keeps one at most every 15 minutes.
+          (the last ten).
         </Text>
-        {unsaved && (
-          <Alert color="orange" p="xs">
-            The character has build edits that are not saved. Restoring a version replaces them; save them first to keep them in the history.
-          </Alert>
-        )}
+        <Text size="xs" c="dimmed">
+          {HELP.history.more}
+        </Text>
         {error !== undefined && <Alert color="red">{error}</Alert>}
         {done !== undefined && <Alert color="green">{done}</Alert>}
         {rows === undefined && error === undefined && <Loader size="sm" />}

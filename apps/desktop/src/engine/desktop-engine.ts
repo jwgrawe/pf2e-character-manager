@@ -89,7 +89,7 @@ import type { HomebrewItem, HomebrewPackStatus } from './homebrew-sources';
 import { inventoryView, shopItems, spellListViews, toggleViews } from './inventory-view';
 import type { InventoryView, ShopItemView, SpellListView, ToggleView } from './inventory-view';
 import { englishMessage } from './messages';
-import { playLabel } from './play-labels';
+import { editLabel, playLabel } from './play-labels';
 import { spellFacts } from './spell-detail';
 import { spellbookView } from './spellbook-view';
 import { abilitiesView } from './abilities-view';
@@ -217,7 +217,7 @@ export interface SheetResult {
   readonly spells: ReadonlyArray<SpellListView>;
   /** The "at the table" view: Hit Points, conditions, slots, points, uses. */
   readonly play: PlayView;
-  /** This session's play edits, newest last, and whether they can be undone or redone. */
+  /** This session's edits (play, build and sheet), newest last, and whether they can be undone or redone. */
   readonly log: PlayLogView;
   /** Labelled manual adjustments, with a problem for any whose target the character has no statistic for. */
   readonly adjustments: ReadonlyArray<AdjustmentView>;
@@ -442,8 +442,8 @@ const ATTRIBUTE_NAMES: Readonly<Record<string, string>> = {
 /** The most registries kept: one per distinct content set (characters with the same books and homebrew share one). */
 const REGISTRY_CACHE = 8;
 
-/** The most play edits a character's session log keeps for undo. */
-const PLAY_LOG_MAX = 50;
+/** The most edits (play, build and sheet) a character's session log keeps for undo. */
+const PLAY_LOG_MAX = 100;
 
 interface PlayLogEntry {
   readonly label: string;
@@ -477,7 +477,7 @@ export class DesktopEngine {
   #homebrew: ReadonlyArray<HomebrewPackStatus> = [];
   readonly #registries = new Map<string, Promise<Loaded>>();
   #nameCache: { registry: ContentRegistry; names: ReadonlyMap<string, string> } | undefined;
-  /** Each character's play edits this session, for the log and undo. */
+  /** Each character's edits this session (play, build and sheet), for the log and undo. */
   readonly #playLogs = new Map<string, PlayLog>();
   /** The last build timeline worked out per character, for the document (play state aside) and registry it read. */
   readonly #timelines = new Map<string, { readonly key: string; readonly registry: ContentRegistry; readonly slots: SlotContent; readonly result: ReturnType<typeof buildSlots> }>();
@@ -950,7 +950,6 @@ export class DesktopEngine {
     }
 
     const current = await this.#character(id);
-    this.#playLogs.delete(id);
 
     try {
       const { character, cleared } = await this.#services().characters.patch(LOCAL_USER, current.id, {
@@ -959,6 +958,8 @@ export class DesktopEngine {
       });
       const { registry } = await this.#forCharacter(character.document);
       const names = this.#names(registry);
+      // Build and sheet edits are saved at once (ADR 0017), so the session log takes them too: Undo is the way back.
+      this.#log(id, editLabel(parsed.data, current.document, names), current.document, character.document);
 
       return this.#saved(
         character,
@@ -1016,23 +1017,28 @@ export class DesktopEngine {
     }
   }
 
-  /** Runs `change` as one entry of the character's play log: Undo puts the character back as it was before. */
+  /** Runs `change` as one entry of the character's session log: Undo puts the character back as it was before. */
   async #logged(id: string, label: string, change: () => Promise<void>): Promise<EditResult> {
     const before = (await this.#character(id)).document;
     await change();
     const after = await this.#character(id);
-    const log = this.#playLogs.get(id) ?? { done: [], undone: [] };
-
-    log.done.push({ label, at: new Date(this.#clock.now().epochMilliseconds).toISOString(), before, after: after.document });
-    log.done.splice(0, Math.max(0, log.done.length - PLAY_LOG_MAX));
-    log.undone.length = 0;
-    this.#playLogs.set(id, log);
+    this.#log(id, label, before, after.document);
 
     return this.#saved(after);
   }
 
-  /** Takes back the last play edit of this session. */
-  public async undoPlay(id: string): Promise<EditResult> {
+  /** Adds one edit to the character's session log (the newest `PLAY_LOG_MAX` are kept); a new edit drops what was undone. */
+  #log(id: string, label: string, before: CharacterDocument, after: CharacterDocument): void {
+    const log = this.#playLogs.get(id) ?? { done: [], undone: [] };
+
+    log.done.push({ label, at: new Date(this.#clock.now().epochMilliseconds).toISOString(), before, after });
+    log.done.splice(0, Math.max(0, log.done.length - PLAY_LOG_MAX));
+    log.undone.length = 0;
+    this.#playLogs.set(id, log);
+  }
+
+  /** Takes back the last edit of this session (play, build or sheet). */
+  public async undo(id: string): Promise<EditResult> {
     const log = this.#playLogs.get(id);
     const last = log?.done.pop();
 
@@ -1045,8 +1051,8 @@ export class DesktopEngine {
     return this.#saved(await this.#restore(id, last.before));
   }
 
-  /** Makes the last undone play edit again. */
-  public async redoPlay(id: string): Promise<EditResult> {
+  /** Makes the last undone edit again. */
+  public async redo(id: string): Promise<EditResult> {
     const log = this.#playLogs.get(id);
     const next = log?.undone.pop();
 

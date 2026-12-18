@@ -1,4 +1,4 @@
-import { Alert, Badge, Button, Card, Center, Checkbox, Chip, Group, List, Loader, Modal, Select, Stack, Stepper, Table, Text, TextInput, Title } from '@mantine/core';
+import { Alert, Badge, Button, Card, Center, Checkbox, Chip, Group, List, Loader, Modal, Select, Stack, Stepper, Table, Text, TextInput } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
 
 import type { BuildView } from '../../engine/desktop-engine';
@@ -311,9 +311,9 @@ function Equipment({ id, inventory, level }: { readonly id: string; readonly inv
 }
 
 function Details({ id, build, onFinish }: { readonly id: string; readonly build: BuildView; readonly onFinish: () => void }) {
-  const edit = useApp((state) => state.edit);
-  const draft = useApp((state) => state.draft);
-  const [name, setName] = useState(draft?.name === 'New character' ? '' : (draft?.name ?? ''));
+  const renameCharacter = useApp((state) => state.renameCharacter);
+  const current = useApp((state) => state.characters.find((character) => character.summary.id === id)?.summary.name);
+  const [name, setName] = useState(current === undefined || current === 'New character' ? '' : current);
   const [error, setError] = useState<string>();
   const firstLevel = build.slots.filter((slot) => slot.level <= 1);
   const open = firstLevel.filter((slot) => slot.status === 'open');
@@ -329,7 +329,11 @@ function Details({ id, build, onFinish }: { readonly id: string; readonly build:
 
     try {
       setError(undefined);
-      await edit(id, { field: 'name', value: name.trim() } as never);
+
+      // Renamed at once, with its file (characters/<name>.json).
+      if (name.trim() !== current) {
+        await renameCharacter(id, name.trim());
+      }
 
       return true;
     } catch (caught) {
@@ -368,7 +372,7 @@ function Details({ id, build, onFinish }: { readonly id: string; readonly build:
       )}
       {open.length > 0 && (
         <Alert color="orange" title={`${open.length} choice${open.length === 1 ? '' : 's'} still open`}>
-          You can finish now and make them later on the build page:
+          Everything is saved already: you can finish now and make these later in Build mode.
           <List size="sm">
             {open.slice(0, 12).map((slot) => (
               <List.Item key={slot.key}>{slot.label}</List.Item>
@@ -380,11 +384,8 @@ function Details({ id, build, onFinish }: { readonly id: string; readonly build:
         <Alert color="teal">Every 1st-level choice is made and legal.</Alert>
       )}
       <Group>
-        <Button
-          disabled={invalid.length > 0 || missingRoots.length > 0}
-          onClick={() => void saveName().then((ok) => ok && onFinish())}
-        >
-          Finish and save
+        <Button onClick={() => void saveName().then((ok) => ok && onFinish())} title="The character is saved as you build it; this opens its sheet">
+          Finish
         </Button>
       </Group>
     </Stack>
@@ -394,7 +395,8 @@ function Details({ id, build, onFinish }: { readonly id: string; readonly build:
 /**
  * The creation wizard: ancestry → heritage → background → class → attributes → skills → feats → (spells) → equipment
  * → details. Every step offers what the engine says the slot takes, from the enabled books and the character's
- * homebrew; the live strip and drawer show the sheet as it is built. Nothing is written until Finish.
+ * homebrew; the live strip and drawer show the sheet as it is built. The character is in the library from the start and
+ * every choice is saved as it is made (ADR 0017); Finish opens its sheet, and Delete removes it.
  */
 export function CreatePage({ id }: { readonly id: string }) {
   const build = useApp((state) => state.builds[id]);
@@ -449,12 +451,12 @@ export function CreatePage({ id }: { readonly id: string }) {
   return (
     <Stack gap="sm">
       <Group justify="space-between">
-        <Title order={3}>New character</Title>
-        <Group gap="xs">
-          <Button variant="subtle" color="red" size="xs" onClick={() => setConfirmCancel(true)}>
-            Cancel
-          </Button>
-        </Group>
+        <Text size="sm" c="dimmed">
+          A new character, step by step. Every choice is saved as you make it; you can stop and come back in Build mode.
+        </Text>
+        <Button variant="subtle" color="red" size="xs" onClick={() => setConfirmCancel(true)}>
+          Delete this character…
+        </Button>
       </Group>
       <LiveStrip id={id} />
       <Stepper active={active} onStepClick={setActive} size="xs" iconSize={26} allowNextStepsSelect styles={{ separator: { marginInline: 6 } }}>
@@ -517,15 +519,15 @@ export function CreatePage({ id }: { readonly id: string }) {
         </Button>
         {active < steps.length - 1 && <Button onClick={() => setActive(active + 1)}>Next: {steps[active + 1]?.label}</Button>}
       </Group>
-      <Modal opened={confirmCancel} onClose={() => setConfirmCancel(false)} title="Discard this character?" centered size="sm">
+      <Modal opened={confirmCancel} onClose={() => setConfirmCancel(false)} title="Delete this character?" centered size="sm">
         <Stack>
-          <Text size="sm">The new character has not been saved; its choices will be lost.</Text>
+          <Text size="sm">The new character is removed from the library. A last copy is kept in characters/.history/.</Text>
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setConfirmCancel(false)}>
               Keep building
             </Button>
-            <Button color="red" onClick={() => void cancelWizard()}>
-              Discard
+            <Button color="red" onClick={() => void cancelWizard().catch((caught: unknown) => setError(describe(caught)))}>
+              Delete
             </Button>
           </Group>
         </Stack>

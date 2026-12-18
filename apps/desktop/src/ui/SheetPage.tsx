@@ -1,5 +1,5 @@
-import { Alert, Badge, Button, Card, Center, Grid, Group, List, Loader, SegmentedControl, Stack, Text, Title } from '@mantine/core';
-import { useEffect, useState } from 'react';
+import { Alert, Card, Center, Grid, Group, List, Loader, Stack, Text, Title } from '@mantine/core';
+import { useEffect } from 'react';
 
 import type { SheetResult } from '../engine/desktop-engine';
 import type { SheetView } from '../engine/sheet-view';
@@ -21,10 +21,13 @@ export function Sheet({
   view,
   result,
   play,
+  titled = true,
 }: {
   readonly view: SheetView;
   readonly result?: SheetResult;
   readonly play?: { readonly id: string; readonly revision: unknown; readonly onPrepare?: () => void };
+  /** Whether to show the name and level (the character header shows them on the sheet page). */
+  readonly titled?: boolean;
 }) {
   const subtitle = [view.ancestry, view.heritage === undefined ? undefined : `(${view.heritage})`, view.background, view.className]
     .filter((part) => part !== undefined)
@@ -33,12 +36,18 @@ export function Sheet({
   return (
     <Stack gap="sm">
       <Group justify="space-between" align="flex-end">
-        <div>
-          <Title order={2}>{view.name}</Title>
-          <Text c="dimmed">
-            Level {view.level} · {subtitle}
+        {titled ? (
+          <div>
+            <Title order={2}>{view.name}</Title>
+            <Text c="dimmed">
+              Level {view.level} · {subtitle}
+            </Text>
+          </div>
+        ) : (
+          <Text size="sm" c="dimmed">
+            {subtitle}
           </Text>
-        </div>
+        )}
         <Text size="xs" c="dimmed">
           Hover or click any number for its breakdown. <span style={{ color: 'var(--mantine-color-orange-text)' }}>◆</span>{' '}
           marks situational modifiers.
@@ -55,7 +64,7 @@ export function Sheet({
         </Alert>
       )}
       <Grid>
-        <Grid.Col span={{ base: 12, sm: 6, lg: 4 }}>
+        <Grid.Col span={{ base: 12, sm: 5, lg: 3 }}>
           <Card withBorder p="sm" data-testid="skills">
             <Text className="card-title" mb={6}>
               Skills
@@ -63,7 +72,7 @@ export function Sheet({
             <Skills view={view} />
           </Card>
         </Grid.Col>
-        <Grid.Col span={{ base: 12, sm: 6, lg: 4 }}>
+        <Grid.Col span={{ base: 12, sm: 7, lg: 4 }}>
           <Stack gap="sm">
             <Strikes view={view} />
             {view.spellcasting.length > 0 && result === undefined && (
@@ -86,7 +95,7 @@ export function Sheet({
             {play !== undefined && result !== undefined && <AbilitiesCard id={play.id} result={result} />}
           </Stack>
         </Grid.Col>
-        <Grid.Col span={{ base: 12, sm: 12, lg: 4 }}>
+        <Grid.Col span={{ base: 12, sm: 12, lg: 5 }}>
           {result !== undefined && play !== undefined && <SpellcastingCard id={play.id} play={result.play} {...(play.onPrepare === undefined ? {} : { onPrepare: play.onPrepare })} />}
           {result !== undefined && play === undefined && <SpellsCard spells={result.spells} />}
         </Grid.Col>
@@ -100,38 +109,13 @@ export function Sheet({
   );
 }
 
-const SHEET_MODE_KEY = 'pf2e-cm.sheet-mode';
-
-type SheetMode = 'sheet' | 'play' | 'notes';
-
-function storedMode(): SheetMode {
-  try {
-    const stored = globalThis.localStorage?.getItem(SHEET_MODE_KEY);
-
-    return stored === 'play' || stored === 'notes' ? stored : 'sheet';
-  } catch {
-    return 'sheet';
-  }
-}
-
+/** A character's Sheet, Play or Notes view; the header above it (Build | Sheet | Play | Notes) switches them. */
 export function SheetPage({ id }: { readonly id: string }) {
-  const [mode, setModeState] = useState<SheetMode>(storedMode);
-  const setMode = (next: SheetMode): void => {
-    setModeState(next);
-
-    try {
-      globalThis.localStorage?.setItem(SHEET_MODE_KEY, next);
-    } catch {
-      // Remembering the mode is a convenience; without storage it starts on the sheet.
-    }
-  };
-
+  const mode = useApp((state) => state.sheetMode);
   const sheet = useApp((state) => state.sheets[id]);
-  const navigate = useApp((state) => state.navigate);
   const openSheet = useApp((state) => state.openSheet);
+  const openCharacter = useApp((state) => state.openCharacter);
   const markSheetPainted = useApp((state) => state.markSheetPainted);
-  const openBuild = useApp((state) => state.openBuild);
-  const unsaved = useApp((state) => state.unsaved[id] === true);
 
   useEffect(() => {
     if (sheet === undefined) {
@@ -148,31 +132,6 @@ export function SheetPage({ id }: { readonly id: string }) {
 
   return (
     <Stack>
-      <Group>
-        <SegmentedControl
-          size="xs"
-          value={mode}
-          onChange={(value) => setMode(value === 'play' || value === 'notes' ? value : 'sheet')}
-          data={[
-            { value: 'sheet', label: 'Sheet' },
-            { value: 'play', label: 'Play' },
-            { value: 'notes', label: 'Notes' },
-          ]}
-          aria-label="Sheet, play mode or notes"
-          data-testid="sheet-mode"
-        />
-        <Button variant="subtle" size="xs" onClick={() => navigate({ name: 'characters' })}>
-          ← Characters
-        </Button>
-        <Button variant="light" size="xs" onClick={() => openBuild(id)} title="Choices at every level, and levelling up">
-          Level up / edit build
-        </Button>
-        {unsaved && (
-          <Badge color="orange" variant="light" title="The build page has edits not yet saved">
-            unsaved build edits
-          </Badge>
-        )}
-      </Group>
       {(sheet === undefined || sheet.status === 'loading') && (
         <Center mih={200}>
           <Loader />
@@ -186,7 +145,7 @@ export function SheetPage({ id }: { readonly id: string }) {
       {sheet?.result !== undefined && mode === 'play' && <PlayMode id={id} result={sheet.result} />}
       {sheet?.result !== undefined && mode === 'notes' && <NotesView id={id} result={sheet.result} />}
       {sheet?.result !== undefined && mode === 'sheet' && (
-        <Sheet view={sheet.result.view} result={sheet.result} play={{ id, revision: sheet.result, onPrepare: () => openBuild(id) }} />
+        <Sheet view={sheet.result.view} result={sheet.result} play={{ id, revision: sheet.result, onPrepare: () => openCharacter(id, 'build') }} titled={false} />
       )}
     </Stack>
   );

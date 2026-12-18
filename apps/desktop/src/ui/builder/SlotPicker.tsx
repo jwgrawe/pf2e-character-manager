@@ -180,13 +180,13 @@ export interface SlotPickerProps {
   readonly slots: ReadonlyArray<SlotView>;
   /** Changes whenever the build changes, so options are read again. */
   readonly revision: unknown;
-  /** Save each pick to the file at once (true), or leave it unsaved for the page's Save (false). */
+  /** Write each pick to the file at once (true), or shortly after the last edit (false: build pages; ADR 0017). */
   readonly save: boolean;
   readonly emptyText?: string;
   readonly listHeight?: number;
   /** Notes on picks by `slot:<key>`; with it, a chosen slot gets a note button. */
   readonly notes?: Readonly<Record<string, string>> | undefined;
-  /** Why notes can't be edited right now (unsaved build edits). */
+  /** Why notes can't be edited right now, if they can't. */
   readonly notesDisabled?: string | undefined;
 }
 

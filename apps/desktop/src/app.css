@@ -189,3 +189,91 @@
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
+
+/* Label / value facts in two fixed columns: the values line up whatever the labels say. */
+.facts {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  column-gap: 8px;
+  row-gap: 2px;
+  margin: 0;
+  align-items: baseline;
+}
+
+.facts dt {
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Help: a dimmed line under a section title, and the (i) beside it. */
+.help-line {
+  margin-top: 2px;
+}
+
+.info-tip {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  border: 1px solid var(--mantine-color-default-border);
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  font-size: 12px;
+}
+
+/* The character header's view switch: large, so the current mode is obvious from across the room. */
+.mode-control {
+  min-width: 360px;
+  flex: none;
+}
+
+.mode-control .mantine-SegmentedControl-label {
+  font-weight: 700;
+  padding-inline: 18px;
+}
+
+/*
+ * Label / value rows (skills, spell attack and DC): fixed columns, so the value sits right after its label and the
+ * layout never shifts with a longer name or a bigger number. A list keeps its natural width instead of stretching.
+ */
+.stat-list {
+  display: grid;
+  grid-template-columns: max-content;
+  row-gap: 2px;
+}
+
+.stat-list.compact {
+  row-gap: 0;
+}
+
+.stat-list.columns {
+  grid-template-columns: repeat(auto-fill, 13rem);
+  column-gap: 24px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1.5rem 2.75rem;
+  align-items: center;
+  column-gap: 4px;
+  min-height: 24px;
+}
+
+.stat-row-rank {
+  display: flex;
+  justify-content: center;
+}
+
+.stat-row-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -7,6 +7,7 @@ import type { Tracker } from '@pioneer/character/domain';
 import { useState } from 'react';
 
 import { useApp } from '../../state/app-store';
+import { HELP } from '../help';
 
 interface Row {
   readonly id: string;
@@ -64,7 +65,7 @@ export function TrackersModal({ id, trackers, onClose }: { readonly id: string; 
     <Modal opened onClose={onClose} title="Tracked resources" size="lg" data-testid="trackers-modal">
       <Stack>
         <Text size="sm" c="dimmed">
-          Count anything else the table tracks, such as Stamina or an item&apos;s charges.
+          {HELP.trackedResources.line} They are kept in the character file and listed under Uses &amp; resources in Play.
         </Text>
         {error !== undefined && <Alert color="red">{error}</Alert>}
         {rows.map((row, index) => (
@@ -86,7 +87,7 @@ export function TrackersModal({ id, trackers, onClose }: { readonly id: string; 
               Cancel
             </Button>
             <Button onClick={() => void save()} disabled={rows.some((row) => row.label.trim() === '')}>
-              Save
+              Done
             </Button>
           </Group>
         </Group>

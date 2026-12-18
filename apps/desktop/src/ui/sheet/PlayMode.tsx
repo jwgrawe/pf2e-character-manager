@@ -7,12 +7,13 @@
  * session's log). Rest, daily preparations, undo and redo are in the bar above. Every edit goes through the engine's
  * play service, which refuses what the rules don't allow; refusals are shown, never dropped.
  */
-import { ActionIcon, Alert, Badge, Button, Card, Grid, Group, NumberInput, ScrollArea, Select, Stack, Tabs, Text, Title, Tooltip } from '@mantine/core';
+import { ActionIcon, Alert, Badge, Button, Card, Grid, Group, NumberInput, ScrollArea, Select, Stack, Tabs, Text, Tooltip } from '@mantine/core';
 import { useState } from 'react';
 
 import type { SheetResult } from '../../engine/desktop-engine';
 import type { PlayView, UseView } from '../../engine/play-view';
 import { useApp } from '../../state/app-store';
+import { HELP, InfoTip } from '../help';
 import { DailyPreparationsModal } from './DailyPreparationsModal';
 import { CountPips, Pips, usePlayEdit } from './Pips';
 import type { Run } from './Pips';
@@ -328,8 +329,11 @@ function UsesCard({ id, play, run }: { readonly id: string; readonly play: PlayV
 
   return (
     <Card withBorder p="sm" data-testid="uses">
-      <Group justify="space-between" mb={6}>
-        <Text className="card-title">Uses &amp; resources</Text>
+      <Group justify="space-between" mb={6} wrap="nowrap">
+        <Group gap={4} wrap="nowrap">
+          <Text className="card-title">Uses &amp; resources</Text>
+          <InfoTip text={`${HELP.usesAndResources.line} Tracked resources: ${HELP.trackedResources.line}`} label="About uses and resources" />
+        </Group>
         <Button size="compact-xs" variant="subtle" onClick={() => setEditing(true)}>
           Tracked resources…
         </Button>
@@ -379,14 +383,10 @@ function UsesCard({ id, play, run }: { readonly id: string; readonly play: PlayV
   );
 }
 
-/** Rest, daily preparations, start of session, undo and redo, and whether the play state is saved. */
-function SessionBar({ id, result, run }: { readonly id: string; readonly result: SheetResult; readonly run: Run }) {
+/** Rest, daily preparations and start of session (Undo, Redo and the save status are in the character header). */
+function SessionBar({ id, run }: { readonly id: string; readonly run: Run }) {
   const edit = usePlayEdit(id, run);
-  const undoPlay = useApp((state) => state.undoPlay);
-  const redoPlay = useApp((state) => state.redoPlay);
-  const save = useApp((state) => state.playSaves[id]);
   const [preparing, setPreparing] = useState(false);
-  const { log } = result;
 
   return (
     <Group gap={6} data-testid="rest">
@@ -403,15 +403,6 @@ function SessionBar({ id, result, run }: { readonly id: string; readonly result:
           Start session
         </Button>
       </Tooltip>
-      <Button size="compact-sm" variant="default" disabled={!log.canUndo} onClick={() => void run('Undo', () => undoPlay(id))} title={log.undo === undefined ? undefined : `Undo: ${log.undo}`}>
-        Undo
-      </Button>
-      <Button size="compact-sm" variant="default" disabled={!log.canRedo} onClick={() => void run('Redo', () => redoPlay(id))} title={log.redo === undefined ? undefined : `Redo: ${log.redo}`}>
-        Redo
-      </Button>
-      <Text size="xs" c={save?.status === 'failed' ? 'red' : 'dimmed'} data-testid="save-status" data-status={save?.status ?? 'saved'} miw={60}>
-        {save === undefined || save.status === 'saved' ? 'Saved' : save.status === 'failed' ? `Not saved: ${save.error}` : 'Saving…'}
-      </Text>
       {preparing && <DailyPreparationsModal id={id} onClose={() => setPreparing(false)} />}
     </Group>
   );
@@ -459,7 +450,7 @@ function LogList({ result }: { readonly result: SheetResult }) {
     <Stack gap={0} data-testid="play-log">
       {entries.length === 0 ? (
         <Text size="sm" c="dimmed">
-          Nothing yet this session. Play changes are listed here, and Undo takes them back.
+          Nothing yet this session. Changes to the character (play and build) are listed here, and Undo takes them back.
         </Text>
       ) : (
         entries.toReversed().map((entry, index) => (
@@ -523,7 +514,7 @@ function ListsCard({ id, result, run }: { readonly id: string; readonly result: 
             <AbilitiesCard id={id} result={result} run={run} bare />
           </Tabs.Panel>
           <Tabs.Panel value="skills">
-            <Skills view={result.view} compact />
+            <Skills view={result.view} compact columns />
           </Tabs.Panel>
           <Tabs.Panel value="items">
             <ItemsList result={result} />
@@ -539,7 +530,6 @@ function ListsCard({ id, result, run }: { readonly id: string; readonly result: 
 
 /** The sheet at the table. */
 export function PlayMode({ id, result }: { readonly id: string; readonly result: SheetResult }) {
-  const unsaved = useApp((state) => state.unsaved[id] === true);
   const [error, setError] = useState<{ label: string; message: string }>();
   const { play, view } = result;
 
@@ -555,20 +545,7 @@ export function PlayMode({ id, result }: { readonly id: string; readonly result:
 
   return (
     <Stack gap="sm" data-testid="play-mode">
-      <Group justify="space-between" align="center" wrap="wrap" gap="xs">
-        <Group gap="xs" align="baseline" wrap="nowrap">
-          <Title order={3}>{view.name}</Title>
-          <Text c="dimmed" size="sm">
-            Level {view.level} · {[view.ancestry, view.className].filter((part) => part !== undefined).join(' ')}
-          </Text>
-        </Group>
-        <SessionBar id={id} result={result} run={run} />
-      </Group>
-      {unsaved && (
-        <Alert color="orange" p="xs">
-          This character has build edits that are not saved yet. Play changes are saved with the file, so those build edits are saved too.
-        </Alert>
-      )}
+      <SessionBar id={id} run={run} />
       {error !== undefined && (
         <Alert color="red" p="xs" withCloseButton onClose={() => setError(undefined)} title={`${error.label}: not done`}>
           {error.message}

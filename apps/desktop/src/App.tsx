@@ -8,7 +8,7 @@ import { CreatePage } from './ui/builder/CreatePage';
 import { CharactersPage } from './ui/CharactersPage';
 import { CommunityUseNotice } from './ui/CommunityUseNotice';
 import { FirstRun } from './ui/FirstRun';
-import { HomebrewPage } from './ui/HomebrewPage';
+import { CharacterHeader } from './ui/character/CharacterHeader';
 import { ProfilesPage } from './ui/profiles/ProfilesPage';
 import { SettingsPage } from './ui/SettingsPage';
 import { UpdateBanner } from './ui/UpdateBanner';
@@ -24,14 +24,27 @@ function Page({ route }: { readonly route: Route }) {
       return <CreatePage id={route.id} />;
     case 'build':
       return <BuildPage id={route.id} />;
-    case 'homebrew':
-      return <HomebrewPage />;
     case 'profiles':
       return <ProfilesPage selected={route.id} />;
     case 'settings':
       return <SettingsPage />;
     case 'about':
       return <AboutPage />;
+  }
+}
+
+/** The open character's header (Build | Sheet | Play | Notes, its name and campaign profile), on every view of it. */
+function CharacterBar({ route }: { readonly route: Route }) {
+  const sheetMode = useApp((state) => state.sheetMode);
+
+  switch (route.name) {
+    case 'sheet':
+      return <CharacterHeader id={route.id} view={sheetMode} />;
+    case 'build':
+    case 'create':
+      return <CharacterHeader id={route.id} view="build" />;
+    default:
+      return null;
   }
 }
 
@@ -79,8 +92,7 @@ export function App() {
           </Group>
           <Group gap={4} wrap="nowrap">
             <NavButton route={{ name: 'characters' }} label="Characters" />
-            <NavButton route={{ name: 'profiles' }} label="Profiles" />
-            <NavButton route={{ name: 'homebrew' }} label="Homebrew" />
+            <NavButton route={{ name: 'profiles' }} label="Campaign profiles" />
             <NavButton route={{ name: 'settings' }} label="Settings" />
             <NavButton route={{ name: 'about' }} label="About & licences" />
           </Group>
@@ -101,6 +113,7 @@ export function App() {
             {fatal}
           </Alert>
         )}
+        {phase === 'ready' && <CharacterBar route={route} />}
         {phase === 'ready' && <Page route={route} />}
       </AppShell.Main>
       <AppShell.Footer px="md">

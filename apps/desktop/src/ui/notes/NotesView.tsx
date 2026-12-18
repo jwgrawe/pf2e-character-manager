@@ -17,15 +17,15 @@ import {
   Text,
   Textarea,
   TextInput,
-  Title,
 } from '@mantine/core';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { AdjustmentTarget, AdjustmentType, AdjustmentView } from '../../engine/adjustments';
 import { ACTION_COSTS, CUSTOM_ENTRY_KINDS, sectionIdFor } from '../../engine/character-extras';
 import type { CharacterExtras, CustomEntry, CustomEntryKind, NoteSection } from '../../engine/character-extras';
 import type { SheetResult } from '../../engine/desktop-engine';
 import { useApp } from '../../state/app-store';
+import { SectionTitle } from '../help';
 
 function describe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -54,7 +54,10 @@ const ACTION_LABELS: Readonly<Record<(typeof ACTION_COSTS)[number], string>> = {
   free: '◇ free action',
 };
 
-/** One note section: its title and text, saved when the text box loses focus. */
+/** How long after the last keystroke a note section is written. */
+const NOTE_SAVE_DELAY_MS = 800;
+
+/** One note section: its title and text, saved as you type (shortly after the last keystroke) and when you click away. */
 function SectionCard({
   section,
   onSave,
@@ -67,17 +70,31 @@ function SectionCard({
   readonly onDelete: () => void;
 }) {
   const [text, setText] = useState(section.text);
-  const [state, setState] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const [state, setState] = useState<'idle' | 'pending' | 'saving' | 'saved'>('idle');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const latest = useRef(text);
 
-  useEffect(() => setText(section.text), [section.text]);
+  useEffect(() => {
+    // The saved text came back: keep what is being typed if it is newer.
+    if (state !== 'pending') {
+      setText(section.text);
+    }
+    // Only the saved text from the file resets the box.
+  }, [section.text]);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const save = async (): Promise<void> => {
-    if (text === section.text) {
+    clearTimeout(timer.current);
+
+    if (latest.current === section.text) {
+      setState((current) => (current === 'pending' ? 'idle' : current));
+
       return;
     }
 
     setState('saving');
-    await onSave(text);
+    await onSave(latest.current);
     setState('saved');
   };
 
@@ -89,7 +106,7 @@ function SectionCard({
         </Text>
         <Group gap={2} wrap="nowrap">
           <Text size="xs" c="dimmed">
-            {state === 'saving' ? 'Saving…' : state === 'saved' && text === section.text ? 'Saved' : text !== section.text ? 'Unsaved' : ''}
+            {state === 'saving' || state === 'pending' ? 'Saving…' : state === 'saved' ? 'Saved' : ''}
           </Text>
           <Button size="compact-xs" variant="subtle" onClick={onRename}>
             Rename
@@ -105,12 +122,16 @@ function SectionCard({
         maxRows={16}
         value={text}
         onChange={(event) => {
-          setText(event.currentTarget.value);
-          setState('idle');
+          const value = event.currentTarget.value;
+          setText(value);
+          latest.current = value;
+          setState('pending');
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => void save(), NOTE_SAVE_DELAY_MS);
         }}
         onBlur={() => void save()}
         aria-label={section.title}
-        placeholder="Saved to the character file when you click away."
+        placeholder="Saved to the character file as you type."
       />
     </Card>
   );
@@ -119,6 +140,7 @@ function SectionCard({
 function SectionTitleModal({ title, initial, onSubmit, onClose }: { readonly title: string; readonly initial: string; readonly onSubmit: (value: string) => Promise<void>; readonly onClose: () => void }) {
   const [value, setValue] = useState(initial);
   const [error, setError] = useState<string>();
+  const submitLabel = initial === '' ? 'Add' : 'Rename';
 
   return (
     <Modal opened onClose={onClose} title={title} centered size="sm">
@@ -142,7 +164,7 @@ function SectionTitleModal({ title, initial, onSubmit, onClose }: { readonly tit
             <Button variant="default" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit">Save</Button>
+            <Button type="submit">{submitLabel}</Button>
           </Group>
         </Stack>
       </form>
@@ -169,12 +191,16 @@ function NoteSections({ id, sections }: { readonly id: string; readonly sections
 
   return (
     <Stack gap="xs">
-      <Group justify="space-between">
-        <Title order={4}>Notes</Title>
-        <Button size="xs" variant="light" onClick={() => setNaming({})}>
-          Add section…
-        </Button>
-      </Group>
+      <SectionTitle
+        title="Notes"
+        help="noteSections"
+        order={4}
+        right={
+          <Button size="xs" variant="light" onClick={() => setNaming({})}>
+            Add section…
+          </Button>
+        }
+      />
       {error !== undefined && (
         <Alert color="red" p="xs" withCloseButton onClose={() => setError(undefined)}>
           {error}
@@ -254,6 +280,8 @@ function CustomEntryModal({
   const [actions, setActions] = useState<string | null>(entry?.actions ?? null);
   const [error, setError] = useState<string>();
 
+  const submitLabel = entry === undefined ? 'Add' : 'Done';
+
   return (
     <Modal opened onClose={onClose} title={entry === undefined ? 'New custom entry' : `Edit ${entry.name}`} centered size="lg">
       <form
@@ -309,7 +337,7 @@ function CustomEntryModal({
             <Button variant="default" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit">Save</Button>
+            <Button type="submit">{submitLabel}</Button>
           </Group>
         </Stack>
       </form>
@@ -324,12 +352,16 @@ function CustomEntries({ id, entries, notes }: { readonly id: string; readonly e
 
   return (
     <Stack gap="xs">
-      <Group justify="space-between">
-        <Title order={4}>Custom entries</Title>
-        <Button size="xs" variant="light" onClick={() => setEditing({})}>
-          Add entry…
-        </Button>
-      </Group>
+      <SectionTitle
+        title="Custom entries"
+        help="customEntries"
+        order={4}
+        right={
+          <Button size="xs" variant="light" onClick={() => setEditing({})}>
+            Add entry…
+          </Button>
+        }
+      />
       {error !== undefined && (
         <Alert color="red" p="xs" withCloseButton onClose={() => setError(undefined)}>
           {error}
@@ -518,16 +550,16 @@ function Adjustments({ id, adjustments }: { readonly id: string; readonly adjust
 
   return (
     <Stack gap="xs" data-testid="adjustments">
-      <Group justify="space-between">
-        <Title order={4}>Manual adjustments</Title>
-        <Button size="xs" variant="light" onClick={() => setAdding(true)} data-testid="add-adjustment">
-          Add adjustment…
-        </Button>
-      </Group>
-      <Text size="xs" c="dimmed">
-        Real bonuses and penalties with a type: they follow the stacking rules and show in each number&apos;s breakdown as
-        “Manual: …”. Switch one off to keep it for later.
-      </Text>
+      <SectionTitle
+        title="Manual adjustments"
+        help="manualAdjustments"
+        order={4}
+        right={
+          <Button size="xs" variant="light" onClick={() => setAdding(true)} data-testid="add-adjustment">
+            Add adjustment…
+          </Button>
+        }
+      />
       {error !== undefined && (
         <Alert color="red" p="xs" withCloseButton onClose={() => setError(undefined)}>
           {error}
@@ -610,10 +642,7 @@ function EntryNotes({ id, extras }: { readonly id: string; readonly extras: Char
 
   return (
     <Stack gap="xs">
-      <Title order={4}>Notes on picks and items</Title>
-      <Text size="xs" c="dimmed">
-        Add one with the ✎ button next to a pick on the build page or an item in the inventory.
-      </Text>
+      <SectionTitle title="Notes on picks and items" help="entryNotes" order={4} />
       {notes.length === 0 ? (
         <Text size="sm" c="dimmed">
           None yet.

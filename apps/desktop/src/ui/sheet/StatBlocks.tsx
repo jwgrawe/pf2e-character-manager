@@ -5,19 +5,27 @@ import { rankLetter, signed } from '../../engine/sheet-view';
 import type { SheetView, StatView } from '../../engine/sheet-view';
 import { StatNumber } from '../StatNumber';
 
+/**
+ * One statistic as a label / rank / value row in fixed columns (`.stat-row`): the value sits right after the label,
+ * and every row lines up the same whatever its label or number.
+ */
 export function Row({ stat, rank = true }: { readonly stat: StatView; readonly rank?: boolean }) {
   return (
-    <Group justify="space-between" wrap="nowrap" gap="xs">
-      <Text size="sm">{stat.label}</Text>
-      <Group gap={6} wrap="nowrap">
+    <div className="stat-row" data-row={stat.key}>
+      <Text size="sm" truncate title={stat.label}>
+        {stat.label}
+      </Text>
+      <span className="stat-row-rank">
         {rank && stat.rank !== undefined && (
           <Badge size="xs" variant="outline" color={stat.rank === 'untrained' ? 'gray' : 'teal'} title={stat.rank}>
             {rankLetter(stat.rank)}
           </Badge>
         )}
+      </span>
+      <span className="stat-row-value">
         <StatNumber stat={stat} />
-      </Group>
-    </Group>
+      </span>
+    </div>
   );
 }
 
@@ -66,12 +74,13 @@ export function Strikes({ view }: { readonly view: SheetView }) {
   );
 }
 
-export function Skills({ view, compact = false }: { readonly view: SheetView; readonly compact?: boolean }) {
+/** The skills as compact rows; `columns` lays them out in as many fixed-width columns as fit (Play mode's tab). */
+export function Skills({ view, compact = false, columns = false }: { readonly view: SheetView; readonly compact?: boolean; readonly columns?: boolean }) {
   return (
-    <Stack gap={compact ? 0 : 2}>
+    <div className={`stat-list${compact ? ' compact' : ''}${columns ? ' columns' : ''}`} data-testid="skill-list">
       {view.skills.map((skill) => (
         <Row key={skill.key} stat={skill} />
       ))}
-    </Stack>
+    </div>
   );
 }

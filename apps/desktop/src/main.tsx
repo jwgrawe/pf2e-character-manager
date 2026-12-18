@@ -50,14 +50,14 @@ void useApp.getState().start();
 // Signed in-app updates (ADR 0009): reads the installed version and runs the once-a-day check if it is due.
 void useUpdater.getState().start();
 
-// Play edits are saved shortly after the last one; write what is pending before the window goes away.
+// Build and play edits are saved shortly after the last one (ADR 0017); write what is pending before the window goes away.
 if (inTauri()) {
   void import('@tauri-apps/api/window').then(({ getCurrentWindow }) =>
     getCurrentWindow().onCloseRequested(async (event) => {
       try {
         await useApp.getState().flushSaves();
       } catch (error) {
-        // Keep the window open: the play bar shows the failed save, so nothing is lost silently.
+        // Keep the window open: the character header shows the failed save, so nothing is lost silently.
         event.preventDefault();
         console.error('[pf2e-cm] could not save before closing', error);
       }

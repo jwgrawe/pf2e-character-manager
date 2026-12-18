@@ -1,4 +1,4 @@
-import { Alert, Anchor, Badge, Button, Center, Group, List, Loader, Modal, Stack, Text, Title } from '@mantine/core';
+import { Alert, Badge, Button, Center, Group, List, Loader, Stack, Text } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
 
 import type { SlotView } from '../../engine/build-view';
@@ -14,21 +14,15 @@ function describe(error: unknown): string {
 
 /**
  * Level-up and build editing: every level's choices (feats, skill increases, boosts at 5/10/15/20, class feature
- * choices), with earlier picks editable. A change that breaks later picks marks them "needs re-selection". Edits stay
- * unsaved until Save; Discard reads the saved file back.
+ * choices), with earlier picks editable. A change that breaks later picks marks them "needs re-selection". Every edit
+ * is saved shortly after it is made (ADR 0017); Undo in the character header takes it back.
  */
 export function BuildPage({ id }: { readonly id: string }) {
   const build = useApp((state) => state.builds[id]);
-  const unsaved = useApp((state) => state.unsaved[id] === true);
   const loadBuild = useApp((state) => state.loadBuild);
-  const openSheet = useApp((state) => state.openSheet);
   const edit = useApp((state) => state.edit);
-  const saveCharacter = useApp((state) => state.saveCharacter);
-  const revertCharacter = useApp((state) => state.revertCharacter);
-  const navigate = useApp((state) => state.navigate);
   const [level, setLevel] = useState<number>();
   const [error, setError] = useState<string>();
-  const [leaving, setLeaving] = useState(false);
   const [working, setWorking] = useState(false);
   const [bookOf, setBookOf] = useState<string>();
   // Select the stable list, then filter: a selector returning a new array each time would re-render forever.
@@ -78,7 +72,6 @@ export function BuildPage({ id }: { readonly id: string }) {
       return true;
     } catch (caught) {
       setError(describe(caught));
-      setLeaving(false);
 
       return false;
     } finally {
@@ -98,19 +91,9 @@ export function BuildPage({ id }: { readonly id: string }) {
   return (
     <Stack gap="sm">
       <Group justify="space-between">
-        <Group gap="xs">
-          <Button variant="subtle" size="xs" onClick={() => (unsaved ? setLeaving(true) : openSheet(id))}>
-            ← Sheet
-          </Button>
-          <Title order={3}>
-            {view.name} · level {view.level}
-          </Title>
-          {unsaved && (
-            <Badge color="orange" variant="light" data-testid="unsaved">
-              unsaved
-            </Badge>
-          )}
-        </Group>
+        <Text size="sm" c="dimmed" data-testid="build-level">
+          Level {view.level}: choose at any level on the timeline. Levels above {view.level} are a plan.
+        </Text>
         <Group gap="xs">
           {view.level < 20 && (
             <Button size="xs" onClick={() => void setCharacterLevel(view.level + 1)} loading={working} data-testid="level-up">
@@ -122,12 +105,6 @@ export function BuildPage({ id }: { readonly id: string }) {
               Level down
             </Button>
           )}
-          <Button size="xs" variant="default" disabled={!unsaved} onClick={() => void run(() => revertCharacter(id))}>
-            Discard changes
-          </Button>
-          <Button size="xs" color="teal" disabled={!unsaved} onClick={() => void run(() => saveCharacter(id))}>
-            Save
-          </Button>
         </Group>
       </Group>
       <LiveStrip id={id} />
@@ -160,12 +137,11 @@ export function BuildPage({ id }: { readonly id: string }) {
         </Alert>
       )}
       <Group gap={6} data-testid="build-profile">
-        <Text size="sm" c="dimmed">
-          Profile:
-        </Text>
-        <Anchor size="sm" onClick={() => navigate({ name: 'profiles', id: view.profile.id })}>
-          {view.profile.name}
-        </Anchor>
+        {view.profile.rules.length > 0 && (
+          <Text size="sm" c="dimmed">
+            Optional rules:
+          </Text>
+        )}
         {view.profile.rules.map((rule) => (
           <Badge key={rule} size="xs" variant="light" color="grape">
             {rule}
@@ -181,8 +157,7 @@ export function BuildPage({ id }: { readonly id: string }) {
             key={entry.entry}
             size="compact-xs"
             variant="light"
-            disabled={unsaved}
-            title={unsaved ? 'Save or discard the build changes first: the spellbook is saved to the file at once' : 'Spells written in the book: a prepared slot offers only these'}
+            title="Spells written in the book: a prepared slot offers only these"
             onClick={() => setBookOf(entry.entry)}
           >
             {entry.label} spellbook{entry.spellbook === undefined ? '' : ` (${entry.spellbook.spells})`}…
@@ -216,26 +191,9 @@ export function BuildPage({ id }: { readonly id: string }) {
             emptyText={`Nothing to choose at level ${shownLevel}.`}
             listHeight={400}
             notes={view.entryNotes}
-            notesDisabled={unsaved ? 'Save or discard the build changes first: a note is saved to the file at once' : undefined}
           />
         </div>
       </Group>
-      <Modal opened={leaving} onClose={() => setLeaving(false)} title="Unsaved build changes" centered size="sm">
-        <Stack>
-          <Text size="sm">Save the changes to the character file, or discard them?</Text>
-          <Group justify="flex-end">
-            <Button variant="default" onClick={() => setLeaving(false)}>
-              Stay
-            </Button>
-            <Button color="red" variant="light" onClick={() => void run(() => revertCharacter(id)).then((ok) => ok && openSheet(id))}>
-              Discard
-            </Button>
-            <Button color="teal" onClick={() => void run(() => saveCharacter(id)).then((ok) => ok && openSheet(id))}>
-              Save
-            </Button>
-          </Group>
-        </Stack>
-      </Modal>
     </Stack>
   );
 }

@@ -2,6 +2,7 @@ import { Badge, Button, Card, Group, SegmentedControl, Stack, Table, Text, Title
 import type { MantineColorScheme } from '@mantine/core';
 
 import { useApp } from '../state/app-store';
+import { HelpLine } from './help';
 import { IssuesAlert } from './IssuesAlert';
 import { UpdatesSection } from './UpdatesSection';
 
@@ -63,7 +64,7 @@ function Appearance() {
         <div>
           <Text fw={600}>Appearance</Text>
           <Text size="sm" c="dimmed">
-            Colour scheme for this app on this computer.
+            Colour scheme for this app on this computer (applied and kept at once).
           </Text>
         </div>
         <SegmentedControl
@@ -94,7 +95,7 @@ function Profiles() {
         <div>
           <Text fw={600}>Books, homebrew and optional rules</Text>
           <Text size="sm" c="dimmed">
-            These are chosen per campaign profile. This library has {settings.profiles.length} profile
+            These are chosen per campaign profile. This library has {settings.profiles.length} campaign profile
             {settings.profiles.length === 1 ? '' : 's'}; new characters go to{' '}
             <Badge size="sm" variant="light">
               {fallback?.name ?? settings.defaultProfile}
@@ -125,6 +126,10 @@ export function SettingsPage() {
             <Text fw={600}>Library</Text>
             <Text size="sm" ff="monospace">
               {library?.location}
+            </Text>
+            <HelpLine help="storage" />
+            <Text size="xs" c="dimmed">
+              Every change is saved as you make it; there is no Save button anywhere.
             </Text>
           </div>
           <Button variant="default" onClick={() => void chooseLibrary()}>

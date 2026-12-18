@@ -8,7 +8,7 @@ describe('library.json', () => {
   test('a missing file gives one default profile with the default books and every optional rule off', () => {
     expect(readSettingsFile(undefined)).toEqual({ settings: DEFAULT_SETTINGS });
     expect(DEFAULT_SETTINGS).toEqual({
-      version: 2,
+      version: 3,
       defaultProfile: 'default',
       profiles: [{ id: 'default', name: 'Default', books: [...DEFAULT_BOOKS], legacyContent: false, homebrew: [], rules: NO_OPTIONAL_RULES, locked: false, notes: '' }],
     });
@@ -30,7 +30,25 @@ describe('library.json', () => {
     expect(withCharacterHomebrew(DEFAULT_SETTINGS, [[], []])).toBe(DEFAULT_SETTINGS);
   });
 
-  test('version 2 round-trips through the file', () => {
+  test('version 2 is upgraded to version 3 as it is, with no start-up character', () => {
+    const v2 = { version: 2, defaultProfile: 'default', profiles: [newProfile('default', 'Default', ['player-core'])] };
+    const read = readSettingsFile(JSON.stringify(v2));
+
+    expect(read.upgradedFrom).toBe(2);
+    expect(read.settings).toEqual({ ...v2, version: 3 });
+    expect(read.settings.startCharacter).toBeUndefined();
+    expect(() => readSettings(JSON.stringify({ ...v2, defaultProfile: 'gone' }))).toThrow('No profile gone');
+  });
+
+  test('version 3 keeps the start-up character: a file name in characters/, nothing else', () => {
+    const settings = { ...DEFAULT_SETTINGS, startCharacter: 'ezren.json' };
+
+    expect(readSettingsFile(writeSettings(settings))).toEqual({ settings });
+    expect(() => readSettings(JSON.stringify({ ...DEFAULT_SETTINGS, startCharacter: '../ezren.json' }))).toThrow('startCharacter');
+    expect(() => readSettings(JSON.stringify({ ...DEFAULT_SETTINGS, startCharacter: 'ezren.txt' }))).toThrow('startCharacter');
+  });
+
+  test('version 3 round-trips through the file', () => {
     const settings = {
       ...DEFAULT_SETTINGS,
       profiles: [
@@ -43,11 +61,11 @@ describe('library.json', () => {
   });
 
   test('a newer version, duplicate ids or a missing default profile are refused with a readable message', () => {
-    expect(() => readSettings('{"version":3,"profiles":[]}')).toThrow('newer version');
-    const twice = { version: 2, defaultProfile: 'default', profiles: [newProfile('default', 'A', []), newProfile('default', 'B', [])] };
+    expect(() => readSettings('{"version":4,"profiles":[]}')).toThrow('newer version');
+    const twice = { version: 3, defaultProfile: 'default', profiles: [newProfile('default', 'A', []), newProfile('default', 'B', [])] };
     expect(() => readSettings(JSON.stringify(twice))).toThrow('Profile ids must be unique');
-    expect(() => readSettings(JSON.stringify({ version: 2, defaultProfile: 'gone', profiles: [newProfile('default', 'A', [])] }))).toThrow('No profile gone');
-    expect(() => readSettings(JSON.stringify({ version: 2, defaultProfile: 'default', profiles: [] }))).toThrow('at least one profile');
+    expect(() => readSettings(JSON.stringify({ version: 3, defaultProfile: 'gone', profiles: [newProfile('default', 'A', [])] }))).toThrow('No profile gone');
+    expect(() => readSettings(JSON.stringify({ version: 3, defaultProfile: 'default', profiles: [] }))).toThrow('at least one profile');
     expect(() => readSettings('{"version":1,"books":"player-core"}')).toThrow('library.json is invalid: books');
   });
 });

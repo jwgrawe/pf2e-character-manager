@@ -1,7 +1,8 @@
 /**
  * The store's flows against the real engine (called in-process instead of through the worker) and the in-memory
- * library: when files are written, unsaved build edits and Discard, rename / duplicate / delete with history, homebrew
- * reload and the sample import, and the embedded-homebrew offer on import.
+ * library: when files are written (every edit, at once or shortly after; ADR 0017), Undo for build edits, the
+ * start-up character, rename / duplicate / delete with history, homebrew reload and the sample import, and the
+ * embedded-homebrew offer on import.
  */
 import { beforeAll, describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ import type { EngineMethod } from '../engine/engine-protocol';
 import { compileSourceDirectory } from '../engine/homebrew-sources';
 import { catalogFetcher } from '../engine/testing/catalog-fetcher';
 import { MemoryLibrary, MemoryStorage } from '../storage/memory-storage';
-import { engineClient, initApp, PLAY_SAVE_DELAY_MS, useApp } from './app-store';
+import { engineClient, initApp, SAVE_DELAY_MS, useApp } from './app-store';
 import type { SampleHomebrew } from './app-store';
 
 const TIMEOUT = 120_000;
@@ -75,25 +76,26 @@ describe('app store', () => {
     expect(useApp.getState().phase).toBe('ready');
     expect(useApp.getState().characters).toEqual([]);
     expect(JSON.parse((await library.readSettings()) ?? '{}')).toMatchObject({
-      version: 2,
+      version: 3,
       defaultProfile: 'default',
       profiles: [{ id: 'default', name: 'Default', books: [...DEFAULT_BOOKS], homebrew: [], legacyContent: false, locked: false }],
     });
   });
 
   test(
-    'the wizard works on a draft that is written only when it finishes, at full Hit Points',
+    'the wizard writes the new character at once and every choice shortly after; Finish opens its sheet at full Hit Points',
     async () => {
+      library.log.length = 0;
       await useApp.getState().startWizard();
-      const draft = useApp.getState().draft;
-      expect(draft).toBeDefined();
-      expect(useApp.getState().route).toEqual({ name: 'create', id: draft?.id ?? '' });
-      const id = draft?.id ?? '';
+      const id = useApp.getState().creating ?? '';
+      expect(id).not.toBe('');
+      expect(useApp.getState().route).toEqual({ name: 'create', id });
+      expect(library.log).toEqual(['save characters/new-character.json']);
 
       const options = await inProcessOptions(id, 'ancestry');
       const gnome = options.find((option) => option.label === 'Gnome');
       await useApp.getState().edit(id, { field: 'selectSlot', slot: 'ancestry', selection: gnome?.value ?? '' } as never);
-      await useApp.getState().edit(id, { field: 'name', value: 'Draft Gnome' } as never);
+      expect(useApp.getState().saves[id]?.status).toBe('pending');
       // A voluntary flaw: optional, never on an attribute the ancestry flaws already (Strength, for a gnome).
       await expect(useApp.getState().edit(id, { field: 'selectSlot', slot: 'flaw:1:ancestry:0', selection: 'str' } as never)).rejects.toThrow();
       await useApp.getState().edit(id, { field: 'selectSlot', slot: 'flaw:1:ancestry:0', selection: 'wis' } as never);
@@ -101,14 +103,20 @@ describe('app store', () => {
       const attributes = useApp.getState().sheets[id]?.result?.view.attributes ?? [];
       expect(attributes.find((attribute) => attribute.key.endsWith('wis'))?.total).toBe(-1);
       expect(useApp.getState().builds[id]?.view?.slots.find((slot) => slot.key === 'flaw:1:ancestry:0')).toMatchObject({ status: 'filled', selection: 'wis' });
-      expect(useApp.getState().draft?.ancestry).toBe('Gnome');
-      expect(library.log).toEqual([]);
       expect(useApp.getState().builds[id]?.view?.slots.find((slot) => slot.key === 'ancestry')?.status).toBe('filled');
 
+      // The name renames the file at once; the picks waiting for their delay are written first.
+      await useApp.getState().renameCharacter(id, 'Draft Gnome');
+      expect(fileOf(id)).toBe('draft-gnome.json');
+      expect(useApp.getState().characters.find((character) => character.summary.id === id)?.summary.ancestry).toBe('Gnome');
+      const file = JSON.parse((await fileText(library, id)) ?? '{}');
+      expect(file.character.name).toBe('Draft Gnome');
+      expect(Object.values(file.character.build.choices)).toContain('wis');
+
       await useApp.getState().finishWizard();
-      expect(useApp.getState().draft).toBeUndefined();
-      expect(library.log).toEqual(['save characters/draft-gnome.json']);
+      expect(useApp.getState().creating).toBeUndefined();
       expect(useApp.getState().route).toEqual({ name: 'sheet', id });
+      expect(useApp.getState().sheetMode).toBe('sheet');
 
       await useApp.getState().loadSheet(id);
       const hp = useApp.getState().sheets[id]?.result?.hitPoints;
@@ -118,43 +126,54 @@ describe('app store', () => {
   );
 
   test(
-    'a cancelled wizard leaves nothing behind',
+    'deleting the character the wizard was building removes its file and keeps a last copy',
     async () => {
       await useApp.getState().startWizard();
-      const id = useApp.getState().draft?.id ?? '';
+      const id = useApp.getState().creating ?? '';
+      expect(fileOf(id)).toBe('new-character.json');
       await useApp.getState().cancelWizard();
 
-      expect(useApp.getState().draft).toBeUndefined();
+      expect(useApp.getState().creating).toBeUndefined();
       expect(useApp.getState().builds[id]).toBeUndefined();
       expect(useApp.getState().characters.map((character) => character.summary.name)).toEqual(['Draft Gnome']);
+      expect((await library.listCharacters()).map((each) => each.fileName)).toEqual(['draft-gnome.json']);
+      expect(await library.historyOf('new-character.json')).not.toHaveLength(0);
     },
     TIMEOUT,
   );
 
   test(
-    'build edits stay unsaved until Save; Discard reads the saved file back',
+    'build edits are saved shortly after the last one, with a history version at most every few minutes; Undo takes one back',
     async () => {
       ezren = await useApp.getState().createCharacter({ name: 'Ezren', role: 'spellcaster', seed: 7 });
       const saved = await fileText(library, ezren);
       library.log.length = 0;
 
       await useApp.getState().edit(ezren, { field: 'level', value: 2 } as never);
-      expect(useApp.getState().unsaved[ezren]).toBe(true);
+      expect(useApp.getState().saves[ezren]?.status).toBe('pending');
       expect(await fileText(library, ezren)).toBe(saved);
       expect(useApp.getState().characters.find((character) => character.summary.id === ezren)?.summary.level).toBe(2);
-
-      await useApp.getState().revertCharacter(ezren);
-      expect(useApp.getState().unsaved[ezren]).toBe(false);
-      expect(useApp.getState().characters.find((character) => character.summary.id === ezren)?.summary.level).toBe(1);
-      expect(library.log).toEqual([]);
-
-      await useApp.getState().edit(ezren, { field: 'level', value: 3 } as never);
-      await useApp.getState().saveCharacter(ezren);
-      expect(useApp.getState().unsaved[ezren]).toBe(false);
-      expect(JSON.parse((await fileText(library, ezren)) ?? '{}').character.level).toBe(3);
+      await Bun.sleep(SAVE_DELAY_MS + 300);
+      await useApp.getState().flushSaves();
+      expect(library.log).toEqual(['save characters/ezren.json']);
+      expect(useApp.getState().saves[ezren]?.status).toBe('saved');
+      expect(JSON.parse((await fileText(library, ezren)) ?? '{}').character.level).toBe(2);
       // The version it replaced is kept.
       expect(await library.historyOf('ezren.json')).toHaveLength(1);
       expect(library.historyText('ezren.json', 0)).toBe(saved);
+
+      // Undo takes the build edit back, and is saved too.
+      expect(useApp.getState().sheets[ezren]?.result?.log.undo).toBe('Level set to 2');
+      await useApp.getState().undo(ezren);
+      await useApp.getState().flushSaves();
+      expect(JSON.parse((await fileText(library, ezren)) ?? '{}').character.level).toBe(1);
+      expect(useApp.getState().characters.find((character) => character.summary.id === ezren)?.summary.level).toBe(1);
+
+      await useApp.getState().edit(ezren, { field: 'level', value: 3 } as never);
+      await useApp.getState().flushSaves();
+      expect(JSON.parse((await fileText(library, ezren)) ?? '{}').character.level).toBe(3);
+      // Within five minutes of the last version: no new one.
+      expect(await library.historyOf('ezren.json')).toHaveLength(1);
     },
     TIMEOUT,
   );
@@ -186,19 +205,19 @@ describe('app store', () => {
       await useApp.getState().playEdit(ezren, { field: 'spendResource', resource: 'hero-points', amount: 1 } as never);
       await useApp.getState().damage(ezren, { amount: 2 });
       await useApp.getState().playEdit(ezren, { field: 'heal', amount: 1 } as never);
-      expect(useApp.getState().playSaves[ezren]?.status).toBe('pending');
+      expect(useApp.getState().saves[ezren]?.status).toBe('pending');
       expect(library.log).toEqual([]);
 
-      await Bun.sleep(PLAY_SAVE_DELAY_MS + 300);
+      await Bun.sleep(SAVE_DELAY_MS + 300);
       await useApp.getState().flushSaves();
       expect(library.log).toEqual(['save characters/ezren.json']);
-      expect(useApp.getState().playSaves[ezren]?.status).toBe('saved');
+      expect(useApp.getState().saves[ezren]?.status).toBe('saved');
       const file = JSON.parse((await fileText(library, ezren)) ?? '{}');
       expect(file.character.play.hp.damage).toBe(1);
       // The first play save after the build save keeps no version: it is within the interval of the last one.
       expect((await library.historyOf('ezren.json')).length).toBeLessThanOrEqual(versions + 1);
 
-      await useApp.getState().undoPlay(ezren);
+      await useApp.getState().undo(ezren);
       await useApp.getState().flushSaves();
       expect(JSON.parse((await fileText(library, ezren)) ?? '{}').character.play.hp.damage).toBe(2);
       expect(useApp.getState().sheets[ezren]?.result?.log.canRedo).toBe(true);
@@ -261,7 +280,8 @@ describe('app store', () => {
       await useApp.getState().saveProfile({ ...(profile ?? (undefined as never)), homebrew: ['our-campaign'] });
       expect(JSON.parse((await library.readSettings()) ?? '{}').profiles[0].homebrew).toEqual(['our-campaign']);
       expect(useApp.getState().characters.find((character) => character.summary.id === ezren)?.summary.homebrew).toEqual(['our-campaign']);
-      await useApp.getState().saveCharacter(ezren);
+      // The file names the profile's homebrew from its next save on.
+      await useApp.getState().edit(ezren, { field: 'setCoins', coins: { pp: 0, gp: 2, sp: 0, cp: 0 } } as never, { save: true });
       const file = JSON.parse((await fileText(library, ezren)) ?? '{}');
       expect(file.character.packs).toEqual(['our-campaign']);
       expect(file.manager).toMatchObject({ schemaVersion: 2, profile: 'default' });
@@ -304,6 +324,36 @@ describe('app store', () => {
       expect(useApp.getState().homebrew.find((each) => each.id === 'friends-brew')).toMatchObject({ ok: true, form: 'pack', entries: 1 });
       // Saving it twice is refused, never silently overwritten.
       await expect(useApp.getState().saveEmbeddedHomebrew(offer ?? (undefined as never))).rejects.toThrow('already exists');
+    },
+    TIMEOUT,
+  );
+
+  test(
+    'one character opens when the app starts, in the view used last; the mark follows a rename and goes with a delete',
+    async () => {
+      const gnome = useApp.getState().characters.find((character) => character.summary.name === 'Draft Gnome')?.summary.id ?? '';
+      await useApp.getState().setStartCharacter(ezren, true);
+      expect(JSON.parse((await library.readSettings()) ?? '{}').startCharacter).toBe('ezren-the-wise.json');
+      // Only one: marking another moves the mark.
+      await useApp.getState().setStartCharacter(gnome, true);
+      expect(useApp.getState().settings.startCharacter).toBe('draft-gnome.json');
+      await useApp.getState().setStartCharacter(gnome, false);
+      expect(JSON.parse((await library.readSettings()) ?? '{}').startCharacter).toBeUndefined();
+
+      await useApp.getState().setStartCharacter(ezren, true);
+      useApp.getState().openCharacter(ezren, 'notes');
+      useApp.getState().navigate({ name: 'characters' });
+
+      // A restart opens it, in Notes.
+      await useApp.getState().start();
+      const reopened = useApp.getState().characters.find((character) => character.fileName === 'ezren-the-wise.json')?.summary.id ?? '';
+      expect(useApp.getState().route).toEqual({ name: 'sheet', id: reopened });
+      expect(useApp.getState().sheetMode).toBe('notes');
+
+      await useApp.getState().renameCharacter(reopened, 'Ezren');
+      expect(useApp.getState().settings.startCharacter).toBe('ezren.json');
+      await useApp.getState().deleteCharacter(reopened);
+      expect(JSON.parse((await library.readSettings()) ?? '{}').startCharacter).toBeUndefined();
     },
     TIMEOUT,
   );

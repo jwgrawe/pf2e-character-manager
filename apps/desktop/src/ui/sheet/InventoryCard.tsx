@@ -58,7 +58,7 @@ function CoinsModal({ id, inventory, onClose }: { readonly id: string; readonly 
           <Button variant="default" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={() => void save()}>Save coins</Button>
+          <Button onClick={() => void save()}>Set coins</Button>
         </Group>
       </Stack>
     </Modal>

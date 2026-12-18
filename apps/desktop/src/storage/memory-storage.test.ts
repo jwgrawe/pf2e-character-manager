@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { MemoryLibrary, MemoryStorage } from './memory-storage';
 import type { LibraryPersistence } from './memory-storage';
 import {
+  BUILD_HISTORY_INTERVAL_MS,
   characterFileName,
   HISTORY_KEEP,
   historyDate,
@@ -194,6 +195,10 @@ describe('play saves: throttled history, reading a version, a persisted browser 
     expect(keepsVersion([name], new Date(at.getTime() + PLAY_HISTORY_INTERVAL_MS), { history: 'throttled' })).toBe(true);
     expect(keepsVersion([name], new Date(at.getTime() + 60_000), undefined)).toBe(true);
     expect(keepsVersion([], at, { history: 'throttled' })).toBe(true);
+    // Build edits, saved as they are made, keep a version every five minutes.
+    expect(keepsVersion([name], new Date(at.getTime() + 60_000), { history: 'build' })).toBe(false);
+    expect(keepsVersion([name], new Date(at.getTime() + BUILD_HISTORY_INTERVAL_MS), { history: 'build' })).toBe(true);
+    expect(keepsVersion([name], new Date(at.getTime() + BUILD_HISTORY_INTERVAL_MS), { history: 'throttled' })).toBe(false);
   });
 
   test('readHistory returns a kept version and refuses names it did not make', async () => {

@@ -1,5 +1,5 @@
-/** Play edits in words, for the session's action log. Pure. */
-import type { PlayCommand } from '@pioneer/character/domain';
+/** Play, build and sheet edits in words, for the session's action log. Pure. */
+import type { CharacterPatch, PlayCommand } from '@pioneer/character/domain';
 
 import { humanise } from './sheet-view';
 
@@ -102,5 +102,88 @@ export function playLabel(command: PlayCommand, names: ReadonlyMap<string, strin
       return `${humanise(String(command.toggle).split(':').at(-1) ?? '')} ${command.state.on ? `set${command.state.suboption === undefined ? ' on' : ` to ${humanise(String(command.state.suboption))}`}` : 'off'}`;
     default:
       return humanise(command.field);
+  }
+}
+
+/** The few fields of a character document a build edit's label reads: its picks and inventory lines. */
+interface LabelDocument {
+  readonly build: { readonly choices: Readonly<Record<string, unknown>> };
+  readonly inventory: { readonly items: ReadonlyArray<{ readonly id: unknown; readonly item?: unknown; readonly name?: unknown }> };
+}
+
+const ATTRIBUTES: Readonly<Record<string, string>> = {
+  str: 'Strength',
+  dex: 'Dexterity',
+  con: 'Constitution',
+  int: 'Intelligence',
+  wis: 'Wisdom',
+  cha: 'Charisma',
+};
+
+/**
+ * A slot key in words: `class-feat:2:0` → "class feat, level 2". Undefined for a slot named by a content id (a class
+ * feature's choice), which has no readable name in its key.
+ */
+function slotName(slot: string): string | undefined {
+  const [head, level] = slot.split(':');
+
+  if (head === undefined || !/^[a-z][a-z-]*$/u.test(head)) {
+    return undefined;
+  }
+
+  const name = humanise(head).toLowerCase();
+
+  return level !== undefined && /^\d+$/u.test(level) && level !== '0' ? `${name}, level ${level}` : name;
+}
+
+/**
+ * One build or sheet edit in a few words, for the session log and Undo: "Chose Gnome (Ancestry)", "Level set to 3",
+ * "Bought Rope". `before` is the character as it was, to name what an edit cleared or removed.
+ */
+export function editLabel(patch: CharacterPatch, before: LabelDocument, names: ReadonlyMap<string, string>): string {
+  const named = (id: unknown): string => names.get(String(id)) ?? ATTRIBUTES[String(id)] ?? humanise(String(id).split(':').at(-1) ?? String(id));
+  const where = (slot: unknown): string => {
+    const name = slotName(String(slot));
+
+    return name === undefined ? '' : ` (${name})`;
+  };
+  const line = (id: unknown): string => {
+    const found = before.inventory.items.find((each) => String(each.id) === String(id));
+
+    return found === undefined ? 'an item' : typeof found.name === 'string' && found.name !== '' ? found.name : named(found.item);
+  };
+
+  switch (patch.field) {
+    case 'name':
+      return `Renamed to ${String(patch.value)}`;
+    case 'level':
+      return `Level set to ${Number(patch.value)}`;
+    case 'selectSlot':
+      return `Chose ${named(patch.selection)}${where(patch.slot)}`;
+    case 'clearSlot': {
+      const previous = before.build.choices[String(patch.slot)];
+
+      return previous === undefined ? `Cleared a choice${where(patch.slot)}` : `Cleared ${named(previous)}${where(patch.slot)}`;
+    }
+    case 'buyItem':
+    case 'buyKit':
+      return `Bought ${named(patch.field === 'buyItem' ? patch.item : patch.kit)}`;
+    case 'giftItem':
+    case 'giftKit':
+      return `Added ${named(patch.field === 'giftItem' ? patch.item : patch.kit)}`;
+    case 'removeItem':
+      return `Removed ${line(patch.id)}`;
+    case 'setItemQuantity':
+      return `${line(patch.id)}: quantity ${Number(patch.quantity)}`;
+    case 'moveItem':
+      return `Moved ${line(patch.id)}`;
+    case 'carryItem':
+      return `${line(patch.id)}: ${humanise(String((patch.carry as { readonly state?: unknown }).state ?? 'carried'))}`;
+    case 'investItem':
+      return `${patch.invested ? 'Invested' : 'Stopped investing'} ${line(patch.id)}`;
+    case 'setCoins':
+      return 'Coins set';
+    default:
+      return humanise(patch.field);
   }
 }

@@ -152,6 +152,8 @@ beforeAll(async () => {
   await engine.edit(id, { field: 'carryItem', id: slime?.id ?? '', carry: { state: 'worn' } } as never);
   await engine.edit(id, { field: 'investItem', id: slime?.id ?? '', invested: true } as never);
   await engine.edit(id, { field: 'carryItem', id: charm?.id ?? '', carry: { state: 'worn' } } as never);
+  // As after a restart: the build edits above are in the file, the session log starts empty.
+  await engine.reload(id, await engine.fileText(id));
 }, TIMEOUT);
 
 describe('play at the table', () => {
@@ -222,9 +224,9 @@ describe('play at the table', () => {
         'Healed 2',
       ]);
 
-      await engine.undoPlay(id);
+      await engine.undo(id);
       expect((await engine.sheet(id)).play.hp.current).toBe(max - 4);
-      await engine.redoPlay(id);
+      await engine.redo(id);
       sheet = await engine.sheet(id);
       expect(sheet.play.hp.current).toBe(max - 2);
       expect(sheet.log).toMatchObject({ canUndo: true, canRedo: false, undo: 'Healed 2' });
@@ -371,16 +373,16 @@ describe('play at the table', () => {
       expect(sheet.log.undo).toBe('Daily preparations');
 
       // Undo takes the whole of daily preparations back, the mode and the prepared spell included.
-      await engine.undoPlay(id);
+      await engine.undo(id);
       sheet = await engine.sheet(id);
       expect(sheet.toggles.find((toggle) => toggle.label === 'Gloam: daily mode')?.suboption).toBe('mirror');
-      await engine.redoPlay(id);
+      await engine.redo(id);
     },
     TIMEOUT,
   );
 
   test(
-    'play state is saved in the file and read back; a build edit clears the session log',
+    'play state is saved in the file and read back; a build edit joins the session log, and Undo takes it back',
     async () => {
       const text = await engine.fileText(id);
       const file = JSON.parse(text) as { character: { play: { trackers: unknown; toggles: unknown } } };
@@ -393,8 +395,16 @@ describe('play at the table', () => {
       expect(sheet.play.trackers.map((tracker) => tracker.held)).toEqual([8]);
       expect(sheet.toggles.find((toggle) => toggle.label === 'Gloam: daily mode')?.suboption).toBe('sticky');
 
+      const before = (await engine.sheet(id)).log.entries.length;
       await engine.edit(id, { field: 'name', value: 'Tilly Two' } as never);
-      expect((await engine.sheet(id)).log.canUndo).toBe(false);
+      const log = (await engine.sheet(id)).log;
+      expect(log).toMatchObject({ canUndo: true, canRedo: false, undo: 'Renamed to Tilly Two' });
+      expect(log.entries).toHaveLength(before + 1);
+      const undone = await engine.undo(id);
+      expect(undone.summary.name).not.toBe('Tilly Two');
+      expect((await engine.sheet(id)).log).toMatchObject({ canRedo: true, redo: 'Renamed to Tilly Two' });
+      // The play edits before it stay in the log, still undoable.
+      expect((await engine.sheet(id)).log.entries).toHaveLength(before);
     },
     TIMEOUT,
   );

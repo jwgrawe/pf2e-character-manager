@@ -31,10 +31,18 @@ export const TEMP_SUFFIX = '.tmp';
  * at least this old, so a session's damage and healing don't push the build's versions out of the last ten.
  */
 export const PLAY_HISTORY_INTERVAL_MS = 15 * 60 * 1000;
+/**
+ * Build edits are saved as they are made (ADR 0017), a few seconds apart while a character is built; they keep a
+ * version when the newest one is at least this old. The session's Undo covers the steps in between.
+ */
+export const BUILD_HISTORY_INTERVAL_MS = 5 * 60 * 1000;
 
-/** How a save treats the history: keep the replaced text always (build edits), or at most every 15 minutes (play). */
+/**
+ * How a save treats the history: keep the replaced text always (renames, restores, sheet edits), at most every
+ * 5 minutes (`build`: build edits) or at most every 15 minutes (`throttled`: play edits).
+ */
 export interface SaveOptions {
-  readonly history?: 'always' | 'throttled';
+  readonly history?: 'always' | 'build' | 'throttled';
 }
 
 /** A JSON file the library holds, by its name within its folder. */
@@ -153,16 +161,22 @@ export function historyDate(version: string): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-/** Whether a throttled save keeps a version: when the newest is older than `PLAY_HISTORY_INTERVAL_MS`, or there is none. */
+/**
+ * Whether a throttled save keeps a version: when the newest is older than its interval (`BUILD_HISTORY_INTERVAL_MS`
+ * or `PLAY_HISTORY_INTERVAL_MS`), or there is none.
+ */
 export function keepsVersion(versions: ReadonlyArray<string>, now: Date, options: SaveOptions | undefined): boolean {
-  if (options?.history !== 'throttled') {
+  const history = options?.history ?? 'always';
+
+  if (history === 'always') {
     return true;
   }
 
+  const interval = history === 'build' ? BUILD_HISTORY_INTERVAL_MS : PLAY_HISTORY_INTERVAL_MS;
   const newest = versions.toSorted().at(-1);
   const at = newest === undefined ? undefined : historyDate(newest);
 
-  return at === undefined || now.getTime() - at.getTime() >= PLAY_HISTORY_INTERVAL_MS;
+  return at === undefined || now.getTime() - at.getTime() >= interval;
 }
 
 /** Only history version names `historyName` makes are read: no paths. */
