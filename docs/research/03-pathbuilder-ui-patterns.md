@@ -565,3 +565,5 @@ Shared: Tag, StatRow, SkillList, HelpTip, RulesText
 - pf2e-rules-browser (Foundry module): https://foundryvtt.com/packages/pf2e-rules-browser
 - D&D Beyond forums (search summaries only): https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/197617-leveling-up, https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/52276-level-up-what-needs-to-be-done
 - Paizo forum threads (403 to fetch; search summaries only): https://paizo.com/threads/rzs43fic, https://paizo.com/threads/rzs42ih0
+
+**Owner answers (2026-12-18):** 1 → A (Build | Play; Sheet and Notes inside Play, notes icon in the header); 2 → yes, plan ahead; 3 → collapsed group with reasons; 4 → always allowed, visibly flagged. See docs/ux-direction.md.

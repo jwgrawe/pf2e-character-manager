@@ -154,3 +154,12 @@ The owner reviewed 26 screenshots of nightly 0.1.15. This section is the brief f
 ### Play mode
 
 - **Skills** take far too much horizontal space, with a huge gap between name and value. Make the list compact, with values right next to names.
+
+### Owner decisions (2026-12-18, on the research brief's open questions)
+
+The open questions are in `docs/research/03-pathbuilder-ui-patterns.md` §8.
+
+1. **Modes:** the top level is **Build | Play**. Sheet and Notes are tabs inside Play, and a notes icon in the character header opens Notes from either mode.
+2. **Plan ahead: yes.** Future levels can hold planned picks. They are checked again when the level is reached and are clearly marked as not yet active.
+3. **Ineligible options** in pickers are shown in a collapsed "Not eligible" group, and each says why.
+4. **"Pick anyway" overrides are always allowed**, in every profile. An override is always visibly flagged on the character and can carry a note.
