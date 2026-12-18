@@ -99,8 +99,8 @@ export function AttributeBoostTable({
   };
 
   return (
-    <div className="boost-table-wrap" data-testid="boost-table">
-      <table className="boost-table" style={{ opacity: working ? 0.7 : 1 }}>
+    <div className="boost-table-wrap" data-testid="boost-table" data-working={working ? 'true' : 'false'}>
+      <table className="boost-table" style={{ opacity: working ? 0.85 : 1, cursor: working ? 'progress' : undefined }}>
         <thead>
           <tr>
             <th className="boost-attribute">Attribute</th>
@@ -137,11 +137,12 @@ export function AttributeBoostTable({
                 {full && <td className="boost-flaw">{ancestryFlaw ? <span title="The ancestry's flaw: −1">−1</span> : ''}</td>}
                 {columns.map((column) => {
                   const cell = column.cells[attribute];
-                  const clickable = cell?.slot !== undefined;
+                  // While a boost is being placed the table waits: a second click would read the slots before it.
+                  const clickable = cell?.slot !== undefined && !working;
                   const label = `${column.label}: ${ATTRIBUTE_LONG[attribute] ?? attribute}${cell?.checked === true ? ', boosted' : ''}`;
                   const box = (
                     <UnstyledButton
-                      className={`boost-cell${cell?.checked === true ? ' checked' : ''}${cell?.locked === true ? ' locked' : ''}${clickable ? '' : ' disabled'}`}
+                      className={`boost-cell${cell?.checked === true ? ' checked' : ''}${cell?.locked === true ? ' locked' : ''}${cell?.slot === undefined ? ' disabled' : ''}`}
                       aria-pressed={cell?.checked === true}
                       aria-label={label}
                       aria-disabled={!clickable}

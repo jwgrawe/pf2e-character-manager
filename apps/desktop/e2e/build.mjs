@@ -115,6 +115,7 @@ export function builder(page, log = () => undefined) {
       if ((await column.count()) === 0) return;
       const key = await column.getAttribute('data-column');
       let placed = false;
+      await scope.locator('.boost-table-wrap[data-working="false"]').first().waitFor({ timeout: 30000 });
       for (const attribute of order) {
         const box = scope.locator(`[data-boost-cell="${key}:${attribute}"][aria-disabled="false"][aria-pressed="false"]`);
         if ((await box.count()) === 0) continue;

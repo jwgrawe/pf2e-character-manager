@@ -4,7 +4,7 @@
  * picker's scope tabs, filters and tokens, keyboard choosing, the "Not eligible" group with its reasons and "Pick
  * anyway" with a note (flagged in Build and on the Sheet); planning a level ahead, reaching it, and lowering the level
  * again; class features and Strikes opening their rules text on the Sheet. Prints the picker's open and filter times
- * and the pick times. Saves screenshots 29–34.
+ * and the pick times. Saves screenshots 29–34 (dark, 1280×800; one light check of the timeline and the picker).
  *
  *   bun run build && node e2e/build-mode.mjs
  */
@@ -36,7 +36,7 @@ async function shot(name) {
   await until(async () => (await page.locator('[data-loading="true"]').count()) === 0, 'nothing is loading');
   await page.mouse.move(0, 0);
   await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(1800);
   await take(name);
 }
 
@@ -224,6 +224,20 @@ try {
   await page.keyboard.press('Escape');
   await features.scrollIntoViewIfNeeded();
   await shot('34-sheet-features.png');
+
+  // The light theme, checked once on the timeline and the picker.
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByTestId('color-scheme').getByText('Light').click();
+  await page.getByRole('button', { name: 'Characters', exact: true }).click();
+  await page.locator('[data-character="Valeros"]').getByRole('button', { name: 'Build', exact: true }).click();
+  await page.getByTestId('build-page').waitFor({ timeout: 30000 });
+  await page.getByTestId('level-toggle-3').click();
+  await shot('29-build-timeline-light.png');
+  await openPicker(await page.getByTestId('level-4').locator('[data-category="feats"] .choice-cell').first().getAttribute('data-slot'));
+  await shot('33-picker-light.png');
+  await build.closePicker();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByTestId('color-scheme').getByText('Dark').click();
 
   const sorted = (values) => values.toSorted((a, b) => a - b);
   const median = (values) => sorted(values)[Math.floor(values.length / 2)];

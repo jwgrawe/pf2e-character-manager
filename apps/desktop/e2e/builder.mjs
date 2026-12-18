@@ -16,7 +16,7 @@ async function shot(name) {
   await until(async () => (await page.locator('[data-loading="true"]').count()) === 0, 'the picker settles');
   await page.mouse.move(0, 0);
   // The summary strip's highlight of a changed attribute fades in about a second.
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(1800);
   await take(name);
 }
 const log = (text) => console.log(`${((Date.now() - started) / 1000).toFixed(1)}s ${text}`);
