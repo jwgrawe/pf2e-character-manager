@@ -114,6 +114,8 @@ Moving items between locations takes one action. Currency can also be split by l
 
 The owner reviewed 26 screenshots of nightly 0.1.15. This section is the brief for the next UI iteration. Where it conflicts with the sections above, this section wins.
 
+**Status (Phase 6 part 1, [ADR 0017](decisions/0017-app-shell-autosave.md)):** the general principles' autosave, help text and badge centring, all of "Navigation and shell", and the Play-mode skills list are done; rules text on click is done for items, conditions, the shop and the spellbook (see [roadmap.md](roadmap.md), Phase 6). Build mode is Phase 6 part 2.
+
 ### General principles (whole app)
 
 - **Pathbuilder is the main UI reference.** Study its screens for layout ideas: level sections, feat and spell pickers, the way choices are listed. Use the ideas; copy no code, art or text (it is proprietary).

@@ -76,3 +76,20 @@ See [ADR 0013](decisions/0013-spellcasting-class-abilities-inventories.md).
 | Deities with the default books: the core twenty in Player Core; an empty deity slot says why and what fixes it; homebrew deities fill it; with Divine Mysteries on too, one entry per deity (Player Core's) | Done ([ADR 0015](decisions/0015-core-deities-no-substitution-die-sizes.md), [ADR 0016](decisions/0016-prerequisite-pass-remaster-casters-deity-listing.md)) |
 | Validation: an item alteration's impossible die size is reported (homebrew compile, sheet issues); the Pathbuilder import leaves a choice open rather than substituting a near match | Done (ADR 0015) |
 | Feat prerequisites past Player Core: checked from a reviewed content pass; the rest pickable as "prerequisites not checked" | Done: 4,075 of 4,717 checked in full, 272 in part, 370 free text the player confirms (engine backlog E24, ADR 0016) |
+
+### Phase 6 part 1 status (app shell and the round-2 cross-cutting items)
+
+The owner's second round of feedback ([ux-direction.md](ux-direction.md), "Owner feedback, round 2"); decisions in [ADR 0017](decisions/0017-app-shell-autosave.md).
+
+| Item | Status |
+|---|---|
+| Top bar: Characters, Campaign profiles, Settings, About & licences; the Homebrew page folded into the profile editor's **Homebrew packs** tab with the folder path and how to add a pack | Done |
+| One header for every open character: a large Build / Sheet / Play / Notes control coloured by mode, the campaign profile as a link next to the name, Undo / Redo, the save status, a ⋯ menu | Done |
+| No Save or Discard anywhere: build, play, notes, profiles and settings saved as they change (debounced, atomic, flushed on close); build history at most every 5 minutes; undo covers build edits (100 steps); profile content changes with characters wait for **Check and apply…** | Done |
+| Open a character at start-up (`library.json` v3, one character, card and header menus; opens in the view last used, Play the first time) | Done, with a migration test and e2e |
+| **Random character…** in a ⋯ menu on the Characters page | Done |
+| Badge text centred on its capitals (`text-box-trim`) | Done, checked at 4× zoom in dark and light; engines without text-box support keep Mantine's layout |
+| Compact skills (Play's Skills tab and the Sheet): name, rank and value in fixed columns | Done |
+| Help text for app concepts in one pattern (a line under the title, (i) for more) | Done: campaign profiles, books, legacy, homebrew, each optional rule, house rules, locking, the four modes, manual adjustments, custom entries, notes, history, undo, tracked resources, uses, start-up, storage |
+| Rules text on click for content | Done for spells, actions, builder options (already), and now items (inventory, Play's Items, the shop), conditions and the spellbook; ancestries now show their text in the builder. **Open:** class features in the build timeline (names only; part of the Build redesign), Strikes (no link from a Strike to its weapon's entry), modes and options (the toggle knows only its entry's name), and a list of the character's feats and features outside Build (the Sheet shows actions only) |
+| Build mode redesign: level timeline newest-first, grouped header strip with attributes prominent, compact checklist, remaining-choices notice, pickers from every choice | Part 2 |

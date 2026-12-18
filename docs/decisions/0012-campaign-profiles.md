@@ -1,6 +1,6 @@
 # 0012: Campaign profiles, optional rules and the character's free text
 
-- **Status:** Accepted, 2026-12-17.
+- **Status:** Accepted, 2026-12-17. Saving amended by [ADR 0017](0017-app-shell-autosave.md): profiles save as they change, and content changes on a profile with characters wait for **Check and apply…** (the impact check).
 
 ## Context
 
@@ -90,5 +90,5 @@ Pioneer (ADR 0005) already defines every one of these optional rules as a varian
 - **Characters in a library are grouped by profile.** New, random and imported characters go to the profile shown, or the default one.
 - **A changed profile cannot surprise a table.** The cost of the check is the engine's full derivation per character: in Chromium's worker, 8 characters (levels 1 to 20) take about 1.2–1.3 s and 20 take about 2.8–3.3 s; in bun, 4 characters take about 0.5 s warm. That is acceptable for an occasional, confirmed action. If it becomes slow, a later change can run the check per character with progress, or skip unchanged characters.
 - **Strict Pioneer readers reject our files.** A character file now has a top-level member, `manager`, that Pioneer's strict envelope doesn't know, and the app strips it before reading. Pioneer's own tools would refuse our files as they stand. The other choices were Pioneer's `notes` field, which is a single rich text with no room for structured data, or a sidecar file per character, which can get separated from the character file. Keeping everything about a character in one file matters more.
-- **One version history covers everything.** Free text and adjustments are saved at once, through the same atomic save and history as every other edit. On the build page, a note on a pick is disabled while there are unsaved build edits, because saving the note would save them too.
+- **One version history covers everything.** Free text and adjustments are saved at once, through the same atomic save and history as every other edit. On the build page, a note on a pick is disabled while there are unsaved build edits, because saving the note would save them too. (Superseded by [ADR 0017](0017-app-shell-autosave.md): there are no unsaved build edits any more, and a profile's content changes wait for **Check and apply…** instead of a Save button.)
 - **Untested combinations:** Dual Class with two spellcasting classes, and ABP together with PWoL. Each rule is tested on its own; combinations are left to use.

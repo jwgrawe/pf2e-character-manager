@@ -1,6 +1,6 @@
 # 0011: Play mode, play-state saving, undo and the theme
 
-- **Status:** Accepted, 2026-12-17.
+- **Status:** Accepted, 2026-12-17. Decisions 3 and 4 amended by [ADR 0017](0017-app-shell-autosave.md): build edits are saved like play edits (build history at most every 5 minutes), and undo covers build edits too (the last 100 steps); the note below on unsaved build edits no longer applies.
 
 ## Context
 
