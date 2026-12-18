@@ -13,6 +13,7 @@ import { useState } from 'react';
 import type { SheetResult } from '../../engine/desktop-engine';
 import type { PlayView, UseView } from '../../engine/play-view';
 import { useApp } from '../../state/app-store';
+import { EntryName } from '../EntryDetail';
 import { HELP, InfoTip } from '../help';
 import { DailyPreparationsModal } from './DailyPreparationsModal';
 import { CountPips, Pips, usePlayEdit } from './Pips';
@@ -236,9 +237,19 @@ function ConditionsCard({ id, play, run }: { readonly id: string; readonly play:
           <Stack key={condition.id} gap={0} data-condition={condition.name}>
             <Group justify="space-between" wrap="nowrap">
               <Group gap={6} wrap="nowrap">
-                <Text fw={600} size="sm">
-                  {condition.name}
-                </Text>
+                <EntryName
+                  characterId={id}
+                  contentId={condition.condition}
+                  name={condition.name}
+                  fw={600}
+                  extra={
+                    condition.effects.length > 0 && (
+                      <Text size="sm">
+                        <b>On this character now</b> {condition.effects.join('; ')}
+                      </Text>
+                    )
+                  }
+                />
                 {condition.valued && condition.value !== undefined && (
                   <Group gap={2} wrap="nowrap">
                     <ActionIcon
@@ -408,7 +419,7 @@ function SessionBar({ id, run }: { readonly id: string; readonly run: Run }) {
   );
 }
 
-function ItemsList({ result }: { readonly result: SheetResult }) {
+function ItemsList({ id, result }: { readonly id: string; readonly result: SheetResult }) {
   const { items } = result.inventory;
 
   if (items.length === 0) {
@@ -425,7 +436,7 @@ function ItemsList({ result }: { readonly result: SheetResult }) {
         <Group key={item.id} justify="space-between" wrap="nowrap">
           <Text size="sm" truncate>
             {item.quantity > 1 ? `${item.quantity}× ` : ''}
-            {item.name}
+            <EntryName characterId={id} contentId={item.item} name={item.name} />
           </Text>
           <Group gap={4} wrap="nowrap">
             {item.invested && (
@@ -517,7 +528,7 @@ function ListsCard({ id, result, run }: { readonly id: string; readonly result: 
             <Skills view={result.view} compact columns />
           </Tabs.Panel>
           <Tabs.Panel value="items">
-            <ItemsList result={result} />
+            <ItemsList id={id} result={result} />
           </Tabs.Panel>
           <Tabs.Panel value="log">
             <LogList result={result} />

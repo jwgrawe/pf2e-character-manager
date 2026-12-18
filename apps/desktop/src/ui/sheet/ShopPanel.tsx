@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import type { ShopItemView } from '../../engine/inventory-view';
 import { engineClient, useApp } from '../../state/app-store';
+import { EntryName } from '../EntryDetail';
 
 /**
  * Items (and kits) from the character's books and homebrew, to buy (paid from the purse, change made) or add free.
@@ -102,7 +103,7 @@ export function ShopPanel({
               <Table.Tr key={item.id} data-item={item.name}>
                 <Table.Td>
                   <Group gap={4} wrap="nowrap">
-                    <Text size="sm">{item.name}</Text>
+                    <EntryName characterId={characterId} contentId={item.id} name={item.name} />
                     {item.kind === 'kit' && <Badge size="xs">kit</Badge>}
                     {item.homebrew && (
                       <Badge size="xs" color="grape" variant="light">

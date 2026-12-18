@@ -131,6 +131,8 @@ describe('creating a gnome wizard and levelling it to 5 with the campaign homebr
       await pick('ancestry', 'Gnome');
       const detail = await engine.detail(id, (await engine.options(id, 'ancestry')).find((option) => option.label === 'Gnome')?.value ?? '');
       expect(detail?.facts.find((fact) => fact.label === 'Hit Points')?.value).toBe('8');
+      // The ancestry's own text comes through with its facts (it was dropped before the pack kept descriptions).
+      expect(detail?.description.length).toBeGreaterThan(0);
     },
     TIMEOUT,
   );

@@ -382,6 +382,23 @@ describe('play at the table', () => {
   );
 
   test(
+    'an item or a condition named in play opens its facts and rules text',
+    async () => {
+      const { inventory, play } = await engine.sheet(id);
+      const charm = inventory.items.find((item) => item.name === 'Sun Charm');
+      const item = await engine.detail(id, charm?.item ?? '');
+      expect(item?.name).toBe('Sun Charm');
+      expect(item?.description.length).toBeGreaterThan(0);
+
+      const frightened = play.conditionOptions.find((option) => option.name === 'Frightened');
+      const condition = await engine.detail(id, frightened?.id ?? '');
+      expect(condition?.kind).toBe('condition');
+      expect(condition?.description.length).toBeGreaterThan(0);
+    },
+    TIMEOUT,
+  );
+
+  test(
     'play state is saved in the file and read back; a build edit joins the session log, and Undo takes it back',
     async () => {
       const text = await engine.fileText(id);

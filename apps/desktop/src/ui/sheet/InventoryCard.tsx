@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import type { InventoryView, ItemLineView } from '../../engine/inventory-view';
 import { useApp } from '../../state/app-store';
+import { EntryName } from '../EntryDetail';
 import { EntryNoteButton } from '../notes/EntryNote';
 import { ShopPanel } from './ShopPanel';
 import { coinsLabel, LocationModal, MoveCoinsModal, MoveItemModal, ON_PERSON, worthText } from './StoragePanel';
@@ -171,7 +172,7 @@ export function InventoryCard({
                       <Table.Td>
                         <Text size="sm" fw={500}>
                           {item.quantity > 1 ? `${item.quantity} × ` : ''}
-                          {item.name}
+                          <EntryName characterId={id} contentId={item.item} name={item.name} fw={500} />
                         </Text>
                         {item.container !== undefined && (
                           <Text size="xs" c="dimmed">
@@ -250,7 +251,7 @@ export function InventoryCard({
                       <Group gap={4} wrap="nowrap">
                         <Text size="sm" fw={500}>
                           {item.quantity > 1 ? `${item.quantity} × ` : ''}
-                          {item.name}
+                          <EntryName characterId={id} contentId={item.item} name={item.name} fw={500} />
                         </Text>
                         {item.homebrew && (
                           <Badge size="xs" color="grape" variant="light">

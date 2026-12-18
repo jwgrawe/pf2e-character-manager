@@ -146,7 +146,10 @@ describe('contentPackFromBundles', () => {
     const fromFiles = contentPackFromFiles(packFile, [[ancestry, common, draconic]]);
     const fromBundles = fetched(bundles(), ['ancestry', 'language']);
     expect(fromBundles.manifest).toStrictEqual(fromFiles.manifest);
-    expect(fromBundles.ancestries).toStrictEqual(fromFiles.ancestries);
+    // A bundle keeps descriptions in their own shards, so its ancestries come back without their text.
+    const withoutText = (ancestries: typeof fromFiles.ancestries) => ancestries.map(({ description: _text, ...rest }) => rest);
+    expect(withoutText(fromBundles.ancestries)).toStrictEqual(withoutText(fromFiles.ancestries));
+    expect(fromBundles.ancestries.map((each) => each.description)).toStrictEqual([[]]);
     expect(fromBundles.otherEntries.map((entry) => String(entry.name))).toStrictEqual(['Common', 'Draconic']);
   });
 

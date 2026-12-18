@@ -13,6 +13,7 @@ import type { EntryDetailView } from '../../engine/desktop-engine';
 import type { CastableSpellView, CastingEntryView, PlayView } from '../../engine/play-view';
 import type { SpellbookView } from '../../engine/spellbook-view';
 import { engineClient, useApp } from '../../state/app-store';
+import { EntryName } from '../EntryDetail';
 import { RichText } from '../RichText';
 import { StatNumber } from '../StatNumber';
 import { CountPips, usePlayEdit } from './Pips';
@@ -284,7 +285,7 @@ export function SpellbookModal({ characterId, entry, onClose }: { readonly chara
               {book.spells.map((spell) => (
                 <Group key={spell.id} justify="space-between" wrap="nowrap" data-book-spell={spell.name}>
                   <Text size="sm">
-                    {spell.name}{' '}
+                    <EntryName characterId={characterId} contentId={spell.id} name={spell.name} />{' '}
                     <Text span size="xs" c="dimmed">
                       {spell.rank === 'cantrip' ? 'cantrip' : `rank ${spell.rank}`}
                       {spell.prepared ? ' · prepared' : ''}
@@ -308,7 +309,7 @@ export function SpellbookModal({ characterId, entry, onClose }: { readonly chara
               {book.candidates.map((spell) => (
                 <Group key={spell.id} justify="space-between" wrap="nowrap" data-learn-spell={spell.name}>
                   <Text size="sm">
-                    {spell.name}{' '}
+                    <EntryName characterId={characterId} contentId={spell.id} name={spell.name} />{' '}
                     <Text span size="xs" c="dimmed">
                       {spell.rank === 'cantrip' ? 'cantrip' : `rank ${spell.rank}`}
                       {spell.rarity === 'common' ? '' : ` · ${spell.rarity}`}

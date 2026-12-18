@@ -38,7 +38,17 @@ function addDefinition(definitions: PackDefinitions, entry: ContentEntry): void 
 
   if (entry.kind === ContentKind.Ancestry) {
     const { reach: _reach, ...data } = entry.data;
-    definitions.ancestries.push({ slug, name, sources, supersedes, traits: entry.traits, rules: entry.rules, ...data });
+    definitions.ancestries.push({
+      slug,
+      name,
+      sources,
+      supersedes,
+      traits: entry.traits,
+      rarity: entry.rarity,
+      description: entry.description,
+      rules: entry.rules,
+      ...data,
+    });
   } else if (entry.kind === ContentKind.Creature) {
     definitions.creatures.push({
       slug,

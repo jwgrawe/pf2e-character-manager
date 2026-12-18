@@ -88,6 +88,7 @@ import type { BundleIndex } from './content-index';
 import type { HomebrewItem, HomebrewPackStatus } from './homebrew-sources';
 import { inventoryView, shopItems, spellListViews, toggleViews } from './inventory-view';
 import type { InventoryView, ShopItemView, SpellListView, ToggleView } from './inventory-view';
+import { itemFacts, ITEM_KINDS } from './item-facts';
 import { englishMessage } from './messages';
 import { editLabel, playLabel } from './play-labels';
 import { spellFacts } from './spell-detail';
@@ -1390,6 +1391,10 @@ export class DesktopEngine {
 
     if (entry.kind === 'spell' || entry.kind === 'ritual') {
       facts.push(...spellFacts(data, castRank));
+    }
+
+    if (ITEM_KINDS.has(entry.kind)) {
+      facts.push(...itemFacts(data));
     }
 
     const pack = packs.get(String(entry.pack));
