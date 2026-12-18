@@ -5,6 +5,7 @@ import type { CharacterDocument } from './character-document';
 import { CharacterLevel } from './character-fields';
 import { SlotInvalidMessage, SlotSubjectKind } from './character-slot';
 import type { CharacterSlot, SlotSubject } from './character-slot';
+import { DocumentReadsAt } from './document-reads';
 import { familiarSpellSlots } from './familiar-spells';
 import { PreparedPickProblem } from './prepared-pick-problem';
 import { preparedSlots } from './prepared-spells';
@@ -45,6 +46,13 @@ export function preparedStatuses(
   content: SlotContent,
   at: Level = Level.parse(document.level),
 ): Array<CharacterSlot> {
+  return [...PREPARED_READS.of(document, content, at, () => preparedStatusesRead(document, content, at))];
+}
+
+/** `preparedStatuses` read once per content, document and level: the timeline reads each level, the sheet of slots its own. */
+const PREPARED_READS = new DocumentReadsAt<ReadonlyArray<CharacterSlot>>();
+
+function preparedStatusesRead(document: CharacterDocument, content: SlotContent, at: Level): Array<CharacterSlot> {
   const planned = plannedAt(document, at);
 
   return preparedSlots(atLevel(document, at), preparedReads(document, content, at)).map((slot) => {
@@ -83,6 +91,13 @@ export function signatureStatuses(
   content: SlotContent,
   at: Level = Level.parse(document.level),
 ): Array<CharacterSlot> {
+  return [...SIGNATURE_READS.of(document, content, at, () => signatureStatusesRead(document, content, at))];
+}
+
+/** `signatureStatuses` read once per content, document and level: the timeline reads each level, the sheet of slots its own. */
+const SIGNATURE_READS = new DocumentReadsAt<ReadonlyArray<CharacterSlot>>();
+
+function signatureStatusesRead(document: CharacterDocument, content: SlotContent, at: Level): Array<CharacterSlot> {
   const planned = plannedAt(document, at);
 
   return signatureSlots(atLevel(document, at), preparedReads(document, content, at)).map((slot) => {
@@ -115,6 +130,13 @@ export function familiarSpellStatuses(
   content: SlotContent,
   at: Level = Level.parse(document.level),
 ): Array<CharacterSlot> {
+  return [...FAMILIAR_SPELL_READS.of(document, content, at, () => familiarSpellStatusesRead(document, content, at))];
+}
+
+/** `familiarSpellStatuses` read once per content, document and level: the timeline reads each level, the sheet of slots its own. */
+const FAMILIAR_SPELL_READS = new DocumentReadsAt<ReadonlyArray<CharacterSlot>>();
+
+function familiarSpellStatusesRead(document: CharacterDocument, content: SlotContent, at: Level): Array<CharacterSlot> {
   const planned = plannedAt(document, at);
 
   return familiarSpellSlots(atLevel(document, at), preparedReads(document, content, at)).map((slot) => {

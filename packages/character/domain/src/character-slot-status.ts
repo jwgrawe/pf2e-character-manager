@@ -10,6 +10,7 @@ import { ALTERNATE_BOOSTS, ALTERNATE_BOOSTS_SLOT, boostSets, flawSlots } from '.
 import type { BoostSet, BoostSlot } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MAX } from './character-fields';
+import { DocumentReads } from './document-reads';
 import { SlotInvalidMessage, SlotStatus, SlotSubjectKind } from './character-slot';
 import type { CharacterSlot, SlotSubject } from './character-slot';
 import { OPTIONAL_ROOT_SLOTS } from './character-slots';
@@ -351,6 +352,13 @@ function hiddenPicks(context: SlotContext, listed: ReadonlyArray<CharacterSlot>)
  * neither is hidden. Nothing is dropped: every stored pick is in the list.
  */
 export function characterSlots(document: CharacterDocument, content: SlotContent): ReadonlyArray<CharacterSlot> {
+  return SLOTS.of(document, content, () => readSlots(document, content));
+}
+
+/** The character's slots, read once per content and document: the builder asks for them several times after a pick. */
+const SLOTS = new DocumentReads<ReadonlyArray<CharacterSlot>>();
+
+function readSlots(document: CharacterDocument, content: SlotContent): ReadonlyArray<CharacterSlot> {
   const picks = new Map(Object.entries(document.build.choices).map(([key, value]) => [SlotKey.parse(key), value]));
   const context = slotContextOf(document, content, picks);
   const { grantsAt } = skillReads(document, content);

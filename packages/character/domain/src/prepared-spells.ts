@@ -246,6 +246,34 @@ function entryPlaces(
   ];
 }
 
+/** The spells each kind of place offers, by what it reads (`placeReads`), per spell content: never changed in place. */
+const OFFERED = new WeakMap<SpellContent, Map<string, ReadonlyArray<SpellOption>>>();
+
+/** How many kinds of place are kept per content before the cache starts again: a character has a few dozen. */
+const OFFERED_KEPT = 512;
+
+function sortedIds(ids: Iterable<ContentId>): Array<string> {
+  return [...ids].map(String).toSorted();
+}
+
+/**
+ * Everything a place's options read, as one key: how its entry casts, its tradition and rank, the spells a pool takes,
+ * the spells added to the list, the deity's spells and their ranks, the uncommon and rare spells the build has access
+ * to, and the spellbook it prepares from.
+ */
+function placeReads(place: SlotPlace, access: ReadonlySet<ContentId>, book: ReadonlySet<ContentId> | undefined): string {
+  return JSON.stringify([
+    place.preparation,
+    place.tradition,
+    place.rank,
+    place.takes === undefined ? null : sortedIds(place.takes),
+    sortedIds(place.listed),
+    [...place.deity].map(([spell, rank]) => `${String(spell)}@${String(rank)}`).toSorted(),
+    sortedIds(access),
+    book === undefined ? null : sortedIds(book),
+  ]);
+}
+
 /**
  * Every prepared and repertoire slot on the character at its level (#478, #581, #479): one per cantrip and per spell
  * slot of each prepared entry, read from its class's table and the feats that add to it, then one per slot of each of
@@ -282,18 +310,24 @@ export function preparedSlots(document: CharacterDocument, reads: PreparedReads)
     return book === undefined || book.has(spell.id) || place.listed.has(spell.id) || fitsAsDeitySpell(spell, place);
   };
 
-  // A slot's options depend only on its place: the key up to its trailing index (entry, pool, rank or choice).
-  // Slots sharing a place share one scan of every spell in the content.
-  const offered = new Map<string, ReadonlyArray<SpellOption>>();
+  // A slot's options depend only on what its place takes (`placeReads`), so slots sharing one, at any level and in any
+  // document of the same content, share one scan of every spell in the content.
+  const offered = OFFERED.get(spells) ?? new Map<string, ReadonlyArray<SpellOption>>();
+  OFFERED.set(spells, offered);
 
   const optionsOf = (place: SlotPlace): ReadonlyArray<SpellOption> => {
-    const placeKey = place.key.slice(0, place.key.lastIndexOf(':'));
-
+    const reads = placeReads(place, access, bookOf(place));
     const known =
-      offered.get(placeKey) ??
+      offered.get(reads) ??
       spells.spells.filter((spell) => fits(spell, place) && accessible(spell, place) && inBook(spell, place));
 
-    offered.set(placeKey, known);
+    if (!offered.has(reads)) {
+      if (offered.size >= OFFERED_KEPT) {
+        offered.clear();
+      }
+
+      offered.set(reads, known);
+    }
 
     return known;
   };
