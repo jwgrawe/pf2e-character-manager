@@ -14,7 +14,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { appDir, launch } from './harness.mjs';
+import { appDir, launch, switchMode } from './harness.mjs';
 
 const fixtureDir = mkdtempSync(join(tmpdir(), 'pf2e-spells-'));
 const fixture = join(fixtureDir, 'wren.json');
@@ -57,19 +57,18 @@ try {
   await page.getByRole('button', { name: 'Use an in-memory library' }).click();
   await page.getByRole('heading', { name: 'Characters' }).waitFor();
 
-  await page.getByRole('button', { name: 'Homebrew' }).click();
+  await page.getByRole('button', { name: 'Campaign profiles', exact: true }).click();
+  await page.getByRole('tab', { name: /^Homebrew packs/u }).click();
   await page.getByRole('button', { name: 'Import sample (Our Campaign Homebrew)' }).click();
   await page.locator('[data-pack="our-campaign"]', { hasText: 'loaded' }).waitFor({ timeout: 30000 });
-  await page.getByRole('button', { name: 'Profiles' }).click();
-  await page.getByRole('tab', { name: /^Homebrew/u }).click();
   await page.getByLabel('Our Campaign Homebrew').click();
-  await page.getByTestId('save-profile').click();
-  await page.getByText('Saved "Default".').waitFor({ timeout: 30000 });
-  await page.getByRole('button', { name: 'Characters' }).click();
+  await until(async () => (await page.getByRole('tab', { name: 'Homebrew packs (1)' }).count()) === 1, 'the sample is allowed in Default');
+  await page.locator('[data-testid="profile-save-status"][data-status="saved"]').waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'Characters', exact: true }).click();
   await page.locator('input[type="file"]').setInputFiles(fixture);
   await page.getByText('Import complete').waitFor({ timeout: 30000 });
-  await page.locator('.mantine-Card-root', { hasText: 'Wren Quillfeather' }).getByRole('button', { name: 'Open sheet' }).click();
-  await page.getByTestId('sheet-mode').getByText('Sheet').click();
+  await page.locator('[data-character="Wren Quillfeather"]').getByRole('button', { name: 'Play', exact: true }).click();
+  await switchMode(page, 'Sheet');
   await spells().waitFor({ timeout: 30000 });
   log('sheet open');
 
@@ -122,7 +121,7 @@ try {
   await wizard.getByRole('button', { name: /^Wizard spellbook/u }).filter({ hasText: /Spellbook \(\d+\)/u }).waitFor({ timeout: 30000 });
 
   // Play: cast a prepared spell from its slot; the slot is struck through and the rank's slots go down; take it back.
-  await page.getByTestId('sheet-mode').getByText('Play').click();
+  await switchMode(page, 'Play');
   await play().waitFor({ timeout: 30000 });
   await page.getByRole('tab', { name: 'Spells' }).click();
   const rank1 = play().locator('[data-entry="wizard"] [data-rank="1"]');
@@ -161,7 +160,7 @@ try {
   await shot('26-play-actions.png');
 
   // Storage: a new location, and part of a stack of torches moved there.
-  await page.getByTestId('sheet-mode').getByText('Sheet').click();
+  await switchMode(page, 'Sheet');
   const inventory = page.getByTestId('inventory');
   await inventory.waitFor({ timeout: 30000 });
   await inventory.getByTestId('add-location').click();
@@ -184,8 +183,9 @@ try {
   // The light theme, checked once on the spells card.
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByTestId('color-scheme').getByText('Light').click();
-  await page.getByRole('button', { name: 'Characters' }).click();
-  await page.locator('.mantine-Card-root', { hasText: 'Wren Quillfeather' }).getByRole('button', { name: 'Open sheet' }).click();
+  await page.getByRole('button', { name: 'Characters', exact: true }).click();
+  await page.locator('[data-character="Wren Quillfeather"]').getByRole('button', { name: 'Play', exact: true }).click();
+  await switchMode(page, 'Sheet');
   await spells().waitFor({ timeout: 30000 });
   await spells().scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);

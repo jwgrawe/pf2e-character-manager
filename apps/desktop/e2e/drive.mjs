@@ -13,7 +13,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { appDir, launch } from './harness.mjs';
+import { appDir, launch, switchMode } from './harness.mjs';
 
 const { base, page, errors, shot, close } = await launch();
 
@@ -32,17 +32,18 @@ try {
   await page.getByRole('heading', { name: 'Characters' }).waitFor();
   console.log(`library ready (content for the default books loaded) ${Date.now() - t0} ms after choosing it`);
 
-  // Roll a few random characters (the generator fills every level-1 choice).
+  // Roll a few random characters (the generator fills every level-1 choice); it lives in the page's ⋯ menu.
   for (const [name, role, seed] of [['Valeros', 'Melee', '11'], ['Ezren', 'Spellcaster', '7'], ['Kyra', 'Healer', '3']]) {
-    await page.getByRole('button', { name: 'Random character…' }).click();
+    await page.getByRole('button', { name: 'More actions' }).click();
+    await page.getByRole('menuitem', { name: 'Random character…' }).click();
     await page.getByLabel('Name').fill(name);
     await page.getByRole('combobox', { name: 'Role' }).click();
     await page.getByRole('option', { name: role }).click();
     await page.getByLabel('Seed (optional)').fill(seed);
     const t = Date.now();
     await page.getByRole('button', { name: 'Create' }).click();
-    await page.getByRole('heading', { name }).waitFor({ timeout: 30000 });
-    await page.getByText('Strikes', { exact: true }).waitFor();
+    await page.getByTestId('character-name').filter({ hasText: name }).waitFor({ timeout: 30000 });
+    await page.getByText('Strikes', { exact: true }).first().waitFor();
     console.log(`created ${name}: sheet shown ${Date.now() - t} ms after Create`);
     await page.getByRole('button', { name: '← Characters' }).click();
   }
@@ -54,8 +55,9 @@ try {
   await shot('02-character-list.png');
 
   // A sheet, and a breakdown with situational lines when one is on the sheet.
-  await page.locator('.mantine-Card-root', { hasText: 'Ezren' }).getByRole('button', { name: 'Open sheet' }).click();
-  await page.getByText('Strikes', { exact: true }).waitFor();
+  await page.locator('[data-character="Ezren"]').getByRole('button', { name: 'Play' }).click();
+  await switchMode(page, 'Sheet');
+  await page.getByText('Strikes', { exact: true }).first().waitFor();
   await page.mouse.move(0, 0);
   await shot('03-sheet.png');
 

@@ -2,9 +2,10 @@
  * Play mode end to end, in the production build with the browser library kept in localStorage (`?persist`), so a
  * reload is a restart: import the sample homebrew and a Gnome Wizard wearing the HB-3 slime, take fire damage (the
  * slime's weakness applies), add frightened 2 and see AC and Will drop, cast a spell from a slot, spend focus and
- * hero points, Rest, do daily preparations switching the slime's mode, then reload and check it was all kept, and
+ * hero points, Rest, do daily preparations switching the slime's mode, mark her to open at start-up, then reload
+ * and check she opens and it was all kept, and
  * restore the imported version from the character's history.
- * Saves screenshots 13–14.
+ * Saves screenshots 13, 14 and 28.
  *
  *   bun run build && node e2e/play.mjs
  */
@@ -13,7 +14,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { appDir, launch } from './harness.mjs';
+import { appDir, launch, switchMode } from './harness.mjs';
 
 const fixtureDir = mkdtempSync(join(tmpdir(), 'pf2e-play-'));
 const fixture = join(fixtureDir, 'tilly.json');
@@ -62,19 +63,19 @@ try {
   await page.getByRole('button', { name: 'Use an in-memory library' }).click();
   await page.getByRole('heading', { name: 'Characters' }).waitFor();
 
-  await page.getByRole('button', { name: 'Homebrew' }).click();
+  // Homebrew is managed in the campaign profile editor; the Default profile has no characters yet, so allowing the
+  // sample is saved at once.
+  await page.getByRole('button', { name: 'Campaign profiles', exact: true }).click();
+  await page.getByRole('tab', { name: /^Homebrew packs/u }).click();
   await page.getByRole('button', { name: 'Import sample (Our Campaign Homebrew)' }).click();
   await page.locator('[data-pack="our-campaign"]', { hasText: 'loaded' }).waitFor({ timeout: 30000 });
-  await page.getByRole('button', { name: 'Profiles' }).click();
-  await page.getByRole('tab', { name: /^Homebrew/u }).click();
   await page.getByLabel('Our Campaign Homebrew').click();
-  await page.getByTestId('save-profile').click();
-  await page.getByText('Saved "Default".').waitFor({ timeout: 30000 });
-  await page.getByRole('button', { name: 'Characters' }).click();
+  await until(async () => (await page.getByRole('tab', { name: 'Homebrew packs (1)' }).count()) === 1, 'the sample is allowed in Default');
+  await page.locator('[data-testid="profile-save-status"][data-status="saved"]').waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'Characters', exact: true }).click();
   await page.locator('input[type="file"]').setInputFiles(fixture);
   await page.getByText('Import complete').waitFor({ timeout: 30000 });
-  await page.locator('.mantine-Card-root', { hasText: 'Tilly Brightwhistle' }).getByRole('button', { name: 'Open sheet' }).click();
-  await page.getByTestId('sheet-mode').getByText('Play').click();
+  await page.locator('[data-character="Tilly Brightwhistle"]').getByRole('button', { name: 'Play', exact: true }).click();
   await play().waitFor({ timeout: 30000 });
   log('play mode open');
 
@@ -95,6 +96,16 @@ try {
   await act('condition', () => page.getByTestId('conditions').getByRole('button', { name: 'Add', exact: true }).click(), async () => (await keyStat('ac')) === ac - 2);
   check((await keyStat('save:will')) === will - 2, `frightened 2: AC ${ac} → ${ac - 2}, Will ${will} → ${will - 2}`);
   check(/−2 status/u.test((await page.locator('[data-condition="Frightened"]').textContent()) ?? ''), 'the condition says what it does');
+  // Its name opens the rules text.
+  await page.locator('[data-condition="Frightened"]').getByRole('button', { name: 'Frightened', exact: true }).click();
+  const detail = page.getByTestId('entry-detail');
+  await detail.locator('.rich-text, p').first().waitFor({ timeout: 30000 });
+  check(/afraid|fear|status penalty/iu.test((await detail.textContent()) ?? ''), "the condition's name opens its rules text");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(300);
+  await shot('28-entry-detail.png');
+  await page.keyboard.press('Escape');
+  await detail.waitFor({ state: 'detached' });
 
   // Cast from a 1st-rank Wizard slot.
   const rank1 = play().locator('[data-entry="wizard"] [data-rank="1"]');
@@ -136,18 +147,21 @@ try {
   await act('redo', () => page.getByRole('button', { name: 'Redo', exact: true }).click(), async () => (await held(rank1.locator('[role="group"]'))) === slots);
   check(true, 'undo and redo daily preparations');
 
-  // Persistence: the play state is saved with the file; reload the app (a restart) and it is all there.
+  // Persistence: the play state is saved with the file; reload the app (a restart) and it is all there. Tilly is
+  // marked to open at start-up, so the app opens her by itself, in the view last used (Play).
   const before = { hp: await hp(), hero: await held(pips('Hero points')), ac: await keyStat('ac') };
+  await page.getByRole('button', { name: 'More for Tilly Brightwhistle' }).click();
+  await page.getByTestId('toggle-start-character').click();
+  await page.getByTestId('opens-at-start').waitFor({ timeout: 30000 });
   await saved();
   await page.reload();
-  // The app reopens the last character, in the mode it was left in.
-  await page.getByRole('heading', { name: 'Tilly Brightwhistle' }).waitFor({ timeout: 30000 });
+  await page.getByTestId('character-name').filter({ hasText: 'Tilly Brightwhistle' }).waitFor({ timeout: 30000 });
   await play().waitFor({ timeout: 30000 });
   await page.getByTestId('hit-points').waitFor();
   const after = { hp: await hp(), hero: await held(pips('Hero points')), ac: await keyStat('ac') };
   check(JSON.stringify(after) === JSON.stringify(before), `after a restart: ${JSON.stringify(after)}`);
   check((await page.locator('[data-condition="Frightened"]').count()) === 1, 'frightened is still there');
-  await page.getByTestId('sheet-mode').getByText('Sheet').click();
+  await switchMode(page, 'Sheet');
   await page.getByTestId('modes').locator('input[value="sticky"]').waitFor({ state: 'attached', timeout: 30000 });
   check(await page.getByTestId('modes').locator('input[value="sticky"]').isChecked(), 'the slime is still in Sticky Skin');
 
@@ -163,8 +177,7 @@ try {
   await history.getByText(/^Restored the version/u).waitFor({ timeout: 30000 });
   await until(async () => (await rows.count()) === Math.min(versions + 1, 10), 'the replaced file is kept as a version');
   await history.getByRole('button', { name: 'Close' }).click();
-  await page.locator('.mantine-Card-root', { hasText: 'Tilly Brightwhistle' }).getByRole('button', { name: 'Open sheet' }).click();
-  await page.getByTestId('sheet-mode').getByText('Play').click();
+  await page.locator('[data-character="Tilly Brightwhistle"]').getByRole('button', { name: 'Play', exact: true }).click();
   await play().waitFor({ timeout: 30000 });
   await until(async () => (await page.locator('[data-condition]').count()) === 0, 'the restored version has no conditions');
   check((await hp()) === max, `restoring the imported version puts Hit Points back to ${max} (${versions} versions kept)`);

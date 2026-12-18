@@ -40,7 +40,7 @@ export async function launch({ port = 4173 } = {}) {
   // SHOT_SCALE=2 takes sharper screenshots for people to look at (the size limit then does not apply).
   const scale = Number(process.env.SHOT_SCALE ?? '1');
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: scale });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: scale });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
@@ -62,4 +62,13 @@ export async function launch({ port = 4173 } = {}) {
   }
 
   return { base, page, errors, shot, close };
+}
+
+/** Switches an open character to Build, Sheet, Play or Notes with the header's mode control, and waits for it. */
+export async function switchMode(page, name) {
+  const control = page.getByTestId('sheet-mode');
+  await control.getByText(name, { exact: true }).click();
+  await control.locator('label[data-active]', { hasText: name }).waitFor();
+  // The highlight slides over in 200 ms; screenshots wait for it.
+  await page.waitForTimeout(250);
 }

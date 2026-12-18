@@ -5,7 +5,7 @@
  *
  *   bun run build && node e2e/builder.mjs
  */
-import { launch } from './harness.mjs';
+import { launch, switchMode } from './harness.mjs';
 
 const { base, page, errors, shot: take, close } = await launch();
 
@@ -118,23 +118,21 @@ try {
   await page.getByRole('button', { name: 'Use an in-memory library' }).click();
   await page.getByRole('heading', { name: 'Characters' }).waitFor();
 
-  // Homebrew: import the shipped sample (the campaign's YAML sources), compiled on load.
-  await page.getByRole('button', { name: 'Homebrew' }).click();
+  // Homebrew lives in the campaign profile editor: import the shipped sample (the campaign's YAML sources), compiled
+  // on load, and allow it in the default profile. With no characters on it yet, the change is saved at once.
+  await page.getByRole('button', { name: 'Campaign profiles', exact: true }).click();
+  await page.getByRole('tab', { name: /^Homebrew packs/u }).click();
   await page.getByRole('button', { name: 'Import sample (Our Campaign Homebrew)' }).click();
   await page.locator('[data-pack="our-campaign"]', { hasText: 'loaded' }).waitFor({ timeout: 30000 });
   log('sample homebrew loaded');
-  await shot('12-homebrew.png');
-
-  // Homebrew is allowed per campaign profile: allow it in the default one.
-  await page.getByRole('button', { name: 'Profiles' }).click();
-  await page.getByRole('tab', { name: /^Homebrew/u }).click();
   await page.getByLabel('Our Campaign Homebrew').click();
-  await page.getByTestId('save-profile').click();
-  await page.getByText('Saved "Default".').waitFor({ timeout: 30000 });
+  await until(async () => (await page.getByRole('tab', { name: 'Homebrew packs (1)' }).count()) === 1, 'the sample is allowed in Default');
+  await page.locator('[data-testid="profile-save-status"][data-status="saved"]').waitFor({ timeout: 30000 });
+  await shot('12-homebrew.png');
   log('homebrew allowed in the default profile');
 
   // The creation wizard.
-  await page.getByRole('button', { name: 'Characters' }).click();
+  await page.getByRole('button', { name: 'Characters', exact: true }).click();
   await page.getByRole('button', { name: 'New character' }).click();
   await page.getByTestId('step-ancestry').waitFor({ timeout: 30000 });
   await page.getByTestId('wizard-profile').getByText('Our Campaign Homebrew').waitFor();
@@ -176,18 +174,19 @@ try {
   await step('Details');
   await page.getByLabel('Name').fill('Fizzwick');
   await page.getByText('Every 1st-level choice is made and legal.').waitFor({ timeout: 30000 });
-  await page.getByRole('button', { name: 'Finish and save' }).click();
-  await page.getByRole('heading', { name: 'Fizzwick' }).waitFor({ timeout: 30000 });
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.getByTestId('character-name').filter({ hasText: 'Fizzwick' }).waitFor({ timeout: 30000 });
   await page.getByTestId('hit-points').waitFor();
   const hp = (await page.getByTestId('hit-points').textContent()) ?? '';
   const [current, max] = hp.match(/\d+/gu) ?? [];
   check(current !== undefined && current === max, `a new character starts at full HP (${current}/${max})`);
 
   // Level up to 5, filling each level's choices; the HB-2 feat at 5 and its spell prepared.
-  await page.getByRole('button', { name: 'Level up / edit build' }).click();
+  // Every change is saved as it is made (ADR 0017): no Save button anywhere.
+  await switchMode(page, 'Build');
   for (let level = 2; level <= 5; level += 1) {
     await page.getByTestId('level-up').click();
-    await page.getByRole('heading', { name: `Fizzwick · level ${level}` }).waitFor({ timeout: 30000 });
+    await page.getByTestId('character-level').filter({ hasText: `Level ${level} ` }).waitFor({ timeout: 30000 });
     await page.locator(`[data-level="${level}"]`).click();
     if (level === 5) {
       const gnomeFeat = page.locator('.slot-row[data-status="open"]', { hasText: 'Gnome feat' });
@@ -199,12 +198,11 @@ try {
   await page.locator('[data-level="1"]').click();
   await pick('prepared:wizard:1:0', 'Breathe Frost');
   await shot('10-level-up.png');
-  await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await page.getByTestId('unsaved').waitFor({ state: 'detached', timeout: 30000 });
-  log('build saved');
+  await page.locator('[data-testid="save-status"][data-status="saved"]').waitFor({ timeout: 30000 });
+  log('build saved by itself');
 
   // The sheet: the prepared spell, the slime added, worn and invested, its mode switched.
-  await page.getByRole('button', { name: '← Sheet' }).click();
+  await switchMode(page, 'Sheet');
   await page.getByTestId('spells').getByText('Breathe Frost').waitFor({ timeout: 30000 });
   check(true, 'Breathe Frost is prepared in a Wizard slot');
   const deceptionBefore = await statTotal('skill:deception');

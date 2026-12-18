@@ -4,7 +4,8 @@
  * Archetype in the Default profile (the impact check lists each character's numbers before → after, and its time is
  * measured), lock and unlock the profile, try taking a book away and cancel, make a second profile, move a character
  * into it and delete it again with a reassign, then write notes, a custom entry and a labelled manual adjustment and
- * see the adjustment in the AC breakdown; reload and check it was all kept. Dark theme at 1280×800, one light check.
+ * see the adjustment in the AC breakdown; mark the character to open at start-up, reload, and check it opens and that
+ * it was all kept. Dark theme at 1280×800, one light check.
  * Saves screenshots 16–21.
  *
  *   bun run build && node e2e/profiles.mjs [count]
@@ -14,7 +15,7 @@ import { mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { appDir, launch } from './harness.mjs';
+import { appDir, launch, switchMode } from './harness.mjs';
 
 const count = Number.parseInt(process.argv[2] ?? '8', 10);
 const fixtureDir = mkdtempSync(join(tmpdir(), 'pf2e-profiles-'));
@@ -58,17 +59,23 @@ async function cardAction(name, item) {
 async function openSheet(name) {
   await page.getByRole('button', { name: 'Characters', exact: true }).click();
   await page.getByRole('heading', { name: 'Characters', exact: true }).waitFor({ timeout: 30000 });
-  await card(name).getByRole('button', { name: 'Open sheet' }).click();
-  await page.getByRole('heading', { name }).first().waitFor({ timeout: 30000 });
+  await card(name).getByRole('button', { name: 'Play', exact: true }).click();
+  await page.getByTestId('character-name').filter({ hasText: name }).waitFor({ timeout: 30000 });
 }
 
 async function sheetView(label) {
-  await page.getByTestId('sheet-mode').getByText(label, { exact: true }).click();
+  await switchMode(page, label);
+}
+
+/** Every change to the campaign profiles has been written. */
+async function profilesSaved() {
+  await page.locator('[data-testid="profile-save-status"][data-status="saved"]').waitFor({ timeout: 30000 });
+  await page.getByTestId('pending-profile-changes').waitFor({ state: 'detached', timeout: 30000 });
 }
 
 /** Opens the Default profile's editor. */
 async function defaultProfile() {
-  await page.getByRole('button', { name: 'Profiles', exact: true }).click();
+  await page.getByRole('button', { name: 'Campaign profiles', exact: true }).click();
   await page.locator('[data-profile="default"]').click();
   await page.getByRole('heading', { name: 'Campaign profiles' }).waitFor();
 }
@@ -118,14 +125,15 @@ try {
   await shot('17-profile-impact.png');
   await impactModal().getByTestId('impact-confirm').click();
   await impactModal().waitFor({ state: 'detached', timeout: 30000 });
-  await page.getByText('Saved "Default".').waitFor({ timeout: 30000 });
+  await profilesSaved();
 
   await openSheet('Orla Penhallow');
   const acAfter = await ac();
   check(acAfter === acBefore - 9, `Proficiency without Level takes the level off AC (${acBefore} → ${acAfter})`);
 
-  // The build timeline shows the free archetype slots.
-  await page.getByRole('button', { name: 'Level up / edit build' }).click();
+  // The character header names the campaign profile; the build timeline shows the free archetype slots.
+  check((await page.getByTestId('header-profile').textContent())?.includes('Default') === true, 'the character header names its campaign profile');
+  await sheetView('Build');
   await page.getByTestId('level-timeline').waitFor({ timeout: 30000 });
   check((await page.locator('[data-level="2"]', { hasText: 'Free archetype feat' }).count()) === 1, 'the timeline shows a free archetype feat at level 2');
   await page.locator('[data-level="4"]').click();
@@ -158,16 +166,16 @@ try {
   await impactModal().waitFor({ timeout: 60000 });
   check((await impactModal().getByText('Needs re-selection').count()) > 0, 'taking Player Core 2 away breaks picks, and the check says so');
   await impactModal().getByRole('button', { name: 'Cancel' }).click();
-  await page.getByRole('button', { name: 'Discard changes' }).click();
+  await page.getByTestId('undo-profile-changes').click();
   check(await page.locator('[data-book="player-core-2"]').isChecked(), 'cancel keeps the profile as it was');
 
   // A second profile; move a character into it.
-  await page.getByRole('button', { name: 'New profile' }).click();
+  await page.getByRole('button', { name: 'New campaign profile' }).click();
   await page.getByRole('dialog').getByLabel('Name').fill('Thursday group');
   await page.getByRole('dialog').getByRole('button', { name: 'Create', exact: true }).click();
   await page.locator('[data-profile="thursday-group"]').waitFor();
   await page.getByRole('button', { name: 'Characters', exact: true }).click();
-  await cardAction('Edric Ashgrove', 'Move to profile…');
+  await cardAction('Edric Ashgrove', 'Move to campaign profile…');
   await page.getByRole('button', { name: 'Check…' }).click();
   await impactModal().waitFor({ timeout: 30000 });
   await impactModal().getByTestId('impact-confirm').click();
@@ -177,7 +185,7 @@ try {
   await shot('19-characters-by-profile.png');
 
   // Deleting a profile with a character: it moves back first.
-  await page.getByRole('button', { name: 'Profiles', exact: true }).click();
+  await page.getByRole('button', { name: 'Campaign profiles', exact: true }).click();
   await page.locator('[data-profile="thursday-group"]').click();
   await page.getByRole('button', { name: 'More ▾' }).click();
   await page.getByRole('menuitem', { name: 'Delete…' }).click();
@@ -200,7 +208,7 @@ try {
   await page.getByRole('button', { name: 'Add entry…' }).click();
   await page.getByRole('dialog').getByLabel('Name').fill('Lighthouse Signal');
   await page.getByRole('dialog').getByLabel('Text').fill('Once per day, flash a signal visible for a mile.');
-  await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Add', exact: true }).click();
   await page.locator('[data-custom-entry="Lighthouse Signal"]').waitFor({ timeout: 30000 });
 
   await page.getByTestId('add-adjustment').click();
@@ -237,11 +245,15 @@ try {
   await sheetView('Sheet');
   await until(async () => (await ac()) === acPlain + 2, 'switched on again, it counts again');
 
-  // A restart keeps the profile, the notes and the adjustment.
+  // Alder opens at start-up (header ⋯ menu); a restart opens it in the view last used (Sheet) and keeps the profile,
+  // the notes and the adjustment.
+  await page.getByRole('button', { name: 'More for Alder Venn' }).click();
+  await page.getByTestId('toggle-start-character').click();
+  await page.getByTestId('opens-at-start').waitFor({ timeout: 30000 });
   await page.reload();
-  await page.getByRole('button', { name: 'Characters', exact: true }).waitFor({ timeout: 30000 });
+  await page.getByTestId('character-name').filter({ hasText: 'Alder Venn' }).waitFor({ timeout: 30000 });
   await page.getByTestId('vitals').waitFor({ timeout: 30000 });
-  await openSheet('Alder Venn');
+  check((await page.getByTestId('sheet-mode').locator('label[data-active]').textContent()) === 'Sheet', 'the start-up character opens by itself, in the view last used');
   await sheetView('Notes');
   check((await page.getByRole('textbox', { name: 'Backstory' }).inputValue()) === 'Raised by the lighthouse keepers of Otari.', 'the backstory is kept after a restart');
   check((await page.locator('[data-custom-entry="Lighthouse Signal"]').count()) === 1, 'the custom entry is kept');
