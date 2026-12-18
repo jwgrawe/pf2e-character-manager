@@ -100,6 +100,15 @@ try {
   await build.fillOpen(firstLevel, ['School of Battle Magic', 'Spell Blending', 'Staff Nexus', ...SKILLS, 'Spark of the First World']);
   check((await checklist.locator('[data-check="feats"][data-state="done"]').count()) === 1, 'the checklist marks the feats done');
 
+  // A cantrip is prepared once: each cantrip slot holds a different one, and another slot lists the first as not eligible.
+  const cantrips = await firstLevel.locator('.choice-cell[data-slot^="prepared:wizard:cantrip:"]').evaluateAll((cells) => cells.map((each) => each.getAttribute('data-selection')));
+  check(cantrips.length >= 5 && cantrips.every((each) => each !== null) && new Set(cantrips).size === cantrips.length, `the ${cantrips.length} prepared cantrips are all different`);
+  await build.openPicker('prepared:wizard:cantrip:1');
+  await page.getByTestId('not-eligible-toggle').click();
+  const repeated = page.locator('.picker-row[data-group="not"]', { hasText: 'Already prepared in another cantrip slot' });
+  check((await repeated.count()) >= 4, `another cantrip slot lists the ${await repeated.count()} cantrips prepared elsewhere as not eligible, saying why`);
+  await build.closePicker();
+
   const equipment = page.getByTestId('step-equipment');
   await equipment.scrollIntoViewIfNeeded();
   await page.getByTestId('purse').filter({ hasText: '15 gp' }).waitFor({ timeout: 30000 });

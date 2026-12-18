@@ -129,6 +129,48 @@ describe('preparedSlots', () => {
   });
 });
 
+describe('a cantrip prepared twice (Player Core, "Cantrips": cast at will, never expended)', () => {
+  const twice = {
+    'prepared:wizard:cantrip:0': 'shield',
+    'prepared:wizard:cantrip:2': 'shield',
+    'prepared:wizard:3:0': 'fireball',
+    'prepared:wizard:3:1': 'fireball',
+  } as const;
+
+  test('the first slot holding it keeps it; a later one is a repeat, saying so', () => {
+    const { document } = caster('wizard', 5, twice).build();
+
+    expect(slotOf(document, 'prepared:wizard:cantrip:0')?.pick?.name).toBe(ContentText.parse('Shield'));
+    expect(slotOf(document, 'prepared:wizard:cantrip:2')).toMatchObject({
+      pick: undefined,
+      problem: PreparedPickProblem.AlreadyPrepared,
+    });
+    expect(statusOf(document, 'prepared:wizard:cantrip:2')).toMatchObject({
+      status: SlotStatus.Invalid,
+      reason: { key: SlotInvalidMessage.CantripAlreadyPrepared },
+    });
+  });
+
+  test('a ranked spell may still be prepared in several slots', () => {
+    const { document } = caster('wizard', 5, twice).build();
+
+    expect(slotOf(document, 'prepared:wizard:3:0')?.pick?.name).toBe(ContentText.parse('Fireball'));
+    expect(slotOf(document, 'prepared:wizard:3:1')?.pick?.name).toBe(ContentText.parse('Fireball'));
+    expect(statusOf(document, 'prepared:wizard:3:1')?.status).toBe(SlotStatus.Filled);
+  });
+
+  test('another cantrip slot of the entry refuses it, while it stays on offer there to say why', () => {
+    const { document } = caster('wizard', 5, { 'prepared:wizard:cantrip:0': 'shield' }).build();
+    const pick = { slot: SlotKey.parse('prepared:wizard:cantrip:1'), selection: spellFixtureId('shield') };
+
+    expect(offered(document, 'prepared:wizard:cantrip:1')).toContain('Shield');
+    expect(slotRefusal(document, content, pick)?.message.key).toBe('character.validation.cantripAlreadyPrepared');
+    // Its own slot takes it again, and a different cantrip goes in the next.
+    expect(slotRefusal(document, content, { ...pick, slot: SlotKey.parse('prepared:wizard:cantrip:0') })).toBeUndefined();
+    expect(slotRefusal(document, content, { ...pick, selection: spellFixtureId('detect-magic') })).toBeUndefined();
+  });
+});
+
 describe('slotRefusal for a prepared slot', () => {
   const { document: wizard } = caster('wizard', 5).build();
 

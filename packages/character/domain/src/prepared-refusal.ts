@@ -3,7 +3,7 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 import type { CharacterDocument } from './character-document';
 import { NO_DEITY_SPELLS } from './deity-ranks';
 import { PreparedPickProblem } from './prepared-pick-problem';
-import { NO_LISTED_SPELLS, preparedSlots, problemOf } from './prepared-spells';
+import { cantripGroup, NO_LISTED_SPELLS, preparedSlots, problemOf } from './prepared-spells';
 import type { PreparedReads } from './prepared-spells';
 import type { SlotPick } from './slot-offer';
 
@@ -17,24 +17,35 @@ export const PreparedRefusal = {
   NotOffered: 'notOffered',
   NoAccess: 'noAccess',
   NotInSpellbook: 'notInSpellbook',
+  /** A cantrip another of the entry's own cantrip slots holds already (`cantripGroup`). */
+  AlreadyPrepared: 'alreadyPrepared',
 } as const;
 
 export type PreparedRefusal = ValueOf<typeof PreparedRefusal>;
 
-/** Why a pick's spell can't go in its prepared slot, or undefined when it can. */
+/**
+ * Why a pick's spell can't go in its prepared slot, or undefined when it can. A cantrip another cantrip slot of the
+ * same prepared entry holds is refused (`cantripGroup`); a ranked spell may be prepared in several slots.
+ */
 export function preparedRefusal(
   document: CharacterDocument,
   reads: PreparedReads,
   { slot: key, selection }: SlotPick,
 ): PreparedRefusal | undefined {
-  const slot = preparedSlots(document, reads).find((each) => each.key === key);
+  const slots = preparedSlots(document, reads);
+  const slot = slots.find((each) => each.key === key);
 
   if (slot === undefined) {
     return PreparedRefusal.NotOpen;
   }
 
   if (slot.options.some((spell) => spell.id === selection)) {
-    return undefined;
+    const group = cantripGroup(slot);
+    const repeated =
+      group !== undefined &&
+      slots.some((other) => other.key !== key && cantripGroup(other) === group && other.stored === selection);
+
+    return repeated ? PreparedRefusal.AlreadyPrepared : undefined;
   }
 
   const named = reads.spells.spell(selection);

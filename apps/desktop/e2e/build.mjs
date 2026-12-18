@@ -86,7 +86,9 @@ export function builder(page, log = () => undefined) {
     for (let round = 0; round < 80; round += 1) {
       let key;
       if ((await picker.count()) > 0) {
-        key = await picker.getAttribute('data-slot');
+        // The picker can close between the count and this read (the last open slot was just filled): look again.
+        key = await picker.getAttribute('data-slot', { timeout: 2000 }).catch(() => null);
+        if (key === null) continue;
         const state = await cell(page, key).getAttribute('data-state').catch(() => null);
         if (state !== 'open' && state !== 'invalid') {
           await closePicker();

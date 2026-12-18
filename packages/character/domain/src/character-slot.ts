@@ -155,6 +155,8 @@ export const SlotInvalidMessage = {
   SpellNotInPool: 'rules.choices.invalid.spellNotInPool',
   SpellNotInSpellbook: 'rules.choices.invalid.spellNotInSpellbook',
   SpellNotInRepertoire: 'rules.choices.invalid.spellNotInRepertoire',
+  /** A cantrip an earlier cantrip slot of the same prepared entry holds already. */
+  CantripAlreadyPrepared: 'rules.choices.invalid.cantripAlreadyPrepared',
   PrerequisitesNotMet: 'rules.choices.invalid.prerequisitesNotMet',
   DedicationLocked: 'rules.choices.invalid.dedicationLocked',
   /** An imported feat no slot offers, kept on the character. */

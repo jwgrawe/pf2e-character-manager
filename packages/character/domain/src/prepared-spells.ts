@@ -298,46 +298,72 @@ export function preparedSlots(document: CharacterDocument, reads: PreparedReads)
     return known;
   };
 
-  return characterSpellcasting(resolution)
-    .flatMap((entry) => (isPicked(entry.preparation) ? entryPlaces(entry, entry.preparation, reads) : []))
-    .map((place): PreparedSlot => {
-      const { key, entry, preparation, tradition, pool } = place;
-      const gift = place.gift === undefined ? undefined : spells.spell(place.gift);
+  const places = characterSpellcasting(resolution).flatMap((entry) =>
+    isPicked(entry.preparation) ? entryPlaces(entry, entry.preparation, reads) : [],
+  );
+  // The cantrips each prepared entry's own cantrip slots hold, in slot order: a later slot holding one again is a repeat.
+  const held = new Map<string, Array<ContentId>>();
 
-      const options = gift === undefined ? optionsOf(place) : [gift];
+  return places.map((place): PreparedSlot => {
+    const { key, entry, preparation, tradition, pool } = place;
+    const gift = place.gift === undefined ? undefined : spells.spell(place.gift);
 
-      const stored = gift === undefined ? document.build.choices[key] : gift.id;
-      const named = stored === undefined ? undefined : spells.spell(stored);
-      const pick = options.find((spell) => spell.id === named?.id);
-      const unbooked = named !== undefined && fits(named, place) && accessible(named, place) && !inBook(named, place);
-      const problem =
-        named === undefined || pick !== undefined
-          ? undefined
+    const options = gift === undefined ? optionsOf(place) : [gift];
+
+    const stored = gift === undefined ? document.build.choices[key] : gift.id;
+    const named = stored === undefined ? undefined : spells.spell(stored);
+    const offered = options.find((spell) => spell.id === named?.id);
+    const group = cantripGroup(place);
+    const earlier = group === undefined ? [] : (held.get(group) ?? []);
+    const repeat = offered !== undefined && gift === undefined && earlier.includes(offered.id);
+
+    if (group !== undefined && offered !== undefined && !repeat) {
+      held.set(group, [...earlier, offered.id]);
+    }
+
+    const pick = repeat ? undefined : offered;
+    const unbooked = named !== undefined && fits(named, place) && accessible(named, place) && !inBook(named, place);
+    const problem =
+      named === undefined || pick !== undefined
+        ? undefined
+        : repeat
+          ? PreparedPickProblem.AlreadyPrepared
           : unbooked
             ? PreparedPickProblem.NotInSpellbook
             : problemOf(named, place);
-      const rank = place.floating && pick !== undefined ? pick.rank : place.rank;
-      const castRank = rank === SlotRank.Cantrip ? cantripRank(document.level) : rank;
-      const granted = gift !== undefined;
-      const deitySpell = place.floating;
+    const rank = place.floating && pick !== undefined ? pick.rank : place.rank;
+    const castRank = rank === SlotRank.Cantrip ? cantripRank(document.level) : rank;
+    const granted = gift !== undefined;
+    const deitySpell = place.floating;
 
-      return {
-        key,
-        entry,
-        preparation,
-        tradition,
-        pool,
-        rank,
-        castRank,
-        options,
-        stored,
-        pick,
-        problem,
-        granted,
-        deitySpell,
-        spellbook: bookOf(place) !== undefined && gift === undefined,
-      };
-    });
+    return {
+      key,
+      entry,
+      preparation,
+      tradition,
+      pool,
+      rank,
+      castRank,
+      options,
+      stored,
+      pick,
+      problem,
+      granted,
+      deitySpell,
+      spellbook: bookOf(place) !== undefined && gift === undefined,
+    };
+  });
+}
+
+/**
+ * The cantrip slots a cantrip may be prepared in only once, by the key they share: a prepared entry's own cantrip slots
+ * (Player Core, "Cantrips": one is cast at will, never expended, so preparing it twice adds nothing). Undefined for any
+ * other slot: ranked slots, a pool's slots and repertoire slots.
+ */
+export function cantripGroup(place: Pick<SlotPlace, 'entry' | 'preparation' | 'pool' | 'rank'>): string | undefined {
+  return place.preparation === SpellPreparation.Prepared && place.pool === undefined && place.rank === SlotRank.Cantrip
+    ? `${PREPARED_PREFIX}${place.entry}:${SlotRank.Cantrip}`
+    : undefined;
 }
 
 /** Why a loaded spell isn't on offer in `place`: the pool doesn't take it, it needs access, or it doesn't fit. */

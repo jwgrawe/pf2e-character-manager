@@ -10,6 +10,12 @@ export const PreparedPickProblem = {
   NotInPool: 'notInPool',
   /** In an entry's own slot, a spell that fits but isn't in the spellbook the player keeps for it (ADR 0013). */
   NotInSpellbook: 'notInSpellbook',
+  /**
+   * In a prepared entry's own cantrip slot, a cantrip an earlier cantrip slot of the entry already holds: a cantrip is
+   * cast at will and never expended, so a second slot holding it adds nothing (Player Core, "Cantrips"). Ranked spells
+   * may be prepared in several slots.
+   */
+  AlreadyPrepared: 'alreadyPrepared',
 } as const;
 
 export type PreparedPickProblem = ValueOf<typeof PreparedPickProblem>;
