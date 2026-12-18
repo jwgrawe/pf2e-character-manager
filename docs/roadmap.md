@@ -91,5 +91,24 @@ The owner's second round of feedback ([ux-direction.md](ux-direction.md), "Owner
 | Badge text centred on its capitals (`text-box-trim`) | Done, checked at 4× zoom in dark and light; engines without text-box support keep Mantine's layout |
 | Compact skills (Play's Skills tab and the Sheet): name, rank and value in fixed columns | Done |
 | Help text for app concepts in one pattern (a line under the title, (i) for more) | Done: campaign profiles, books, legacy, homebrew, each optional rule, house rules, locking, the two modes and Play's tabs, manual adjustments, custom entries, notes, history, undo, tracked resources, uses, start-up, storage |
-| Rules text on click for content | Done for spells, actions, builder options (already), and now items (inventory, Play's Items, the shop), conditions and the spellbook; ancestries now show their text in the builder. **Open:** class features in the build timeline (names only; part of the Build redesign), Strikes (no link from a Strike to its weapon's entry), modes and options (the toggle knows only its entry's name), and a list of the character's feats and features outside Build (the Sheet shows actions only) |
-| Build mode redesign: level timeline newest-first, grouped header strip with attributes prominent, compact checklist, remaining-choices notice, pickers from every choice | Part 2 |
+| Rules text on click for content | Done for spells, actions, builder options (already), and now items (inventory, Play's Items, the shop), conditions and the spellbook; ancestries now show their text in the builder. Class features, Strikes and the Sheet's feats and features: done in part 2. **Open:** modes and options (the toggle knows only its entry's name) |
+| Build mode redesign: level timeline newest-first, grouped header strip with attributes prominent, compact checklist, remaining-choices notice, pickers from every choice | Done in part 2 (below) |
+
+### Phase 6 part 2 status (Build mode)
+
+The owner's round-2 Build items and their four decisions on the design brief ([ux-direction.md](ux-direction.md)); decisions in [ADR 0018](decisions/0018-build-mode-timeline-and-picker.md).
+
+| Item | Status |
+|---|---|
+| Build header strip: attributes largest (key attribute and partial boosts marked, a highlight on change), then defences, then Class DC and Speed; smaller than Play's; a Sheet peek | Done |
+| Level timeline as Build's main view: newest at the top, a ghost "Level N+1 – not reached" section that reaches the next level (no Level up button), lowering from the current level's ⋯ menu, older levels folded unless open, full-width sections with a category column and a grid of cells, sub-choices nested, spell slot changes summarised, class features open their rules text, a 1–20 rail | Done |
+| Plan ahead: planned picks above the level, marked as a plan, checked again when reached; kept when the level is lowered | Done (the domain already read them; the view adds the counts and labels) |
+| Level 1 and creation: origin cards with what each grants; one boost table for every source and level (flaws, voluntary flaws, alternate boosts); a compact sticky checklist instead of the stepper | Done |
+| Remaining required choices: one line at the top of Build with links and Next; the count on Play's Build button | Done (the engine's count; prepared spells, gear and details excluded) |
+| One shared picker for every choice: scope tabs, always-visible filters with tokens and Reset, search incl. rules text, fixed columns, eligible / check yourself / collapsed Not eligible with reasons, a detail pane with prerequisites met or not and follow-up choices, Choose / Clear / Cancel, keyboard | Done; open 50–95 ms, filters under 30 ms |
+| "Pick anyway" overrides: always allowed, a note, stored in the file (schema 34 with a migration), flagged in Build and on the Sheet, validation informative | Done |
+| Engine view model additions (slot required / category / parent / entry / override; option checks / action cost / follow-up choices / scope / text; level feature entries / slot changes; the boost table) | Done, additive, with tests |
+| Content text: Strikes link their weapon; the Sheet lists feats and class features, each opening its rules text | Done |
+| Rows and columns over wrapping chips | Done in Build, the picker, the boost table and the Sheet's feats and features |
+| Picks under about 250 ms click to repaint | Median 238–270 ms, p90 296–368 ms in Chromium (several runs); the picker opens in 50–95 ms and filters in under 30 ms. **Open:** the edit and the domain's slot reads after it dominate (an edit about 55 ms and the build view about 110 ms in bun after a change); faster needs the domain's slot reads shared between `featSlots`, `levelTimeline` and `characterSlots` |
+| **Open** | Modes and options don't open their rules text; the Tauri screenshots (07, 08, 15) still show the app before Phase 6 |

@@ -151,6 +151,8 @@ The owner reviewed 26 screenshots of nightly 0.1.15. This section is the brief f
 - **Creation steps bar.** The horizontal "Ancestry – Heritage – Background – …" bar takes too much space. Keep it as a compact checklist and use the space for content, especially at level 1, where there is the most to choose.
 - **Remaining choices.** A gentle notice at the top when **required** choices are open (feats, skill training, boosts, spells and so on), but not for optional things such as gear or details.
 
+**Status (2026-12-18):** done in Phase 6 part 2, with the owner's four decisions below; see [ADR 0018](decisions/0018-build-mode-timeline-and-picker.md) and the Phase 6 part 2 table in [roadmap.md](roadmap.md).
+
 ### Play mode
 
 - **Skills** take far too much horizontal space, with a huge gap between name and value. Make the list compact, with values right next to names.

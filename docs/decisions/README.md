@@ -21,3 +21,4 @@ Short records of significant decisions: context, decision, consequences. A recor
 | [0015](0015-core-deities-no-substitution-die-sizes.md) | Core deities in Player Core, no substitution in the Pathbuilder import, die sizes as validation issues | Accepted |
 | [0016](0016-prerequisite-pass-remaster-casters-deity-listing.md) | The prerequisite pass and confirmable unchecked feats, the remastered casters' slots, one entry per deity | Accepted |
 | [0017](0017-app-shell-autosave.md) | The app shell, saving every change as it is made, and the start-up character | Accepted |
+| [0018](0018-build-mode-timeline-and-picker.md) | Build mode as a level timeline, one shared picker, planning ahead, and "Pick anyway" overrides (schema 34) | Accepted |
