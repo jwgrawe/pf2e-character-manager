@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { AttributeModifier } from '@pioneer/rules/sdk';
 
-import { BoostKind, modifierOf } from './boost-modifier';
+import { BoostKind, hasPartialBoost, modifierOf } from './boost-modifier';
 
 const { Regular, Apex } = BoostKind;
 
@@ -25,5 +25,18 @@ describe('modifierOf', () => {
     const [boosts, expected] = rest;
 
     expect(modifierOf(flawed, boosts)).toBe(AttributeModifier.parse(expected));
+  });
+});
+
+describe('hasPartialBoost', () => {
+  test('a boost at +4 is partial until its pair comes', () => {
+    expect(hasPartialBoost(false, [Regular, Regular, Regular, Regular])).toBe(false);
+    expect(hasPartialBoost(false, [Regular, Regular, Regular, Regular, Regular])).toBe(true);
+    expect(hasPartialBoost(false, [Regular, Regular, Regular, Regular, Regular, Regular])).toBe(false);
+  });
+
+  test('an apex increase leaves no partial boost', () => {
+    expect(hasPartialBoost(false, [Regular, Regular, Regular, Regular, Regular, Apex])).toBe(false);
+    expect(hasPartialBoost(false, [Apex, Regular])).toBe(true);
   });
 });

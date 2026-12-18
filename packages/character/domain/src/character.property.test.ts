@@ -121,6 +121,7 @@ type UnaimedField =
   | typeof CharacterPatchField.Level
   | typeof CharacterPatchField.SelectSlot
   | typeof CharacterPatchField.ClearSlot
+  | typeof CharacterPatchField.OverrideSlot
   | typeof CharacterPatchField.SetCoins
   | typeof CharacterPatchField.EarnIncome
   | typeof CharacterPatchField.GiftCoins
@@ -147,6 +148,7 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.Level,
   CharacterPatchField.SelectSlot,
   CharacterPatchField.ClearSlot,
+  CharacterPatchField.OverrideSlot,
   CharacterPatchField.SetCoins,
   CharacterPatchField.EarnIncome,
   CharacterPatchField.GiftCoins,

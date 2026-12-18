@@ -267,6 +267,13 @@ const VERSION_32 = {
   play: { ...VERSION_31.play, expended: [] },
 };
 
+/** Version 33, before pick overrides were recorded (ADR 0018): `build` had no `pickOverrides`. */
+const VERSION_33 = {
+  ...VERSION_32,
+  schemaVersion: 33,
+  build: { ...VERSION_32.build, spellbooks: {} },
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -304,4 +311,5 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_30.schemaVersion), VERSION_30],
   [CharacterSchemaVersion.parse(VERSION_31.schemaVersion), VERSION_31],
   [CharacterSchemaVersion.parse(VERSION_32.schemaVersion), VERSION_32],
+  [CharacterSchemaVersion.parse(VERSION_33.schemaVersion), VERSION_33],
 ]);

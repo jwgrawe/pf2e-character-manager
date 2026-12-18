@@ -74,7 +74,12 @@ function changeBuild(build: Stored, rewrite: RewriteReference): Stored {
   );
 
   // A spellbook lists spells by entry (ADR 0013).
-  return changeField(withAccess, 'spellbooks', (books) => changeValues(books, (spells) => changeEach(spells, rewrite)));
+  const withBooks = changeField(withAccess, 'spellbooks', (books) => changeValues(books, (spells) => changeEach(spells, rewrite)));
+
+  // A pick made anyway names the pick it was made for, like the choice itself (ADR 0018).
+  return changeField(withBooks, 'pickOverrides', (overrides) =>
+    changeValues(overrides, (record) => changeField(record, 'selection', rewrite)),
+  );
 }
 
 function changeItem(item: Stored, rewrite: RewriteReference): Stored {

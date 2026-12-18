@@ -13,6 +13,7 @@ import { LoreName } from './custom-lore';
 import { FormulaEntry, FORMULAS_MAX } from './formula-book-fields';
 import { EMPTY_INVENTORY, InventorySchema } from './inventory';
 import { OVERRIDES_MAX, OverrideSchema } from './override-schema';
+import { PickOverridesSchema } from './pick-overrides';
 import { FRESH_PLAY, PlayStateSchema } from './play-state';
 import { RetrainingProject } from './retraining-fields';
 import { SpellbooksSchema } from './spellbooks';
@@ -79,6 +80,8 @@ export const BuildSchema = z.strictObject({
   boons: z.array(ContentId).max(BOONS_MAX).readonly().default([]),
   /** The spellbooks the player keeps, by spellcasting entry; an entry with none prepares from its whole list (ADR 0013). */
   spellbooks: SpellbooksSchema.default({}),
+  /** The picks made anyway, past what the rules allow, by slot, each with the player's note (ADR 0018). */
+  pickOverrides: PickOverridesSchema.default({}),
 });
 
 export type Build = z.infer<typeof BuildSchema>;
@@ -109,6 +112,7 @@ export const CharacterDocumentSchema = z.strictObject({
     boons: [],
     formulas: [],
     spellbooks: {},
+    pickOverrides: {},
   }),
   inventory: InventorySchema.default(EMPTY_INVENTORY),
   /** Places the character keeps things without carrying them, each with its own items and coins (ADR 0013). */

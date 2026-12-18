@@ -131,6 +131,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 32 → 33: spellbooks (ADR 0013). A version 32 build keeps none, so every entry prepares from its whole list as before. */
   (document) => document,
+  /** 33 → 34: picks made anyway, past the rules (ADR 0018). A version 33 build has none, so every pick reads as before. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

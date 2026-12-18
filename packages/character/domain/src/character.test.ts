@@ -178,6 +178,7 @@ describe('Character', () => {
           boons: [],
           formulas: [],
           spellbooks: {},
+          pickOverrides: {},
         },
       },
       version: original.version,

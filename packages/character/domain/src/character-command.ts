@@ -15,6 +15,8 @@ export const CharacterCommand = {
   SetLevel: 'setLevel',
   SelectSlot: 'selectSlot',
   ClearSlot: 'clearSlot',
+  /** A pick made anyway, past the rules, with the player's note (ADR 0018). */
+  OverrideSlot: 'overrideSlot',
   /** A character created from a Pathbuilder export, so an import reads apart from a manual create. */
   ImportPathbuilder: 'importPathbuilder',
   /** A character created from a Pioneer character file. */
@@ -160,6 +162,7 @@ export const PATCH_COMMANDS = {
   [CharacterPatchField.Level]: CharacterCommand.SetLevel,
   [CharacterPatchField.SelectSlot]: CharacterCommand.SelectSlot,
   [CharacterPatchField.ClearSlot]: CharacterCommand.ClearSlot,
+  [CharacterPatchField.OverrideSlot]: CharacterCommand.OverrideSlot,
   [CharacterPatchField.GiftItem]: CharacterCommand.GiftItem,
   [CharacterPatchField.BuyItem]: CharacterCommand.BuyItem,
   [CharacterPatchField.GiftKit]: CharacterCommand.GiftKit,

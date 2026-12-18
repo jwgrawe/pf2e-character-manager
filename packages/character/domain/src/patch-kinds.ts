@@ -65,6 +65,7 @@ export type UntargetedPatch = Extract<
       | typeof CharacterPatchField.Level
       | typeof CharacterPatchField.SelectSlot
       | typeof CharacterPatchField.ClearSlot
+      | typeof CharacterPatchField.OverrideSlot
       | DocumentPatch['field'];
   }
 >;
@@ -74,6 +75,7 @@ const UNTARGETED_FIELDS: ReadonlySet<CharacterPatchField> = new Set<UntargetedPa
   CharacterPatchField.Level,
   CharacterPatchField.SelectSlot,
   CharacterPatchField.ClearSlot,
+  CharacterPatchField.OverrideSlot,
   ...DOCUMENT_FIELD_LIST,
 ]);
 

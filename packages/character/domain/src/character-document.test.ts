@@ -41,6 +41,7 @@ describe('decodeCharacterDocument', () => {
       boons: [],
       formulas: [],
       spellbooks: {},
+      pickOverrides: {},
     });
     expect(document.inventory).toStrictEqual(EMPTY_INVENTORY);
     expect(document.play).toStrictEqual(FRESH_PLAY);

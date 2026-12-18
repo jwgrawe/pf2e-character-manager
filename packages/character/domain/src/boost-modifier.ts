@@ -26,6 +26,19 @@ const PARTIAL_BOOST_FROM = 4;
  * (Player Core). An apex increase raises it by one, or to +4 when that is higher, and is never partial (GM Core).
  */
 export function modifierOf(flawed: boolean, boosts: ReadonlyArray<BoostKind>): AttributeModifier {
+  return AttributeModifier.parse(boostedState(flawed, boosts).total);
+}
+
+/**
+ * Whether one attribute holds a partial boost: from +4, one boost of a pair spent, so its next boost raises it by one
+ * (Player Core). The builder marks it, since it decides where the next boost does the most.
+ */
+export function hasPartialBoost(flawed: boolean, boosts: ReadonlyArray<BoostKind>): boolean {
+  return boostedState(flawed, boosts).partial;
+}
+
+/** The modifier `boosts` give, in order, and whether a partial boost is left over. */
+function boostedState(flawed: boolean, boosts: ReadonlyArray<BoostKind>): { total: number; partial: boolean } {
   let total = flawed ? -1 : 0;
   let partial = false;
 
@@ -41,5 +54,5 @@ export function modifierOf(flawed: boolean, boosts: ReadonlyArray<BoostKind>): A
     }
   }
 
-  return AttributeModifier.parse(total);
+  return { total, partial };
 }

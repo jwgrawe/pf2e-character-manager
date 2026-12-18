@@ -27,6 +27,7 @@ import type { Inventory, InventoryEdit } from './inventory';
 import { lineOf, withAddedItem, withAddedKit, withLineEdit } from './item-purchase';
 import type { EditInputs } from './item-purchase';
 import { storableLimits } from './rule-limits';
+import { withoutPickOverride, withPickOverride } from './pick-overrides';
 import type { RuleLimits } from './rule-limits';
 import { withoutSelection, withSelection } from './slot-selection';
 import type { UnplacedPicks } from './unplaced-picks';
@@ -201,7 +202,7 @@ export class Character {
       case CharacterPatchField.SelectSlot: {
         return {
           document: withLoreEdit(
-            withSelection(this.document, {
+            withSelection(withoutPickOverride(this.document, patch.slot), {
               slot: patch.slot,
               value: patch.selection,
               countsAsSwap: inputs.countsAsSwap === true,
@@ -214,9 +215,16 @@ export class Character {
       case CharacterPatchField.ClearSlot: {
         return {
           document: withLoreEdit(
-            withoutSelection(this.document, { slot: patch.slot, countsAsSwap: inputs.countsAsSwap === true }),
+            withoutSelection(withoutPickOverride(this.document, patch.slot), {
+              slot: patch.slot,
+              countsAsSwap: inputs.countsAsSwap === true,
+            }),
           ),
         };
+      }
+
+      case CharacterPatchField.OverrideSlot: {
+        return { document: withPickOverride(this.document, patch) };
       }
 
       case CharacterPatchField.CarryItem:

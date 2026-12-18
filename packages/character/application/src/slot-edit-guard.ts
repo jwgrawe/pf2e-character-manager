@@ -1,6 +1,6 @@
-import { CharacterPatchField, repertoireSwapRefusal, slotRefusal } from '@pioneer/character/domain';
+import { CharacterPatchField, levelTimeline, repertoireSwapRefusal, slotRefusal } from '@pioneer/character/domain';
 import type { Character, CharacterPatch, ClearedPick, SlotContent } from '@pioneer/character/domain';
-import { ValidationError } from '@pioneer/shared/kernel';
+import { message, ValidationError } from '@pioneer/shared/kernel';
 import type { Temporal } from '@pioneer/shared/kernel';
 
 import { assertRetrainingAllowed, isRetrainingEdit } from './retraining-guard';
@@ -12,8 +12,15 @@ export function needsSlotContent(patch: CharacterPatch): boolean {
 
 /** Whether `patch` picks or empties a slot. */
 export function isSlotEdit(patch: CharacterPatch): boolean {
-  return patch.field === CharacterPatchField.SelectSlot || patch.field === CharacterPatchField.ClearSlot;
+  return (
+    patch.field === CharacterPatchField.SelectSlot ||
+    patch.field === CharacterPatchField.ClearSlot ||
+    patch.field === CharacterPatchField.OverrideSlot
+  );
 }
+
+/** The message a pick override for a slot the character doesn't have is refused with. */
+export const OVERRIDE_NO_SLOT = 'rules.choices.override.noSlot';
 
 /**
  * Refuses a slot edit the slots `slots` don't allow: a selection the slot doesn't offer at any level up to 20, or for a
@@ -22,6 +29,19 @@ export function isSlotEdit(patch: CharacterPatch): boolean {
  */
 export function assertSlotEditAllowed(character: Character, slots: SlotContent, patch: CharacterPatch): void {
   assertRetrainingAllowed(character, slots, patch);
+
+  // A pick made anyway (ADR 0018) skips the rules' refusal, but only into a slot the character has at some level.
+  if (patch.field === CharacterPatchField.OverrideSlot) {
+    const known = levelTimeline(character.document, slots).some((row) =>
+      row.slots.some((slot) => slot.key === patch.slot),
+    );
+
+    if (!known) {
+      throw new ValidationError([{ path: ['patch', 'slot'], message: message(OVERRIDE_NO_SLOT) }]);
+    }
+
+    return;
+  }
 
   if (patch.field !== CharacterPatchField.SelectSlot && patch.field !== CharacterPatchField.ClearSlot) {
     return;

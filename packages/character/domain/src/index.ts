@@ -159,6 +159,7 @@ export {
   ALTERNATE_BOOSTS_SLOT,
   type AncestryBoosts,
   attributeModifiers,
+  partialBoosts,
   type Boost,
   type BoostContent,
   boostContent,
@@ -1421,3 +1422,13 @@ export {
   withSpellbookEdit,
 } from './spellbooks';
 export { SpellbookContentProblem, spellbookContentProblem } from './spellbook-content';
+export {
+  PICK_OVERRIDE_NOTE_MAX,
+  PICK_OVERRIDES_MAX,
+  pickOverrideOf,
+  PickOverrideSchema,
+  PickOverridesSchema,
+  withoutPickOverride,
+  withPickOverride,
+} from './pick-overrides';
+export type { PickOverride, PickOverrides } from './pick-overrides';

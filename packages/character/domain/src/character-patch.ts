@@ -17,6 +17,7 @@ import { CoinsSchema, InventoryItemId, InventoryItemName, ItemQuantity } from '.
 import { CarrySchema } from './item-carry';
 import { ItemStateSchema } from './item-state';
 import { OverrideId, OverrideInput, OverrideReason } from './override-schema';
+import { PICK_OVERRIDE_NOTE_MAX } from './pick-overrides';
 import type { UntargetedPatch } from './patch-kinds';
 import { RuneEtchingSchema, RuneRefSchema } from './rune-etching';
 import { SpellbookPatchField, SpellbookPatchSchemas } from './spellbooks';
@@ -29,6 +30,11 @@ export const CharacterPatchField = {
   /** Pick an option in any slot the engine offers. */
   SelectSlot: 'selectSlot',
   ClearSlot: 'clearSlot',
+  /**
+   * Pick an option anyway, past what the rules allow (ADR 0018): stored like any pick and recorded as an override with
+   * the player's note. Sent again for the same pick, it changes the note.
+   */
+  OverrideSlot: 'overrideSlot',
   /**
    * An item from content joins the inventory without paying (loot, a GM's reward, starting gear), loose or in a
    * container; the server gives it its id. Its audit rows name `giftItem`, apart from a purchase.
@@ -138,6 +144,12 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
     loreName: LoreName.optional(),
   }),
   z.object({ field: z.literal(CharacterPatchField.ClearSlot), slot: SlotKey }),
+  z.object({
+    field: z.literal(CharacterPatchField.OverrideSlot),
+    slot: SlotKey,
+    selection: ChoiceValue,
+    note: z.string().max(PICK_OVERRIDE_NOTE_MAX).optional(),
+  }),
   z.object({
     field: z.literal(CharacterPatchField.GiftItem),
     item: ContentId,

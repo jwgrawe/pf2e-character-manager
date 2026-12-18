@@ -14,7 +14,7 @@ import {
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { BoostContentOptions } from './boost-content-options';
-import { APEX_LEVEL, BoostKind, inLevelOrder, modifierOf } from './boost-modifier';
+import { APEX_LEVEL, BoostKind, hasPartialBoost, inLevelOrder, modifierOf } from './boost-modifier';
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MAX, CHARACTER_LEVEL_MIN } from './character-fields';
 import {
@@ -373,4 +373,25 @@ export function attributeModifiers(document: CharacterDocument, content: BoostCo
   );
 
   return new AttributeModifiers(AttributeModifiersWire.parse(wire));
+}
+
+/**
+ * The attributes holding a partial boost at the character's level: at +4 or more with one boost of a pair spent
+ * (Player Core), so the next boost to them raises them by one. Read like `attributeModifiers`.
+ */
+export function partialBoosts(document: CharacterDocument, content: BoostContent): ReadonlyArray<Attribute> {
+  const voluntary = flawSlots(document, content).flatMap((slot) => slot.pick ?? []);
+  const flaws = new Set([...(ancestryFlaws(document, content) ?? []), ...voluntary]);
+  const current = boostSets(document, content).flatMap((set) => takenBy(set, document.level));
+
+  return ATTRIBUTES.filter((attribute) =>
+    hasPartialBoost(
+      flaws.has(attribute),
+      current.flatMap((set) =>
+        [...set.fixed, ...set.slots.flatMap((slot) => slot.pick ?? [])].flatMap((raised) =>
+          raised === attribute ? [set.source === BoostSource.Apex ? BoostKind.Apex : BoostKind.Regular] : [],
+        ),
+      ),
+    ),
+  );
 }
