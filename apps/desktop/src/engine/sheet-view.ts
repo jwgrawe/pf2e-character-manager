@@ -483,16 +483,47 @@ function damageText(strike: Strike): string | undefined {
   return `${dice}${flat} ${String(damage.damageType)}`;
 }
 
+/** The basic unarmed attack every character has (Player Core, "Unarmed Attacks"), named for itself. */
+const FIST_SLUG = 'fist';
+
+/**
+ * What the sheet calls a weapon: the label a feature gives its attack ("Claw"), the item's own name for a weapon the
+ * character carries, and otherwise the attack itself from its slug ("Fist"). A granted attack's origin is the feature,
+ * heritage or ancestry that gives it, never its name: the fist every character has is put down to the ancestry.
+ */
+export function strikeName(weapon: Strike['weapon'], names: ReadonlyMap<string, string>): string {
+  if (weapon.label !== undefined) {
+    return String(weapon.label);
+  }
+
+  const carried = weapon.origin?.hops.some((hop) => hop.kind === 'inventory') === true;
+  const item = carried && weapon.origin !== undefined ? names.get(String(weapon.origin.entry)) : undefined;
+
+  return item ?? humanise(String(weapon.slug));
+}
+
+/** The entry whose rules text a Strike's name opens: its item, or the feature giving it; none for the basic fist. */
+function strikeEntry(weapon: Strike['weapon'], names: ReadonlyMap<string, string>): string | undefined {
+  const entry = weapon.origin?.entry === undefined ? undefined : String(weapon.origin.entry);
+  const carried = weapon.origin?.hops.some((hop) => hop.kind === 'inventory') === true;
+
+  if (entry === undefined || !names.has(entry) || (String(weapon.slug) === FIST_SLUG && !carried)) {
+    return undefined;
+  }
+
+  return entry;
+}
+
 export function strikeView(strike: Strike, context: ViewContext): StrikeView {
   const { weapon } = strike;
   const slug = String(weapon.slug);
-  const entry = weapon.origin?.entry === undefined ? undefined : context.names.get(String(weapon.origin.entry));
-  const name = entry ?? humanise(slug);
+  const entry = strikeEntry(weapon, context.names);
+  const name = strikeName(weapon, context.names);
 
   return {
     key: slug,
     name,
-    ...(entry === undefined || weapon.origin?.entry === undefined ? {} : { entry: String(weapon.origin.entry) }),
+    ...(entry === undefined ? {} : { entry }),
     traits: weapon.traits.map((trait) => humanise(String(trait))),
     attack: statView(`strike:${slug}`, `${name} attack`, strike.attack, context, { rankOf: `attack:${weapon.category}` }),
     map: [strike.map.second, strike.map.third],

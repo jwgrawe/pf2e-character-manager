@@ -67,7 +67,7 @@ describe('optional rules of a profile', () => {
     expect(stat(standard, 'skill:stealth')).toBe(dex);
     expect(standard.view.strikes.map((strike) => [strike.name, strike.attack.total, strike.damageText])).toEqual([
       ['Flail', 12, '1d6+3 bludgeoning'],
-      ['Hobgoblin', 12, '1d4+3 bludgeoning'],
+      ['Fist', 12, '1d4+3 bludgeoning'],
     ]);
     expect(standard.profile.rules).toEqual([]);
   });
@@ -110,7 +110,7 @@ describe('optional rules of a profile', () => {
       // overridden to nothing; Perception (7th) and saves (8th) are unchanged.
       expect(sheet.view.strikes.map((strike) => [strike.name, strike.attack.total, strike.damageText])).toEqual([
         ['Flail', 13, '2d6+3 bludgeoning'],
-        ['Hobgoblin', 13, '2d4+3 bludgeoning'],
+        ['Fist', 13, '2d4+3 bludgeoning'],
       ]);
       expect(flailStrike?.attack.lines.filter((line) => line.status === 'applied').map((line) => [line.label, line.type, line.value])).toEqual([
         ['Automatic Bonus Progression', 'potency', 1],
